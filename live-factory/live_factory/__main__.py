@@ -47,9 +47,10 @@
   python -m live_factory ship <event>                  the whole night in one job, after the judgment calls: run,
                                                        failed talks again later, YouTube's next day when its limit is
                                                        hit, the ship report - nothing waits for a person
-  python -m live_factory catchup                       every autopilot event on this computer with a checked talk not
-                                                       on YouTube yet, or a thumbnail/captions/playlist still to add:
-                                                       its upload pass (run by the scheduled job, see SETUP.md)
+  python -m live_factory catchup [--dry]               every autopilot event on this computer: a run cut off (dead
+                                                       battery, restart) -> ship again; a checked talk not on YouTube
+                                                       yet or a thumbnail/captions/playlist still to add -> its
+                                                       upload pass (the scheduled job, see SETUP.md)
   python -m live_factory report <event>                <work folder>/ship report.md: on YouTube / problematic /
                                                        stopped / missing, credits, Descript leftovers
   python -m live_factory vault pack <file>              this computer's sign-ins (YouTube channels + Descript token)
@@ -152,7 +153,43 @@ def list_cuts(run, data):
         print("  (no recordings yet)")
 
 
-def catchup():
+def interrupted(run):
+    """An autopilot run cut off (dead battery, restart, crash): approved talks left mid-step with no job running, or
+    approved talks never started. A talk stopped on a failed step is a judgment call - not resumed here."""
+    out = []
+    for c in run.cuts()["cuts"]:
+        if not c.get("approved"):
+            continue
+        t = run.state["talks"].get(c["key"]) or {}
+        steps = t.get("steps") or {}
+        if t.get("finished") or any((v or {}).get("status") == "failed" for v in steps.values()):
+            continue
+        if not steps:
+            out.append("%s (not started)" % c["key"])
+        elif any((v or {}).get("status") == "running" for v in steps.values()):
+            out.append("%s (cut off at %s)" % (c["key"], next(k for k, v in steps.items() if (v or {}).get("status") == "running")))
+    return out
+
+
+def resume(run, stamp):
+    """`ship <event>` again in the background, the computer kept awake while it runs (its own log in local/)."""
+    import subprocess
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    log = os.path.join(here, "local", "%s-resume.log" % run.ev["id"])
+    os.makedirs(os.path.dirname(log), exist_ok=True)
+    cmd = [sys.executable, "-m", "live_factory", "ship", run.ev["id"]]
+    if sys.platform == "darwin":
+        cmd = ["caffeinate", "-ims"] + cmd                # awake (lid open, on power) until ship ends
+    env = dict(os.environ, PYTHONUTF8="1")
+    with open(log, "a", encoding="utf-8") as f:
+        f.write("\n== %s resumed by catchup\n" % stamp)
+        f.flush()
+        kw = {"creationflags": 0x00000008 | 0x00000200} if os.name == "nt" else {"start_new_session": True}
+        p = subprocess.Popen(cmd, cwd=here, env=env, stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, **kw)
+    return p.pid, log
+
+
+def catchup(dry=False):
     """The scheduled job (SETUP.md): every autopilot event on this computer whose upload is not finished - a checked
     talk not on YouTube, or a thumbnail/captions/playlist still to add (the day's YouTube quota ran out, the machine
     was off) - gets its upload pass. An event with a job running is left for the next round. Marek 2026-11-28: "so
@@ -167,7 +204,22 @@ def catchup():
         except Exception as ex:                          # noqa: BLE001 - an event no longer in the brand repo
             print("%s %s: skipped - %s" % (stamp, event_id, ex))
             continue
-        if not run.autopilot() or ytupload.shelved(run.cfg, run.ev["brand"]):
+        if not run.autopilot():
+            continue
+        cut_off = interrupted(run)
+        if cut_off:
+            # Marek 2026-11-28: "a laptop going dead battery mid run is unfortunately a real scenario ... we want to
+            # always be able to resume". ship picks up where the run stopped (Descript's credit guards reuse a
+            # composition already made); its YouTube pass comes at its end.
+            if run.busy():
+                print("%s %s: %d talk(s) to resume, a job is running (%s) - next round" % (stamp, event_id, len(cut_off), run.busy()))
+            elif dry:
+                print("%s %s: would resume ship - %s" % (stamp, event_id, "; ".join(cut_off)))
+            else:
+                pid, log = resume(run, stamp)
+                print("%s %s: ship resumed (pid %d, log %s) - %s" % (stamp, event_id, pid, log, "; ".join(cut_off)))
+            continue
+        if ytupload.shelved(run.cfg, run.ev["brand"]):
             continue
         try:
             with open(ytupload.state_path(run), encoding="utf-8") as f:
@@ -194,6 +246,8 @@ def catchup():
             print("%s %s: %d to finish, a job is running (%s) - next round" % (stamp, event_id, len(todo), run.busy()))
             continue
         print("%s %s: %d to finish - %s" % (stamp, event_id, len(todo), "; ".join(todo)))
+        if dry:
+            continue
         with run.job("upload"):
             if gone:
                 try:
@@ -238,7 +292,7 @@ def main(argv):
     if cmd == "doctor":
         sys.exit(1 if print_doctor() else 0)
     if cmd == "catchup":
-        sys.exit(catchup())
+        sys.exit(catchup(dry="--dry" in argv[1:]))
     if cmd == "setup":
         sys.exit(1 if setup() else 0)
     if cmd == "serve":
