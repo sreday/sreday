@@ -230,6 +230,9 @@ If something looks off, just describe it - *"the sound on Raul's talk is only on
 
 ## Changelog
 
+- **2026-11-28** - Black camera, deck at hand: cut `"picture": "deck"` + `"slides": [{"at": "h:mm:ss", "page": n}]`
+  (recording time, 1-based). Write the slide times yourself from the transcript vs the deck text (`deck_text`);
+  without `"slides"` the factory drafts them from the words (`plan_from_words`), which can drift on samey decks.
 - **2026-11-28** - Several recorders over one room: the clearest recorder with speech wins per stretch
   (`audiosync.best_pieces`), not the first one placed. Zoom `.TAKE` folders: add their WAVs by name.
 - **2026-11-28** - Each uploaded video and the event's playlist go onto the website at once. Until the release the

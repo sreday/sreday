@@ -610,7 +610,7 @@ class Run:
             return [None] * len(parts), None, [why]
         deck = picture.find_deck(self, key, cut)
         sig = json.dumps([[p["rec"], round(p["start"], 2), round(p["end"], 2)] for p in parts] +
-                         [deck, os.path.getmtime(deck) if deck else 0, PICTURE_VERSION, cut.get("deck_match"),
+                         [deck, os.path.getmtime(deck) if deck else 0, PICTURE_VERSION, cut.get("deck_match"), cut.get("picture"), cut.get("slides"),
                           bool(self.cfg.get("slides_replace", True)), bool(self.cfg.get("night_mode_fix", True))])
         path = os.path.join(self.cut_dir, self.fname(key) + ".picture.json")
         cached = picture.load(path)
@@ -621,6 +621,10 @@ class Run:
             for i, p in enumerate(parts):
                 prog = (lambda label, pct=None, i=i: on_progress and on_progress(
                     ("part %d: %s" % (i + 1, label)) if len(parts) > 1 else label, pct))
+                if cut.get("picture") == "deck" and deck:   # black camera: the deck as a slideshow, placed by the words
+                    plans.append(picture.plan_from_marks(deck, cut["slides"], p["start"], p["end"]) if cut.get("slides")
+                                 else picture.plan_from_words(deck, self.transcript_segments(p["rec"]), p["start"], p["end"]))
+                    continue
                 plans.append(picture.plan(self.rec_path(p["rec"]), p["start"], p["end"], deck, self.cfg, prog,
                                           loose=cut.get("deck_match") == "loose"))
             os.makedirs(self.cut_dir, exist_ok=True)

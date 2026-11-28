@@ -736,7 +736,7 @@ Tested: real speech from SREday Dallas placed within 5 ms (a +80 ppm chunk read 
 day in 47 s (fingerprints cached afterwards); the synthetic recorder in `tests/av_smoke.py` within 12 ms.
 
 **Deck pages** (`picture.py`). Every talk is looked at every 0.5 s against its deck (`<work folder>/decks/<speaker>.pdf`,
-else the event's `slides/<talk page>.pdf` from the deck dump, else a cut's `"deck"`; `"picture": "video"` turns it off).
+else the event's `slides/<talk page>.pdf` from the deck dump, else a cut's `"deck"`; `"picture": "video"` turns it off; `"picture": "deck"` + `"slides"` plays the deck as a slideshow when the camera has nothing).
 Per frame: the page's place is found with ORB features (first a scale + move fit - a screen capture - then a full
 perspective fit - a camera on a screen), or the last place is reused when the screen is steady. Then a pixel check
 on a 16x9 grid of the page at 160x90 decides: cells with content in the page must agree. Things over the page's blank
@@ -857,4 +857,11 @@ last resort."
   so every talk fell back to the camera. Fixed: the clearest recorder with speech wins per stretch (`best_pieces`).
 - The day ran far off the schedule (talks an hour or more early); `draft` missed three talks that self-introduced
   clearly. Match by name + topic, never slot. One no-show (strikes), one speaker moved from first to last.
+- Room 1's camera recorded black for two talks (sound and decks fine). New: `"picture": "deck"` plays the deck as a
+  slideshow over the whole talk. Page times go in the cut as `"slides": [{"at": "h:mm:ss", "page": n}]` (recording
+  time, 1-based pages) - Claude writes them by reading the transcript against the deck's page text, the same way as
+  the ends; speakers often say "next slide" or read the title. Without `"slides"` the factory places the pages by the
+  words itself (`picture.plan_from_words`: pages in order, title first, backup pages after "Thank you" left out) -
+  a draft only: on a deck where every page says "prompt" and "production" it drifted a page or two. Check the
+  before/after sheet either way.
 
