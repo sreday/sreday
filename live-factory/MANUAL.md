@@ -279,6 +279,9 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-11-28** - Rooms with several sound recorders (handheld and headset mics, a desk mix): each part of a talk
+  now takes the clearest recorder that has speech, instead of the first one - a silent handheld no longer sends the
+  talk back to the camera's sound.
 - **2026-11-28** - Nothing waits for an open window any more: a scheduled catch-up (at login and every 3 hours)
   resumes a run a dead battery or a restart cut off, and finishes any event's YouTube uploads the day's limit left
   behind - videos, thumbnails, captions, playlist.

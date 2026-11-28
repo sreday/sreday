@@ -230,6 +230,8 @@ If something looks off, just describe it - *"the sound on Raul's talk is only on
 
 ## Changelog
 
+- **2026-11-28** - Several recorders over one room: the clearest recorder with speech wins per stretch
+  (`audiosync.best_pieces`), not the first one placed. Zoom `.TAKE` folders: add their WAVs by name.
 - **2026-11-28** - Each uploaded video and the event's playlist go onto the website at once. Until the release the
   talk page says the video is ready, with a countdown to its premiere and the next event to attend; the player
   appears by itself at the release.

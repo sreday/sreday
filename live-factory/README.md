@@ -728,7 +728,10 @@ are taken as sound, `--sound` marks any other file; a folder gives only its vide
 In the cut, the sound covering the clip is laid in with `asetrate` (the drift) and `adelay`, the camera's sound muted
 under it and kept where the recorder has a hole; the camera is levelled to the recorder. `audiosync.choose()` keeps
 the camera where the recorder is silent (< -55 dB) or its speech stands out of its noise 6 dB less than the camera's.
-Per talk, `"sound": "camera"` in cuts.json keeps the camera's own.
+Several recorders over the same moment (a handheld, two headsets, a desk mix - LLMday London 2026 Q4 had four in
+room 1): `audiosync.best_pieces()` gives each stretch the clearest recorder that passes `choose()` (speech over its
+floor), never simply the one that started first - the first there was a silent handheld, and the headsets carrying
+the talks were never tried. Per talk, `"sound": "camera"` in cuts.json keeps the camera's own.
 Tested: real speech from SREday Dallas placed within 5 ms (a +80 ppm chunk read as +84), also inside the whole 8.7 h
 day in 47 s (fingerprints cached afterwards); the synthetic recorder in `tests/av_smoke.py` within 12 ms.
 
@@ -844,3 +847,14 @@ last resort."
 - Settings: `declip`, `declip_tools`, `saturated_studio_sound_percent`; per cut `"declip": "off"` (keeps the sound as
   it is and skips 1-2). `clipping <event>` / `look` list the talks before the run (the sound each talk will use,
   cached in `cuts/<talk>.clipping.json`); the cut step listens to the cut itself again (`t["saturation"]`).
+
+## Learned from a real day: LLMday London 2026 Q4 (2026-11-26)
+
+- Three rooms, each with its own sound kit: room 1 four FLACs (2 handhelds, 2 headsets), room 2 a Zoom F-series
+  recorder (takes in `*.TAKE/` folders: Tr1, Tr2, TrL_R - add the WAVs by name, `add` does not look into the take
+  folders), room 3 two whole-day mics + two backups. All added `--in-place` (the job did not fit on the Desktop).
+- The first recorder covering a moment used to win even when silent: room 1's handheld (r3) is silent most of the day,
+  so every talk fell back to the camera. Fixed: the clearest recorder with speech wins per stretch (`best_pieces`).
+- The day ran far off the schedule (talks an hour or more early); `draft` missed three talks that self-introduced
+  clearly. Match by name + topic, never slot. One no-show (strikes), one speaker moved from first to last.
+

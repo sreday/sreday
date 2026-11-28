@@ -233,6 +233,44 @@ def pieces(syncs, rec, start, end):
     return out
 
 
+def best_pieces(syncs, rec, start, end, video_lv, levels):
+    """Like pieces(), but where several recorders cover the same moment (a handheld, two headsets, a desk mix) each
+    stretch takes the clearest one that has speech, not the one that started first - LLMday London 2026 Q4: the first
+    of four room-1 recorders was a silent handheld, and the headsets carrying the talks were never tried.
+    levels(sid) -> that recorder's levels.json. Returns [(sound rid, stretch, v_from, v_to, use, why)] in time order;
+    a stretch with no usable recorder keeps the first one's reason (use False -> the camera's sound)."""
+    cand = []
+    for sid, data in syncs.items():
+        for s in data.get("stretches") or []:
+            if s["rec"] == rec and s["v1"] > start and s["v0"] < end:
+                cand.append((max(start, s["v0"]), min(end, s["v1"]), sid, s))
+    edges = sorted({start, end} | {c[0] for c in cand} | {c[1] for c in cand})
+    out = []
+    for x, y in zip(edges, edges[1:]):
+        if y - x < 1.0:
+            continue
+        here = sorted((c for c in cand if c[0] <= x and c[1] >= y), key=lambda c: (c[0], c[2]))
+        if not here:
+            continue
+        best, first = None, None
+        for _, _, sid, s in here:
+            slv = levels(sid)
+            use, why = choose(video_lv, slv, x, y, s)
+            if first is None:
+                first = (sid, s, why)
+            if use:
+                sp, fl = level_db(slv, (x - s["shift"]) / s["scale"], (y - s["shift"]) / s["scale"])
+                score = (sp - fl) if sp is not None else -1e9
+                if best is None or score > best[0]:
+                    best = (score, sid, s, why)
+        pick = (best[1], best[2], True, best[3]) if best else (first[0], first[1], False, first[2])
+        if out and out[-1][0] == pick[0] and out[-1][1] is pick[1] and out[-1][4] == pick[2] and out[-1][3] == x:
+            out[-1] = (pick[0], pick[1], out[-1][2], y, pick[2], out[-1][5])
+        else:
+            out.append((pick[0], pick[1], x, y, pick[2], pick[3]))
+    return out
+
+
 def level_db(lv, a, b):
     """(speech level, noise floor) in dB over [a, b] seconds of a levels.json: the 90th and 10th percentile of the
     louder channel."""
