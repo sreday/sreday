@@ -279,6 +279,9 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-11-28** - A talk whose camera recorded nothing (black picture) can still ship: the speaker's deck plays as
+  a slideshow over the sound, each slide where the speaker talks about it. Claude places the slides from the
+  transcript; check the before/after sheet as usual.
 - **2026-11-28** - Rooms with several sound recorders (handheld and headset mics, a desk mix): each part of a talk
   now takes the clearest recorder that has speech, instead of the first one - a silent handheld no longer sends the
   talk back to the camera's sound.

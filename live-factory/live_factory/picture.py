@@ -726,6 +726,149 @@ def plan(src, start, end, deck_path=None, cfg=None, on_progress=None, loose=Fals
             "sample_log": [{k: s.get(k) for k in ("t", "page", "cells", "diff", "cover", "hidden")} for s in samples]}
 
 
+# ---- slideshow from the words (Marek, 2026-11-28: "no slides for them?") ------------------------------------------
+# A talk whose camera recorded nothing (black picture) but whose deck and sound are fine: the deck plays as a
+# slideshow over the whole talk, every page in deck order, each page placed where the speaker talks about it.
+# Cut field "picture": "deck". The words come from the recording's transcript (recording seconds).
+_STOP = set("""about above after again against also because been before being below between both could does doing
+down during each from further have having here into itself just more most much need only other over same should
+some such than that their them then there these they this those through under until very what when where which while
+will with would your yours going really like know think want make thing things right okay well actually basically
+kind sort just here's that's it's we're they're you're don't can't""".split())
+
+
+def _stems(text):
+    return [w[:6] for w in re.findall(r"[a-z]+", text.lower()) if len(w) >= 4 and w not in _STOP]
+
+
+def deck_text(deck_path):
+    """Per page (stems of all its words, stems of its title - the first line)."""
+    import pypdfium2 as pdfium
+    doc = pdfium.PdfDocument(deck_path)
+    try:
+        out = []
+        for i in range(len(doc)):
+            txt = doc[i].get_textpage().get_text_range()
+            lines = [ln for ln in txt.splitlines() if ln.strip()]
+            out.append((_stems(txt), _stems(lines[0]) if lines else [], " ".join(txt.split()).lower()))
+        return out
+    finally:
+        doc.close()
+
+
+_END_PAGE = re.compile(r"^(thank you|thanks|questions\b|q ?& ?a\b|any questions)")
+
+
+def plan_from_words(deck_path, segments, start, end, every=10.0, pace_w=0.05, skip_pen=0.3):
+    """The picture plan of a slideshow: pages [{t0, t1, page}] back to back over [start, end], in deck order. The
+    talk is cut into `every`-second bins; a dynamic programme gives pages runs of bins, in order, so that the bins'
+    words match their page's words best (rare words count more, title words three times). A page may be skipped (at
+    a cost, free for a page without words); the first page (the title) opens the talk; pages after a "Thank you" /
+    "Questions" page are backup and never shown. Page changes are moved to the start of the nearest sentence."""
+    deck = deck_text(deck_path)
+    P = len(deck)
+    last = next((i for i, d in enumerate(deck) if i and _END_PAGE.match(d[2])), P - 1)
+    pages = deck[:last + 1]
+    P = len(pages)
+    nb = max(P, int(np.ceil((end - start) / every)))
+    step = (end - start) / nb
+    inside = [s for s in segments if start <= (s["start"] + s["end"]) / 2 < end]
+    bins = [[] for _ in range(nb)]
+    for s in inside:
+        bins[min(nb - 1, int(((s["start"] + s["end"]) / 2 - start) / step))] += _stems(s.get("text", ""))
+    df = {}
+    for ws, _, _ in pages:
+        for w in set(ws):
+            df[w] = df.get(w, 0) + 1
+    idf = {w: np.log(1 + P / c) for w, c in df.items()}
+    sets = [set(ws) for ws, _, _ in pages]
+    titles = [set(ts) for _, ts, _ in pages]
+    score = np.zeros((nb, P))
+    for b, ws in enumerate(bins):
+        for p in range(P):
+            score[b, p] = sum(idf[w] * (3 if w in titles[p] else 1) for w in ws if w in sets[p])
+    score /= max(1e-9, np.percentile(score[score > 0], 90) if (score > 0).any() else 1)
+    score = np.minimum(score, 1.5)
+    x = (np.arange(nb)[:, None] + 0.5) / nb
+    y = (np.arange(P)[None, :] + 0.5) / P
+    gain = score - pace_w * np.abs(x - y) * P
+    cost = [0.0 if not sets[p] else skip_pen for p in range(P)]     # skipping page p
+    skip = np.zeros((P, P))                                         # skip[q, p]: from page q straight to page p > q
+    for q in range(P):
+        for p in range(q + 1, P):
+            skip[q, p] = sum(cost[q + 1:p])
+    best = np.full((nb, P), -np.inf)
+    came = np.zeros((nb, P), dtype=np.int16)                        # the page of bin b-1
+    best[0, 0] = gain[0, 0]
+    for b in range(1, nb):
+        for p in range(P):
+            cand = best[b - 1, :p + 1] - np.append(skip[:p, p], 0.0)
+            q = int(np.argmax(cand))
+            best[b, p], came[b, p] = cand[q] + gain[b, p], q
+    p = int(np.argmax(best[nb - 1] - np.array([sum(cost[k + 1:]) for k in range(P)])))
+    page_of = [0] * nb
+    for b in range(nb - 1, -1, -1):
+        page_of[b] = p
+        p = int(came[b, p])
+    starts = sorted(s["start"] for s in inside)
+    segs = []
+    for b, p in enumerate(page_of):
+        t0 = start + b * step
+        if segs and segs[-1]["page"] == p:
+            continue
+        if segs:
+            near = [t for t in starts if abs(t - t0) <= step and t > segs[-1]["t0"] + 2]
+            t0 = min(near, key=lambda t: abs(t - t0)) if near else t0
+            segs[-1]["t1"] = t0
+        segs.append({"t0": t0, "t1": end, "page": p})
+    segs[0]["t0"] = start
+    shown = {s["page"] for s in segs}
+    matched = float(np.mean([score[b, p] > 0 for b, p in enumerate(page_of)]))
+    notes = ["deck: %s (%d pages%s)" % (os.path.basename(deck_path), len(deck),
+                                        ", %d backup after page %d left out" % (len(deck) - P, P) if P < len(deck) else ""),
+             "slideshow from the words (\"picture\": \"deck\"): no picture in the recording, the deck plays over the "
+             "whole talk in order; %d of %d pages shown; %d%% of the talk's %ds stretches share words with their page"
+             % (len(shown), P, matched * 100, every)]
+    skipped = [str(p + 1) for p in range(P) if p not in shown and sets[p]]
+    if skipped:
+        notes.append("pages with words not placed: %s" % ", ".join(skipped))
+    return {"deck": deck_path, "pages": segs, "near": [], "night": {"on": False}, "colour": None, "shown": 1.0,
+            "screen": 0.0, "samples": nb, "notes": notes, "words_matched": round(matched, 2),
+            "sample_log": [{"t": round(start + (b + 0.5) * step, 1), "page": p, "score": round(float(score[b, p]), 2)}
+                           for b, p in enumerate(page_of)]}
+
+
+def plan_from_marks(deck_path, marks, start, end):
+    """The slideshow plan from page times written into the cut by hand (or by Claude reading the transcript against
+    the deck): cut "slides": [{"at": recording seconds or "h:mm:ss", "page": 1-based}], in time order. Each page holds
+    until the next mark; the first page covers the talk's start."""
+    def secs(v):
+        if isinstance(v, (int, float)):
+            return float(v)
+        n = 0.0
+        for x in str(v).split(":"):
+            n = n * 60 + float(x)
+        return n
+    ms = sorted((secs(m["at"]), int(m["page"]) - 1) for m in marks)
+    segs = []
+    for i, (t, p) in enumerate(ms):
+        t1 = ms[i + 1][0] if i + 1 < len(ms) else end
+        if t1 <= start or t >= end:
+            continue
+        segs.append({"t0": max(start, t), "t1": min(end, t1), "page": p})
+    if segs:
+        segs[0]["t0"] = start
+    n = len(deck_text(deck_path))
+    bad = sorted({s["page"] + 1 for s in segs if not 0 <= s["page"] < n})
+    if bad:
+        raise ValueError("slides: page(s) %s not in the deck (%d pages)" % (bad, n))
+    notes = ["deck: %s (%d pages)" % (os.path.basename(deck_path), n),
+             "slideshow from the cut's slide times (\"picture\": \"deck\", \"slides\"): no picture in the recording, "
+             "%d page change(s), %d of %d pages shown" % (len(segs), len({s["page"] for s in segs}), n)]
+    return {"deck": deck_path, "pages": segs, "near": [], "night": {"on": False}, "colour": None, "shown": 1.0,
+            "screen": 0.0, "samples": 0, "notes": notes, "sample_log": []}
+
+
 # ---- rendering ------------------------------------------------------------------------------------------------------
 def variant(seg):
     """The image key of a stretch: the page, and the cells of it not shown yet (a build step)."""

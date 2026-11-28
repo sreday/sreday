@@ -390,6 +390,30 @@ def main():
     p_deck = picture.plan(warm, 0, LEN - 0.5, deck_pdf)
     check("night mode with the deck: the pages still found", p_deck["shown"] > 0.5, "%.0f%%" % (100 * p_deck["shown"]))
 
+    # slideshow for a black camera ("picture": "deck"): page times from the cut, or placed by the words
+    p_marks = picture.plan_from_marks(deck_pdf, [{"at": "0:00:05", "page": 2}, {"at": 0, "page": 1}], 1.0, 20.0)
+    check("slideshow: the cut's slide times become back-to-back pages from the start",
+          [(s["t0"], s["t1"], s["page"]) for s in p_marks["pages"]] == [(1.0, 5.0, 0), (5.0, 20.0, 1)], p_marks["pages"])
+    try:
+        picture.plan_from_marks(deck_pdf, [{"at": 0, "page": 99}], 0, 10)
+        check("slideshow: a page not in the deck is refused", False)
+    except ValueError:
+        check("slideshow: a page not in the deck is refused", True)
+    real_text = picture.deck_text
+    picture.deck_text = lambda path: [([], [], ""), (["latenc", "budget"], ["latenc"], "latency budget"),
+                                      (["errors", "retrie"], ["errors"], "errors retries"),
+                                      ([], [], "thank you"), (["append"], ["append"], "appendix")]
+    words = [{"start": 0, "end": 4, "text": "hello everyone"}, {"start": 12, "end": 16, "text": "latency budget latency"},
+             {"start": 32, "end": 36, "text": "errors and retries errors"}, {"start": 52, "end": 56, "text": "thank you all"}]
+    p_words = picture.plan_from_words(deck_pdf, words, 0, 60)
+    picture.deck_text = real_text
+    order = [s["page"] for s in p_words["pages"]]
+    check("slideshow by the words: title first, pages in order, backup after Thank you never shown",
+          order[0] == 0 and order == sorted(order) and 4 not in order and {1, 2} <= set(order), order)
+    check("slideshow by the words: the pages cover the whole talk back to back",
+          p_words["pages"][0]["t0"] == 0 and p_words["pages"][-1]["t1"] == 60 and
+          all(a["t1"] == b["t0"] for a, b in zip(p_words["pages"], p_words["pages"][1:])), p_words["pages"])
+
     print("saturated sound")
     from live_factory import saturation
     sat = t.get("saturation") or {}
