@@ -570,9 +570,8 @@ class Run:
         for p in parts:
             vlv = self.levels(p["rec"])
             pieces = []
-            for sid, st, a, b in audiosync.pieces(syncs, p["rec"], p["start"], p["end"]):
+            for sid, st, a, b, use, why in audiosync.best_pieces(syncs, p["rec"], p["start"], p["end"], vlv, self.levels):
                 slv = self.levels(sid)
-                use, why = audiosync.choose(vlv, slv, a, b, st)
                 notes.append("sound %s-%s of the clip: %s (%s)" % (segment.stamp(a - p["start"]), segment.stamp(b - p["start"]),
                                                                     why, sid))
                 if not use:
