@@ -1,6 +1,7 @@
 #!/bin/sh
-# The scheduled catch-up (Mac): `python -m live_factory catchup` at every login and every 3 hours, so a talk the
-# day's YouTube quota (or a restart) left behind goes up without anyone keeping a window open. Log: local/catchup.log.
+# The scheduled catch-up (Mac): `python -m live_factory catchup` at every login and every 3 hours: a run cut off
+# (dead battery, restart) is resumed, and a talk the day's YouTube quota left behind goes up, without anyone keeping
+# a window open. A resumed ship outlives this job (AbandonProcessGroup). Log: local/catchup.log.
 # Undo: launchctl bootout gui/$(id -u)/com.sreday.live-factory.catchup && rm ~/Library/LaunchAgents/com.sreday.live-factory.catchup.plist
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -24,6 +25,7 @@ cat > "$PLIST" <<EOF
     <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
   </dict>
   <key>RunAtLoad</key><true/>
+  <key>AbandonProcessGroup</key><true/>
   <key>StartInterval</key><integer>10800</integer>
   <key>StandardOutPath</key><string>$HERE/local/catchup.log</string>
   <key>StandardErrorPath</key><string>$HERE/local/catchup.log</string>

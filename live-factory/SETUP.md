@@ -58,9 +58,15 @@ It takes 5-15 minutes. Run it in the background and wait for it to finish.
 
 ## 5. The scheduled catch-up (nothing left behind after a restart)
 
-`python -m live_factory catchup` gives every autopilot event on the computer its YouTube pass when a checked talk is
-not up yet, or its thumbnail, captions or playlist are still to add (the day's quota ran out, the machine was off). It
-runs by itself at every login and every 3 hours; log `local/catchup.log`.
+`python -m live_factory catchup` looks at every autopilot event on the computer:
+- a run cut off (a dead battery, a restart, a crash: approved talks left mid-step with no job running, or never
+  started) -> `ship <event>` again in the background, the computer kept awake, log `local/<event>-resume.log`. It
+  picks up where it stopped; Descript's credit guards reuse a composition already made. A talk stopped on a failed
+  step is a judgment call and is not resumed. To stop an event for good: `autopilot <event> off`.
+- a checked talk not on YouTube yet, or its thumbnail, captions or playlist still to add (the day's quota) -> its
+  upload pass.
+
+It runs by itself at every login and every 3 hours; log `local/catchup.log`. `catchup --dry` says what it would do.
 
 - **Mac:** `./schedule-catchup.sh` (a LaunchAgent, `com.sreday.live-factory.catchup`). Undo: the line at the top of the
   script.
