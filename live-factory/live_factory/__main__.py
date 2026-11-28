@@ -175,6 +175,11 @@ def catchup():
         except (OSError, ValueError):
             yt = {}
         todo = []
+        # replaced videos the person asked to delete (youtube.json "delete_old": true on the new one; the factory
+        # never deletes a video that has been public by itself)
+        gone = [(k, r) for k, r in yt.items() if isinstance(r, dict) and r.get("delete_old") is True and
+                r.get("replaces") and not r.get("old_deleted")]
+        todo += ["%s (delete the old %s)" % (k, ", ".join(r["replaces"])) for k, r in gone]
         for key, t in run.state["talks"].items():
             rec = yt.get(key) or {}
             if rec.get("id"):
@@ -190,6 +195,30 @@ def catchup():
             continue
         print("%s %s: %d to finish - %s" % (stamp, event_id, len(todo), "; ".join(todo)))
         with run.job("upload"):
+            if gone:
+                try:
+                    client = ytupload.YouTube.for_brand(run.ev["brand"])
+                    for k, r in gone:
+                        left = [v for v in r["replaces"] if v not in (r.get("deleted") or [])]
+                        for vid in left:
+                            ok, why = client.delete(vid)
+                            st = None if ok else client.status(vid)
+                            if ok or st is None and "quota" not in why:   # deleted, or already gone
+                                r.setdefault("deleted", []).append(vid)
+                                print("  youtube: %s - the old video %s deleted" % (k, vid))
+                            else:
+                                print("  youtube: %s - the old video %s not deleted yet: %s" % (k, vid, why[:120]))
+                        r["old_deleted"] = all(v in (r.get("deleted") or []) for v in r["replaces"])
+                    with ytupload.upload_lock(run):
+                        cur = json.load(open(ytupload.state_path(run), encoding="utf-8"))
+                        for k, r in gone:
+                            cur[k].update(deleted=r.get("deleted", []), old_deleted=r["old_deleted"])
+                        tmp = ytupload.state_path(run) + ".tmp"
+                        with open(tmp, "w", encoding="utf-8") as f:
+                            json.dump(cur, f, indent=1, ensure_ascii=False)
+                        os.replace(tmp, ytupload.state_path(run))
+                except Exception as ex:                  # noqa: BLE001 - next round
+                    print("  youtube: deleting old videos stopped - %s" % str(ex)[:200])
             for line in run.youtube_pass():
                 print("  " + line)
             print("  report: " + run.ship_report())
