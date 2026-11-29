@@ -390,6 +390,22 @@ def main():
     p_deck = picture.plan(warm, 0, LEN - 0.5, deck_pdf)
     check("night mode with the deck: the pages still found", p_deck["shown"] > 0.5, "%.0f%%" % (100 * p_deck["shown"]))
 
+    # a mic switched on late / off early: its dead lead-in and tail go to another recorder (or the camera)
+    from live_factory import audiosync
+    st = {"rec": "r1", "v0": 0, "v1": 100, "shift": 0.0, "scale": 1.0}
+    late = {"left": [-90.0] * 25 + [-30.0, -50.0] * 30 + [-90.0] * 15}             # dead 25 s, talk (pauses), dead 15 s
+    hand = {"left": [-30.0] * 100}
+    check("dead mic: lead-in and tail measured, pauses inside ignored",
+          audiosync.dead_ends(late, st, 0, 100) == (25.0, 15.0), audiosync.dead_ends(late, st, 0, 100))
+    pcs = audiosync.best_pieces({"rA": {"stretches": [st]}, "rB": {"stretches": [dict(st)]}}, "r1", 0, 100,
+                                {"left": [-40.0] * 100}, lambda sid: late if sid == "rA" else hand)
+    check("dead mic: the live recorder is chosen", all(p[4] for p in pcs), pcs)
+    late_only = audiosync.best_pieces({"rA": {"stretches": [st]}}, "r1", 0, 100, {"left": [-40.0, -80.0] * 50},
+                                      lambda sid: late)
+    check("dead mic, no other recorder: the camera covers its dead lead-in and tail",
+          [(round(p[2]), round(p[3]), p[4]) for p in late_only] == [(0, 25, False), (25, 85, True), (85, 100, False)],
+          [(round(p[2]), round(p[3]), p[4]) for p in late_only])
+
     # slideshow for a black camera ("picture": "deck"): page times from the cut, or placed by the words
     p_marks = picture.plan_from_marks(deck_pdf, [{"at": "0:00:05", "page": 2}, {"at": 0, "page": 1}], 1.0, 20.0)
     check("slideshow: the cut's slide times become back-to-back pages from the start",

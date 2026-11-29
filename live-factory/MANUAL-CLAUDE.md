@@ -232,6 +232,8 @@ If something looks off, just describe it - *"the sound on Raul's talk is only on
 
 ## Changelog
 
+- **2026-11-29** - `audiosync.dead_ends`: a chosen recorder's dead lead-in / tail (5 s+) goes to the next best one or the
+  camera. Precheck "starts on 'you'" on a separate-sound talk can mean a dead mic, not a late cut - check the levels.
 - **2026-11-29** - "cutting failed:" with nothing after it = ffmpeg stopped by the stall guard. Slide lists now hold a
   page in 5 s entries; a cut with one page up for minutes no longer hangs.
 - **2026-11-29** - `waiting [<event>] [--fetch]` = the Waiting on list (waiting.py), also on the progress page and in

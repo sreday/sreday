@@ -867,4 +867,8 @@ last resort."
 - A cut with one deck page held for minutes hung with no error (ffmpeg 9: the `fps` filter waits for the next still
   while the overlay waits for it); the run's 20-min stall guard killed it, three times per talk. The slide list now
   repeats a long hold in 5 s entries (`picture.CHUNK`) - same picture, no hang.
+- A headset switched on 25 s into a talk ("the mic is not on") was picked for the whole talk: 25 s of silence with the
+  camera muted under it. A recorder's dead lead-in / tail (5 s+ under -55 dB) now goes to the next best recorder,
+  or the camera (`audiosync.dead_ends`); pauses inside a talk are left alone (splitting there made the sound flip
+  between mics).
 
