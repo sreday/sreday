@@ -285,6 +285,13 @@ def catchup(dry=False):
             continue
         if ytupload.shelved(run.cfg, run.ev["brand"]):
             continue
+        from live_factory import cloud
+        if cloud.is_handed_off(run):
+            # the cloud uploads this one (cloud.py): only its links come home
+            line = None if dry else cloud.bring_home(run)
+            if line:
+                print("%s %s: %s" % (stamp, event_id, line))
+            continue
         try:
             with open(ytupload.state_path(run), encoding="utf-8") as f:
                 yt = json.load(f)

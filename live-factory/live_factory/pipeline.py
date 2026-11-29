@@ -1816,6 +1816,13 @@ class Run:
             # quota", LLMday London 2026 Q4: SREday's uploads had used the day) - not only mid-upload
             if not any("upload limit" in l or "quota" in l.lower() for l in getattr(self, "last_youtube", None) or []):
                 break
+            # the laptop's part is done: the upload goes to GitHub and this computer can close (cloud.py; Marek
+            # 2026-11-29: "offset this from this machine ... set this up in a way to go automatic")
+            from . import cloud
+            ok, line = cloud.handoff(self)
+            self.note(line)
+            if ok:
+                break
             wake = datetime.datetime.now(datetime.timezone.utc).replace(hour=8, minute=5, second=0, microsecond=0)
             if wake <= datetime.datetime.now(datetime.timezone.utc):
                 wake += datetime.timedelta(days=1)

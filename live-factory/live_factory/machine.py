@@ -392,6 +392,9 @@ def doctor(cfg, check_descript=True):
         add("No sleep, no auto-restarts", not why, why or "set (factory-windows.ps1)",
             "admin PowerShell in live-factory: powershell -ExecutionPolicy Bypass -File .\\factory-windows.ps1",
             required=False)
+    from . import cloud
+    ok, text = cloud.doctor_line(cfg)
+    add("Cloud upload (off the laptop)", ok, text, "the gh secret set line above, once per brand", required=False)
     from . import proofread
     cl = proofread.claude_cli()
     add("Claude Code (transcript proofread)", bool(cl), cl or "not found - the captions get the glossary fixes only",
