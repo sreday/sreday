@@ -1,0 +1,96 @@
+# The LIVE factory's YouTube pass, off the laptop (live-factory/live_factory/cloud.py in sreday/sreday writes this
+# file and the events here; Marek 2026-11-29: "offset this from this machine I'm travelling soon", "set this up in a
+# way to go automatic"). Every events/<event id>/ with its finals in the release of the same name gets one pass: what
+# is not on YouTube yet goes up (private, public on the event's release day), then thumbnail, captions, playlist and
+# the site links. YouTube's day is shared by the brand channels and resets at 08:00 UTC: a pass at 08:10 and at 20:10.
+# Secrets: YOUTUBE_<BRAND> (= ~/.live-factory/youtube/<brand>.json, one per brand), SITE_PUSH_TOKEN (push to
+# sreday/sreday and the brand repos: the site links, the factory status page).
+name: youtube uploads
+on:
+  schedule:
+    - cron: "10 8 * * *"
+    - cron: "10 20 * * *"
+  workflow_dispatch:
+concurrency:
+  group: youtube-uploads
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      PYTHONUTF8: "1"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: cloud
+      - name: Anything to do?
+        id: todo
+        run: |
+          n=$(cd cloud && python3 cloud_upload.py --todo)
+          echo "$n event(s) not finished on YouTube" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "n=$n" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.todo.outputs.n != '0'
+        with:
+          repository: sreday/sreday
+          path: GitHub/website
+          token: ${{ secrets.SITE_PUSH_TOKEN }}
+          sparse-checkout: live-factory
+      - uses: actions/setup-python@v5
+        if: steps.todo.outputs.n != '0'
+        with:
+          python-version: "3.11"
+      - name: Factory packages, sign-ins, site repos
+        if: steps.todo.outputs.n != '0'
+        env:
+          ALL: ${{ toJSON(secrets) }}
+          PUSH: ${{ secrets.SITE_PUSH_TOKEN }}
+        run: |
+          pip install -q -r GitHub/website/live-factory/requirements.txt
+          python3 - <<'PY'
+          import json, os
+          d = os.path.expanduser("~/.live-factory/youtube"); os.makedirs(d, exist_ok=True)
+          for k, v in json.loads(os.environ["ALL"]).items():
+              if k.startswith("YOUTUBE_"):
+                  open(os.path.join(d, k[8:].lower() + ".json"), "w").write(v)
+          PY
+          git config --global user.name "LIVE factory (cloud)"
+          git config --global user.email "factory@sreday.com"
+          for w in cloud/events/*/where.json; do
+            repo=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['repo'])" "$w")
+            dir=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['dir'])" "$w")
+            folder=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['folder'])" "$w")
+            if [ "$dir" = "website" ]; then
+              git -C GitHub/website sparse-checkout add "$folder"
+            elif [ ! -d "GitHub/$dir" ]; then
+              git clone -q --depth 1 "https://x-access-token:${PUSH}@github.com/$repo.git" "GitHub/$dir"
+            fi
+          done
+      - name: Upload pass
+        if: steps.todo.outputs.n != '0'
+        run: |
+          for d in cloud/events/*/; do
+            ev=$(basename "$d")
+            (cd cloud && python3 cloud_upload.py --todo "$ev") | grep -q '^1$' || continue
+            mkdir -p "work-$ev/finals"
+            gh release download "$ev" -R "$GITHUB_REPOSITORY" -D "work-$ev/finals" --skip-existing
+            # asset names lose their spaces on GitHub: back to the factory's names (each asset's label)
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$ev" --jq '.assets[] | [.name, .label] | @tsv' |
+              while IFS=$'\t' read -r name label; do
+                [ -n "$label" ] && [ "$name" != "$label" ] && mv "work-$ev/finals/$name" "work-$ev/finals/$label"
+              done
+            echo "## $ev" >> "$GITHUB_STEP_SUMMARY"
+            (cd cloud && python3 cloud_upload.py "$ev" ../GitHub/website "../work-$ev") 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Keep what went up
+        if: always() && steps.todo.outputs.n != '0'
+        run: |
+          cd cloud
+          git add events
+          git diff --cached --quiet && exit 0
+          git commit -qm "YouTube pass $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

@@ -880,6 +880,8 @@ last resort."
   back. On the laptop, cuts.json `"youtube_elsewhere": "<where>"` makes its factory upload nothing for that event, so
   no video goes up twice (stop a waiting `ship` first - it holds the old code). To bring the links home afterwards,
   copy the repo's youtube.json into the work folder and drop the key.
+  Then "set this up in a way to go automatic": `ship` does all of it by itself (`live_factory/cloud.py`; the cloud's
+  code lives in `live-factory/cloud/` and is copied over on every hand-off), the catch-up brings the links home.
 - A macOS update restarted the Mac mid-event (nothing was running by luck). The catch-up ran at login but wrote
   nothing, the workbench app was gone, and a step-by-step `run` cut off would have stayed stopped. Now the catch-up
   writes a line every round, starts the app again quietly (`serve --no-browser`) while an event has work, and resumes

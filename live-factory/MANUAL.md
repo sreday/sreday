@@ -286,6 +286,8 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-11-29** - When YouTube's day is full and everything else is done, the videos go to a private GitHub repo and
+  upload from there - the laptop can close or travel. The factory does it by itself.
 - **2026-11-29** - The same for Windows: `factory-windows.ps1` (admin PowerShell) stops Windows Update restarting
   the PC during a run, pauses updates for 35 days, turns off the night-time maintenance wake-ups. The Mac script now
   also takes a queued macOS update off the queue.

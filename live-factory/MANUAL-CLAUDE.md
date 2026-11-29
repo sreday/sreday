@@ -233,6 +233,11 @@ If something looks off, just describe it - *"the sound on Raul's talk is only on
 
 ## Changelog
 
+- **2026-11-29** - The upload leaves the laptop by itself: when `ship` meets YouTube's daily limit and every approved
+  talk is finished and checked, the state and the finals go to the private repo sreday/live-factory-cloud and its
+  GitHub workflow uploads (08:10 and 20:10 UTC); the laptop's copy is marked `youtube_elsewhere` and uploads nothing,
+  the catch-up brings the links home (`cloud.py`, settings `cloud`). Once per brand: the secret YOUTUBE_<BRAND>
+  (doctor line "Cloud upload" says which are missing).
 - **2026-11-29** - `ship` waits for YouTube's next day also when the quota is already used up at its first read of the
   channel (it ended at once before - another event's uploads had used the day).
 - **2026-11-29** - `factory-windows.ps1` (Windows twin of factory-mac.sh, doctor "No sleep, no auto-restarts", the

@@ -213,6 +213,11 @@ able to put the laptop down for the night and make sure it's not going to stop m
   - the run;
   - talks that failed for a passing reason, again 30 min later, twice;
   - YouTube's day full: it waits for the next quota day and goes on, up to 3 days;
+    but when every approved talk is finished and checked, it first hands the upload to GitHub (`cloud.py`: the
+    state + finals to the private repo sreday/live-factory-cloud, the laptop marked `youtube_elsewhere`) and ends -
+    the laptop can close; the catch-up brings the links home. Not handed off (the line says why) = it waits here as
+    before. A brand without the secret YOUTUBE_<BRAND> there: the person runs the doctor's `gh secret set` line once
+    (Claude may not copy sign-ins itself);
   - the ship report, ending with "To ask for now".
 
   Before saying "put the laptop down", look at `doctor`'s "Power" line (machine.battery_line): on battery, say so

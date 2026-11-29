@@ -161,6 +161,12 @@ qa_max_cut_percent: 25
 # YouTube items per event: "<title> | <Speakers> | SREday London 2026 Q1" (<= title_max characters) + the description, in
 # the channels' house style (read off 89 published SREday / LLMday talks, 2026-10-16). Values: {event} {date} {brand}
 # {brand_key} {www_url} {talk_url} {event_url} {site_url} {cfp_url} {channel_url}; a line with an empty value is left out.
+# ---- the upload off the laptop (cloud.py, Marek 2026-11-29: "offset this from this machine I'm travelling soon";
+# "set this up in a way to go automatic"): when ship meets YouTube's daily limit and every approved talk is finished,
+# the state + the finals go to this private repo and its GitHub workflow uploads; the laptop can close. Needs the
+# secret YOUTUBE_<BRAND> there once per brand (doctor says which are missing). handoff: false keeps it all here.
+cloud: {handoff: true, repo: sreday/live-factory-cloud}
+
 youtube:
   # ---- the upload (ytupload.py, Marek 2026-11-27): private, public "exactly 5 weeks after the conference" at 09:00
   # in the event city's own time zone; the event's playlist (made public when missing - its videos show as they go
