@@ -232,6 +232,8 @@ If something looks off, just describe it - *"the sound on Raul's talk is only on
 
 ## Changelog
 
+- **2026-11-29** - "cutting failed:" with nothing after it = ffmpeg stopped by the stall guard. Slide lists now hold a
+  page in 5 s entries; a cut with one page up for minutes no longer hangs.
 - **2026-11-29** - `waiting [<event>] [--fetch]` = the Waiting on list (waiting.py), also on the progress page and in
   status.json. Hold a talk for its deck: in its cut `"approved": false` + `"held": {"why": "waiting for the deck ...",
   "since": "YYYY-MM-DD"}` - the uploader skips it, the list shows it (nudge again after 7 days), and `catchup` puts

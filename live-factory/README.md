@@ -864,4 +864,7 @@ last resort."
   words itself (`picture.plan_from_words`: pages in order, title first, backup pages after "Thank you" left out) -
   a draft only: on a deck where every page says "prompt" and "production" it drifted a page or two. Check the
   before/after sheet either way.
+- A cut with one deck page held for minutes hung with no error (ffmpeg 9: the `fps` filter waits for the next still
+  while the overlay waits for it); the run's 20-min stall guard killed it, three times per talk. The slide list now
+  repeats a long hold in 5 s entries (`picture.CHUNK`) - same picture, no hang.
 
