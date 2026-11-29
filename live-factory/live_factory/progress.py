@@ -104,6 +104,9 @@ def talk_row(key, title, t, yt_rec, held, cut, steps_total, shelf=None):
     if yt_rec and yt_rec.get("id"):
         when = (yt_rec.get("publish_at") or "")[:10]
         return {"mission": "on YouTube" + (" - public on %s" % when if when else ""), "percent": 100, "state": "done"}
+    if cut and not cut.get("approved") and cut.get("held"):     # held back on purpose (waiting.py), e.g. for its deck
+        h = cut["held"]
+        return {"mission": "held - " + (h.get("why") if isinstance(h, dict) else str(h)), "percent": 0, "state": "waiting"}
     if held:
         return {"mission": "waiting - its start or end isn't sure yet", "percent": 0, "state": "problem"}
     if not t:
@@ -242,7 +245,13 @@ def payload(event_id, run=None, runner=None):
             if began:
                 import time
                 r["eta"] = "about %s left" % _span(max(60, typical - (time.time() - began)))
+    from . import waiting
+    try:
+        wait = waiting.items(run)
+    except Exception:                                    # noqa: BLE001 - the page never breaks on the list
+        wait = []
     return {"event": event_id, "title": ev["title"], "stages": stages, "talks": rows, "issues": issues,
+            "waiting": wait,
             "battery": machine.battery_line(),
             "no_upload": shelf or "",
             "running": running, "job": (runner or {}).get("job") or "", "finished": all_done and not running,

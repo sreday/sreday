@@ -47,7 +47,12 @@
   python -m live_factory ship <event>                  the whole night in one job, after the judgment calls: run,
                                                        failed talks again later, YouTube's next day when its limit is
                                                        hit, the ship report - nothing waits for a person
-  python -m live_factory catchup [--dry]               every autopilot event on this computer: a run cut off (dead
+  python -m live_factory waiting [<event>] [--fetch]   the "Waiting on" list: held talks (waiting for a deck ...),
+                                                       talks not cut, stopped, problematic, notes; every event when
+                                                       none is named (--fetch: look on the brand repo's main first)
+  python -m live_factory waiting <event> add "text"    a free note on the list; `waiting <event> done N` ticks it off
+  python -m live_factory catchup [--dry]               every autopilot event on this computer: a held talk whose deck
+                                                       came in -> redo with the slides, approve, ship; a run cut off (dead
                                                        battery, restart) -> ship again; a checked talk not on YouTube
                                                        yet or a thumbnail/captions/playlist still to add -> its
                                                        upload pass (the scheduled job, see SETUP.md)
@@ -206,6 +211,20 @@ def catchup(dry=False):
             continue
         if not run.autopilot():
             continue
+        # held talks whose deck came in (the deck dump, the work folder): redo with the slides, approve, ship
+        # (waiting.py; Marek 2026-11-28: "nudge speakers ... we have to keep track somewhere")
+        from live_factory import waiting
+        ready = waiting.ready_decks(run, copy=not dry) if not run.busy() else []
+        if ready:
+            if dry:
+                print("%s %s: would put the deck in and ship - %s" % (stamp, event_id, ", ".join(ready)))
+            else:
+                ok, held = waiting.release(run, ready)
+                pid, log = resume(run, stamp)
+                print("%s %s: deck in, shipping (pid %d, log %s) - %s%s" % (
+                    stamp, event_id, pid, log, ", ".join(ok),
+                    "; still held: " + "; ".join("%s (%s)" % kv for kv in held.items()) if held else ""))
+            continue
         cut_off = interrupted(run)
         if cut_off:
             # Marek 2026-11-28: "a laptop going dead battery mid run is unfortunately a real scenario ... we want to
@@ -232,13 +251,14 @@ def catchup(dry=False):
         gone = [(k, r) for k, r in yt.items() if isinstance(r, dict) and r.get("delete_old") is True and
                 r.get("replaces") and not r.get("old_deleted")]
         todo += ["%s (delete the old %s)" % (k, ", ".join(r["replaces"])) for k, r in gone]
+        approved = {c["key"] for c in run.cuts()["cuts"] if c.get("approved")}   # held talks wait (waiting.py)
         for key, t in run.state["talks"].items():
             rec = yt.get(key) or {}
             if rec.get("id"):
                 extras = [x for x in ("thumbnail", "captions", "playlist") if rec.get(x) is not True]
                 if extras:
                     todo.append("%s (%s)" % (key, ", ".join(extras)))
-            elif t.get("finished") and t.get("selfcheck_ok"):
+            elif t.get("finished") and t.get("selfcheck_ok") and key in approved:
                 todo.append("%s (not on YouTube)" % key)
         if not todo:
             continue
@@ -293,6 +313,14 @@ def main(argv):
         sys.exit(1 if print_doctor() else 0)
     if cmd == "catchup":
         sys.exit(catchup(dry="--dry" in argv[1:]))
+    if cmd == "waiting" and (len(argv) < 2 or argv[1].startswith("--")):   # every event on this computer
+        from live_factory import machine, waiting
+        for event_id in sorted(machine.event_dirs(pipeline.settings())):
+            try:
+                print(waiting.text(pipeline.Run(event_id), fetch="--fetch" in argv))
+            except Exception as ex:                  # noqa: BLE001 - an event no longer in the brand repo
+                print("%s: skipped - %s" % (event_id, ex))
+        return
     if cmd == "setup":
         sys.exit(1 if setup() else 0)
     if cmd == "serve":
@@ -328,6 +356,11 @@ def main(argv):
         dispatch(run, cmd, argv)
     except pipeline.SpaceError as ex:
         raise SystemExit("NOT ENOUGH DISK SPACE: %s" % ex)
+
+
+def datetime_today():
+    import datetime
+    return datetime.date.today().isoformat()
 
 
 def dispatch(run, cmd, argv):
@@ -520,6 +553,21 @@ def dispatch(run, cmd, argv):
         for c in left:
             print("%-32s the %-18s one, %s  (%s)" % (c["name"], c["kind"], segment.stamp(c["seconds"]), c["id"]))
         print("%d leftover(s) to delete in Descript" % len(left) if left else "no leftovers in Descript")
+    elif cmd == "waiting":
+        from live_factory import waiting
+        rest = argv[2:]
+        if rest[:1] == ["add"] and len(rest) > 1:
+            notes = waiting.load_notes(run)
+            notes.append({"text": " ".join(rest[1:]), "since": datetime_today(), "done": False})
+            waiting.save_notes(run, notes)
+        elif rest[:1] == ["done"] and len(rest) > 1:
+            notes = waiting.load_notes(run)
+            n = int(rest[1].lstrip("#"))
+            if not 1 <= n <= len(notes):
+                raise SystemExit("no note #%d" % n)
+            notes[n - 1]["done"] = datetime_today()
+            waiting.save_notes(run, notes)
+        print(waiting.text(run, fetch="--fetch" in rest))
     elif cmd == "status":
         print(json.dumps(pipeline.summary(run.state), indent=1))
     else:

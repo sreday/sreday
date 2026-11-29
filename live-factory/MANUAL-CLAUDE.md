@@ -206,6 +206,8 @@ Replace the event and paths with yours. Events are named like `sreday-2026-londo
 
 - *"What's the status of PLATFORMday Austin?"* / *"Which talks are waiting for my review?"*
 - *"Why is Daniel flagged?"* - Claude reads the flags and the transcript and explains.
+- *"What are we waiting on?"* - Claude runs `waiting` (every event on this computer) and reads you the list: held
+  talks, talks not cut, stopped talks, reviews waiting in Descript, your own notes (`waiting <event> add "..."`).
 - *"Which talks weren't recorded?"*
 - *"Thomas's end is cut off - redo it with 2 more minutes."* - Claude fixes the cut and flags the talk for a redo: it
   is cut again and uploaded as a fresh composition "Thomas Cameron (redo 2)"; the old one stays in Descript.
@@ -230,6 +232,13 @@ If something looks off, just describe it - *"the sound on Raul's talk is only on
 
 ## Changelog
 
+- **2026-11-29** - `waiting [<event>] [--fetch]` = the Waiting on list (waiting.py), also on the progress page and in
+  status.json. Hold a talk for its deck: in its cut `"approved": false` + `"held": {"why": "waiting for the deck ...",
+  "since": "YYYY-MM-DD"}` - the uploader skips it, the list shows it (nudge again after 7 days), and `catchup` puts
+  it through when the deck turns up (work folder decks/, the site's slides/, or the brand repo's origin/main where the
+  deck dump ships): deck copied in, redo, approve, ship. Rule (Marek 2026-11-28): a talk that would ship without its
+  slides -> hold it and nudge the speaker. Deck overlay fix: no `fps` filter on the deck input (Hamburg Q2: 38 GB,
+  then "cutting failed:" with no message).
 - **2026-11-28** - Black camera, deck at hand: cut `"picture": "deck"` + `"slides": [{"at": "h:mm:ss", "page": n}]`
   (recording time, 1-based). Write the slide times yourself from the transcript vs the deck text (`deck_text`);
   without `"slides"` the factory drafts them from the words (`plan_from_words`), which can drift on samey decks.

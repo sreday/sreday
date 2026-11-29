@@ -152,6 +152,14 @@ tokens refresh by themselves.
    follow the `postmortem` skill and write `live-factory/postmortems/YYYY-MM-DD-<event>.md`. Before the first step of
    the next event, read the last postmortem's open actions.
 
+**Waiting on** (Marek 2026-11-28: "nudge speakers whose talks are unshippable to deliver slides. But then, we have to
+keep track somewhere of all these factory-related things, I'm 100% gonna forget"): `waiting` lists every event's
+loose ends (held talks, not cut, stopped, Descript reviews, notes); read it at the start of any factory job and in
+every wrap-up. A talk with no deck that would otherwise ship with filmed slides: hold it (`"approved": false` +
+`"held": {"why": "waiting for the deck ...", "since": ...}` in its cut), draft a short nudge to the speaker (Gmail,
+pointing to `<site>/deckdump/?event=<folder>`), and let `catchup` ship it when the deck lands. Notes:
+`waiting <event> add "..."` / `done N`.
+
 Other commands: `status <event>`, `retry <event> "<talk>"`, `redo <event> "<talk>" "why"` (cut again + fresh
 Descript composition "<talk> (redo N)" on the next run), `unpause <event>`, `publish` (Factory logs tab of the website),
 `frame <event> r1 h:mm:ss` (one still - look at it with Read), `draft`, `brief`.
