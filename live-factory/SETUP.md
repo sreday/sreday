@@ -71,8 +71,9 @@ It runs by itself at every login and every 3 hours; log `local/catchup.log`. `ca
 - **Mac:** `./schedule-catchup.sh` (a LaunchAgent, `com.sreday.live-factory.catchup`). Undo: the line at the top of the
   script.
 - **Windows:** two scheduled tasks, from `sreday\live-factory` (the path is this computer's):
-  `schtasks /Create /TN "live-factory catchup" /SC HOURLY /MO 3 /TR "cmd /c cd /d %CD% && set PYTHONUTF8=1 && env\Scripts\python -m live_factory catchup >> local\catchup.log 2>&1"`
-  and the same with `/TN "live-factory catchup at logon" /SC ONLOGON`. Undo: `schtasks /Delete /TN "<name>" /F`.
+  `schtasks /Create /TN "live-factory catchup" /SC HOURLY /MO 3 /TR "cmd /c cd /d %CD% && set "PYTHONUTF8=1"&& env\Scripts\python -m live_factory catchup >> local\catchup.log 2>&1"`
+  and the same with `/TN "live-factory catchup at logon" /SC ONLOGON`. Keep `set "PYTHONUTF8=1"&&` exactly: written
+  `set PYTHONUTF8=1 &&`, cmd keeps the space in the value and Python refuses to start (no log line at all). Undo: `schtasks /Delete /TN "<name>" /F`.
 
 ## 6. Check and hand over
 
