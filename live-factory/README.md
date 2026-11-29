@@ -882,4 +882,9 @@ last resort."
   no sleep / disk sleep / standby / Power Nap on mains and battery, no automatic macOS or App Store installs. `doctor`
   checks it. The run waits before any step on a battery under `battery_floor` (10%) - macOS sleeps a laptop at ~1%
   whatever caffeinate says - and goes on when plugged in (`Run.wait_for_power`).
+- Marek: "fetch any changes to both windows and macbook to prevent the auto restart (or scheduled, hidden, etc.)".
+  The Mac had a macOS update queued to install by itself (`AutoInstallProductKeys`) even with automatic installs
+  about to be switched off - factory-mac.sh now clears the queue, stops background downloads and security
+  responses, and cancels scheduled restarts. Windows twin: `factory-windows.ps1` (see SETUP.md 4b). Both checked by
+  `doctor`; `tests/catchup_smoke.py` covers the Windows check with a stand-in registry.
 

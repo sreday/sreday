@@ -286,6 +286,9 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-11-29** - The same for Windows: `factory-windows.ps1` (admin PowerShell) stops Windows Update restarting
+  the PC during a run, pauses updates for 35 days, turns off the night-time maintenance wake-ups. The Mac script now
+  also takes a queued macOS update off the queue.
 - **2026-11-29** - The factory Mac can be set to never sleep and never install updates by itself
   (`sudo live-factory/factory-mac.sh`, once; `--undo` to go back). On a battery under 10% the factory waits instead
   of starting a step, and goes on when you plug in.

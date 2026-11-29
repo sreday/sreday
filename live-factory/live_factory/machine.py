@@ -60,15 +60,68 @@ def mac_factory_mode():
         pm = subprocess.run(["pmset", "-g", "custom"], capture_output=True, text=True, timeout=10).stdout
         if any(ln.split()[1] != "0" for ln in pm.splitlines() if ln.split()[:1] == ["sleep"]):
             left.append("the Mac sleeps")
-        for key, what in (("com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates", "macOS updates install by themselves"),
-                          ("com.apple.commerce AutoUpdate", "App Store updates install by themselves")):
-            dom, k = key.split()
-            v = subprocess.run(["defaults", "read", "/Library/Preferences/" + dom, k], capture_output=True, text=True,
-                               timeout=10).stdout.strip()
-            if v != "0":
+        rd = lambda dom, k: subprocess.run(["defaults", "read", "/Library/Preferences/" + dom, k], capture_output=True,
+                                           text=True, timeout=10).stdout.strip()
+        for dom, k, what in (("com.apple.SoftwareUpdate", "AutomaticallyInstallMacOSUpdates", "macOS updates install by themselves"),
+                             ("com.apple.SoftwareUpdate", "AutomaticDownload", "macOS updates download by themselves"),
+                             ("com.apple.SoftwareUpdate", "CriticalUpdateInstall", "security responses install by themselves"),
+                             ("com.apple.commerce", "AutoUpdate", "App Store updates install by themselves")):
+            if rd(dom, k) != "0":
                 left.append(what)
+        if rd("com.apple.SoftwareUpdate", "AutoInstallProductKeys").strip("() \n"):
+            left.append("an update is queued to install by itself")
+        sched = subprocess.run(["pmset", "-g", "sched"], capture_output=True, text=True, timeout=10).stdout.lower()
+        if any(w in sched for w in ("restart", "shutdown", " sleep at")):
+            left.append("a restart/shutdown is scheduled")
     except Exception:                                    # noqa: BLE001 - can't tell: say nothing
         return ""
+    return "; ".join(left)
+
+
+def windows_factory_mode(now=None):
+    """"" when the PC is set to stay up for a night's run (factory-windows.ps1: no sleep, no restart while signed in,
+    updates paused, maintenance off), else what is still on. The pause lasts 35 days: under 7 left counts as not set,
+    so the doctor says to run the script again in time."""
+    import datetime
+    import subprocess
+    try:
+        import winreg
+    except ImportError:
+        return ""
+
+    def val(path, name):
+        try:
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, path) as k:
+                return winreg.QueryValueEx(k, name)[0]
+        except OSError:
+            return None
+    left = []
+    au = r"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU"
+    ux = r"SOFTWARE\Microsoft\WindowsUpdate\UX\Settings"
+    if val(au, "NoAutoRebootWithLoggedOnUsers") != 1:
+        left.append("Windows Update may restart while signed in")
+    if val(au, "AUOptions") != 2:
+        left.append("updates download by themselves")
+    if val(r"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\Maintenance", "MaintenanceDisabled") != 1:
+        left.append("automatic maintenance on")
+    if val(r"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate", "ExcludeWUDriversInQualityUpdate") != 1:
+        left.append("driver updates via Windows Update")
+    until = val(ux, "PauseUpdatesExpiryTime")
+    try:
+        end = datetime.datetime.strptime(until, "%Y-%m-%dT%H:%M:%SZ")
+        days = (end - (now or datetime.datetime.utcnow())).days
+        if days < 7:
+            left.append("the update pause ends %s" % ("in %d day(s)" % days if days >= 0 else "- it ended"))
+    except (TypeError, ValueError):
+        left.append("updates not paused")
+    try:
+        q = subprocess.run(["powercfg", "/q", "SCHEME_CURRENT", "SUB_SLEEP", "STANDBYIDLE"], capture_output=True,
+                           text=True, timeout=10).stdout
+        idx = [ln.split(":")[-1].strip() for ln in q.splitlines() if "Power Setting Index" in ln]
+        if any(int(x, 16) != 0 for x in idx):
+            left.append("the PC sleeps")
+    except Exception:                                    # noqa: BLE001
+        pass
     return "; ".join(left)
 
 
@@ -334,6 +387,11 @@ def doctor(cfg, check_descript=True):
         why = mac_factory_mode()
         add("No sleep, no auto-updates", not why, why or "set (factory-mac.sh)",
             "sudo live-factory/factory-mac.sh  (undo: --undo)", required=False)
+    elif os.name == "nt":
+        why = windows_factory_mode()
+        add("No sleep, no auto-restarts", not why, why or "set (factory-windows.ps1)",
+            "admin PowerShell in live-factory: powershell -ExecutionPolicy Bypass -File .\\factory-windows.ps1",
+            required=False)
     from . import proofread
     cl = proofread.claude_cli()
     add("Claude Code (transcript proofread)", bool(cl), cl or "not found - the captions get the glossary fixes only",
