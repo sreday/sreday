@@ -929,6 +929,9 @@ def page_images(deck_path, variants, W, H, folder):
     return out
 
 
+CHUNK = 5.0              # longest single entry in the slide list (seconds)
+
+
 def slide_track(plan_, start, end, images, folder):
     """An ffconcat list that plays the deck pages at their times (clip seconds, 0 = start) - the overlay input -
     and the enable expression for when it covers the video. Returns (list path, expression) or (None, None)."""
@@ -937,15 +940,24 @@ def slide_track(plan_, start, end, images, folder):
         return None, None
     lines, spans, t = ["ffconcat version 1.0"], [], 0.0
     blank = images[variant(segs[0])]
+
+    def hold(img, d):
+        # a long hold goes in as repeats of at most CHUNK s: one still held for minutes (a black-camera
+        # slideshow, a talk with one page up for 6 min) makes ffmpeg 9's fps filter wait for the next frame while
+        # the overlay waits for it - the cut hung with no error (LLMday London 2026 Q4, 2026-11-29)
+        while d > CHUNK + 1e-6:
+            lines.extend(["file '%s'" % _ff(img), "duration %.3f" % CHUNK])
+            d -= CHUNK
+        lines.extend(["file '%s'" % _ff(img), "duration %.3f" % d])
     for s in segs:
         a, b = max(s["t0"], start) - start, min(s["t1"], end) - start
         if a > t:
-            lines += ["file '%s'" % _ff(blank), "duration %.3f" % (a - t)]
-        lines += ["file '%s'" % _ff(images[variant(s)]), "duration %.3f" % (b - a)]
+            hold(blank, a - t)
+        hold(images[variant(s)], b - a)
         spans.append((a, b))
         t = b
     if t < end - start:
-        lines += ["file '%s'" % _ff(blank), "duration %.3f" % (end - start - t)]
+        hold(blank, end - start - t)
     lines.append("file '%s'" % _ff(blank))                  # the concat demuxer needs the last file twice
     path = os.path.join(folder, "slides.ffconcat")
     media.safe_target(path)
