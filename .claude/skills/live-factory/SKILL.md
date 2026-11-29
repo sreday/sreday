@@ -237,9 +237,11 @@ able to put the laptop down for the night and make sure it's not going to stop m
       (add a missing city in a lane), and `youtube_url`;
     - open one talk's thumbnail at `/<event>/teasers/<speaker>.png`;
     - check the free disk space;
-    - Mac: `doctor`'s "No sleep, no auto-updates" line - if it isn't OK, ask the person to run
-      `sudo live-factory/factory-mac.sh` once (it needs their password; Marek 2026-11-29: "force no sleeping, no
-      upgrades, all that jazz");
+    - `doctor`'s "No sleep, no auto-updates" (Mac) / "No sleep, no auto-restarts" (Windows) line - if it isn't OK,
+      ask the person to run, once, `sudo live-factory/factory-mac.sh` (Mac) or, in an admin PowerShell in
+      live-factory, `powershell -ExecutionPolicy Bypass -File .\factory-windows.ps1` (Windows; again every 35 days,
+      the longest update pause Windows allows - doctor warns a week ahead). It needs their admin password. Marek
+      2026-11-29: "prevent the auto restart (or scheduled, hidden, etc.) - this is crucial";
     - run from the computer's own `sreday/live-factory`, never from a worktree: the ledger of paid edits lives in its
       `local/`.
 2. `add` the materials he gives, `analyse`, match the lineup (as below, just as carefully), `cuts <event> file.json`.

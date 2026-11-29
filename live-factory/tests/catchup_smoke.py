@@ -4,7 +4,8 @@
   - an event waiting for a review, a failed talk and an event with a job running are left alone;
   - an autopilot event cut off is resumed with `ship`;
   - the workbench app comes back when an event still has work;
-  - on a low battery no new step starts until the laptop is plugged in (Run.wait_for_power).
+  - on a low battery no new step starts until the laptop is plugged in (Run.wait_for_power);
+  - the Windows "no auto-restart" check reads the registry right and warns before the update pause ends.
 
   env/bin/python tests/catchup_smoke.py
 """
@@ -88,6 +89,42 @@ def main():
     RealRun.wait_for_power(fake, "Talk A", every=0)
     check("low battery: waits, says so once, goes on when plugged in",
           len(notes) == 2 and "battery is at 5%" in notes[0] and "power back" in notes[1], notes)
+    # the Windows check (factory-windows.ps1), with a stand-in registry
+    import datetime
+    import types
+    reg = {}
+    fake = types.SimpleNamespace(HKEY_LOCAL_MACHINE=0)
+
+    class K:
+        def __init__(self, path):
+            self.path = path
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+    fake.OpenKey = lambda root, path: K(path)
+
+    def q(k, name):
+        if (k.path, name) not in reg:
+            raise OSError
+        return (reg[(k.path, name)], 1)
+    fake.QueryValueEx = q
+    sys.modules["winreg"] = fake
+    now = datetime.datetime(2026, 11, 29)
+    check("Windows: nothing set is named", "restart while signed in" in machine.windows_factory_mode(now) and
+          "updates not paused" in machine.windows_factory_mode(now), machine.windows_factory_mode(now))
+    reg.update({(r"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU", "NoAutoRebootWithLoggedOnUsers"): 1,
+                (r"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU", "AUOptions"): 2,
+                (r"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\Maintenance", "MaintenanceDisabled"): 1,
+                (r"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate", "ExcludeWUDriversInQualityUpdate"): 1,
+                (r"SOFTWARE\Microsoft\WindowsUpdate\UX\Settings", "PauseUpdatesExpiryTime"): "2027-01-03T10:00:00Z"})
+    w = machine.windows_factory_mode(now)
+    check("Windows: all set (powercfg aside on a Mac)", not w or w == "the PC sleeps", w)
+    check("Windows: a pause ending in 3 days is named", "pause ends in 3 day" in
+          machine.windows_factory_mode(datetime.datetime(2026, 12, 31)), machine.windows_factory_mode(datetime.datetime(2026, 12, 31)))
+    del sys.modules["winreg"]
     print("\n" + ("all good" if not FAILS else "%d failed: %s" % (len(FAILS), ", ".join(FAILS))))
     return 1 if FAILS else 0
 
