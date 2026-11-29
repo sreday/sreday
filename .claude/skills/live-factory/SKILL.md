@@ -160,7 +160,7 @@ tokens refresh by themselves.
 **Waiting on** (Marek 2026-11-28: "nudge speakers whose talks are unshippable to deliver slides. But then, we have to
 keep track somewhere of all these factory-related things, I'm 100% gonna forget"): `waiting` lists every event's
 loose ends (held talks, not cut, stopped, Descript reviews, notes); read it at the start of any factory job and in
-every wrap-up. A talk with no deck that would otherwise ship with filmed slides: hold it (`"approved": false` +
+every wrap-up. LOOK at the recording first: a screen share (Meet/Zoom) already has the slides full screen - never hold or nudge for those (Hamburg Q2 2026-11-29: 8 screen-share talks held by mistake). Only a talk whose slides are filmed off a projector/TV (washed out, cut off) and that has no deck: hold it (`"approved": false` +
 `"held": {"why": "waiting for the deck ...", "since": ...}` in its cut), draft a short nudge to the speaker (Gmail,
 pointing to `<site>/deckdump/?event=<folder>`), and let `catchup` ship it when the deck lands. Notes:
 `waiting <event> add "..."` / `done N`.
