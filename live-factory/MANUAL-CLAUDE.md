@@ -233,6 +233,8 @@ If something looks off, just describe it - *"the sound on Raul's talk is only on
 
 ## Changelog
 
+- **2026-11-29** - Catch-up after a restart: a line in local/catchup.log every round, the app started again
+  (`serve --no-browser`), a cut-off `run` resumed on step-by-step events too (`ship` stays autopilot only).
 - **2026-11-29** - Both gates are Claude's when the talk works (Marek: "you approve these automatically next time -
   if the talk works, don't wait for me"): approve every cut that passed the lineup, ends and slides checks; mark
   reviewed every talk in Descript whose pre-upload check passed and whose edit report is clean, then export; hold and
