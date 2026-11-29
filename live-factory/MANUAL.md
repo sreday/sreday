@@ -280,6 +280,8 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-11-29** - A mic switched on late (or off early) no longer leaves seconds of silence at the start or end of a
+  talk: another recorder, or the camera, covers those seconds.
 - **2026-11-29** - **Waiting on** list on the progress page and the Factory logs tab: every loose end of an event in
   one place. A talk can be held back from YouTube until the speaker sends their slides; when the deck lands in the
   deck dump, the factory puts it in, redoes the talk and ships it by itself. Talks with slides no longer fail on

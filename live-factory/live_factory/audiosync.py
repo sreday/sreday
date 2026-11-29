@@ -245,13 +245,11 @@ def best_pieces(syncs, rec, start, end, video_lv, levels):
             if s["rec"] == rec and s["v1"] > start and s["v0"] < end:
                 cand.append((max(start, s["v0"]), min(end, s["v1"]), sid, s))
     edges = sorted({start, end} | {c[0] for c in cand} | {c[1] for c in cand})
-    out = []
-    for x, y in zip(edges, edges[1:]):
-        if y - x < 1.0:
-            continue
-        here = sorted((c for c in cand if c[0] <= x and c[1] >= y), key=lambda c: (c[0], c[2]))
+
+    def pick(x, y, skip=()):
+        here = sorted((c for c in cand if c[0] <= x and c[1] >= y and c[2] not in skip), key=lambda c: (c[0], c[2]))
         if not here:
-            continue
+            return None
         best, first = None, None
         for _, _, sid, s in here:
             slv = levels(sid)
@@ -263,12 +261,53 @@ def best_pieces(syncs, rec, start, end, video_lv, levels):
                 score = (sp - fl) if sp is not None else -1e9
                 if best is None or score > best[0]:
                     best = (score, sid, s, why)
-        pick = (best[1], best[2], True, best[3]) if best else (first[0], first[1], False, first[2])
-        if out and out[-1][0] == pick[0] and out[-1][1] is pick[1] and out[-1][4] == pick[2] and out[-1][3] == x:
-            out[-1] = (pick[0], pick[1], out[-1][2], y, pick[2], out[-1][5])
-        else:
-            out.append((pick[0], pick[1], x, y, pick[2], pick[3]))
+        return (best[1], best[2], True, best[3]) if best else (first[0], first[1], False, first[2])
+
+    out = []
+    for x, y in zip(edges, edges[1:]):
+        if y - x < 1.0:
+            continue
+        got = pick(x, y)
+        if got is None:
+            continue
+        # a mic switched on late or off early (LLMday London 2026 Q4: a headset dead for the first 25 s - "the mic
+        # is not on"): its dead lead-in / tail goes to the next best recorder, or the camera; pauses inside stay
+        parts = [(x, y, got)]
+        if got[2]:
+            lead, tail = dead_ends(levels(got[0]), got[1], x, y)
+            if lead or tail:
+                parts = []
+                if lead:
+                    parts.append((x, x + lead, pick(x, x + lead, skip=(got[0],)) or (got[0], got[1], False,
+                                  "the separate sound is silent here - the camera's sound kept")))
+                parts.append((x + lead, y - tail, got))
+                if tail:
+                    parts.append((y - tail, y, pick(y - tail, y, skip=(got[0],)) or (got[0], got[1], False,
+                                  "the separate sound is silent here - the camera's sound kept")))
+        for px, py, pk in parts:
+            if out and out[-1][0] == pk[0] and out[-1][1] is pk[1] and out[-1][4] == pk[2] and out[-1][3] == px:
+                out[-1] = (pk[0], pk[1], out[-1][2], py, pk[2], out[-1][5])
+            else:
+                out.append((pk[0], pk[1], px, py, pk[2], pk[3]))
     return out
+
+
+def dead_ends(lv, s, v_from, v_to, quiet_db=-55.0, min_dead=5):
+    """(lead, tail) seconds a recorder is dead at the start / end of [v_from, v_to] (both channels under quiet_db for
+    at least min_dead seconds in a row), 0 when not."""
+    if not lv:
+        return 0.0, 0.0
+    L, R = np.array(lv.get("left") or []), np.array(lv.get("right") or lv.get("left") or [])
+    a, b = int(max(0, np.ceil((v_from - s["shift"]) / s["scale"]))), int(min(len(L), (v_to - s["shift"]) / s["scale"]))
+    if b - a < 2 * min_dead:
+        return 0.0, 0.0
+    alive = np.flatnonzero(np.maximum(L[a:b], R[a:b]) >= quiet_db)
+    if not len(alive):
+        return 0.0, 0.0
+    lead, tail = int(alive[0]), int(b - a - 1 - alive[-1])
+    lead = lead * s["scale"] if lead >= min_dead else 0.0
+    tail = tail * s["scale"] if tail >= min_dead else 0.0
+    return lead, tail
 
 
 def level_db(lv, a, b):
