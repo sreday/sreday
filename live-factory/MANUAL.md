@@ -286,6 +286,8 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-11-29** - Restarts are seamless: after a macOS update or a dead battery the factory picks up by itself at
+  login - the app comes back and a cut-off run carries on. Nothing to do but log in (with the event drive attached).
 - **2026-11-29** - Claude now approves the cuts and marks the talks reviewed by itself when a talk works; you are
   asked only about the ones that don't (held and named).
 - **2026-11-29** - A mic switched on late (or off early) no longer leaves seconds of silence at the start or end of a

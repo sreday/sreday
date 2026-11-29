@@ -58,7 +58,10 @@ It takes 5-15 minutes. Run it in the background and wait for it to finish.
 
 ## 5. The scheduled catch-up (nothing left behind after a restart)
 
-`python -m live_factory catchup` looks at every autopilot event on the computer:
+`python -m live_factory catchup` writes one line to `local/catchup.log` every round (so you can see it ran), starts
+the workbench app again without opening a browser while any event still has work, and resumes a step-by-step `run`
+cut off by a restart (an OS update, a dead battery) - never further than `run` goes. Then it looks at every autopilot
+event on the computer:
 - a run cut off (a dead battery, a restart, a crash: approved talks left mid-step with no job running, or never
   started) -> `ship <event>` again in the background, the computer kept awake, log `local/<event>-resume.log`. It
   picks up where it stopped; Descript's credit guards reuse a composition already made. A talk stopped on a failed

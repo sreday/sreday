@@ -369,7 +369,7 @@ def _port_busy():
     return busy
 
 
-def serve(event_id=None):
+def serve(event_id=None, browser=True):
     """The app, opened in the browser on event_id (or the event worked on last). An app already running on the port is
     reused when it has today's code and replaced when it's older; background jobs run in their own processes and
     carry on either way."""
@@ -382,7 +382,8 @@ def serve(event_id=None):
             stale = True                       # an app from before /api/version existed
         if not stale:
             print("the LIVE talk factory app is already running on " + url)
-            webbrowser.open(url)
+            if browser:
+                webbrowser.open(url)
             return
         try:
             _ask("POST", "/api/quit")
@@ -399,6 +400,7 @@ def serve(event_id=None):
         print("replaced the older app that was running")
     ThreadingHTTPServer.allow_reuse_address = os.name != "nt"
     srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
-    print("LIVE talk factory app on " + url)
-    webbrowser.open(url)
+    print("LIVE talk factory app on " + url, flush=True)
+    if browser:
+        webbrowser.open(url)
     srv.serve_forever()

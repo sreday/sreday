@@ -873,4 +873,9 @@ last resort."
   between mics).
 - Marek, after the event: "you approve these automatically next time please - if the talk works, don't wait for
   me". Both gates are now Claude's for every talk that works (see the skill); only the ones that don't are held.
+- A macOS update restarted the Mac mid-event (nothing was running by luck). The catch-up ran at login but wrote
+  nothing, the workbench app was gone, and a step-by-step `run` cut off would have stayed stopped. Now the catch-up
+  writes a line every round, starts the app again quietly (`serve --no-browser`) while an event has work, and resumes
+  a cut-off `run` on any event (`ship` on autopilot). `tests/catchup_smoke.py`. A low-battery sleep (1%) is a
+  hibernate: processes survive, nothing to resume.
 

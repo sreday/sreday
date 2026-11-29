@@ -51,11 +51,13 @@
                                                        talks not cut, stopped, problematic, notes; every event when
                                                        none is named (--fetch: look on the brand repo's main first)
   python -m live_factory waiting <event> add "text"    a free note on the list; `waiting <event> done N` ticks it off
-  python -m live_factory catchup [--dry]               every autopilot event on this computer: a held talk whose deck
-                                                       came in -> redo with the slides, approve, ship; a run cut off (dead
-                                                       battery, restart) -> ship again; a checked talk not on YouTube
-                                                       yet or a thumbnail/captions/playlist still to add -> its
-                                                       upload pass (the scheduled job, see SETUP.md)
+  python -m live_factory catchup [--dry]               the scheduled job (login + every 3 h, see SETUP.md): a line in
+                                                       local/catchup.log every round; the app started again (no
+                                                       browser) while an event has work; a run cut off (dead battery,
+                                                       restart, an OS update) -> `run` again, `ship` on autopilot;
+                                                       autopilot only: a held talk whose deck came in -> redo with the
+                                                       slides, approve, ship; a checked talk not on YouTube yet or a
+                                                       thumbnail/captions/playlist still to add -> its upload pass
   python -m live_factory report <event>                <work folder>/ship report.md: on YouTube / problematic /
                                                        stopped / missing, credits, Descript leftovers
   python -m live_factory vault pack <file>              this computer's sign-ins (YouTube channels + Descript token)
@@ -67,7 +69,7 @@
   python -m live_factory leftovers <event>             list the Descript compositions failed uploads left behind
                                                        (empty or unedited twins of a talk) for deleting by hand
   python -m live_factory status <event>
-  python -m live_factory serve [<event>]               the local app on http://localhost:8043, opened on the event
+  python -m live_factory serve [<event>] [--no-browser] the local app on http://localhost:8043, opened on the event
                                                        (an older app still running is replaced)
   python -m live_factory doctor                        check this machine
   python -m live_factory setup                         one-time setup (Descript token, launcher, check)
@@ -159,7 +161,7 @@ def list_cuts(run, data):
 
 
 def interrupted(run):
-    """An autopilot run cut off (dead battery, restart, crash): approved talks left mid-step with no job running, or
+    """A run cut off (dead battery, restart, crash): approved talks left mid-step with no job running, or
     approved talks never started. A talk stopped on a failed step is a judgment call - not resumed here."""
     out = []
     for c in run.cuts()["cuts"]:
@@ -176,22 +178,50 @@ def interrupted(run):
     return out
 
 
-def resume(run, stamp):
-    """`ship <event>` again in the background, the computer kept awake while it runs (its own log in local/)."""
+def resume(run, stamp, what="ship"):
+    """`ship <event>` (or `run <event>` for a step-by-step event) again in the background, the computer kept awake
+    while it runs (its own log in local/)."""
     import subprocess
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     log = os.path.join(here, "local", "%s-resume.log" % run.ev["id"])
     os.makedirs(os.path.dirname(log), exist_ok=True)
-    cmd = [sys.executable, "-m", "live_factory", "ship", run.ev["id"]]
+    cmd = [sys.executable, "-m", "live_factory", what, run.ev["id"]]
     if sys.platform == "darwin":
         cmd = ["caffeinate", "-ims"] + cmd                # awake (lid open, on power) until ship ends
     env = dict(os.environ, PYTHONUTF8="1")
     with open(log, "a", encoding="utf-8") as f:
-        f.write("\n== %s resumed by catchup\n" % stamp)
+        f.write("\n== %s %s resumed by catchup\n" % (stamp, what))
         f.flush()
         kw = {"creationflags": 0x00000008 | 0x00000200} if os.name == "nt" else {"start_new_session": True}
         p = subprocess.Popen(cmd, cwd=here, env=env, stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, **kw)
     return p.pid, log
+
+
+def app_back(events, stamp):
+    """After a restart (a macOS update, a dead battery) the workbench app is gone while an event still has work:
+    start it again quietly - no browser window pops up at login (LLMday London 2026 Q4, 2026-11-29)."""
+    import subprocess
+    from live_factory import app
+    if app._port_busy():
+        return
+    left = []
+    for event_id in events:
+        try:
+            run = pipeline.Run(event_id)
+        except Exception:                                # noqa: BLE001 - an event no longer in the brand repo
+            continue
+        if run.busy() or any(not t.get("finished") for t in run.state["talks"].values()) or interrupted(run):
+            left.append(event_id)
+    if not left:
+        return
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    log = os.path.join(here, "local", "app.log")
+    kw = {"creationflags": 0x00000008 | 0x00000200} if os.name == "nt" else {"start_new_session": True}
+    with open(log, "a", encoding="utf-8") as f:
+        p = subprocess.Popen([sys.executable, "-m", "live_factory", "serve", left[0], "--no-browser"], cwd=here,
+                             env=dict(os.environ, PYTHONUTF8="1"), stdout=f, stderr=subprocess.STDOUT,
+                             stdin=subprocess.DEVNULL, **kw)
+    print("%s app started again (pid %d, http://localhost:%d/?event=%s)" % (stamp, p.pid, app.PORT, left[0]), flush=True)
 
 
 def catchup(dry=False):
@@ -203,13 +233,28 @@ def catchup(dry=False):
     from live_factory import machine, ytupload
     cfg = pipeline.settings()
     stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
-    for event_id in sorted(machine.event_dirs(cfg)):
+    events = sorted(machine.event_dirs(cfg))
+    # one line every round, even with nothing to do: after a restart (a macOS update at 10:22, LLMday London 2026 Q4)
+    # the log showed nothing and nobody could tell the catch-up had run
+    print("%s catchup: %d event(s) on this computer" % (stamp, len(events)), flush=True)
+    if not dry:
+        app_back(events, stamp)
+    for event_id in events:
         try:
             run = pipeline.Run(event_id)
         except Exception as ex:                          # noqa: BLE001 - an event no longer in the brand repo
             print("%s %s: skipped - %s" % (stamp, event_id, ex))
             continue
         if not run.autopilot():
+            # a step-by-step run cut off by a restart or a dead battery (Marek 2026-11-29: "make the update
+            # seamless"): the approved talks carry on to Descript / the export - never further than `run` goes
+            cut_off = interrupted(run)
+            if cut_off and not run.busy():
+                if dry:
+                    print("%s %s: would resume run - %s" % (stamp, event_id, "; ".join(cut_off)))
+                else:
+                    pid, log = resume(run, stamp, "run")
+                    print("%s %s: run resumed (pid %d, log %s) - %s" % (stamp, event_id, pid, log, "; ".join(cut_off)))
             continue
         # held talks whose deck came in (the deck dump, the work folder): redo with the slides, approve, ship
         # (waiting.py; Marek 2026-11-28: "nudge speakers ... we have to keep track somewhere")
@@ -325,7 +370,8 @@ def main(argv):
         sys.exit(1 if setup() else 0)
     if cmd == "serve":
         from . import app
-        app.serve(argv[1] if len(argv) > 1 else None)
+        rest = [a for a in argv[1:] if a != "--no-browser"]
+        app.serve(rest[0] if rest else None, browser="--no-browser" not in argv)
         return
     if cmd == "publish":
         from . import publish
