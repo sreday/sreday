@@ -1812,7 +1812,9 @@ class Run:
                 self.save()
             self.run(only=again)
         for day in range(quota_days):
-            if not any("upload limit" in l for l in getattr(self, "last_youtube", None) or []):
+            # the day's limit can be hit on the first read of the channel too ("youtube: stopped - ... exceeded your
+            # quota", LLMday London 2026 Q4: SREday's uploads had used the day) - not only mid-upload
+            if not any("upload limit" in l or "quota" in l.lower() for l in getattr(self, "last_youtube", None) or []):
                 break
             wake = datetime.datetime.now(datetime.timezone.utc).replace(hour=8, minute=5, second=0, microsecond=0)
             if wake <= datetime.datetime.now(datetime.timezone.utc):
