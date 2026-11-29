@@ -878,4 +878,8 @@ last resort."
   writes a line every round, starts the app again quietly (`serve --no-browser`) while an event has work, and resumes
   a cut-off `run` on any event (`ship` on autopilot). `tests/catchup_smoke.py`. A low-battery sleep (1%) is a
   hibernate: processes survive, nothing to resume.
+- Marek: "force no sleeping, no upgrades, all that jazz". `factory-mac.sh` (sudo, once per Mac; `--undo`, `--check`):
+  no sleep / disk sleep / standby / Power Nap on mains and battery, no automatic macOS or App Store installs. `doctor`
+  checks it. The run waits before any step on a battery under `battery_floor` (10%) - macOS sleeps a laptop at ~1%
+  whatever caffeinate says - and goes on when plugged in (`Run.wait_for_power`).
 

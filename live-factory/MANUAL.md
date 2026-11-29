@@ -286,6 +286,9 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-11-29** - The factory Mac can be set to never sleep and never install updates by itself
+  (`sudo live-factory/factory-mac.sh`, once; `--undo` to go back). On a battery under 10% the factory waits instead
+  of starting a step, and goes on when you plug in.
 - **2026-11-29** - Restarts are seamless: after a macOS update or a dead battery the factory picks up by itself at
   login - the app comes back and a cut-off run carries on. Nothing to do but log in (with the event drive attached).
 - **2026-11-29** - Claude now approves the cuts and marks the talks reviewed by itself when a talk works; you are

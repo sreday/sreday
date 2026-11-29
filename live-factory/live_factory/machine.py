@@ -51,6 +51,27 @@ def on_battery():
     return {"percent": int(round(b.percent)), "minutes": int(left // 60) if left else None}
 
 
+def mac_factory_mode():
+    """"" when the Mac is set to stay up for a night's run (factory-mac.sh: no sleep, no automatic macOS / App Store
+    installs - a macOS update restarted the Mac mid-event, LLMday London 2026 Q4), else what is still on."""
+    import subprocess
+    left = []
+    try:
+        pm = subprocess.run(["pmset", "-g", "custom"], capture_output=True, text=True, timeout=10).stdout
+        if any(ln.split()[1] != "0" for ln in pm.splitlines() if ln.split()[:1] == ["sleep"]):
+            left.append("the Mac sleeps")
+        for key, what in (("com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates", "macOS updates install by themselves"),
+                          ("com.apple.commerce AutoUpdate", "App Store updates install by themselves")):
+            dom, k = key.split()
+            v = subprocess.run(["defaults", "read", "/Library/Preferences/" + dom, k], capture_output=True, text=True,
+                               timeout=10).stdout.strip()
+            if v != "0":
+                left.append(what)
+    except Exception:                                    # noqa: BLE001 - can't tell: say nothing
+        return ""
+    return "; ".join(left)
+
+
 def battery_line():
     """The plain sentence for a person, or "" on mains power."""
     b = on_battery()
@@ -309,6 +330,10 @@ def doctor(cfg, check_descript=True):
         add("Descript token", True, "set")
     bl = battery_line()
     add("Power", not bl, bl or "on mains power (or no battery)", "plug the laptop in", required=False)
+    if sys.platform == "darwin":
+        why = mac_factory_mode()
+        add("No sleep, no auto-updates", not why, why or "set (factory-mac.sh)",
+            "sudo live-factory/factory-mac.sh  (undo: --undo)", required=False)
     from . import proofread
     cl = proofread.claude_cli()
     add("Claude Code (transcript proofread)", bool(cl), cl or "not found - the captions get the glossary fixes only",
