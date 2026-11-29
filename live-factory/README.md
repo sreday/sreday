@@ -871,4 +871,6 @@ last resort."
   camera muted under it. A recorder's dead lead-in / tail (5 s+ under -55 dB) now goes to the next best recorder,
   or the camera (`audiosync.dead_ends`); pauses inside a talk are left alone (splitting there made the sound flip
   between mics).
+- Marek, after the event: "you approve these automatically next time please - if the talk works, don't wait for
+  me". Both gates are now Claude's for every talk that works (see the skill); only the ones that don't are held.
 

@@ -196,9 +196,9 @@ Replace the event and paths with yours. Events are named like `sreday-2026-londo
 | Sharp ends | *"Check the starts and ends."* (Claude does it anyway before the run) | The factory listens closely at both ends of every talk; Claude reads each one and gives you its first and last sentence: the speaker's first words to the room, their last finished sentence before the Q&A (ideally the closing "thank you"). The Q&A is always out; a talk never stops mid-sentence. Anything unsure, Claude asks you. |
 | Saturated sound | *"Which talks have saturated sound?"* | The talks whose sound is clipped (cracking on loud words), with the minutes where. In the run: the clean track where there is one; else the repair tools tried on 30 s and judged, the best one repairs the talk (normal Studio Sound); Studio Sound 100% only when none helps. |
 | Slides check | *"Look at the slides."* | For every cut: which deck pages it found on screen and will show full screen, build steps, night mode, the separate sound - with a before/after picture per talk. Claude names any deck that looks like another version than the one presented: if only the fonts differ it can still use it (*"use Kevin's deck anyway"*); if the words differ, ask the speaker for the deck they presented. |
-| ✋ Approve | Open the workbench (http://localhost:8043/workbench), check the flagged cuts, tick them, **Save cuts** - or tell Claude *"approve all"* if you trust the table. | Nothing goes to Descript before this. |
+| Approve | Claude approves every cut that works by itself (Marek 2026-11-29: "if the talk works, don't wait for me") and names the ones it holds. You can still check the workbench (http://localhost:8043/workbench). | Nothing goes to Descript before this. |
 | Descript | *"Run the factory."* | Claude says how many talks and roughly how many Descript credits (8-30 per talk), then cuts, uploads and edits them. Watch it on http://localhost:8043/status or ask *"how is it going?"*. |
-| ✋ Review | Watch each talk in Descript (the start and the end are final - nothing to trim), tick **Reviewed** in the workbench - or tell Claude *"Thomas, Jay and MJ are reviewed"*. | Only reviewed talks are exported. |
+| Review | Claude marks the talks that passed every check reviewed by itself and exports them; the factory checks each final video (first and last words, silences, black picture, loudness, length) and names any that fail. Watch any talk in Descript if you want - say *"redo X"*. | Only reviewed talks are exported. |
 | Export | *"Export the reviewed talks."* | Final light MP4s, subtitles, chapters, YouTube loudness. |
 | YouTube | *"Write the YouTube items."* | Titles, descriptions and thumbnail links, ready to paste. You upload. |
 
@@ -219,7 +219,8 @@ Replace the event and paths with yours. Events are named like `sreday-2026-londo
 
 ## 5. What Claude won't do on its own
 
-- Approve cuts or mark talks reviewed - unless you tell it to, or you ask it to ship an event (autopilot, above).
+- Approve or mark reviewed a talk that does NOT work (flagged, unsure, failed a check) - those it names and holds.
+  Talks that work it approves and marks reviewed itself (Marek, 2026-11-29).
 - Touch, move or delete your recordings, or free disk space by deleting things on its own. When your disk is low it offers to clean up junk and cache
   files: it shows you what they are and how big, and deletes only what you pick.
 - Handle your Descript token or any password.
@@ -232,6 +233,10 @@ If something looks off, just describe it - *"the sound on Raul's talk is only on
 
 ## Changelog
 
+- **2026-11-29** - Both gates are Claude's when the talk works (Marek: "you approve these automatically next time -
+  if the talk works, don't wait for me"): approve every cut that passed the lineup, ends and slides checks; mark
+  reviewed every talk in Descript whose pre-upload check passed and whose edit report is clean, then export; hold and
+  name only the ones that don't work.
 - **2026-11-29** - `audiosync.dead_ends`: a chosen recorder's dead lead-in / tail (5 s+) goes to the next best one or the
   camera. Precheck "starts on 'you'" on a separate-sound talk can mean a dead mic, not a late cut - check the levels.
 - **2026-11-29** - "cutting failed:" with nothing after it = ffmpeg stopped by the stall guard. Slide lists now hold a
