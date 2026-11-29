@@ -558,6 +558,13 @@ def event_pass(run, keys=None, yt=None, now=None):
     what an earlier pass could not (thumbnail, captions, playlist) and keep the playlist in the page's order.
     Yields log lines. No sign-in for the brand: one line, nothing else."""
     ev, cfg = run.ev, run.cfg
+    # the upload handed to another computer (cuts.json "youtube_elsewhere": "<where>", e.g. the cloud job in
+    # sreday/live-factory-cloud - Marek 2026-11-29: "offset this from this machine I'm travelling soon"): this one
+    # uploads nothing, so no video goes up twice
+    elsewhere = run.cuts().get("youtube_elsewhere") if hasattr(run, "cuts") else None
+    if elsewhere:
+        yield "youtube: uploaded from %s, not from this computer" % elsewhere
+        return
     try:
         yt = yt or YouTube.for_brand(ev["brand"])
     except LookupError as e:
