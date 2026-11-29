@@ -26,6 +26,17 @@ def now():
     return datetime.datetime.now().isoformat(timespec="seconds")
 
 
+def _waiting(run):
+    """The "Waiting on" list for the public page: held talks and stopped ones (not cut is in not_recorded; the
+    free notes stay on this computer)."""
+    from . import waiting
+    try:
+        return [{"kind": i["kind"], "talk": i["talk"], "what": i["what"][:160], "next": i["next"]}
+                for i in waiting.items(run) if i["kind"] in ("held", "stopped", "problematic", "review")]
+    except Exception:                                    # noqa: BLE001 - publishing never breaks on the list
+        return []
+
+
 def event_summary(event_id):
     """One event as the page shows it - sanitised: names, steps, results."""
     run = pipeline.Run(event_id)
@@ -57,6 +68,7 @@ def event_summary(event_id):
             "recordings": len(recs), "analysed": analysed, "hours": round(hours, 1),
             "talk_hours": round(sum(plan.values()) / 3600, 1),
             "not_recorded": [{"talk": s["key"], "why": s.get("why", "")} for s in cuts.get("skipped", [])],
+            "waiting": _waiting(run),
             "cuts": len(cuts["cuts"]), "approved": len(plan), "talks": talks,
             "finished": sum(1 for t in talks if t["finished"]),
             "review": sum(1 for t in talks if t["review"] == "waiting")}

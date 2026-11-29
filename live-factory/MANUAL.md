@@ -247,6 +247,7 @@ can go into the sheet straight away.
 | A talk's sound is on one side only | Nothing - the factory fixes it (it copies the live side to both). |
 | The wrong talk got a name, or a talk is missing | Fix it in step 4 (change the name, add a cut with **+ cut at the playhead**), or flag it for redo in step 6. |
 | A talk **wasn't recorded** | It shows under **Not cut**. Tell the speaker; there is nothing to process. |
+| You can't remember what an event is still **waiting on** | The progress page (and the Factory logs tab of the website) has a **Waiting on** list: talks held for their slides, talks not cut and what would bring them back, talks the factory stopped, talks waiting for your review in Descript. It is read from the factory itself - nothing to keep up by hand. A held talk ships by itself once its deck lands in the deck dump. |
 | The workbench doesn't open | Double-click the launcher again; if the page is still blank, run `doctor` (step 1.3). |
 | The run and the workbench **stopped with no error** | Something outside the factory closed them (it happened once in Dallas). Open the workbench again and press **Run**: it carries on where it stopped, and an edit Descript already finished is not paid for again. |
 | A stretch of a talk has **no sound at all** | In a Zoom recording, the room mic was muted in Zoom. The file can't bring it back - look for another recording (a phone, a camera, the Zoom cloud recording). |
@@ -279,6 +280,10 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-11-29** - **Waiting on** list on the progress page and the Factory logs tab: every loose end of an event in
+  one place. A talk can be held back from YouTube until the speaker sends their slides; when the deck lands in the
+  deck dump, the factory puts it in, redoes the talk and ships it by itself. Talks with slides no longer fail on
+  long slides (the slide step used to run out of memory).
 - **2026-11-28** - A talk whose camera recorded nothing (black picture) can still ship: the speaker's deck plays as
   a slideshow over the sound, each slide where the speaker talks about it. Claude places the slides from the
   transcript; check the before/after sheet as usual.

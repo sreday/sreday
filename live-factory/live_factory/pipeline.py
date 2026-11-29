@@ -1257,7 +1257,7 @@ class Run:
                     self.set(key, "check", "failed", error="; ".join(chk["problems"][:4]))
                     raise RuntimeError("stopped before Descript - the cut is not right: %s (look at cuts/%s; fix the "
                                        "cut or the plan and redo it, or set \"precheck\": \"off\")" % (
-                                           "; ".join(chk["problems"][:3]), chk.get("sheet")))
+                                           "; ".join(chk["problems"][:3]), chk.get("sheet") or self.fname(key) + ".check.jpg"))
                 else:
                     self.set(key, "check", "done", note="; ".join((chk or {}).get("notes") or []) or
                              "nothing laid in - the recording as it is")

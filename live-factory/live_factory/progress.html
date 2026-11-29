@@ -48,6 +48,7 @@
   <div class="card"><h2>The conference</h2><div id="stages"></div></div>
   <div class="card" id="talksCard" hidden><h2>The talks</h2><div id="talks"></div></div>
   <div class="card" id="issuesCard" hidden><h2 id="issuesHead">To look at</h2><ul class="issues" id="issues"></ul></div>
+  <div class="card" id="waitCard" hidden><h2>Waiting on</h2><ul class="issues" id="wait"></ul></div>
   <p class="foot"><span id="pick"></span> &middot; <a href="/workbench">details (workbench)</a></p>
 </main>
 <script>
@@ -91,6 +92,9 @@ async function tick() {
   $('issuesCard').hidden = !p.issues.length;
   $('issuesHead').textContent = p.report_ready || p.finished ? 'Final report - what needs you' : 'So far - what needs you';
   $('issues').innerHTML = p.issues.map(i => `<li>${esc(i)}</li>`).join('');
+  const w = p.waiting || [];
+  $('waitCard').hidden = !w.length;
+  $('wait').innerHTML = w.map(i => `<li><b>${esc(i.talk)}</b> - ${esc(i.what)}${i.next ? ` <i>(${esc(i.next)})</i>` : ''}</li>`).join('');
 }
 
 events().then(tick);

@@ -184,7 +184,10 @@ def compose(src, dst, start, end, af=None, max_short_side=1080, cq=18, crop=None
         vout = "[base]"
         if slides:
             inputs += ["-f", "concat", "-safe", "0", "-i", slides[0]]
-            graph.append("[%d:v]fps=%.3f,scale=%d:%d,setsar=1,format=yuv420p[deck]" % (n, _fps(src), W, H))
+            # no fps filter on the deck: it can't hand a page on before it has read the NEXT page, so the overlay
+            # held every video frame of a long slide in memory (Hamburg Q2 2026: 38 GB, then a silent death).
+            # The overlay repeats the last page by itself.
+            graph.append("[%d:v]scale=%d:%d,setsar=1,format=yuv420p[deck]" % (n, W, H))
             graph.append("[base][deck]overlay=0:0:eof_action=pass:enable='%s'[vid]" % slides[1])
             vout, n = "[vid]", n + 1
         graph.append("%sformat=yuv420p[v]" % vout)
