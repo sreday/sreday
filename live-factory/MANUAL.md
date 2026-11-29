@@ -125,7 +125,10 @@ Two ways:
 
 Either way, the result is a list of cuts, one per talk, waiting for you.
 
-### Step 4 - ✋ Check and approve the cuts (gate 1)
+### Step 4 - Check and approve the cuts (gate 1)
+
+> Since 2026-11-29 Claude approves every cut that works by itself and names the ones it holds; this step is for
+> checking those, or any cut you want to look at.
 
 Section **2. Cuts** in the workbench, one tab per track:
 
@@ -193,7 +196,10 @@ Press **Run**. For every approved talk the factory:
 Then it stops and waits for you. Two talks go at a time; a day of 15 talks takes about an hour. Each edit costs about
 8-30 Descript AI credits - the Status page shows the total.
 
-### Step 6 - ✋ Review in Descript (gate 2)
+### Step 6 - Review in Descript (gate 2)
+
+> Since 2026-11-29 Claude marks the talks that passed every check reviewed and exports them; the factory then checks
+> every final video. Review here only the talks Claude names, or any you want to watch.
 
 Open the event's project in Descript (link on the Status page). For every talk:
 
@@ -280,6 +286,8 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-11-29** - Claude now approves the cuts and marks the talks reviewed by itself when a talk works; you are
+  asked only about the ones that don't (held and named).
 - **2026-11-29** - A mic switched on late (or off early) no longer leaves seconds of silence at the start or end of a
   talk: another recorder, or the camera, covers those seconds.
 - **2026-11-29** - **Waiting on** list on the progress page and the Factory logs tab: every loose end of an event in

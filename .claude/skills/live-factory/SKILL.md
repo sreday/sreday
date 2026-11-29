@@ -123,9 +123,12 @@ tokens refresh by themselves.
      cuts the coarse parts, with no sharp ends.
    - When the start is lost (the sound only comes back mid-sentence), say so: start on the first full sentence.
    Then give the person each talk's first and last sentence at gate 1.
-4. **Gate 1 - the person approves the cuts** in the workbench (section 2). Never tick "approved" yourself unless the
-   person explicitly says to approve (e.g. "approve all", "you're on point, ship them"); then approve only what they
-   named.
+4. **Gate 1 - you approve every cut that works** (Marek, 2026-11-29: "you approve these automatically next time
+   please - if the talk works, don't wait for me"). Works = the lineup match is sure, the ends are confirmed (no flag
+   left), the slide sheet is right. `approve <event> "<talk>" ...` those by name (`--by claude`), start the run in
+   the same turn, and tell the person the table plus what you held and why. Hold (never approve) a talk that doesn't
+   work: unsure which talk, start or sound lost, black picture with no slideshow, a deck that is wrong - name it with
+   the question. The person can still say "hold X" or "redo Y" afterwards.
 5. **Run**: `run <event>` (it first makes every talk's picture plan, several at once; then each cut is CHECKED before
    its upload - deck pages in the picture, the recorder's sound in sync, the camera's pilot sound gone. A talk that
    fails stops with "stopped before Descript": read the problems and `cuts/<talk>.check.jpg`, fix (the cut, the deck,
@@ -139,8 +142,10 @@ tokens refresh by themselves.
    heard again before the upload) → Descript
    upload → AI edit (Studio Sound 80 %, um/uh only, limiter, gaps). Before the first run of an event, tell them the
    count and the cost: ~8-30 Descript AI credits per talk (Dallas 2026 Q4: 7.7-15.5, about 120 for 12 talks).
-6. **Gate 2 - the person reviews each talk in Descript** (the edges are final already - no trimming), ticks Reviewed. Not you, unless
-   they explicitly tell you a talk is reviewed (`review <event> "<talk>"`).
+6. **Gate 2 - you mark reviewed every talk that works** (Marek, 2026-11-29, same rule), then run again to export:
+   works = it passed the pre-upload check, its edit report is clean (only its own composition touched, no EDITS
+   PAUSED) and the selfcheck after the export passes. `review <event> "<talk>" ...` by name, never a talk that
+   failed or is flagged - name those instead. The person may still watch any talk in Descript and say "redo X".
    When telling them the talks are ready, give the leftovers from `leftovers <event>` (the run also writes them to
    the log and the workbench banner): failed uploads leave compositions with the talk's own name - empty 6 s ones or
    an unedited full-length twin - and Descript's API can't delete them, so they delete the one with the length you
