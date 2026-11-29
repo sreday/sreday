@@ -233,6 +233,8 @@ If something looks off, just describe it - *"the sound on Raul's talk is only on
 
 ## Changelog
 
+- **2026-11-29** - `ship` waits for YouTube's next day also when the quota is already used up at its first read of the
+  channel (it ended at once before - another event's uploads had used the day).
 - **2026-11-29** - `factory-windows.ps1` (Windows twin of factory-mac.sh, doctor "No sleep, no auto-restarts", the
   35-day pause renewed by running it again); factory-mac.sh also clears the queued update and scheduled restarts.
 - **2026-11-29** - `factory-mac.sh` (no sleep, no auto-updates; doctor line "No sleep, no auto-updates") and the
