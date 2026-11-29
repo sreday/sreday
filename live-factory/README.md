@@ -873,6 +873,13 @@ last resort."
   between mics).
 - Marek, after the event: "you approve these automatically next time please - if the talk works, don't wait for
   me". Both gates are now Claude's for every talk that works (see the skill); only the ones that don't are held.
+- Marek, travelling with the laptop while YouTube's day was full: "offset this from this machine". The upload moved to
+  GitHub: the private repo sreday/live-factory-cloud holds the event's state (`events/<event id>/`: state.json,
+  cuts.json, srt/, youtube.json) and the finals as a release named after the event; its workflow (08:10 and 20:10
+  UTC) runs `cloud_upload.py` = one `youtube_pass` with the brand's sign-in from a secret, and commits youtube.json
+  back. On the laptop, cuts.json `"youtube_elsewhere": "<where>"` makes its factory upload nothing for that event, so
+  no video goes up twice (stop a waiting `ship` first - it holds the old code). To bring the links home afterwards,
+  copy the repo's youtube.json into the work folder and drop the key.
 - A macOS update restarted the Mac mid-event (nothing was running by luck). The catch-up ran at login but wrote
   nothing, the workbench app was gone, and a step-by-step `run` cut off would have stayed stopped. Now the catch-up
   writes a line every round, starts the app again quietly (`serve --no-browser`) while an event has work, and resumes
