@@ -233,6 +233,8 @@ If something looks off, just describe it - *"the sound on Raul's talk is only on
 
 ## Changelog
 
+- **2026-11-29** - `factory-mac.sh` (no sleep, no auto-updates; doctor line "No sleep, no auto-updates") and the
+  battery floor (`battery_floor`, default 10%: no new step on a dying battery).
 - **2026-11-29** - Catch-up after a restart: a line in local/catchup.log every round, the app started again
   (`serve --no-browser`), a cut-off `run` resumed on step-by-step events too (`ship` stays autopilot only).
 - **2026-11-29** - Both gates are Claude's when the talk works (Marek: "you approve these automatically next time -

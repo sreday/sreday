@@ -56,6 +56,14 @@ It takes 5-15 minutes. Run it in the background and wait for it to finish.
 - The tokens pass through your context here. Never echo, quote or summarise them, and never write them anywhere
   else.
 
+## 4b. The Mac stays up (no sleep, no automatic updates)
+
+A macOS update restarted the Mac in the middle of an event (LLMday London 2026 Q4), and a laptop at 1% went to sleep
+mid-export. On a factory Mac, once: `sudo ./factory-mac.sh` - no sleep or Power Nap (mains and battery), macOS and
+App Store updates not installed by themselves (still downloaded; install them by hand between events). `doctor`
+shows "No sleep, no auto-updates". Undo: `sudo ./factory-mac.sh --undo`. The factory itself waits on a battery under
+10% (`battery_floor` in settings) - a step never starts on a dying battery - and goes on when plugged in.
+
 ## 5. The scheduled catch-up (nothing left behind after a restart)
 
 `python -m live_factory catchup` writes one line to `local/catchup.log` every round (so you can see it ran), starts

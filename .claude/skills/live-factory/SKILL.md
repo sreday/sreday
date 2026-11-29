@@ -237,6 +237,9 @@ able to put the laptop down for the night and make sure it's not going to stop m
       (add a missing city in a lane), and `youtube_url`;
     - open one talk's thumbnail at `/<event>/teasers/<speaker>.png`;
     - check the free disk space;
+    - Mac: `doctor`'s "No sleep, no auto-updates" line - if it isn't OK, ask the person to run
+      `sudo live-factory/factory-mac.sh` once (it needs their password; Marek 2026-11-29: "force no sleeping, no
+      upgrades, all that jazz");
     - run from the computer's own `sreday/live-factory`, never from a worktree: the ledger of paid edits lives in its
       `local/`.
 2. `add` the materials he gives, `analyse`, match the lineup (as below, just as carefully), `cuts <event> file.json`.

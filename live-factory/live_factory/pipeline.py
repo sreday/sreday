@@ -1149,9 +1149,32 @@ class Run:
         return os.path.join(self.final_dir, "%s - %s.mp4" % (safe, self.ev["title"]))
 
     # ---- 4. one talk: cut -> Descript -> finished ------------------------------------------------------------------
+    def wait_for_power(self, key, every=60):
+        """On a low battery no new step starts: macOS puts a laptop to sleep by itself at ~1% (LLMday London 2026
+        Q4: 12:48, mid-export), whatever caffeinate says. Under `battery_floor` % (settings, default 10) the talk
+        waits, says so once, and goes on as soon as the laptop is plugged in (Marek 2026-11-29: "force no sleeping
+        ... all that jazz")."""
+        floor = float(self.cfg.get("battery_floor", 10))
+        said = False
+        while True:
+            b = machine.on_battery()
+            if not b or b["percent"] > floor:
+                if said:
+                    self.note("%s: power back - going on" % key)
+                return
+            if not said:
+                self.note("%s: waiting - the battery is at %d%%; plug the laptop in and the factory goes on by "
+                          "itself" % (key, b["percent"]))
+                said = True
+            time.sleep(every)
+
     def process(self, key):
         t, cfg = self.state["talks"][key], self.cfg
-        done = lambda s: (t["steps"].get(s) or {}).get("status") == "done"
+        def done(s):
+            ok = (t["steps"].get(s) or {}).get("status") == "done"
+            if not ok:
+                self.wait_for_power(key)                 # a step is about to start: not on a dying battery
+            return ok
         lean = os.path.join(self.cut_dir, self.fname(key) + ".mp4")
         raw = os.path.join(self.out, "_descript", self.fname(key) + ".mp4")
         final = self.final_path(key)

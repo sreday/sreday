@@ -3,7 +3,8 @@
   - a step-by-step run cut off mid-step is resumed with `run` (never `ship`);
   - an event waiting for a review, a failed talk and an event with a job running are left alone;
   - an autopilot event cut off is resumed with `ship`;
-  - the workbench app comes back when an event still has work.
+  - the workbench app comes back when an event still has work;
+  - on a low battery no new step starts until the laptop is plugged in (Run.wait_for_power).
 
   env/bin/python tests/catchup_smoke.py
 """
@@ -51,6 +52,7 @@ EVENTS = {
 
 def main():
     from live_factory import __main__ as cli, machine, pipeline, app, waiting
+    from live_factory.pipeline import Run as RealRun                     # before pipeline.Run is stood in for
     resumed, started = [], []
     machine.event_dirs = lambda cfg: {k: "/nowhere/" + k for k in EVENTS}
     pipeline.Run = lambda eid: EVENTS[eid]
@@ -77,6 +79,15 @@ def main():
           not any(e in ("in-review", "failed", "busy") for e, _ in resumed), resumed)
     check("an autopilot run cut off is resumed with ship", ("auto-cut-off", "ship") in resumed, resumed)
     check("the app comes back, no browser", any("serve" in c and "--no-browser" in c for c in started), started)
+    # the battery floor
+    readings = iter([{"percent": 5, "minutes": 3}, {"percent": 4, "minutes": 2}, None])
+    machine.on_battery = lambda: next(readings)
+    notes = []
+    fake = type("R", (), {"cfg": {"battery_floor": 10}, "note": lambda self, m: notes.append(m)})()
+    pipeline.time = type("T", (), {"sleep": staticmethod(lambda s: None)})
+    RealRun.wait_for_power(fake, "Talk A", every=0)
+    check("low battery: waits, says so once, goes on when plugged in",
+          len(notes) == 2 and "battery is at 5%" in notes[0] and "power back" in notes[1], notes)
     print("\n" + ("all good" if not FAILS else "%d failed: %s" % (len(FAILS), ", ".join(FAILS))))
     return 1 if FAILS else 0
 
