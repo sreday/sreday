@@ -55,8 +55,27 @@ def has_token(brand):
     return os.path.exists(token_path(brand))
 
 
+# Conf42's own Google Cloud project (conf42-youtube-uploads). YouTube's daily allowance is per project; until
+# 2026-11-30 this factory signed in with the Conf42 factory's client and the two used each other's allowance up
+# (Marek: "disconnect conf42 for a new setup so they don't step on each other's toes ever again"). The in-person
+# brands keep their own project; a sign-in or pass with a Conf42 client is refused.
+CONF42_PROJECT = "703911616522"
+
+
+def project_of(c):
+    """A Google OAuth client id starts with its Google Cloud project number."""
+    return str((c or {}).get("client_id") or "").split("-")[0]
+
+
+def refuse_conf42(c):
+    if project_of(c) == CONF42_PROJECT:
+        raise RuntimeError("YouTube: this OAuth client is Conf42's (project %s) - SREday/LLMday/PLATFORMday never "
+                           "use Conf42's YouTube allowance; sign in with the in-person brands' own client" % CONF42_PROJECT)
+
+
 class YouTube:
     def __init__(self, creds):
+        refuse_conf42(creds)
         self.c = creds
         self.token, self.at = None, 0
 
@@ -821,6 +840,10 @@ def login(brand, client_file, cfg):
     with open(client_file, encoding="utf-8") as f:
         c = json.load(f)
     c = c.get("installed") or c.get("web") or c
+    try:
+        refuse_conf42(c)
+    except RuntimeError as e:
+        raise SystemExit(str(e))
     state, got = secrets.token_urlsafe(16), {}
 
     class H(http.server.BaseHTTPRequestHandler):
