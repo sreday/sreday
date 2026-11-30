@@ -286,6 +286,9 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-11-30** - SREday, LLMday and PLATFORMday keep their YouTube setup; Conf42 moved to its own Google Cloud
+  project, so the two never use up each other's daily YouTube allowance again. Signing in with Conf42's client is
+  refused here.
 - **2026-11-29** - When YouTube's day is full and everything else is done, the videos go to a private GitHub repo and
   upload from there - the laptop can close or travel. The factory does it by itself.
 - **2026-11-29** - The same for Windows: `factory-windows.ps1` (admin PowerShell) stops Windows Update restarting
