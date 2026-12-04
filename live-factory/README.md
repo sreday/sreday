@@ -900,3 +900,14 @@ last resort."
   responses, and cancels scheduled restarts. Windows twin: `factory-windows.ps1` (see SETUP.md 4b). Both checked by
   `doctor`; `tests/catchup_smoke.py` covers the Windows check with a stand-in registry.
 
+## Learned from a real day: SREday Campinas 2026 Q4 (2026-12-04)
+
+Postmortem: `postmortems/2026-12-04-sreday-2026-campinas-q4.md`. 15 talks in Portuguese, 2 in English.
+
+- **Emails in a scrolling demo need one big cover, not many small ones.** Cover the whole area the text scrolls through
+  for as long as it moves; a demo that loops shows it again on every repeat. Check the FINAL at 10+ stills a second
+  before the upload - 2 a second missed it.
+- Covers can also go on the finished video in "final videos for YouTube" (ffmpeg, same length, sound copied): no new
+  Descript edit to pay for.
+- A long demo wait is cut as silence: "the final is 65% of the cut" was 4 min 49 s of it, no words lost.
+- After stopping a `ship` by hand, the next one starts once the old `job.lock` is 3 minutes old.
