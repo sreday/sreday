@@ -318,6 +318,7 @@ reference cuts, hand-checked against the transcript, are in `research/platformda
 | `live_factory/segment.py` | the brief, the draft, and cuts.json checks |
 | `live_factory/stereo.py` | one-sided stereo detection |
 | `live_factory/audiosync.py` | separate sound: fingerprints, placing it on the videos, choosing it per talk |
+| `live_factory/language.py` | events in more than one language: which language a talk is in, the Portuguese phrases for the rules |
 | `live_factory/ends.py` | sharp starts and ends: the speaker's first words, the last sentence before the Q&A (word-level Whisper at each edge) |
 | `live_factory/selfcheck.py` | autopilot's gate 2: the factory's own look at each final (edges, silences, black picture, loudness, length) |
 | `live_factory/ytupload.py` | autopilot's upload: the brand's channel, private until 5 weeks after the event, thumbnail, captions, playlist |

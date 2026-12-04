@@ -101,7 +101,8 @@ def transcribe(src, folder, duration, cfg, on_progress=None):
 def _segments(whisper, wav, cfg, offset, duration, on_progress):
     """One chunk through Whisper: [{start, end, text}] in seconds of the whole recording."""
     out, _ = whisper.transcribe(wav, language=cfg.get("whisper_language") or None, vad_filter=True,
-                                beam_size=1, condition_on_previous_text=False)
+                                beam_size=1, condition_on_previous_text=False,
+                                multilingual=bool(cfg.get("languages")))   # a mixed event: each window in its own
     part = []
     for s in out:                                   # the work happens while the segments are read
         if s.text.strip():                          # lp / nsp: Whisper's confidence - low on muffled or noisy sound

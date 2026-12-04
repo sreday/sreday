@@ -307,7 +307,7 @@ def catchup(dry=False):
         for key, t in run.state["talks"].items():
             rec = yt.get(key) or {}
             if rec.get("id"):
-                extras = [x for x in ("thumbnail", "captions", "playlist") if rec.get(x) is not True]
+                extras = ytupload.missing(rec)
                 if extras:
                     todo.append("%s (%s)" % (key, ", ".join(extras)))
             elif t.get("finished") and t.get("selfcheck_ok") and key in approved:
