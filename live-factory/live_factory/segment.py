@@ -30,13 +30,13 @@ import re
 import statistics
 import unicodedata
 
-from . import analyse, events, machine
+from . import analyse, events, language, machine
 
 # the MC handing over: "please welcome", "next up", "give it up for"
 INTRO = re.compile(r"\b(welcome|next up|next speaker|up next|please|give it up|round of applause|introduce|on stage|"
                    r"joining us|over to|hand over|let's hear)\b", re.I)
 # the speaker opening: "Hey, I'm Dan", "my name is Dan Smith" (on normalised text: "i'm" -> "i m")
-SELF = r"\b(?:i m|im|i am|my name is|my name s|myself|i go by)\s+(?:%s)\b"
+SELF = r"\b(?:i m|im|i am|my name is|my name s|myself|i go by|" + language.PT["SELF"] + r")\s+(?:%s)\b"
 # the speaker closing: "thank you", "thanks everyone", "any questions?", "that's all I have"
 # (published talks end on "So I think that is my time ... Thank you all very much", "Any other questions? Cool. Thank you")
 CLOSE = re.compile(r"\b(thank you|thanks|that s all|that s it|that is all|that s my time|that is my time|out of time|"
@@ -91,6 +91,19 @@ GENERIC = set("""reliability reliable engineering engineer engineers system syst
 platforms service services cloud native approach session talk speaker share sharing world company companies scale
 scaling modern practice practices journey future challenges challenge solution solutions workflow workflows tools
 tooling infrastructure development developer developers software application applications operations""".split())
+
+
+# the Portuguese phrases (language.py): no English talk says them
+INTRO = re.compile(INTRO.pattern + r"|\b(?:" + language.PT["MC"] + r")\b", re.I)
+CLOSE, QA = language.also(language.also(CLOSE, "THANKS"), "END_MARK"), language.also(QA, "QA")
+ASKED, QA_START, ANNOUNCE = language.also(ASKED, "ROOM"), language.also(QA_START, "QA"), language.also(ANNOUNCE, "ANNOUNCE")
+INVITE, MICCHECK = language.also(INVITE, "INVITE"), language.also(MICCHECK, "MICCHECK")
+GREETING_STRONG = language.also(GREETING_STRONG, "GREETING_STRONG")
+GREETING = language.also(language.also(GREETING, "GREETING_STRONG"), "GREETING")
+END_MARK, RESUME = language.also(END_MARK, "END_MARK"), language.also(RESUME, "RESUME")
+AUDIENCE_THANKS = language.also(AUDIENCE_THANKS, "ROOM")
+SELF_PT = re.compile(language.PT["SELF_ANY"])
+STOP |= language.PT_STOP
 
 
 def stamp(sec):
@@ -173,7 +186,7 @@ def hits(segments, lineup):
             target = "".join(words)
             for at, text, raw in texts:
                 padded = " %s " % text
-                m = None if self_rx.search(text) else SELF_ANY.search(text)
+                m = None if self_rx.search(text) else (SELF_ANY.search(text) or SELF_PT.search(text))
                 # Whisper / YouTube mishear names ("my name is Mailo" for Mykhailo, "Laya Anderson" for Leila):
                 # a self-introduction also counts when the name that follows sounds like the speaker's
                 heard = [w for w in (m.groups() if m else ()) if w and len(w) >= 2 and w not in STOP and w not in COMMON]

@@ -34,7 +34,7 @@ from concurrent.futures import ThreadPoolExecutor
 import requests
 import yaml
 
-from . import (analyse, audiosync, ends, events, machine, media, picture, precheck, proofread, saturation, segment,
+from . import (analyse, audiosync, ends, events, language, machine, media, picture, precheck, proofread, saturation, segment,
                selfcheck, stereo, youtube, ytupload)
 from .descript import Descript
 
@@ -79,6 +79,9 @@ class Run:
     def __init__(self, event_id):
         self.cfg = settings()
         self.ev = events.event(self.cfg, event_id)
+        langs = language.of_event(self.cfg, self.ev)
+        if langs:                                     # talks in more than one language: nothing is forced to English
+            self.cfg.update(languages=langs, whisper_language=None)
         self.dir = machine.event_dir(self.cfg, self.ev["id"], self.ev["title"])
         self.inp, self.cut_dir, self.out, self.srt_dir = (os.path.join(self.dir, d) for d in ("in", "cuts", "out", "srt"))
         self.final_dir = machine.final_folder(self.cfg, self.dir)
@@ -90,7 +93,7 @@ class Run:
                                                                      # so a run never overwrites a tick)
         self.lock = threading.RLock()
         self.plock = threading.Lock()                 # only one talk creates the Descript project
-        self.ends_lock = threading.Lock()                    # one close listening at a time (the GPU)
+        self.ends_lock = threading.RLock()                    # one close listening at a time (the GPU)
         self.render_sem = threading.Semaphore(max(1, int(self.cfg.get("render_parallel") or 2)))
         self._saved = 0
         self.state = self._load()
@@ -925,6 +928,37 @@ class Run:
     def transcript_segments(self, rid):
         return (analyse.load(self.rec_dir(rid), "transcript.json") or {}).get("segments") or []
 
+    def talk_language(self, key, cut=None):
+        """The language the talk is given in ("en" at an event in one language): "language" in its cuts.json entry,
+        else heard in five places of the talk (language.py), kept in <work folder>/languages.json."""
+        langs = self.cfg.get("languages")
+        if not langs:
+            return str(self.cfg.get("whisper_language") or "en")
+        cut = cut or next((c for c in self.cuts()["cuts"] if c["key"] == key), None)
+        if not cut:
+            return (self.state["talks"].get(key) or {}).get("language") or langs[0]
+        if cut.get("language"):
+            return str(cut["language"])
+        path, sig = os.path.join(self.dir, "languages.json"), signature(cut["parts"])
+        hit = (ends.load(path) or {}).get(key)
+        if not hit or hit.get("sig") != sig:
+            p = max(cut["parts"], key=lambda x: x["end"] - x["start"])
+            n, src = p["end"] - p["start"], self.rec_path(p["rec"])
+            with self.ends_lock:
+                whisper, _ = analyse.model(self.cfg)
+                lang, share = language.detect(whisper, [
+                    ends.pcm(src, p["start"] + f * n, min(p["end"], p["start"] + f * n + 30))
+                    for f in (0.1, 0.3, 0.5, 0.7, 0.85)], langs)
+            hit = {"sig": sig, "language": lang, "share": share}
+            with self.lock:
+                ends.save(path, dict(ends.load(path) or {}, **{key: hit}))
+            self.note("%s: given in %s (%.0f%%)" % (key, language.name(lang), 100 * share))
+        return hit["language"]
+
+    def talk_cfg(self, key, cut=None):
+        """The settings with the talk's language in place of the event's."""
+        return dict(self.cfg, whisper_language=self.talk_language(key, cut)) if self.cfg.get("languages") else self.cfg
+
     def ends_for(self, key, cut=None, force=False):
         """The talk's sharp edges: the ones confirmed in cuts.json ("ends": {"start", "end", "by", "why"}) or else the
         rules' (ends.refine, cached in <work folder>/ends.json by the cut's coarse parts). None when turned off."""
@@ -1191,6 +1225,9 @@ class Run:
                     cut_cfg = next((c for c in self.cuts()["cuts"] if c["key"] == key), {})
                     self.set(key, "cut", "running", label="listening closely at the start and the end", percent=0)
                     edges = self.ends_for(key, cut_cfg) if cut_cfg else None
+                    talk_cfg = self.talk_cfg(key, cut_cfg or None)
+                    with self.lock:
+                        t["language"] = self.talk_language(key, cut_cfg or None)
                     if edges and edges.get("flags"):
                         msg = ("stopped before Descript - the start/end is not sure: %s. Read ends_brief.md "
                                "(python -m live_factory ends <event>) and confirm the edges in cuts.json (\"ends\": "
@@ -1229,7 +1266,7 @@ class Run:
                     if edges:                                 # the cut's own first and last words, heard again
                         self.set(key, "cut", "running", label="hearing the cut's first and last words", percent=99)
                         with self.ends_lock:
-                            edge_problems, edge_notes = ends.verify(lean, edges, cfg)
+                            edge_problems, edge_notes = ends.verify(lean, edges, talk_cfg)
                         check = {"problems": edge_problems, "notes": edge_notes, "at": now()}
                     if any(x[3] for x in parts):              # deck pages or separate sound laid in: check the file
                         self.set(key, "cut", "running", label="checking the picture and the sound of the cut", percent=99)
@@ -1311,13 +1348,15 @@ class Run:
                 with self.plock:
                     created = False
                     if not self.state["project_id"]:
-                        pid, cid, _ = d.import_file(lean, comp_name, project_name=pname, on_progress=progress("upload"))
+                        pid, cid, _ = d.import_file(lean, comp_name, project_name=pname, on_progress=progress("upload"),
+                                                    language=t.get("language") if cfg.get("languages") else None)
                         self.state["project_id"], created = pid, True
                         self.save()
                 if not created:
                     again = len(t.get("broken_compositions") or [])
                     pid, cid, _ = d.import_file(lean, comp_name, project_id=self.state["project_id"], on_progress=progress("upload"),
-                                                media_name=comp_name if not again else "%s (upload %d)" % (comp_name, again + 1))
+                                                media_name=comp_name if not again else "%s (upload %d)" % (comp_name, again + 1),
+                                                language=t.get("language") if cfg.get("languages") else None)
                 comp = next((c for c in d.project(self.state["project_id"]).get("compositions", []) if c["id"] == cid), {})
                 if (comp.get("duration") or 0) < MIN_TALK_SECONDS:
                     with self.lock:
@@ -1459,7 +1498,7 @@ class Run:
                     with self.ends_lock:
                         return ends.verify(f, rec, c)
                 try:
-                    problems, notes = selfcheck.check(final, t, cfg, t.get("ends"), verify=heard,
+                    problems, notes = selfcheck.check(final, t, self.talk_cfg(key), t.get("ends"), verify=heard,
                                                       lean=lean if os.path.exists(lean) else None)
                 except Exception as ex:                  # noqa: BLE001 - never leaves a talk unfinished
                     problems, notes = ["the factory's own check could not run (%s)" % str(ex)[:200]], []
@@ -1499,7 +1538,8 @@ class Run:
         text, res = d.chapters(self.state["project_id"], t["composition_id"], t.get("composition_name") or key,
                                on_progress=lambda label, percent=None: self.set(key, "chapters", "running",
                                                                                 label=label, percent=percent),
-                               title=talk["title"] if talk and len(talk["title"]) > room else None, title_room=room)
+                               title=talk["title"] if talk and len(talk["title"]) > room else None, title_room=room,
+                               language=language.name(t["language"]) if t.get("language", "en") != "en" else None)
         m = re.search(r"^\s*TITLE:\s*(.+?)\s*$", text, re.M | re.I)
         if m and not t.get("yt_title"):
             with self.lock:
@@ -1521,6 +1561,9 @@ class Run:
         cut = next((c for c in self.cuts()["cuts"] if c["key"] == key), {})
         if cut.get("edit") == "sound only" and self.cfg.get("edit_prompt_sound_only"):
             return self.cfg["edit_prompt_sound_only"].format(composition=comp_name, **vals)
+        if self.state["talks"][key].get("language", "en") != "en" and self.cfg.get("edit_prompt_other_language"):
+            vals["language"] = language.name(self.state["talks"][key]["language"])
+            return self.cfg["edit_prompt_other_language"].format(composition=comp_name, **vals)
         return self.cfg["edit_prompt"].format(composition=comp_name, **vals)
 
     def plan_trim(self, key, raw, srt_path):
@@ -1741,7 +1784,7 @@ class Run:
             shutil.copy2(srt_path, keep)
         talk = next((x for x in events.talks(self.ev) if x["key"] == key), None)
         try:
-            rep = proofread.proofread_file(srt_path, proofread.talk_context(self.ev, talk), self.cfg)
+            rep = proofread.proofread_file(srt_path, self.proofread_context(key, talk), self.cfg)
         except Exception as ex:                          # noqa: BLE001 - the transcript as Descript wrote it stands
             rep = {"fixes": [], "glossary": 0, "claude": 0, "partial": True, "error": str(ex)[:300]}
         os.makedirs(os.path.join(self.srt_dir, "proofread"), exist_ok=True)
@@ -1754,6 +1797,26 @@ class Run:
         self.set(key, "proofread", "done", fixes=len(rep["fixes"]), partial=rep["partial"], note=note)
         return rep
 
+    def proofread_context(self, key, talk):
+        lang = (self.state["talks"].get(key) or {}).get("language", "en")
+        return dict(proofread.talk_context(self.ev, talk), language=language.name(lang) if lang != "en" else None)
+
+    def translate_pending(self):
+        """English captions for the finished talks given in another language (srt/en/), from the proofread captions -
+        after the trim, so the times are the video's. A failure leaves it for the next pass."""
+        for k, t in sorted(self.state["talks"].items()):
+            src = self.srt_path(k)
+            dst = ytupload.english_srt(src)
+            if t.get("language", "en") == "en" or not t.get("finished") or not os.path.exists(src) or (
+                    os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src)):
+                continue
+            talk = next((x for x in events.talks(self.ev) if x["key"] == k), None)
+            try:
+                proofread.translate_file(src, dst, self.proofread_context(k, talk), self.cfg)
+                self.note("%s: English captions written" % k)
+            except Exception as ex:                      # noqa: BLE001
+                self.note("%s: no English captions yet (%s)" % (k, str(ex)[:200]))
+
     def proofread_pending(self):
         """Finished talks whose proofread was only partial (Claude not reachable then): Claude again, before the
         captions go up."""
@@ -1762,7 +1825,7 @@ class Run:
             if t.get("finished") and st.get("partial") and os.path.exists(self.srt_path(k)):
                 talk = next((x for x in events.talks(self.ev) if x["key"] == k), None)
                 try:
-                    rep = proofread.proofread_file(self.srt_path(k), proofread.talk_context(self.ev, talk), self.cfg)
+                    rep = proofread.proofread_file(self.srt_path(k), self.proofread_context(k, talk), self.cfg)
                 except Exception as ex:                  # noqa: BLE001
                     rep = {"fixes": [], "claude": 0, "partial": True, "error": str(ex)[:300]}
                 if not rep["partial"]:
@@ -1773,7 +1836,8 @@ class Run:
         """The checked talks to the brand's YouTube channel (ytupload.event); each line to the log. Never fails the
         run: what is not up yet goes up on the next pass."""
         lines = []
-        self.proofread_pending()                         # no caption goes up unproofread when Claude can be reached
+        self.proofread_pending()
+        self.translate_pending()                         # no caption goes up unproofread when Claude can be reached
         try:
             for line in ytupload.event(self, keys):
                 self.note(line)
@@ -1864,7 +1928,7 @@ class Run:
                 rows["please check"].append("- **%s** - %s - shipped on the benefit of the doubt: %s" % (
                     k, rec.get("url"), "; ".join(t["doubts"])[:300]))
             if rec.get("id"):
-                extras = [x for x in ("thumbnail", "captions", "playlist") if rec.get(x) is not True]
+                extras = ytupload.missing(rec)
                 rows["on YouTube"].append("- **%s** - %s - %s%s%s" % (
                     k, rec.get("url"), rec.get("privacy"),
                     (", public %s UTC" % rec["publish_at"][:16].replace("T", " ")) if rec.get("publish_at") else "",

@@ -21,6 +21,10 @@ project_name: "{event}"
 # names matter here, not a perfect transcript: "auto" = large-v3 on an NVIDIA card, small on the CPU (Mac).
 whisper_model: auto
 whisper_language: en
+# cities whose events mix languages (language.py): each talk's own language is heard from its sound, and goes to the
+# transcript, Descript, the captions and YouTube. "language": "pt" in a cuts.json entry sets it by hand.
+event_languages:
+  Campinas: [pt, en]
 chunk_minutes: 30            # a recording is transcribed in pieces of this length (resumable, bounded memory)
 frame_every_seconds: 120     # a still frame every N seconds for the lineup match (keyframes only: fast)
 # The dashboard plays the recording itself when the browser can (H.264 in mp4/mov); anything else gets a 480p proxy.
@@ -128,6 +132,18 @@ edit_prompt_sound_only: >-
   attack 0 s, release 0.1 s, knee 0 dB.
   Do not remove, mute or shorten anything: no filler words, no word gaps, no other edits to the script.
   Do not change anything else.
+  When done, list exactly which settings you applied and their values.
+# a talk not given in English (event_languages): no filler removal - Portuguese "um" is a real word ("a", "one")
+edit_prompt_other_language: >-
+  Work ONLY on the composition "{composition}" (the one this request is for). The talk is in {language}.
+  Do not open, edit or apply settings to any other composition or clip in the project.
+  In "{composition}": apply Studio Sound at {studio_sound_percent}% intensity.
+  Set the track gain to {volume_percent}%.
+  Add a limiter: Descript has no dedicated limiter, so use the compressor with threshold -1 dB, ratio 20:1,
+  attack 0 s, release 0.1 s, knee 0 dB.
+  Do not remove any words: no filler-word removal at all ("um" is a real word in this language).
+  Shorten every word gap longer than {gap_over_seconds} seconds to {gap_to_seconds} second.
+  Do not translate anything and do not change anything else.
   When done, list exactly which settings you applied and their values.
 max_resolution: 1080p
 publish_access: unlisted

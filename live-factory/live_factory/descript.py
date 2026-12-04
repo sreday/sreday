@@ -134,7 +134,8 @@ class Descript:
     def project(self, project_id):
         return self.json("GET", "/projects/" + project_id)
 
-    def import_file(self, path, key, project_id=None, project_name=None, on_progress=None, media_name=None):
+    def import_file(self, path, key, project_id=None, project_name=None, on_progress=None, media_name=None,
+                    language=None):
         """Upload one local video as its own composition named `key`; returns (project_id, composition_id, job).
         media_name defaults to key; a re-upload uses a fresh one so it never collides with a broken earlier file."""
         size = os.path.getsize(path)
@@ -147,6 +148,8 @@ class Descript:
             media += ext
         body = {"add_media": {media: {"content_type": ctype, "file_size": size}},
                 "add_compositions": [{"name": key, "clips": [{"media": media}]}]}
+        if language:                                     # ISO 639-1 ("pt"); without it Descript detects the language
+            body["add_media"][media]["language"] = language
         if project_id:
             body["project_id"] = project_id
         else:
@@ -193,7 +196,7 @@ class Descript:
                                                       "media_type": "Video", "resolution": resolution, "access_level": access})
         return self.wait(j["job_id"], 20, on_progress)
 
-    def chapters(self, project_id, composition_id, name, on_progress=None, title=None, title_room=None):
+    def chapters(self, project_id, composition_id, name, on_progress=None, title=None, title_room=None, language=None):
         """YouTube chapters from Descript's AI editor, without touching the composition. Returns (text, job result)."""
         prompt = ('Generate YouTube chapters for the composition "%s" only. Do NOT change the composition, its script, '
                   'media or any setting, and do not touch any other composition. Reply with ONLY the chapter list, one '
@@ -201,6 +204,8 @@ class Descript:
                   'plays now. The first chapter starts at 0:00, chapters are at least 10 seconds apart, about one every 1 to 2 '
                   'minutes (8 to 20 chapters), short descriptive titles of 2 to 5 words - the first one like "Welcome '
                   'and Intro", the last one like "Wrap Up" or "Key Takeaways" - no numbering, no extra text.' % name)
+        if language:
+            prompt += " The talk is in %s: write the chapter titles in %s too." % (language, language)
         if title and title_room:
             prompt += (' After the chapters add ONE more line: TITLE: followed by this talk title shortened to at most %d '
                        'characters (count them), keeping its hook and key terms, no quotes, no speaker name: "%s"'

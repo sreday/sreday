@@ -33,7 +33,7 @@ import urllib.parse
 
 import requests
 
-from . import events, youtube
+from . import events, language, youtube
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 API = "https://www.googleapis.com/youtube/v3"
@@ -195,7 +195,8 @@ class YouTube:
         return r.status_code == 200, r.text[:200]
 
     def captions(self, video_id, srt_text, lang="en"):
-        meta = {"snippet": {"videoId": video_id, "language": lang, "name": "English", "isDraft": False}}
+        meta = {"snippet": {"videoId": video_id, "language": language.YOUTUBE.get(lang, lang),
+                            "name": {"en": "English", "pt": "Português"}.get(lang, lang), "isDraft": False}}
         boundary = "livefactory"
         body = ("--%s\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n%s\r\n--%s\r\nContent-Type: "
                 "application/octet-stream\r\n\r\n" % (boundary, json.dumps(meta), boundary)).encode() + \
@@ -351,7 +352,7 @@ def tags_for(ev, talk, cfg=None):
     return out
 
 
-def video_body(ev, cfg, talk, chapters, written=None, now=None):
+def video_body(ev, cfg, talk, chapters, written=None, now=None, lang="en"):
     """The videos.insert body and its notes: everything that used to be pasted from YouTube items.txt."""
     title, lines = youtube.block(ev, cfg, talk, chapters, written)
     desc = "\n".join(lines).rstrip()
@@ -359,7 +360,8 @@ def video_body(ev, cfg, talk, chapters, written=None, now=None):
     privacy, when, note = release_plan(ev, cfg, now)
     body = {"snippet": {"title": clean_text(title, 100), "description": clean_text(desc, 4900),
                         "tags": tags_for(ev, talk, cfg), "categoryId": str(yt.get("category_id") or 28),
-                        "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+                        "defaultLanguage": language.YOUTUBE.get(language.of_text(title, lang), "en"),
+                        "defaultAudioLanguage": language.YOUTUBE.get(lang, lang)},
             "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False, "embeddable": True,
                        "license": "youtube"}}
     if when:
@@ -617,7 +619,8 @@ def event_pass(run, keys=None, yt=None, now=None):
             yield "youtube: %s - the final video is missing (%s) - not uploaded" % (key, final)
             continue
         ch = ((t.get("steps") or {}).get("chapters") or {}).get("chapters") or []
-        body, note = video_body(ev, cfg, talk, ch, t.get("yt_title"), now)
+        lang = t.get("language") or "en"
+        body, note = video_body(ev, cfg, talk, ch, t.get("yt_title"), now, lang)
         rec = {"title": body["snippet"]["title"], "privacy": body["status"]["privacyStatus"],
                "redone": len(t.get("redone") or []), "file": os.path.basename(final)}
         if body["status"].get("publishAt"):
@@ -662,9 +665,11 @@ def event_pass(run, keys=None, yt=None, now=None):
             rec["thumbnail_note"] = why
         srt = run.srt_path(key)
         rec["captions"] = None
+        if lang != "en":
+            rec["captions_en"] = False                    # the English translation goes up in repair(), right after
         if os.path.exists(srt):
             with open(srt, encoding="utf-8-sig") as f:
-                ok, msg = yt.captions(vid, f.read())
+                ok, msg = yt.captions(vid, f.read(), lang)
             rec["captions"] = ok
             if not ok:
                 rec["captions_note"] = msg
@@ -735,6 +740,17 @@ def site_sync(run, done, playlist_id):
     yield "youtube: " + line
 
 
+def english_srt(srt):
+    """Where a talk's English translation sits: srt/en/<file>."""
+    return os.path.join(os.path.dirname(srt), "en", os.path.basename(srt))
+
+
+def missing(rec):
+    """What an uploaded video still lacks."""
+    return [x for x in ("thumbnail", "captions", "playlist") if rec.get(x) is not True] + \
+        (["English captions"] if rec.get("captions_en") is False else [])
+
+
 def repair(yt, run, done, talks, playlist_title, linked=None):
     """What an upload could not finish is tried again every pass: the thumbnail, the captions, the playlist. Stops at
     the first refusal for the day's quota."""
@@ -759,13 +775,21 @@ def repair(yt, run, done, talks, playlist_title, linked=None):
             srt = run.srt_path(key)
             if rec.get("captions") is not True and os.path.exists(srt):
                 with open(srt, encoding="utf-8-sig") as f:
-                    ok, msg = yt.captions(rec["id"], f.read())
+                    ok, msg = yt.captions(rec["id"], f.read(), run.state["talks"].get(key, {}).get("language") or "en")
                 if not ok and limit(msg):
                     break
                 if ok:
                     rec["captions"] = True
                     rec.pop("captions_note", None)
                     got.append("captions")
+            if rec.get("captions_en") is False and os.path.exists(english_srt(srt)):
+                with open(english_srt(srt), encoding="utf-8-sig") as f:
+                    ok, msg = yt.captions(rec["id"], f.read(), "en")
+                if not ok and limit(msg):
+                    break
+                if ok:
+                    rec["captions_en"] = True
+                    got.append("English captions")
             if rec.get("playlist") is not True:
                 try:
                     if playlist_id is None:

@@ -26,7 +26,7 @@ def unfinished(src):
     for key, t in (state.get("talks") or {}).items():
         rec = yt.get(key) or {}
         if rec.get("id"):
-            if any(rec.get(x) is not True for x in ("thumbnail", "captions", "playlist")):
+            if any(rec.get(x) is not True for x in ("thumbnail", "captions", "playlist")) or rec.get("captions_en") is False:
                 return True
         elif t.get("finished") and t.get("selfcheck_ok") and key in approved:
             return True

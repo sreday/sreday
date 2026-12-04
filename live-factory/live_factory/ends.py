@@ -26,7 +26,7 @@ import subprocess
 
 import numpy as np
 
-from . import analyse, media, segment
+from . import analyse, language, media, segment
 
 RATE = 16000
 LEAD = 0.4                    # seconds before the first word
@@ -113,6 +113,15 @@ OPENER = re.compile(segment.GREETING.pattern[:-3] + r"|hi|hey|thank you|thanks|m
                     r"okay so|all right so|let s (get started|begin|start|dive)|before i (start|begin))\b")
 
 
+# the Portuguese phrases (language.py)
+MC, SETUP, READY = language.also(MC, "MC"), language.also(SETUP, "SETUP"), language.also(READY, "READY")
+QA_OPEN, ROOM, THANKS = language.also(QA_OPEN, "QA"), language.also(ROOM, "ROOM"), language.also(THANKS, "THANKS")
+HELLO, ECHO = language.also(HELLO, "GREETING_STRONG"), language.also(ECHO, "ECHO")
+START_MARK = language.also(START_MARK, "GREETING_STRONG")
+FILLER = re.compile(FILLER.pattern + r"|^" + language.PT["FILLER"] + r"$")
+DANGLING |= language.PT_DANGLING
+
+
 # No prompt (SREday Dallas: a punctuated prompt came back as words in the quiet - "So, today I'm going to talk about
 # reliability.") and no carried context (it loops through a quiet minute: one sentence nine times). A stretch with no
 # punctuation is not guessed at: its sentences don't count as finished, and the edge is flagged for Claude.
@@ -158,12 +167,14 @@ def listen(src, a, b, cfg, cache=None, opts=None):
     the quiet)."""
     a = max(0.0, a)
     path = None
+    lang = cfg.get("whisper_language") or cfg.get("language") or "en"
     if cache:
         import hashlib
         st = os.stat(src)
         which = ends_model(cfg)
         k = hashlib.sha1(("%s|%d|%.2f|%.2f|%s%s" % (os.path.abspath(src), st.st_size, a, b, PROMPT,
-                                                    "" if which == "large-v3" else "|" + which)).encode()).hexdigest()[:16]
+                                                    ("" if which == "large-v3" else "|" + which) +
+                                                    ("" if lang == "en" else "|" + lang))).encode()).hexdigest()[:16]
         path = os.path.join(cache, k + ".json")
         hit = load(path)
         if hit:
@@ -176,7 +187,6 @@ def listen(src, a, b, cfg, cache=None, opts=None):
     if len(x) < RATE:
         return [], {"t0": a, "env": env.tolist()}
     model, mkey = analyse.model(cfg, name=ends_model(cfg))
-    lang = cfg.get("whisper_language") or cfg.get("language") or "en"
     try:
         segs, _ = model.transcribe(x, language=lang, **dict(WHISPER, **(opts or {})))
         segs = list(segs)
@@ -254,7 +264,7 @@ def fill(words, segs, a, b):
     return out
 
 
-def sentences(words):
+def sentences(words, lang="en"):
     """Words -> sentences: a break after . ! ? (Whisper's punctuation), or a pause of 1.5 s+ (then not 'done').
     Whisper's echo at the very end ("Thank you for watching." again and again, in the applause) is dropped."""
     out, cur = [], []
@@ -284,7 +294,7 @@ def sentences(words):
     sents = []
     for k, s in enumerate(out):
         text = "".join(w[2] for w in s).strip()
-        sents.append({"start": s[0][0], "end": s[-1][1], "text": text, "norm": segment._norm(text), "words": s,
+        sents.append({"lang": lang, "start": s[0][0], "end": s[-1][1], "text": text, "norm": segment._norm(text), "words": s,
                       "done": bool(re.search(r"[.!?]$", s[-1][2].strip())), "q": text.endswith("?"),
                       "p": float(np.mean([w[3] for w in s])), "last": segment._norm(s[-1][2]),
                       "next": out[k + 1][0][0] if k + 1 < len(out) else None,
@@ -378,6 +388,8 @@ happy glad excited part one of now still actually originally trying kind sort li
 def _self_intro(norm):
     """ "I'm Kevin", "my name is Kevin", "this is Krishna" in the sentence's first words."""
     head = " ".join(norm.split()[:14])
+    if segment.SELF_PT.search(head):
+        return True
     if re.search(r"\b(my name is|my name s|i go by|myself)\s+[a-z]+", head):
         return True
     m = re.search(r"\b(i m|im|i am|this is)\s+([a-z]+)", head)
@@ -571,7 +583,7 @@ def ok_end(s, limit=None):
     return True, ""
 
 
-TRAIL = set("yeah yes um uh er ah okay ok so and right like you know".split())
+TRAIL = set("yeah yes um uh er ah okay ok so and right like you know".split()) | language.PT_TRAIL
 
 
 def _trim_tail(s):
@@ -593,7 +605,8 @@ UMS = set("um uh er ah erm hmm".split())
 
 def _filler_share(s):
     ws = s["norm"].split()
-    return sum(1 for w in ws if w in UMS) / max(1, len(ws))
+    ums = UMS if s.get("lang", "en") == "en" else UMS - {"um"}      # Portuguese "um" is a word
+    return sum(1 for w in ws if w in ums) / max(1, len(ws))
 
 
 def _heard_end(s):
@@ -879,7 +892,8 @@ def refine(run, key, cut, names=(), log=None):
     """The talk's sharp edges, from close listening around its coarse ones. Returns a record:
     {"start", "end" (recording time, the first/last part), "first", "last" (the sentences), "why_start",
     "why_end", "sure", "flags", "at"}."""
-    cfg = run.cfg
+    cfg = run.talk_cfg(key, cut) if hasattr(run, "talk_cfg") else run.cfg      # in the talk's own language
+    lang = cfg.get("whisper_language") or "en"
     lead, tail = float(cfg.get("end_lead_seconds", LEAD)), float(cfg.get("end_tail_seconds", TAIL))
     parts = cut["parts"]
     p0, p1 = parts[0], parts[-1]
@@ -896,7 +910,7 @@ def refine(run, key, cut, names=(), log=None):
     cache = os.path.join(run.dir, "rec", "ends-words")
     words, lv0 = listen(src0, wa, wb, cfg, cache)
     words = fill(words, run.transcript_segments(p0["rec"]) if hasattr(run, "transcript_segments") else [], wa, wb)
-    ss = _real(sentences(words), run.transcript_segments(p0["rec"]) if hasattr(run, "transcript_segments") else [],
+    ss = _real(sentences(words, lang), run.transcript_segments(p0["rec"]) if hasattr(run, "transcript_segments") else [],
                wa, wb)
     t_s, s_s, why_s, sure_s = find_start(ss, p0["start"], names, floor)
     if t_s is None:
@@ -940,7 +954,7 @@ def refine(run, key, cut, names=(), log=None):
     eb = min(dur, anchor + END_AFTER)                          # heard into the next talk too
     words, lv1 = listen(src1, ea, eb, cfg, cache)
     words = fill(words, segs, ea, eb)
-    se = _real(sentences(words), segs, ea, eb)
+    se = _real(sentences(words, lang), segs, ea, eb)
     t_e, s_e, why_e, sure_e = find_end(se, anchor, start if len(parts) == 1 else p1["start"], ceil, names)
     if t_e is None:
         end, why_e = p1["end"], why_e + " - the coarse end kept"

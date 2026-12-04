@@ -233,6 +233,8 @@ If something looks off, just describe it - *"the sound on Raul's talk is only on
 
 ## Changelog
 
+- **2026-12-03** - Events in two languages (`language.py`, settings `event_languages`): each talk's language is heard from
+  its sound; `"language": "pt"` in its cuts.json entry sets it by hand.
 - **2026-11-29** - The upload leaves the laptop by itself: when `ship` meets YouTube's daily limit and every approved
   talk is finished and checked, the state and the finals go to the private repo sreday/live-factory-cloud and its
   GitHub workflow uploads (08:10 and 20:10 UTC); the laptop's copy is marked `youtube_elsewhere` and uploads nothing,

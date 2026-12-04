@@ -83,7 +83,7 @@ class FakeDescript:
         return {"compositions": comps, "media_files": {k: {"duration": d["duration"]} for k, d in
                                                        ((x["name"], x) for x in comps)}}
 
-    def import_file(self, path, key, project_id=None, project_name=None, on_progress=None, media_name=None):
+    def import_file(self, path, key, project_id=None, project_name=None, on_progress=None, media_name=None, language=None):
         FakeDescript.n += 1
         FakeDescript.pid = project_id or "P1"
         cid = "C%d" % FakeDescript.n
@@ -110,7 +110,7 @@ class FakeDescript:
         return ("1\n%s --> %s\nHello everyone.\n\n2\n%s --> %s\nThank you.\n" % (
             stamp(0.3), stamp(4), stamp(d - 4), stamp(d - 0.3))).encode()
 
-    def chapters(self, pid, cid, name, on_progress=None, title=None, title_room=None):
+    def chapters(self, pid, cid, name, on_progress=None, title=None, title_room=None, language=None):
         return "00:00 Intro\n00:15 The middle\n00:30 Wrap up", {"ai_credits_used": 1}
 
 

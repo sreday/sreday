@@ -312,6 +312,14 @@ Hard stops even on autopilot: no Descript token, no YouTube sign-in for the bran
 that isn't the brand's. Follow-ups: "fetch talk X" = `add` the new file, match, the same path; "redo Y" = `redo`, then
 `run` - a never-public old video is deleted and replaced, a public one stays (say so) and the new one goes up.
 
+## Talks in another language (Campinas: Portuguese + English)
+
+`event_languages` in settings.yml lists the cities that mix languages; add a city there before `analyse`. Then it runs
+as usual: each talk's language is heard from its sound (`languages.json` in the work folder; `"language": "pt"` in its
+cuts.json entry sets it by hand - never judge by the title). Read the transcript in its language when confirming ends.
+Portuguese talks get `edit_prompt_other_language` in Descript (no filler removal: "um" is a real word) and English
+captions next to the Portuguese ones. A new language needs its phrases in `language.py` and its names/codes there.
+
 ## Matching the lineup (step 3) - be careful, a wrong cut is worse than none
 
 1. `draft <event>` for the automatic first guess, then `brief <event>` and **read the brief** (lineup with abstracts,
