@@ -173,9 +173,11 @@ class Descript:
                                  headers={"Content-Type": "application/octet-stream"}, timeout=6 * 3600)
             if r.status_code >= 300:
                 raise RuntimeError("upload of %s failed: %s %s" % (key, r.status_code, r.text[:200]))
+            # ours until the import ends: Descript says "waiting for uploads" for a while after the last byte, and
+            # another talk's orphan check cancelled it then (SREday Campinas 2026 Q4)
+            done = self.wait(j["job_id"], 10, on_progress)
         finally:
             LIVE_UPLOADS.discard(j["job_id"])
-        done = self.wait(j["job_id"], 10, on_progress)
         comps = done["result"].get("created_compositions") or []
         if not comps:
             raise RuntimeError("Descript imported %s but made no composition" % key)

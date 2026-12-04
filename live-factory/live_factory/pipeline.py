@@ -1379,7 +1379,13 @@ class Run:
                     pid, cid, _ = d.import_file(lean, comp_name, project_id=self.state["project_id"], on_progress=progress("upload"),
                                                 media_name=comp_name if not again else "%s (upload %d)" % (comp_name, again + 1),
                                                 language=t.get("language") if cfg.get("languages") else None)
-                comp = next((c for c in d.project(self.state["project_id"]).get("compositions", []) if c["id"] == cid), {})
+                # Descript shows a new composition as 6 s long until it has read the file: look again for a few minutes
+                # before calling it broken (SREday Campinas 2026 Q4: good uploads were thrown away and sent again)
+                for look in range(19):
+                    comp = next((c for c in d.project(self.state["project_id"]).get("compositions", []) if c["id"] == cid), {})
+                    if (comp.get("duration") or 0) >= MIN_TALK_SECONDS or look == 18:
+                        break
+                    WAIT(10)
                 if (comp.get("duration") or 0) < MIN_TALK_SECONDS:
                     with self.lock:
                         t.setdefault("broken_compositions", []).append(cid)
