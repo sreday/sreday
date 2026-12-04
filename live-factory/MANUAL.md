@@ -286,6 +286,8 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-12-03** - YouTube: all the videos go up first, then thumbnails, the playlist and the captions. What doesn't fit
+  in the day's allowance goes up after the reset.
 - **2026-12-03** - Talks in Brazilian Portuguese (SREday Campinas): the factory hears which language each talk is in, cuts
   it by Portuguese phrases, and puts Portuguese and English captions on YouTube. Cities that mix languages are listed in
   `settings.yml` (`event_languages`).

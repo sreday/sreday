@@ -183,7 +183,7 @@ def youtube_tests():
     done = ytupload.load(run)
     talks_up = sorted(k for k in done if not k.startswith("_"))
     check("uploads the checked talks only (a problematic one never)", talks_up == ["Ann Lee", "Bob Ray"], talks_up)
-    check("a new playlist is noted for hooking to the event's website", (done.get("_playlist") or {}).get("url", "").endswith("PL0002"),
+    check("a new playlist is noted for hooking to the event's website", (done.get("_playlist") or {}).get("url", "").endswith(next(iter(fake.playlists), "none")),
           done.get("_playlist"))
     v = fake.videos.get(done.get("Ann Lee", {}).get("id"), {})
     body = v.get("body") or {}

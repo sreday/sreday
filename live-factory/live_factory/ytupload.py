@@ -659,30 +659,11 @@ def event_pass(run, keys=None, yt=None, now=None):
             rec["note"] = note
         done[key] = rec
         save(run, done)                                   # the id first: a crash later never uploads it twice
-        thumb, why = thumbnail_for(ev, talk)
-        rec["thumbnail"] = yt.thumbnail(vid, *thumb)[0] if thumb else False
-        if why:
-            rec["thumbnail_note"] = why
-        srt = run.srt_path(key)
-        rec["captions"] = None
+        # Marek 2026-12-03: "videos go first, only then thumbnails and subtitles - these can wait for the reset": the
+        # extras all come after the last video, in repair()
+        rec.update(thumbnail=False, captions=False if os.path.exists(run.srt_path(key)) else None, playlist=False)
         if lang != "en":
-            rec["captions_en"] = False                    # the English translation goes up in repair(), right after
-        if os.path.exists(srt):
-            with open(srt, encoding="utf-8-sig") as f:
-                ok, msg = yt.captions(vid, f.read(), lang)
-            rec["captions"] = ok
-            if not ok:
-                rec["captions_note"] = msg
-        try:
-            if playlist_id is None:
-                playlist_id, made = yt.playlist(playlist_title, ev)
-                if made:
-                    yield "youtube: made the playlist %s (public; the videos show as they go public)" % playlist_title
-            rec["playlist"], msg = yt.add_to_playlist(playlist_id, vid)
-            if not rec["playlist"]:
-                rec["playlist_note"] = msg
-        except Exception as e:                           # noqa: BLE001
-            rec["playlist"], rec["playlist_note"] = False, str(e)[:200]
+            rec["captions_en"] = False
         st = yt.status(vid) or {}
         s = st.get("status") or {}
         rec["upload_status"] = s.get("uploadStatus")
@@ -693,10 +674,10 @@ def event_pass(run, keys=None, yt=None, now=None):
         yield from site_sync(run, done, playlist_id)      # the link on the website at once (it waits for the release)
         yield "youtube: %s -> %s (%s%s)%s%s" % (
             key, rec["url"], rec["privacy"], ", public at %s UTC" % rec["publish_at"][:16].replace("T", " ")
-            if rec.get("publish_at") else "", "" if rec.get("thumbnail") else " - no thumbnail: " +
-            rec.get("thumbnail_note", "refused"), (" - replaces %s (%s)" % (rec["replaces"][-1], "deleted, it was never "
+            if rec.get("publish_at") else "", "", (" - replaces %s (%s)" % (rec["replaces"][-1], "deleted, it was never "
             "public" if rec.get("old_deleted") else "still on YouTube: delete it in Studio")) if rec.get("replaces") else "")
-    yield from repair(yt, run, done, talks, playlist_title, linked)
+    if not getattr(run, "hold_extras", False):            # ship: talks may still be coming - their videos first
+        yield from repair(yt, run, done, talks, playlist_title, linked)
     yield from playlist_order(yt, run, done, playlist_title, linked)
     yield from site_sync(run, done, playlist_id or linked or playlist_id_from((done.get(PLAYLIST) or {}).get("url")))
     if linked and (done.get(PLAYLIST) or {}).get("hooked") is not True:
@@ -752,63 +733,58 @@ def missing(rec):
 
 
 def repair(yt, run, done, talks, playlist_title, linked=None):
-    """What an upload could not finish is tried again every pass: the thumbnail, the captions, the playlist. Stops at
-    the first refusal for the day's quota."""
-    playlist_id, changed = linked, False
+    """Everything but the videos: all thumbnails first, then the playlist, the captions (400 units each of the day's
+    10,000) and last the English translations. Marek 2026-12-03: "videos go first, only then thumbnails and subtitles -
+    these can wait for the reset". Stops at the first refusal for the day's quota; the next pass goes on from there."""
+    playlist_id, full = linked, False
     limit = lambda text: "quota" in str(text).lower()
-    for key, rec in sorted(done.items()):
-        talk = talks.get(key)
-        if key == PLAYLIST or not rec.get("id") or not talk:
-            continue
+    todo = [(k, r) for k, r in sorted(done.items()) if k != PLAYLIST and r.get("id") and talks.get(k)]
+
+    def srt_up(rec, path, lang):
+        with open(path, encoding="utf-8-sig") as f:
+            return yt.captions(rec["id"], f.read(), lang)
+    for what in ("thumbnail", "playlist", "captions", "captions_en"):
         got = []
-        try:
-            if rec.get("thumbnail") is not True:
-                thumb, _ = thumbnail_for(run.ev, talk)
+        for key, rec in todo:
+            srt, ok, msg = run.srt_path(key), None, ""
+            if what == "captions_en":
+                if rec.get(what) is False and os.path.exists(english_srt(srt)):
+                    ok, msg = srt_up(rec, english_srt(srt), "en")
+            elif rec.get(what) is True:
+                continue
+            elif what == "thumbnail":
+                thumb, msg = thumbnail_for(run.ev, talks[key])
                 if thumb:
                     ok, msg = yt.thumbnail(rec["id"], *thumb)
-                    if not ok and limit(msg):
-                        break
-                    if ok:
-                        rec["thumbnail"] = True
-                        rec.pop("thumbnail_note", None)
-                        got.append("thumbnail")
-            srt = run.srt_path(key)
-            if rec.get("captions") is not True and os.path.exists(srt):
-                with open(srt, encoding="utf-8-sig") as f:
-                    ok, msg = yt.captions(rec["id"], f.read(), run.state["talks"].get(key, {}).get("language") or "en")
-                if not ok and limit(msg):
-                    break
-                if ok:
-                    rec["captions"] = True
-                    rec.pop("captions_note", None)
-                    got.append("captions")
-            if rec.get("captions_en") is False and os.path.exists(english_srt(srt)):
-                with open(english_srt(srt), encoding="utf-8-sig") as f:
-                    ok, msg = yt.captions(rec["id"], f.read(), "en")
-                if not ok and limit(msg):
-                    break
-                if ok:
-                    rec["captions_en"] = True
-                    got.append("English captions")
-            if rec.get("playlist") is not True:
+                elif msg:
+                    rec["thumbnail_note"] = msg
+            elif what == "captions" and os.path.exists(srt):
+                ok, msg = srt_up(rec, srt, run.state["talks"].get(key, {}).get("language") or "en")
+            elif what == "playlist":
                 try:
                     if playlist_id is None:
-                        playlist_id = yt.playlist(playlist_title, run.ev)[0]
+                        playlist_id, made = yt.playlist(playlist_title, run.ev)
+                        if made:
+                            yield "youtube: made the playlist %s (public; the videos show as they go public)" % playlist_title
                     ok, msg = yt.add_to_playlist(playlist_id, rec["id"])
-                except RuntimeError as e:
+                except Exception as e:                   # noqa: BLE001
                     ok, msg = False, str(e)
-                if not ok and limit(msg):
+            if ok:
+                rec[what] = True
+                rec.pop(what + "_note", None)
+                got.append(key)
+            elif ok is False:
+                rec[what + "_note"] = str(msg)[:200]
+                full = limit(msg)
+                if full:
                     break
-                if ok:
-                    rec["playlist"] = True
-                    rec.pop("playlist_note", None)
-                    got.append("playlist")
-        finally:
-            if got:
-                changed = True
-                yield "youtube: %s - added later: %s" % (key, ", ".join(got))
-    if changed:
-        save(run, done)
+        if got:
+            save(run, done)
+            yield "youtube: %s added: %s" % (what.replace("_en", " in English"), ", ".join(got))
+        if full:
+            yield "youtube: the day's allowance is used up - the remaining thumbnails and captions go up after the reset"
+            break
+    save(run, done)
 
 
 PAUSE = time.sleep                                       # tests swap it out
