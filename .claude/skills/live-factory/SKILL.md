@@ -312,6 +312,11 @@ Hard stops even on autopilot: no Descript token, no YouTube sign-in for the bran
 that isn't the brand's. Follow-ups: "fetch talk X" = `add` the new file, match, the same path; "redo Y" = `redo`, then
 `run` - a never-public old video is deleted and replaced, a public one stays (say so) and the new one goes up.
 
+## YouTube order (Marek, 2026-12-03)
+
+"videos go first, only then thumbnails and subtitles - these can wait for the reset". The upload does this by itself
+(`ytupload.repair` comes after the last video); keep it so in anything uploaded by hand too.
+
 ## Talks in another language (Campinas: Portuguese + English)
 
 `event_languages` in settings.yml lists the cities that mix languages; add a city there before `analyse`. Then it runs

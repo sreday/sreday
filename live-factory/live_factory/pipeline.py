@@ -1858,6 +1858,7 @@ class Run:
           - the ship report with the materials to ask for at the end ("missing.md" lines in it).
         Nothing in it waits for a person."""
         self.cuts_data_autopilot_check()
+        self.hold_extras = True                          # every video first, the retried talks' too; then the extras
         self.run()
         for n in range(rounds):
             again = [k for k, t in self.state["talks"].items() if t.get("error") and not self.lasting(t["error"])
@@ -1875,6 +1876,8 @@ class Run:
                     t.update(error=None, retry=None, current=None)
                 self.save()
             self.run(only=again)
+        self.hold_extras = False
+        self.youtube_pass()
         for day in range(quota_days):
             # the day's limit can be hit on the first read of the channel too ("youtube: stopped - ... exceeded your
             # quota", LLMday London 2026 Q4: SREday's uploads had used the day) - not only mid-upload
