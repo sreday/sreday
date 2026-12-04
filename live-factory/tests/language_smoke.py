@@ -51,5 +51,8 @@ check("translation: a missing cue asked again, the times kept", open(dst, encodi
 proofread.claude_pass(proofread.parse(open(src, encoding="utf-8").read()), {"language": "Brazilian Portuguese"}, cfg,
                       lambda p, c: asked.append(p) or {"structured_output": {"fixes": []}})
 check("the proofread knows the language", "The talk is in Brazilian Portuguese" in asked[-1])
+check("chapter titles take the proofread's repeated fixes", proofread.fix_titles(
+    ["Conhecendo o Floss", "Flossing", "Os pontos"], [{"from": "Floss", "to": "Floci"}] * 2 + [{"from": "pontos", "to": "panos"}]) ==
+    ["Conhecendo o Floci", "Flossing", "Os pontos"])
 print("all good" if not FAILS else "FAILED: " + ", ".join(FAILS))
 sys.exit(bool(FAILS))

@@ -138,6 +138,19 @@ def _keep_case(found, to):
     return to
 
 
+def fix_titles(titles, fixes):
+    """Chapter titles come from Descript's own, uncorrected transcript ("Conhecendo o Floss" for Floci): a word the
+    proofread changed the same way twice or more is changed in the titles too."""
+    pairs = {}
+    for f in fixes or []:
+        pairs[(f["from"], f["to"])] = pairs.get((f["from"], f["to"]), 0) + 1
+    out = list(titles)
+    for (old, new), n in sorted(pairs.items(), key=lambda x: -len(x[0][0])):
+        if n >= 2 and len(old) > 2:
+            out = [re.sub(r"(?<!\w)%s(?!\w)" % re.escape(old), lambda m: new, t) for t in out]
+    return out
+
+
 # ---- 1. the glossary -------------------------------------------------------------------------------------------
 def glossary(brand=""):
     with open(os.path.join(HERE, "glossary.yml"), encoding="utf-8") as f:

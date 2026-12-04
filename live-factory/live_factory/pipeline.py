@@ -1567,6 +1567,9 @@ class Run:
             with self.lock:
                 t["yt_title"] = m.group(1).strip().strip('"')
         chapters, problem = youtube_chapters(text)
+        rep = picture.load(os.path.join(self.srt_dir, "proofread", os.path.basename(self.srt_path(key)) + ".json")) or {}
+        for c, title in zip(chapters, proofread.fix_titles([c["title"] for c in chapters], rep.get("fixes"))):
+            c["title"] = title
         self.set(key, "chapters", "done", chapters=chapters, credits=res.get("ai_credits_used"),
                  note=problem or "%d chapters" % len(chapters), raw=None if chapters else text[:500])
         if (t.get("trim") or {}).get("applied"):
