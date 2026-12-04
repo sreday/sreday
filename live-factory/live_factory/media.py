@@ -158,16 +158,36 @@ def _fps(src):
         return 30.0
 
 
+def hide_filters(hide, W, H, w, h, crop=None):
+    """delogo filters (the box filled in from the picture around it) for compose()'s hide: boxes are fractions of the
+    recording's frame (w x h), moved to where the W x H cut shows them when black bars are zoomed away."""
+    out = []
+    for b in hide or []:
+        x, y, bw, bh = [float(v) for v in b["box"]]
+        x0, y0, x1, y1 = x * w, y * h, (x + bw) * w, (y + bh) * h
+        cw, ch, cx, cy = crop or (w, h, 0, 0)
+        k = min(W / cw, H / ch)
+        ox, oy = (W - cw * k) / 2 - cx * k, (H - ch * k) / 2 - cy * k
+        x0, x1 = max(1, int(x0 * k + ox)), min(W - 1, int(round(x1 * k + ox)))      # delogo wants a pixel of margin
+        y0, y1 = max(1, int(y0 * k + oy)), min(H - 1, int(round(y1 * k + oy)))
+        if x1 - x0 > 2 and y1 - y0 > 2:
+            out.append("delogo=x=%d:y=%d:w=%d:h=%d:enable='between(t,%.3f,%.3f)'" % (
+                x0, y0, x1 - x0, y1 - y0, b["t0"], b["t1"]))
+    return out
+
+
 def compose(src, dst, start, end, af=None, max_short_side=1080, cq=18, crop=None, slides=None, colour=None,
-            sound=None, on_progress=None, what="cutting"):
+            sound=None, hide=None, on_progress=None, what="cutting"):
     """encode() with the picture and sound passes: [start, end] of src, plus
       slides = (ffconcat list, enable expression) - the deck pages laid over the video at their times (clip seconds);
       colour  = an ffmpeg filter for the video that stays (night mode put right);
       sound   = [{"src", "start", "end" (its own seconds), "scale", "at" (clip seconds), "af", "gain_db"}] - pieces of
                 a separate sound recording, drift-corrected and placed at their moment; the camera's own sound is
-                muted under them and fills the rest ("own_gain_db" in the first piece levels it to them).
+                muted under them and fills the rest ("own_gain_db" in the first piece levels it to them);
+      hide    = [{"box": [x, y, w, h] in fractions of the frame, "t0", "t1" (clip seconds)}] - private details on a
+                slide (an email, a phone number), filled in from around them, deck pages included.
     Falls back to the plain encode() when there is nothing to add."""
-    if not (slides or colour or sound):
+    if not (slides or colour or sound or hide):
         return encode(src, dst, start, end, af, max_short_side, cq=cq, on_progress=on_progress, what=what, crop=crop)
     safe_target(dst)
     info = probe(src)
@@ -190,7 +210,8 @@ def compose(src, dst, start, end, af=None, max_short_side=1080, cq=18, crop=None
             graph.append("[%d:v]scale=%d:%d,setsar=1,format=yuv420p[deck]" % (n, W, H))
             graph.append("[base][deck]overlay=0:0:eof_action=pass:enable='%s'[vid]" % slides[1])
             vout, n = "[vid]", n + 1
-        graph.append("%sformat=yuv420p[v]" % vout)
+        graph.append("%s%s[v]" % (vout, ",".join(["format=yuv420p"] + hide_filters(
+            hide, W, H, info["width"], info["height"], crop))))
         if sound:
             own = ["aresample=48000"] + ([af] if af else [])
             g0 = sound[0].get("own_gain_db") or 0

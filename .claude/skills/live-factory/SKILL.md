@@ -91,6 +91,9 @@ tokens refresh by themselves.
    cut and `look` again (builds then show whole - say so); different words -> ask the speaker for the deck they
    presented. To keep a talk's recording as it
    is: `"picture": "video"` in its cut; to keep the camera's sound: `"sound": "camera"`.
+   **Private details on screen** (nobody gets doxxed, not even by themselves): an email address or phone number on a
+   slide or in a demo is covered with `"hide": [{"from": "1:45:05", "to": "1:47:10", "box": [x, y, w, h]}]` in the cut
+   (recording time; the box in fractions of the frame, x/y its top left corner). Look at the closing slides and the demos.
    **Saturated sound** (Marek, 2026-11-27: pick the better track; with no choice try the tools on a sample, judge,
    repair the whole talk with a good one - which then gets the normal Studio Sound; "Descript's studio sound is the
    last resort"): `look` also says per talk whether its sound is clipped; `clipping <event>` lists only that (the

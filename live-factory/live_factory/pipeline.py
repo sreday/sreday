@@ -803,6 +803,23 @@ class Run:
                 extra["slides"] = (lst, expr)
         return extra
 
+    @staticmethod
+    def hidden(cut, part):
+        """The cut's "hide" boxes inside one part, in clip seconds: private details on screen that are covered in the
+        video. Cut field: "hide": [{"from": "1:45:05", "to": "1:47:10", "box": [x, y, w, h]}] - recording time, the box
+        in fractions of the frame; "rec" when the talk spans two recordings."""
+        def secs(v):
+            n = 0.0
+            for x in str(v).split(":"):
+                n = n * 60 + float(x)
+            return n
+        out = []
+        for b in cut.get("hide") or []:
+            t0, t1 = secs(b["from"]), secs(b["to"])
+            if b.get("rec") in (None, part["rec"]) and t1 > part["start"] and t0 < part["end"]:
+                out.append({"box": b["box"], "t0": max(0.0, t0 - part["start"]), "t1": min(t1, part["end"]) - part["start"]})
+        return out
+
     def analyse_one(self, rid):
         r, cfg = self.state["recordings"][rid], self.cfg
         done = lambda s: (r["steps"].get(s) or {}).get("status") == "done"
@@ -887,6 +904,8 @@ class Run:
                     e = c["ends"]
                     e = {k: e.get(k) for k in ("start", "end")} if isinstance(e, dict) else e
                     sig += "+" + hashlib.sha1(json.dumps(e, sort_keys=True).encode()).hexdigest()[:6]
+                if c.get("hide"):
+                    sig += "~" + hashlib.sha1(json.dumps(c["hide"], sort_keys=True).encode()).hexdigest()[:6]
                 if t and t.get("cut_sig") != sig and t["steps"]:
                     self.redo(c["key"], "the cut changed after it was made")
                     t = self.state["talks"][c["key"]]
@@ -1256,6 +1275,9 @@ class Run:
                         extra = self.picture_extra(key, pl, p, size)
                         if snd:
                             extra["sound"] = snd
+                        hide = self.hidden(cut_cfg, p)
+                        if hide:
+                            extra["hide"] = hide
                         parts.append((src, p["start"], p["end"], extra))
                     media.cut(parts, lean, st.get("af"), on_progress=progress("cut"), cq=int(cfg.get("cut_crf") or 18),
                               crop=crop)

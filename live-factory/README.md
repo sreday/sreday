@@ -755,6 +755,8 @@ the projected screen beside it): up to 3 copies per page are tried and the bigge
 wins - never the preview of the next slide. A filmed or soft screen is lined up to the pixel (ECC) and the page blurred
 to its sharpness before the closer look, which runs at the page's real on-screen size (at most 480 px). While nothing
 matches (a demo), the feature search runs every 2 s instead of every frame.
+`"hide": [{"from", "to", "box": [x, y, w, h]}]` in a cut covers a private detail on screen (an email, a phone number)
+between two recording times; the box is in fractions of the frame and is filled in from around it, deck pages included.
 `"deck_match": "loose"` in a cut picks the page by its layout alone (features; one page clearly ahead) - for a deck
 whose PDF has other fonts or line breaks than the presented file (the deck dump converts PowerPoint through Google,
 which changes fonts). Builds then show whole. The sheet always shows such layout-only matches, darkened and labelled
