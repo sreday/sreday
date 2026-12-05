@@ -286,6 +286,8 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-12-04** - Until the videos are out, each talk on the website has a grey Watch button with the date on hover,
+  instead of the countdown.
 - **2026-12-04** - Emails and phone numbers shown on a slide or in a demo can be covered in the video.
 - **2026-12-03** - YouTube: all the videos go up first, then thumbnails, the playlist and the captions. What doesn't fit
   in the day's allowance goes up after the reset.

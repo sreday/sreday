@@ -283,8 +283,8 @@ able to put the laptop down for the night and make sure it's not going to stop m
     The website gets everything straight away, by itself (Marek 2026-11-28: "every time a playlist or a video is
     added, push straight"): after each upload the run pushes the talk's link (talks.csv), the playlist
     (`youtube_playlist` in the event's metadata.yml and its home card) and `video_release` (the exact publishAt) to
-    the brand repo's main - `site: pushed ...` in the log. Until the release the pages show "Video ready - premieres
-    in 14d 3h" with a countdown and the next event to attend; the player appears by itself at the release. Only a
+    the brand repo's main - `site: pushed ...` in the log. Until the release each talk has a grey
+    Watch button with the date on hover; the player appears by itself at the release. Only a
     `site: not pushed ...` line needs you: fix the cause (GitHub sign-in, internet); the next pass pushes it. "HOOK
     THE PLAYLIST TO THE EVENT" now shows only when that push failed - then do it by hand in a lane.
 11. `report <event>` -> `ship report.md`, then the postmortem (`postmortem` skill): on YouTube + when public, missing

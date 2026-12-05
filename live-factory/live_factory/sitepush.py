@@ -10,8 +10,8 @@ After each upload (and at the end of every YouTube pass, for anything a push mis
   and `youtube_playlist` (only when it has none).
 - `home/metadata.yml`: the event card's `youtube_playlist`, only when its entry has the key empty.
 
-The site shows none of it early: before the release a talk page shows "Video ready - premieres in 14d 3h" (PREMIERE
-COUNTDOWN in the event generator), the home card's Playlist button waits too, and at the release moment the player
+The site shows none of it early: before the release each talk has a grey Watch button with the date on hover
+(VIDEO RELEASE in the event's _base.html), the home card's Playlist button waits too, and at the release moment the player
 appears by itself.
 
 Built with git's plumbing, like publish.py: a temporary index on origin/main's tree, commit-tree, push. The checkout's

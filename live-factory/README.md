@@ -525,12 +525,10 @@ stay for the manual flow):
   `~/.live-factory/youtube/<brand>.json` (outside every repo, never printed). Every pass checks the signed-in channel against
   `youtube.channels` (the id) and the @handle of the event's `youtube_url`, and refuses anything else.
 - **The websites (all five site repos):** `generate.py` shows a talk's player and its Watch button only from the
-  release (`_videos_out`, the same rule at the event's UTC offset). Before it (PREMIERE COUNTDOWN, 2026-11-28 - "a
-  timer like in conf42 ... so they do it on purpose and we can watch 5 weeks later, OR WE SHOULD ATTEND") the talk
-  page shows "Video ready - premieres <date, the visitor's time>" with a live countdown and "We publish every talk
-  five weeks after the event. Can't wait? Catch the next one live: <next event, same city first>"; the event page
-  has the same strip under its hero; the Watch and Playlist buttons wait. All of it is in the page, so at the release
-  the visitor's browser swaps the countdown for the player, no rebuild. The home card's Playlist button waits too
+  release (`_videos_out`, the same rule at the event's UTC offset). Before it each talk has a grey Watch
+  button (schedule, speaker cards, talk page) that says "Available <date>" on hover; the Playlist button waits (Marek
+  2026-12-04: no countdown band, the one of 2026-11-28 is gone). All of it is in the page, so at the release the
+  visitor's browser swaps the grey buttons for the real ones and the player, no rebuild. The home card's Playlist button waits too
   (home/_build/generate.py). A video the team publishes earlier by hand shows from the release too; set
   `video_release` to show it sooner.
 - **Straight onto the website (sitepush.py, 2026-11-28 - "every time a playlist or a video is added, push
