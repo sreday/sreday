@@ -233,6 +233,8 @@ If something looks off, just describe it - *"the sound on Raul's talk is only on
 
 ## Changelog
 
+- **2026-12-04** - Until the videos are out, each talk on the website has a grey Watch button with the date on hover,
+  instead of the countdown.
 - **2026-12-03** - Events in two languages (`language.py`, settings `event_languages`): each talk's language is heard from
   its sound; `"language": "pt"` in its cuts.json entry sets it by hand.
 - **2026-11-29** - The upload leaves the laptop by itself: when `ship` meets YouTube's daily limit and every approved
