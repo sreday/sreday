@@ -301,6 +301,11 @@ class Run:
         self._ledger_write(composition_id, {"event": self.ev["id"], "talk": key, "job_id": job_id, "started": now(),
                                             "done": False})
 
+    def record_edit_failed(self, composition_id, key, job_id):
+        """The edit job ended in an error: nothing to resume, and nothing paid that would block a new edit."""
+        self._ledger_write(composition_id, {"event": self.ev["id"], "talk": key, "failed_job": job_id, "at": now(),
+                                            "done": False, "failed": True})
+
     def record_edit(self, composition_id, key, credits):
         self._ledger_write(composition_id, {"event": self.ev["id"], "talk": key, "credits": credits, "at": now(),
                                             "done": True})
@@ -1412,6 +1417,8 @@ class Run:
             resume_job = None
             if not done("edit"):
                 paid = self.ledger().get(cid)
+                if paid and paid.get("failed"):
+                    paid = None                               # the last job ended in an error (no credits): a new one
                 if paid and paid.get("done") is False and paid.get("job_id"):
                     resume_job, paid = paid["job_id"], None   # started before a crash: wait on that job, pay nothing new
                 if not paid and not resume_job:
@@ -1434,7 +1441,14 @@ class Run:
                 if not resume_job:
                     resume_job = d.start_edit(pid, cid, self.edit_prompt(key, comp_name), on_progress=progress("edit"))
                     self.record_edit_start(cid, key, resume_job)
-                j = d.wait(resume_job, 20, progress("edit"))
+                try:
+                    j = d.wait(resume_job, 20, progress("edit"))
+                except RuntimeError as ex:
+                    # the job ENDED in an error ("Insufficient AI credits", LLMday Montevideo 2026 Q4): waiting on it
+                    # again can only fail again - the next try starts a new job (an unfinished one is still resumed)
+                    if "failed:" in str(ex):
+                        self.record_edit_failed(cid, key, resume_job)
+                    raise
                 credits = float(j["result"].get("ai_credits_used") or 0)
                 self.record_edit(cid, key, credits)
                 report = str(j["result"].get("agent_response") or "")

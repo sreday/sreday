@@ -233,6 +233,7 @@ If something looks off, just describe it - *"the sound on Raul's talk is only on
 
 ## Changelog
 
+- **2026-12-06** - A Descript edit that ended in an error ("Insufficient AI credits") is marked failed in the ledger: the next run starts a fresh edit instead of waiting on the dead job again, and a failed job never counts as paid.
 - **2026-12-05** - Slides shown inside an app window (Google Slides editor, a desktop) or in black bars are zoomed to fill the frame, section by section (`"zoom"` in the cut); demos before and after stay as they are. The deck from the deck dump still comes first.
 - **2026-12-05** - Spanish joins Portuguese as a second language (LLMday Montevideo 2026 Q4, mostly English): Spanish talks are heard by themselves, keep their "este"/"bueno" (no filler removal) and get English captions next to the Spanish ones.
 - **2026-12-04** - Until the videos are out, each talk on the website has a grey Watch button with the date on hover,
