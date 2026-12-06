@@ -231,6 +231,10 @@ able to put the laptop down for the night and make sure it's not going to stop m
     before. A brand without the secret YOUTUBE_<BRAND> there: the person runs the doctor's `gh secret set` line once
     (Claude may not copy sign-ins itself);
   - the ship report, ending with "To ask for now".
+  - a redone talk goes up as a new video; the old one is deleted when it was never public, otherwise it stays for
+    Marek to delete in Studio - with a plain still of the talk as its thumbnail instead of the designed one, set before
+    the new videos' thumbnails (Marek 2026-12-06: "the videos to be deleted should remain without the custom
+    thumbnail, so they are easy to spot and delete"; the API can't take a thumbnail off, `ytupload.plain_still`);
 
   Before saying "put the laptop down", look at `doctor`'s "Power" line (machine.battery_line): on battery, say so
   plainly in the launch message - "this laptop is on its battery - plug it in before you leave it". The job notes it

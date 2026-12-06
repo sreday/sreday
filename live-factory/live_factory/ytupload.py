@@ -369,6 +369,27 @@ def video_body(ev, cfg, talk, chapters, written=None, now=None, lang="en"):
     return body, note
 
 
+def plain_still(run, key):
+    """(jpeg bytes, "") of a plain frame of the talk (a third in, 1280x720) for an old video that is to be deleted, or
+    (None, why). From the old final in out/replaced/ when it is there, else the current final (the same talk)."""
+    import glob
+    import subprocess
+    from . import media
+    final = run.final_path(key)
+    old = sorted(glob.glob(os.path.join(glob.escape(getattr(run, "out", "") or ""), "replaced", "* " + glob.escape(os.path.basename(final)))))
+    src = old[-1] if old else final
+    if not os.path.exists(src):
+        return None, "no video file to take a still from"
+    try:
+        at = float(media.probe(src).get("duration") or 0) / 3
+        r = subprocess.run([media.tool("ffmpeg"), "-v", "error", "-ss", "%.1f" % at, "-i", src, "-frames:v", "1",
+                            "-vf", "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:-1:-1",
+                            "-q:v", "3", "-f", "image2", "-c:v", "mjpeg", "-"], capture_output=True, timeout=120)
+    except Exception as e:                               # noqa: BLE001
+        return None, "no still (%s)" % e
+    return (r.stdout, "") if r.returncode == 0 and r.stdout else (None, "no still (%s)" % r.stderr[:120])
+
+
 def thumbnail_for(ev, talk, get=None):
     """((bytes, mime), "") of the talk's thumbnail from the website's teasers folder, or (None, why)."""
     url = youtube.thumbnail_url(ev, talk)
@@ -651,6 +672,9 @@ def event_pass(run, keys=None, yt=None, now=None):
             if not gone:
                 rec["old_note"] = ("its status could not be read" if not st else "it has been public") + \
                     " - delete %s in YouTube Studio" % old["id"]
+                # Marek 2026-12-06: "the videos to be deleted should remain without the custom thumbnail, so they are
+                # easy to spot and delete" - the API can't take a thumbnail off, so it gets a plain still of the talk
+                rec["old_plain"] = (old.get("old_plain") or []) + [{"id": old["id"], "done": False}]
             if old.get("sheet"):
                 rec["sheet"] = old["sheet"]
         rec.update(id=vid, url="https://youtu.be/%s" % vid, uploaded_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -739,6 +763,25 @@ def repair(yt, run, done, talks, playlist_title, linked=None):
     playlist_id, full = linked, False
     limit = lambda text: "quota" in str(text).lower()
     todo = [(k, r) for k, r in sorted(done.items()) if k != PLAYLIST and r.get("id") and talks.get(k)]
+
+    for key, rec in todo:                                 # the old videos to delete: a plain still, before anything
+        for o in rec.get("old_plain") or []:
+            if o.get("done") or full:
+                continue
+            still, msg = plain_still(run, key)
+            ok, msg = yt.thumbnail(o["id"], still, "image/jpeg") if still else (None, msg)
+            if ok:
+                o["done"] = True
+                o.pop("note", None)
+                save(run, done)
+                yield "youtube: %s - the old video %s has a plain thumbnail now (to delete in Studio)" % (key, o["id"])
+            else:
+                o["note"] = str(msg)[:200]
+                full = limit(msg)
+    if full:
+        save(run, done)
+        yield "youtube: the day's allowance is used up - the remaining thumbnails and captions go up after the reset"
+        return
 
     def srt_up(rec, path, lang):
         with open(path, encoding="utf-8-sig") as f:
