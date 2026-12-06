@@ -213,6 +213,9 @@ Open the event's project in Descript (link on the Status page). For every talk:
 **Something wrong with a talk** (cut off, wrong talk, bad zoom)? Fix its cut in section 2 if needed and save, then in
 section 3 type what's wrong and press **flag for redo**. On the next Run it is cut again and uploaded as a fresh
 composition, e.g. **"Thomas Cameron (redo 2)"** - the old one stays in Descript untouched, so you can compare.
+If the talk was already on YouTube, the new version goes up as a new video. The old one is deleted when it was never
+public; otherwise it stays for you to delete in YouTube Studio, with a plain still of the talk as its thumbnail (no
+designed thumbnail), so it is easy to spot.
 
 ### Step 7 - Export
 
@@ -286,6 +289,7 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-12-06** - A talk redone after it went public goes up as a new video; the old one, left for you to delete in YouTube Studio, gets a plain still of the talk as its thumbnail instead of the designed one, so it is easy to spot.
 - **2026-12-05** - Slides shown inside an app window (Google Slides editor, a desktop) or in black bars are zoomed to fill the frame, section by section (`"zoom"` in the cut); demos before and after stay as they are. The deck from the deck dump still comes first.
 - **2026-12-05** - Spanish joins Portuguese as a second language (LLMday Montevideo 2026 Q4, mostly English): Spanish talks are heard by themselves, keep their "este"/"bueno" (no filler removal) and get English captions next to the Spanish ones.
 - **2026-12-04** - Until the videos are out, each talk on the website has a grey Watch button with the date on hover,
