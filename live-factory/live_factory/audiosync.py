@@ -279,11 +279,11 @@ def best_pieces(syncs, rec, start, end, video_lv, levels):
                 parts = []
                 if lead:
                     parts.append((x, x + lead, pick(x, x + lead, skip=(got[0],)) or (got[0], got[1], False,
-                                  "the separate sound is silent here - the camera's sound kept")))
+                                  "the separate sound has no sound at all here - the camera's sound kept")))
                 parts.append((x + lead, y - tail, got))
                 if tail:
                     parts.append((y - tail, y, pick(y - tail, y, skip=(got[0],)) or (got[0], got[1], False,
-                                  "the separate sound is silent here - the camera's sound kept")))
+                                  "the separate sound has no sound at all here - the camera's sound kept")))
         for px, py, pk in parts:
             if out and out[-1][0] == pk[0] and out[-1][1] is pk[1] and out[-1][4] == pk[2] and out[-1][3] == px:
                 out[-1] = (pk[0], pk[1], out[-1][2], py, pk[2], out[-1][5])
@@ -292,7 +292,10 @@ def best_pieces(syncs, rec, start, end, video_lv, levels):
     return out
 
 
-def dead_ends(lv, s, v_from, v_to, quiet_db=-55.0, min_dead=5):
+NO_SOUND_DB = -85.0                                      # under this = no sound at all (digital silence); low is boosted
+
+
+def dead_ends(lv, s, v_from, v_to, quiet_db=NO_SOUND_DB, min_dead=5):
     """(lead, tail) seconds a recorder is dead at the start / end of [v_from, v_to] (both channels under quiet_db for
     at least min_dead seconds in a row), 0 when not."""
     if not lv:
@@ -331,8 +334,11 @@ def choose(video_lv, sound_lv, v_from, v_to, s, worse_db=6.0):
     sp_v, fl_v = level_db(video_lv, v_from, v_to)
     if sp_s is None:
         return True, "separate sound (no levels to compare)"
-    if sp_s < -55:
-        return False, "the separate sound is silent here (%.0f dB) - the camera's sound kept" % sp_s
+    # Marek 2026-12-06 (LLMday Montevideo, desk recordings at -57 dB): "if there's NO SOUND AT ALL, then drop, but if
+    # it's just low, boost to see what's inside" - low recordings are boosted first (Run.boost); only digital silence
+    # (a muted desk, an unplugged channel) is dropped
+    if sp_s < NO_SOUND_DB:
+        return False, "the separate sound has no sound at all here (%.0f dB) - the camera's sound kept" % sp_s
     if sp_v is not None and (sp_s - fl_s) < (sp_v - fl_v) - worse_db:
         return False, "the separate sound is noisier here (%.0f dB above its floor, the camera %.0f) - camera kept" % (
             sp_s - fl_s, sp_v - fl_v)
