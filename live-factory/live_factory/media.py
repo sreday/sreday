@@ -158,11 +158,56 @@ def _fps(src):
         return 30.0
 
 
-def hide_filters(hide, W, H, w, h, crop=None):
-    """delogo filters (the box filled in from the picture around it) for compose()'s hide: boxes are fractions of the
-    recording's frame (w x h), moved to where the W x H cut shows them when black bars are zoomed away."""
+def _split_by_zoom(hide, zoom, w, h, crop):
+    """compose()'s hide boxes, each cut into the stretches inside and outside the zoomed sections, with the crop that
+    is on screen there: inside a section its box (in the recording's pixels), outside the talk-wide crop."""
     out = []
     for b in hide or []:
+        rest = [(b["t0"], b["t1"])]
+        for z in zoom or []:
+            zx, zy, zw, zh = [float(v) for v in z["box"]]
+            zc = (zw * w, zh * h, zx * w, zy * h)
+            nxt = []
+            for a, e in rest:
+                lo, hi = max(a, z["t0"]), min(e, z["t1"])
+                if hi > lo:
+                    out.append(dict(b, t0=lo, t1=hi, crop=zc))
+                    nxt += [x for x in ((a, lo), (hi, e)) if x[1] - x[0] > 0.01]
+                else:
+                    nxt.append((a, e))
+            rest = nxt
+        out += [dict(b, t0=a, t1=e, crop=crop) for a, e in rest]
+    return out
+
+
+def zoom_filters(zoom, W, H, base="[base]"):
+    """compose()'s zoom: per section the box (fractions of the frame) cut out of the W x H picture, grown to FIT the
+    frame (nothing of it cut off, any rest black) and shown only during the section - a slide inside an app window
+    or the OS around it, or in black bars, while the demo before and after stays as it is (Marek 2026-12-05).
+    Returns (filter graph lines, the output label)."""
+    if not zoom:
+        return [], base
+    n = len(zoom)
+    lines = ["%ssplit=%d[zb0]%s" % (base, n + 1, "".join("[zs%d]" % k for k in range(n)))]
+    cur = "[zb0]"
+    for k, z in enumerate(zoom):
+        x, y, bw, bh = [float(v) for v in z["box"]]
+        cw, ch = max(16, int(bw * W) // 2 * 2), max(16, int(bh * H) // 2 * 2)
+        cx, cy = min(W - cw, max(0, int(x * W))), min(H - ch, max(0, int(y * H)))
+        lines.append("[zs%d]crop=%d:%d:%d:%d,scale=%d:%d:force_original_aspect_ratio=decrease:flags=lanczos,"
+                     "pad=%d:%d:(ow-iw)/2:(oh-ih)/2:black,setsar=1[zz%d]" % (k, cw, ch, cx, cy, W, H, W, H, k))
+        lines.append("%s[zz%d]overlay=0:0:enable='between(t,%.3f,%.3f)'[zb%d]" % (cur, k, z["t0"], z["t1"], k + 1))
+        cur = "[zb%d]" % (k + 1)
+    return lines, cur
+
+
+def hide_filters(hide, W, H, w, h, crop=None, zoom=None):
+    """delogo filters (the box filled in from the picture around it) for compose()'s hide: boxes are fractions of the
+    recording's frame (w x h), moved to where the W x H cut shows them when black bars are zoomed away (or a zoom
+    section is on screen)."""
+    out = []
+    for b in _split_by_zoom(hide, zoom, w, h, crop):
+        crop = b.get("crop")
         x, y, bw, bh = [float(v) for v in b["box"]]
         x0, y0, x1, y1 = x * w, y * h, (x + bw) * w, (y + bh) * h
         cw, ch, cx, cy = crop or (w, h, 0, 0)
@@ -177,7 +222,7 @@ def hide_filters(hide, W, H, w, h, crop=None):
 
 
 def compose(src, dst, start, end, af=None, max_short_side=1080, cq=18, crop=None, slides=None, colour=None,
-            sound=None, hide=None, on_progress=None, what="cutting"):
+            sound=None, hide=None, zoom=None, on_progress=None, what="cutting"):
     """encode() with the picture and sound passes: [start, end] of src, plus
       slides = (ffconcat list, enable expression) - the deck pages laid over the video at their times (clip seconds);
       colour  = an ffmpeg filter for the video that stays (night mode put right);
@@ -185,9 +230,11 @@ def compose(src, dst, start, end, af=None, max_short_side=1080, cq=18, crop=None
                 a separate sound recording, drift-corrected and placed at their moment; the camera's own sound is
                 muted under them and fills the rest ("own_gain_db" in the first piece levels it to them);
       hide    = [{"box": [x, y, w, h] in fractions of the frame, "t0", "t1" (clip seconds)}] - private details on a
-                slide (an email, a phone number), filled in from around them, deck pages included.
+                slide (an email, a phone number), filled in from around them, deck pages included;
+      zoom    = [{"box": [x, y, w, h] in fractions of the frame, "t0", "t1" (clip seconds)}] - the slide inside window
+                furniture or black bars, grown to fill the frame during those seconds only (deck pages go on top).
     Falls back to the plain encode() when there is nothing to add."""
-    if not (slides or colour or sound or hide):
+    if not (slides or colour or sound or hide or zoom):
         return encode(src, dst, start, end, af, max_short_side, cq=cq, on_progress=on_progress, what=what, crop=crop)
     safe_target(dst)
     info = probe(src)
@@ -201,17 +248,18 @@ def compose(src, dst, start, end, af=None, max_short_side=1080, cq=18, crop=None
         n = 1
         chain = list(vf) + ([colour] if colour else []) + ["scale=%d:%d" % (W, H), "setsar=1"]
         graph = ["[0:v]%s[base]" % ",".join(chain)]
-        vout = "[base]"
+        zl, vout = zoom_filters(zoom, W, H)
+        graph += zl
         if slides:
             inputs += ["-f", "concat", "-safe", "0", "-i", slides[0]]
             # no fps filter on the deck: it can't hand a page on before it has read the NEXT page, so the overlay
             # held every video frame of a long slide in memory (Hamburg Q2 2026: 38 GB, then a silent death).
             # The overlay repeats the last page by itself.
             graph.append("[%d:v]scale=%d:%d,setsar=1,format=yuv420p[deck]" % (n, W, H))
-            graph.append("[base][deck]overlay=0:0:eof_action=pass:enable='%s'[vid]" % slides[1])
+            graph.append("%s[deck]overlay=0:0:eof_action=pass:enable='%s'[vid]" % (vout, slides[1]))
             vout, n = "[vid]", n + 1
         graph.append("%s%s[v]" % (vout, ",".join(["format=yuv420p"] + hide_filters(
-            hide, W, H, info["width"], info["height"], crop))))
+            hide, W, H, info["width"], info["height"], crop, zoom))))
         if sound:
             own = ["aresample=48000"] + ([af] if af else [])
             g0 = sound[0].get("own_gain_db") or 0
