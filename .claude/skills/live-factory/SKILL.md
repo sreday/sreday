@@ -320,13 +320,13 @@ that isn't the brand's. Follow-ups: "fetch talk X" = `add` the new file, match, 
 "videos go first, only then thumbnails and subtitles - these can wait for the reset". The upload does this by itself
 (`ytupload.repair` comes after the last video); keep it so in anything uploaded by hand too.
 
-## Talks in another language (Campinas: Portuguese + English)
+## Talks in another language (Campinas: Portuguese + English; Montevideo: Spanish + English)
 
 `event_languages` in settings.yml lists the cities that mix languages; add a city there before `analyse`. Then it runs
 as usual: each talk's language is heard from its sound (`languages.json` in the work folder; `"language": "pt"` in its
 cuts.json entry sets it by hand - never judge by the title). Read the transcript in its language when confirming ends.
 Portuguese talks get `edit_prompt_other_language` in Descript (no filler removal: "um" is a real word) and English
-captions next to the Portuguese ones. A new language needs its phrases in `language.py` and its names/codes there.
+captions next to the Portuguese ones. A new language needs its phrases in `language.py` (a dict like `PT` / `ES`, joined in `phrases()`) and its names/codes there.
 
 ## Matching the lineup (step 3) - be careful, a wrong cut is worse than none
 

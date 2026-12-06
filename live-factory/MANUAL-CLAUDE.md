@@ -233,6 +233,7 @@ If something looks off, just describe it - *"the sound on Raul's talk is only on
 
 ## Changelog
 
+- **2026-12-05** - Spanish joins Portuguese as a second language (LLMday Montevideo 2026 Q4, mostly English): Spanish talks are heard by themselves, keep their "este"/"bueno" (no filler removal) and get English captions next to the Spanish ones.
 - **2026-12-04** - Until the videos are out, each talk on the website has a grey Watch button with the date on hover,
   instead of the countdown.
 - **2026-12-03** - Events in two languages (`language.py`, settings `event_languages`): each talk's language is heard from

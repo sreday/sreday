@@ -118,8 +118,8 @@ MC, SETUP, READY = language.also(MC, "MC"), language.also(SETUP, "SETUP"), langu
 QA_OPEN, ROOM, THANKS = language.also(QA_OPEN, "QA"), language.also(ROOM, "ROOM"), language.also(THANKS, "THANKS")
 HELLO, ECHO = language.also(HELLO, "GREETING_STRONG"), language.also(ECHO, "ECHO")
 START_MARK = language.also(START_MARK, "GREETING_STRONG")
-FILLER = re.compile(FILLER.pattern + r"|^" + language.PT["FILLER"] + r"$")
-DANGLING |= language.PT_DANGLING
+FILLER = re.compile(FILLER.pattern + r"|^(?:" + language.phrases("FILLER") + r")$")
+DANGLING |= language.DANGLING
 
 
 # No prompt (SREday Dallas: a punctuated prompt came back as words in the quiet - "So, today I'm going to talk about
@@ -583,7 +583,7 @@ def ok_end(s, limit=None):
     return True, ""
 
 
-TRAIL = set("yeah yes um uh er ah okay ok so and right like you know".split()) | language.PT_TRAIL
+TRAIL = set("yeah yes um uh er ah okay ok so and right like you know".split()) | language.TRAIL
 
 
 def _trim_tail(s):

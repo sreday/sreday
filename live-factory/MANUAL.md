@@ -286,6 +286,7 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-12-05** - Spanish joins Portuguese as a second language (LLMday Montevideo 2026 Q4, mostly English): Spanish talks are heard by themselves, keep their "este"/"bueno" (no filler removal) and get English captions next to the Spanish ones.
 - **2026-12-04** - Until the videos are out, each talk on the website has a grey Watch button with the date on hover,
   instead of the countdown.
 - **2026-12-04** - Emails and phone numbers shown on a slide or in a demo can be covered in the video.
