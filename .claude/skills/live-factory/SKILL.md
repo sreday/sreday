@@ -67,6 +67,13 @@ tokens refresh by themselves.
 
 ## The steps
 
+**Quiet recordings and black screen** (Marek 2026-12-06, LLMday Montevideo). A recording whose loudest moment is under
+-12 dB is boosted to a -1 dB peak first (`Run.boost`, a copy at rec/<rid>/boosted.*; the raw file untouched): "if there's
+NO SOUND AT ALL, then drop, but if it's just low, boost to see what's inside". A separate sound recording is dropped only
+where it is digital silence (`audiosync.NO_SOUND_DB`, -85 dB) - never because it is quiet. Black screen inside a cut
+(picture gone, sound on) is filled with the closest picture (`media.fill_black`, after the cut): "extend a slide, extend
+the shared screen". `"fill_black": false` in a cut turns it off for that talk.
+
 1. **Add**: `add <event> <file-or-folder ...> --day N [--track T]` (T = track number or room name; a one-room day
    needs only the day). Default copies the file in as a verified read-only backup; `--in-place` only if they ask (then
    warn that the file is the only copy).

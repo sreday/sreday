@@ -233,6 +233,8 @@ If something looks off, just describe it - *"the sound on Raul's talk is only on
 
 ## Changelog
 
+- **2026-12-06** - Black screen in the middle of a talk (the picture gone, only the sound) is filled with the closest picture: the slide or shared screen before it stays up, or the first picture after when the talk opens on black.
+- **2026-12-06** - A very quiet recording (desk recordings at -57 dB, LLMday Montevideo) is made louder before anything else reads it - a boosted copy in the work folder, the recording itself untouched. A separate sound recording is only left out where it has no sound at all; low is never "silent" any more.
 - **2026-12-06** - A talk redone after it went public goes up as a new video; the old one, left for you to delete in YouTube Studio, gets a plain still of the talk as its thumbnail instead of the designed one, so it is easy to spot.
 - **2026-12-06** - A Descript edit that ended in an error ("Insufficient AI credits") is marked failed in the ledger: the next run starts a fresh edit instead of waiting on the dead job again, and a failed job never counts as paid.
 - **2026-12-05** - Slides shown inside an app window (Google Slides editor, a desktop) or in black bars are zoomed to fill the frame, section by section (`"zoom"` in the cut); demos before and after stay as they are. The deck from the deck dump still comes first.

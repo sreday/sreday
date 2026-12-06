@@ -373,9 +373,39 @@ class Run:
     def is_sound(self, rid):
         return (self.state["recordings"].get(rid) or {}).get("kind") == "sound"
 
-    def rec_path(self, rid):
+    def rec_path(self, rid, raw=False):
+        """The file everything reads: the boosted copy of a very quiet recording when there is one (boost), else the
+        recording itself. raw=True: always the recording itself (the copy-in, the boost)."""
         r = self.state["recordings"][rid]
-        return r["path"] if r.get("in_place") else os.path.join(self.inp, "%s %s" % (rid, r["file"]))
+        own = r["path"] if r.get("in_place") else os.path.join(self.inp, "%s %s" % (rid, r["file"]))
+        louder = (r.get("boost") or {}).get("file")
+        return louder if not raw and louder and os.path.exists(louder) else own
+
+    def boost(self, rid):
+        """A very quiet recording (its loudest moment under boost_below_db, -12 dB) gets a louder copy in rec/<rid>/
+        BEFORE anything else reads it: its peak raised to -1 dB (at most +40 dB), the picture copied as it is. The
+        recording itself is never changed. Marek 2026-12-06 (LLMday Montevideo, desk recordings at -57 dB): "when a
+        recorded video is very silent ... boost the volume before doing anything else" - "it's awesome audio, just
+        not too loud"."""
+        r, cfg = self.state["recordings"][rid], self.cfg
+        if "boost" in r or cfg.get("boost_quiet", True) is False:
+            return
+        src = self.rec_path(rid, raw=True)
+        peak = media.peak_db(src)
+        below = float(cfg.get("boost_below_db", -12))
+        if peak is None or peak >= below:
+            with self.lock:
+                r["boost"] = {"db": 0, "peak": peak}
+                self.save()
+            return
+        gain = round(min(-1.0 - peak, 40.0), 1)
+        self.rset(rid, "levels", "running", label="boosting a very quiet recording (+%.0f dB)" % gain, percent=0)
+        dst = media.boosted_copy(src, os.path.join(self.rec_dir(rid), "boosted"), gain, self.is_sound(rid))
+        with self.lock:
+            r["boost"] = {"db": gain, "peak": peak, "file": dst}
+            self.save()
+        self.note("%s: very quiet (loudest %.0f dB) - boosted +%.0f dB before anything else (%s)" % (
+            rid, peak, gain, os.path.basename(dst)))
 
     def copy_in(self, rid):
         """Copy a recording in - the backup of the raw file, kept for good: via .part (a pulled card never leaves a
@@ -384,7 +414,7 @@ class Run:
         r = self.state["recordings"][rid]
         if r.get("in_place") or (r["steps"].get("copy") or {}).get("status") == "done":
             return
-        dst = self.rec_path(rid)
+        dst = self.rec_path(rid, raw=True)
         if not os.path.exists(r["origin"]):
             raise RuntimeError("%s is gone (card or disk unplugged?)" % r["origin"])
         want = media.sampled_hash(r["origin"])
@@ -837,6 +867,7 @@ class Run:
         done = lambda s: (r["steps"].get(s) or {}).get("status") == "done"
         prog = lambda step: (lambda label, pct=None: self.rset(rid, step, "running", label=label, percent=pct))
         self.copy_in(rid)
+        self.boost(rid)                                  # a very quiet recording: louder before anything reads it
         src, folder = self.rec_path(rid), self.rec_dir(rid)
         if "probe" not in r:
             with self.lock:
@@ -1298,6 +1329,12 @@ class Run:
                         parts.append((src, p["start"], p["end"], extra))
                     media.cut(parts, lean, st.get("af"), on_progress=progress("cut"), cq=int(cfg.get("cut_crf") or 18),
                               crop=crop)
+                    if cfg.get("fill_black", True) and cut_cfg.get("fill_black", True):
+                        self.set(key, "cut", "running", label="looking for black screen", percent=99)
+                        filled = media.fill_black(lean, on_progress=progress("cut"))
+                        if filled:
+                            pic_notes = list(pic_notes or []) + ["black screen filled with the closest picture %s" % ", ".join(
+                                "%s-%s" % (segment.stamp(a), segment.stamp(b)) for a, b, _ in filled)]
                     self.set(key, "cut", "running", label="listening for clipped sound", percent=99)
                     sat = self.declip_cut(key, cut_cfg, lean)
                     check = None

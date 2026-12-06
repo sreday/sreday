@@ -645,3 +645,94 @@ def notify(title, message):
             subprocess.Popen(["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command", ps])
     except Exception:
         pass
+
+
+def peak_db(path):
+    """The loudest moment of a file's sound in dB (0 = full scale), or None (no sound / unreadable)."""
+    r = run([tool("ffmpeg"), "-hide_banner", "-nostats", "-i", path, "-vn", "-af", "volumedetect", "-f", "null", "-"])
+    m = re.search(r"max_volume:\s*(-?[\d.]+|-inf) dB", (r.stderr or "") + (r.stdout or ""))
+    if not m or m.group(1) == "-inf":
+        return None
+    return float(m.group(1))
+
+
+def boosted_copy(src, base, gain_db, sound_only):
+    """A copy of src with its sound gain_db louder (the picture copied untouched), at base + src's extension; written
+    as .part first. Returns the path."""
+    ext = os.path.splitext(src)[1].lower() or (".wav" if sound_only else ".mp4")
+    dst, part = base + ext, base + ".part" + ext
+    if sound_only:
+        codec = ["-c:a", "pcm_s24le"] if ext == ".wav" else ["-c:a", "aac", "-b:a", "320k"]
+        args = ["-map", "0:a"] + codec
+    else:
+        args = ["-map", "0:v?", "-map", "0:a?", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k"]
+    r = run([tool("ffmpeg"), "-v", "error", "-y", "-i", src] + args + ["-af", "volume=%.1fdB" % gain_db, part])
+    if r.returncode != 0 or not os.path.exists(part):
+        raise RuntimeError("could not boost %s: %s" % (os.path.basename(src), (r.stderr or "")[-300:]))
+    os.replace(part, dst)
+    return dst
+
+
+
+def black_stretches(path, min_len=1.0):
+    """[(t0, t1)] seconds where the picture is all black (a screen gone dark while the speaker talks on), at least
+    min_len long. ffmpeg's blackdetect on a small copy of the picture: 98% of the pixels near black."""
+    r = run([tool("ffmpeg"), "-hide_banner", "-nostats", "-i", path, "-an", "-vf",
+             "scale=320:-2,blackdetect=d=%.2f:pix_th=0.08:pic_th=0.98" % min_len, "-f", "null", "-"])
+    out = []
+    for m in re.finditer(r"black_start:\s*([\d.]+)\s+black_end:\s*([\d.]+)", r.stderr or ""):
+        out.append((float(m.group(1)), float(m.group(2))))
+    return out
+
+
+def fill_black(path, min_len=1.0, max_share=0.5, on_progress=None):
+    """Black stretches of a cut (picture gone, only the sound left) filled with the closest neighbour: the last frame
+    before it held over the gap (the slide or the shared screen stays up), or the first one after when the clip starts
+    black. Marek 2026-12-06: "when there's black screen at any point in the presentation, having only sound, then fill
+    the gap with the closest neighbour (extend a slide, extend the shared screen, etc.)". The sound is copied as it
+    is. Nothing done when there is no black, or when the black is most of the clip (nothing to extend). Returns
+    [(t0, t1, frame time)] filled."""
+    info = probe(path)
+    length = info["duration"]
+    gaps = black_stretches(path, min_len)
+    if not gaps or sum(b - a for a, b in gaps) > max_share * length:
+        return []
+    plan = []
+    for a, b in gaps:
+        at = a - 0.25 if a > 0.5 else min(length - 0.05, b + 0.25)
+        plan.append((a, b, at))
+    tmp = path + ".fill"
+    os.makedirs(tmp, exist_ok=True)
+    graph, prev = [], "[0:v]"
+    for k, (a, b, at) in enumerate(plan):
+        run([tool("ffmpeg"), "-v", "error", "-y", "-ss", "%.3f" % at, "-i", path, "-frames:v", "1",
+             os.path.join(tmp, "%d.png" % k)])
+    # input indexes: 0 = the cut, 1.. = the stills in plan order (only the ones that were made)
+    made = [(a, b, at, os.path.join(tmp, "%d.png" % k)) for k, (a, b, at) in enumerate(plan)
+            if os.path.exists(os.path.join(tmp, "%d.png" % k))]
+    if not made:
+        shutil.rmtree(tmp, ignore_errors=True)
+        return []
+    inputs = ["-i", path]
+    for k, (a, b, at, still) in enumerate(made):
+        inputs += ["-loop", "1", "-t", "%.3f" % length, "-i", still]
+        graph.append("[%d:v]scale=%d:%d,setsar=1,format=yuv420p[s%d]" % (k + 1, info["width"], info["height"], k))
+        graph.append("%s[s%d]overlay=0:0:eof_action=pass:enable='between(t,%.3f,%.3f)'[v%d]" % (prev, k, a, b, k))
+        prev = "[v%d]" % k
+    graph.append("%sformat=yuv420p[v]" % prev)
+    part, err = "%s.%d.fill.mp4" % (path, os.getpid()), ""
+    head = ["-hide_banner", "-loglevel", "error", "-y"]
+    for how, hw, _vf, venc in _encoders(18, 10 ** 6, info["width"], info["height"]):
+        args = head + inputs + ["-filter_complex", ";".join(graph), "-map", "[v]", "-map", "0:a?"] + venc + \
+            ["-c:a", "copy", "-movflags", "+faststart", "-t", "%.3f" % length]
+        rc, err = _ffmpeg_progress([tool("ffmpeg")] + args + ["-progress", "pipe:1", "-nostats", part], length,
+                                   lambda pct: on_progress and on_progress("filling black screen on the %s - %d%%" % (how, pct), pct))
+        if rc == 0 and verify(part, length) is None:
+            break
+        if os.path.exists(part):
+            os.remove(part)
+    shutil.rmtree(tmp, ignore_errors=True)
+    if not os.path.exists(part):
+        raise RuntimeError("could not fill the black screen: %s" % str(err)[-300:])
+    os.replace(part, path)
+    return [(a, b, at) for a, b, at, _ in made]
