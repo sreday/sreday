@@ -804,6 +804,13 @@ class Run:
         return extra
 
     @staticmethod
+    def zoomed(cut, part):
+        """The cut's "zoom" sections inside one part, in clip seconds: a slide shown inside an app window / the OS
+        around it, or in black bars, grown to fill the frame. Cut field: "zoom": [{"from": "4:20:10", "to": "4:33:56",
+        "box": [x, y, w, h]}] - recording time, the slide's box in fractions of the frame; demos stay out of it."""
+        return Run.hidden({"hide": cut.get("zoom")}, part)
+
+    @staticmethod
     def hidden(cut, part):
         """The cut's "hide" boxes inside one part, in clip seconds: private details on screen that are covered in the
         video. Cut field: "hide": [{"from": "1:45:05", "to": "1:47:10", "box": [x, y, w, h]}] - recording time, the box
@@ -906,6 +913,8 @@ class Run:
                     sig += "+" + hashlib.sha1(json.dumps(e, sort_keys=True).encode()).hexdigest()[:6]
                 if c.get("hide"):
                     sig += "~" + hashlib.sha1(json.dumps(c["hide"], sort_keys=True).encode()).hexdigest()[:6]
+                if c.get("zoom"):
+                    sig += "^" + hashlib.sha1(json.dumps(c["zoom"], sort_keys=True).encode()).hexdigest()[:6]
                 if t and t.get("cut_sig") != sig and t["steps"]:
                     self.redo(c["key"], "the cut changed after it was made")
                     t = self.state["talks"][c["key"]]
@@ -1257,7 +1266,7 @@ class Run:
                     use = self.talk_parts(key, cut_cfg) if cut_cfg else [dict(p) for p in t["parts"]]
                     padded, before, after = self.padded(key, use)
                     crop, zoom_note = None, None
-                    if cfg.get("zoom_black_bars", True):
+                    if cfg.get("zoom_black_bars", True) and not cut_cfg.get("zoom"):   # zoom sections: by hand
                         self.set(key, "cut", "running", label="looking for black bars around the slides", percent=0)
                         p0 = t["parts"][0]
                         crop, zoom_note = media.black_bars(self.rec_path(p0["rec"]), p0["start"], p0["end"],
@@ -1278,6 +1287,9 @@ class Run:
                         hide = self.hidden(cut_cfg, p)
                         if hide:
                             extra["hide"] = hide
+                        zoom = self.zoomed(cut_cfg, p)
+                        if zoom:
+                            extra["zoom"] = zoom
                         parts.append((src, p["start"], p["end"], extra))
                     media.cut(parts, lean, st.get("af"), on_progress=progress("cut"), cq=int(cfg.get("cut_crf") or 18),
                               crop=crop)
@@ -1295,7 +1307,8 @@ class Run:
                         out_info = media.probe(lean)
                         problems, cnotes = precheck.check(lean, [x[:3] for x in parts], [x[3] for x in parts],
                                                           (out_info["width"], out_info["height"]),
-                                                          os.path.join(self.cut_dir, self.fname(key) + ".check.jpg"), crop=crop)
+                                                          os.path.join(self.cut_dir, self.fname(key) + ".check.jpg"),
+                                                          crop=crop or any(x[3].get("zoom") for x in parts))
                         check = {"problems": edge_problems + problems, "notes": edge_notes + cnotes,
                                  "sheet": self.fname(key) + ".check.jpg", "at": now()}
                     with self.lock:
@@ -1315,9 +1328,10 @@ class Run:
                                         "after": round(after, 1)}
                         t["resolution"] = media.pick_resolution(info["width"], info["height"], cfg["max_resolution"])
                     shown = [x for x in t["picture"]["shown"] if x]
-                    self.set(key, "cut", "done", sig=t["cut_sig"], note="%s; the talk runs %s-%s in the clip; %s%s%s%s%s" % (
+                    self.set(key, "cut", "done", sig=t["cut_sig"], note="%s; the talk runs %s-%s in the clip; %s%s%s%s%s%s" % (
                         segment.stamp(info["duration"]), segment.stamp(before), segment.stamp(before + core), st["note"],
                         "; " + zoom_note if crop else "",
+                        "" if not cut_cfg.get("zoom") else "; zoomed in on the slides in %d section(s)" % len(cut_cfg["zoom"]),
                         "; deck pages on %d%% of it" % (100 * max(shown)) if shown else "",
                         "; separate sound" if t["sound"]["separate"] else "",
                         "; " + sat["note"] if sat.get("some") else "") + (

@@ -91,6 +91,15 @@ tokens refresh by themselves.
    cut and `look` again (builds then show whole - say so); different words -> ask the speaker for the deck they
    presented. To keep a talk's recording as it
    is: `"picture": "video"` in its cut; to keep the camera's sound: `"sound": "camera"`.
+   **Slides inside window furniture or black bars** (Marek, 2026-12-05: "if a talk video has clear deck visible over
+   exposed mac/windows/linux UI, or obvious black bars, feel free to zoom these sections in or replace with the
+   original deck if available in the deck dump ... be mindful of switching between stuff, like demo vs slides"):
+   the deck from the deck dump first (the picture pass lays its pages full screen). No deck, or stretches it doesn't
+   cover: look at the frames and give each slides-only stretch a zoom section in the cut -
+   `"zoom": [{"from": "4:20:10", "to": "4:33:56", "box": [x, y, w, h]}]` (recording time, the slide's box in
+   fractions of the frame, measured on a still with `frame`). Never across a demo, a terminal or the camera: one
+   section per slides stretch, switching back where the demo starts. The talk-wide black-bar zoom is off for a talk
+   with zoom sections; `hide` boxes follow the zoom by themselves.
    **Private details on screen** (nobody gets doxxed, not even by themselves): an email address or phone number on a
    slide or in a demo is covered with `"hide": [{"from": "1:45:05", "to": "1:47:10", "box": [x, y, w, h]}]` in the cut
    (recording time; the box in fractions of the frame, x/y its top left corner). Look at the closing slides and the demos.
