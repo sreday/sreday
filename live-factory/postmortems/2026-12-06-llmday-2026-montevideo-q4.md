@@ -8,15 +8,23 @@ First event with zoom sections (Marek 2026-12-05: slides inside window furniture
 
 - **All 16 talks on YouTube** (private, public 2027-01-09 12:00 UTC), in the public playlist in the event page's order,
   with thumbnails and captions. The site has the links and the playlist card.
-- 208.7 Descript AI credits. The plan ran out after 162.3 overnight; Lucia Hernandez, Josefina R. Casanova and Martin
+- 208.7 Descript AI credits for the first ship, 90.8 more for the track 1 redo with desk sound. The plan ran out after 162.3 overnight; Lucia Hernandez, Josefina R. Casanova and Martin
   Rojas went up after Marek's "finish montevideo" once credits were back.
 - Not cut: Alexandra's organizer slides (track 1 2:14-2:19).
 
 ## What went wrong, and the fix
 
-- **Camera sound only for 7 talks.** The separate sound has nothing for Lucia Hernandez and for track 1 4:37-8:11
-  (Martin Rojas, Ben Sterne, Joaquin Bonifacino, Thalita, Fede Rodrigo, the start of Gorka Ludlow). The factory kept the
-  camera sound on its own and said so per talk. Asked Marek whether another desk recording exists.
+- **The track 1 desk sound was thrown out as silent.** All four desk wavs (Primera parte, Segunda parte, the two
+  uirec files) sit at about -57 dB mean, peaks -26 to -32: quiet, but clean. The old -55 dB "silent" threshold rejected
+  them, so 8 talks first went out with camera sound. Marek: quiet is not unusable; drop a recording only when it has no
+  sound at all, boost it otherwise. Fix: every recording quieter than -12 dB peak gets a boosted copy before anything
+  else (+24.8 to +31.3 dB here, raw untouched), and the separate sound is dropped only below -85 dB. The 8 track 1
+  talks with desk sound were redone (Marcos Martinez, Lucia, the workshop, Axel & Maika, Josefina, Roger, Gorka, Martin
+  Brian): 90.8 credits, the old never-public videos deleted by the factory. Camera sound stays only where no desk
+  recording exists: track 1 4:37-8:11 (Martin Rojas, Ben Sterne, Joaquin Bonifacino, Thalita, Fede Rodrigo) and Gorka
+  before 10:30.
+- **Black screen with only sound.** Axel & Maika (24:59-25:45), Gorka (6 s), Marcos Martinez (1 s), the workshop's first
+  3 s. Now filled with the closest picture (the still before the gap, or after it when the clip starts black).
 - **Spanish was missing.** Added to language.py (phrases for greetings, MC, Q&A, thanks, filler) and
   `event_languages: Montevideo: [en, es]`.
 - **Zoom sections, new cut field `zoom`.** Ben (PowerPoint editor), Gorka (Safari window), Roger (Google Slides editor,
@@ -41,7 +49,9 @@ First event with zoom sections (Marek 2026-12-05: slides inside window furniture
 
 ## Left
 
-- Descript: 2 leftovers to delete by hand (the empty 0:00:06 ones of Axel Labruna & Maika de Jesus Esteves and
-  Lucia Hernandez (redo 2)).
-- Camera sound only for 7 talks; redo them if a desk recording of track 1 4:37-8:11 (or Lucia's slot) turns up.
+- Descript: 3 leftovers to delete by hand: the empty 0:00:06 ones of Axel Labruna & Maika de Jesus Esteves and
+  Lucia Hernandez (redo 2), and Roger Abelenda (redo 2), the unedited 0:23:11 duplicate.
+- Camera sound only for 5 talks and the start of Gorka; redo them if a desk recording of track 1 4:37-8:11 turns up.
+- Old videos that cannot be deleted (ever public) now get a plain video still instead of the custom thumbnail, so they
+  are easy to spot; done by hand on 3 old Conf42 chaos2026 videos (Daniel Moya, Govardhan, Mostafa).
 - Loudness flags (-15 to -17 LUFS) on 5 finished talks: shipped as is.
