@@ -214,8 +214,8 @@ Open the event's project in Descript (link on the Status page). For every talk:
 section 3 type what's wrong and press **flag for redo**. On the next Run it is cut again and uploaded as a fresh
 composition, e.g. **"Thomas Cameron (redo 2)"** - the old one stays in Descript untouched, so you can compare.
 If the talk was already on YouTube, the new version goes up as a new video. The old one is deleted when it was never
-public; otherwise it stays for you to delete in YouTube Studio, with a plain still of the talk as its thumbnail (no
-designed thumbnail), so it is easy to spot.
+public; otherwise it stays for you to delete in YouTube Studio, with a golden bin as its thumbnail (no designed
+thumbnail), so it is easy to spot.
 
 ### Step 7 - Export
 
@@ -291,6 +291,7 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 - **2026-12-06** - Black screen in the middle of a talk (the picture gone, only the sound) is filled with the closest picture: the slide or shared screen before it stays up, or the first picture after when the talk opens on black.
 - **2026-12-06** - A very quiet recording (desk recordings at -57 dB, LLMday Montevideo) is made louder before anything else reads it - a boosted copy in the work folder, the recording itself untouched. A separate sound recording is only left out where it has no sound at all; low is never "silent" any more.
+- **2026-12-07** - Old videos waiting to be deleted in YouTube Studio now get a **golden bin** thumbnail (same in the Conf42 factory), so every one to remove looks the same.
 - **2026-12-06** - A talk redone after it went public goes up as a new video; the old one, left for you to delete in YouTube Studio, gets a plain still of the talk as its thumbnail instead of the designed one, so it is easy to spot.
 - **2026-12-05** - Slides shown inside an app window (Google Slides editor, a desktop) or in black bars are zoomed to fill the frame, section by section (`"zoom"` in the cut); demos before and after stay as they are. The deck from the deck dump still comes first.
 - **2026-12-05** - Spanish joins Portuguese as a second language (LLMday Montevideo 2026 Q4, mostly English): Spanish talks are heard by themselves, keep their "este"/"bueno" (no filler removal) and get English captions next to the Spanish ones.
