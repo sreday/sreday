@@ -45,7 +45,7 @@ WEBP_SKIP = ("favicon", "apple-touch", "android-chrome", "/teasers/")
 MIN_FILE_SIZE = 10 * 1024       # skip files under 10KB
 # SREday 2022-2024 archives are frozen: the steps added for page weight (resizes, WebP, posters)
 # leave their static/ output alone (rewrite_assets.py skips them too)
-FROZEN_EVENTS = ("2022-", "2023-", "2024-")
+FROZEN_EVENTS = ()  # 2022-2024 events were brought onto the event template on 2026-12-11
 
 
 def frozen(path):

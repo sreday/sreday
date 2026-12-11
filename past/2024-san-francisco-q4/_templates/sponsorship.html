@@ -56,21 +56,34 @@
 /* ── Currency toggle ────────────────────────────────── */
 .sp-currency-toggle {
   display: inline-flex;
-  background: rgba(255,255,255,.08);
-  border: 1px solid rgba(255,255,255,.15);
+  align-items: center;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.22);
   border-radius: 999px;
-  padding: 3px;
+  padding: 4px;
   gap: 2px;
   vertical-align: middle;
   position: relative;
+  font-size: .95rem;
+  font-weight: 600;
+}
+.sp-currency-label {
+  padding: 0 .6rem 0 .9rem;
+  color: rgba(255,255,255,.75);
+  font-size: .78rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
 }
 .sp-currency-slider {
   position: absolute;
-  top: 3px;
-  left: 3px;
-  height: calc(100% - 6px);
+  top: 4px;
+  left: 4px;
+  height: calc(100% - 8px);
   border-radius: 999px;
-  background: var(--sp-accent);
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,.25);
   transition: transform .3s cubic-bezier(.4,0,.2,1), width .3s cubic-bezier(.4,0,.2,1);
   pointer-events: none;
   z-index: 0;
@@ -78,20 +91,23 @@
 .sp-currency-btn {
   background: none;
   border: none;
-  color: #888;
-  font-size: .85rem;
+  color: rgba(255,255,255,.88);
+  font-size: .95rem;
   font-weight: 600;
-  padding: 5px 14px;
+  padding: .4rem 1rem;
   border-radius: 999px;
   cursor: pointer;
-  transition: color .2s;
-  line-height: 1;
+  transition: color .25s, background .15s;
+  line-height: 1.2;
   position: relative;
   z-index: 1;
 }
-.sp-currency-btn:hover { color: #ccc; }
-.sp-currency-btn.active {
-  color: #fff;
+.sp-currency-btn:hover:not(.active) { background: rgba(255,255,255,.2); color: #fff; }
+.sp-currency-btn.active { color: #111; }
+.sp-currency-row { margin-top: .25rem; margin-bottom: 1.75rem; }
+@media (max-width: 575.98px) {
+  .sp-currency-label { padding: 0 .4rem 0 .7rem; }
+  .sp-currency-btn { padding: .4rem .8rem; }
 }
 
 /* ── Sponsor pills ───────────────────────────────────── */
@@ -132,11 +148,6 @@
 
 /* ── FAQ section bg — matches CTA section above it ───── */
 #faq { background: #000000; }
-
-/* ── FAQ toggle button — soft purple ─────────────────── */
-#sp-faq-toggle { background: #6C5CE7; color: #fff; }
-#sp-faq-toggle:hover  { background: #5a4bd1; box-shadow: 0 4px 18px rgba(108,92,231,.4); }
-#sp-faq-toggle:active { transform: scale(.97); }
 
 /* ── Stats expandable panel (intentionally white) ────── */
 .sp-stats-panel {
@@ -371,28 +382,6 @@
   border-color: rgba(180, 130, 20, .5);
   box-shadow: 0 0 22px rgba(180, 130, 20, .22), 0 0 50px rgba(180, 130, 20, .08);
 }
-.sp-tier-card.sp-tier-highlight {
-  border-color: var(--sp-accent);
-  box-shadow: 0 4px 24px rgba(113,54,96,.2);
-}
-.sp-tier-card.sp-tier-highlight:hover {
-  border-color: rgba(180, 130, 20, .7);
-  box-shadow: 0 0 30px rgba(180, 130, 20, .30), 0 0 70px rgba(180, 130, 20, .10);
-}
-.sp-popular-badge {
-  position: absolute;
-  top: -13px; left: 50%;
-  transform: translateX(-50%);
-  background: var(--sp-accent);
-  color: #fff;
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  padding: 3px 14px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
 .sp-tier-name     { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; color: #fff; }
 .sp-tier-subtitle { font-size: .85rem; color: #999; margin-bottom: 2px; }
 .sp-tier-price    { font-size: 2.2rem; font-weight: 800; color: #fff; transition: opacity .18s ease; }
@@ -404,6 +393,11 @@
 .sp-cur-sym.sp-sym-out  { transform: translateY(-10px); opacity: 0; }
 .sp-cur-sym.sp-sym-prep { transition: none; transform: translateY(10px); opacity: 0; }
 .sp-num { display: inline-block; }
+.sp-amt { white-space: nowrap; }  /* keeps "£15pp" together: the symbol and number are separate inline-blocks */
+/* Tablets: three tier cards a row are too narrow for 2.2rem prices ("20% Discount" spilled out of its card) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .sp-tier-price, .sp-tier-price .sp-discount-toggle-label { font-size: 1.5rem; }
+}
 
 /* ── Discount toggle switch ────────────────────────── */
 .sp-discount-toggle-label {
@@ -456,6 +450,21 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+/* First edition in a city: launch banner + locked 20% switch */
+.sp-launch-banner { margin: 0 auto 1.75rem; text-align: center; }   /* just the pill (Marek 2026-10-06) */
+.sp-launch-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--sp-accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: .95rem;
+  letter-spacing: .02em;
+}
+.sp-discount-locked { cursor: default; }
+.sp-discount-locked .sp-discount-check:disabled + .sp-discount-switch { opacity: 1; }
 
 /* Active discount card glow */
 .sp-discount-card-active {
@@ -522,27 +531,65 @@
 .sp-sisters a:hover { opacity: 1; }
 .sp-sisters img { height: 150px; width: auto; border-radius: 8px; display: block; }
 
-/* ── FAQ expandable panel ────────────────────────────── */
+/* ── FAQ accordion ───────────────────────────────────── */
 .sp-faq-inner {
   background: #ffffff;
   border-radius: 16px;
   margin-top: 20px;
-  padding: 36px 40px;
+  padding: 12px 40px;
   color: #111;
 }
+.sp-faq-item { border-bottom: 1px solid #ececec; }
+.sp-faq-item:last-child { border-bottom: none; }
 .sp-faq-q {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 0;
   font-weight: 700;
-  color: #4a1f3a;
-  margin-bottom: 6px;
   font-size: .95rem;
+  color: #4a1f3a;
 }
+.sp-faq-q::-webkit-details-marker { display: none; }
+.sp-faq-q::after {
+  content: '+';
+  flex-shrink: 0;
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--sp-accent);
+  transition: transform .25s ease;
+}
+.sp-faq-item[open] > .sp-faq-q::after { transform: rotate(45deg); }
+.sp-faq-item[data-expanded="0"] > .sp-faq-q::after { transform: none; }
 .sp-faq-a {
   color: #333;
-  margin-bottom: 24px;
+  padding: 0 24px 18px 0;
   font-size: .92rem;
   line-height: 1.6;
 }
-.sp-faq-a:last-child { margin-bottom: 0; }
+.sp-faq-a a { color: var(--sp-accent); }
+.sp-faq-toolbar { padding: 14px 0 2px; text-align: left; }
+.sp-faq-expand-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--sp-accent);
+  cursor: pointer;
+  transition: opacity .2s;
+}
+.sp-faq-expand-all:hover { opacity: .72; }
+.sp-faq-all-chevron { transition: transform .3s ease; }
+.sp-faq-expand-all[aria-expanded="true"] .sp-faq-all-chevron { transform: rotate(180deg); }
 </style>
 {% endblock %}
 
@@ -551,10 +598,10 @@
 	<div class="sp-hero-overlay"></div>
 	<div class="container">
 		<div class="hero-text-block text-center" style="max-width: 100%;">
-			{% if logo_image %}<h1 class="logo retro"><img src="{{ logo_image }}" alt="{{ brand_name }}" style="max-width: 350px; height: auto;" /></h1>{% else %}<h1 class="logo retro"><img src="/assets/images/sreday_sticker.png" alt="SREday" style="height: 200px;"></h1>{% endif %}
-			<h2 class="text-white">Sponsorship Prospectus - {{ brand_name }} {{ city_name }}</h2>
+			{% if logo_image %}<h1 class="logo retro mb-4"><img src="{{ logo_image }}" alt="{{ brand_name }}" style="max-width: 350px; height: auto;" /></h1>{% else %}<h1 class="logo retro mb-4"><img src="/assets/images/sreday_sticker.png" alt="SREday" style="height: 200px;"></h1>{% endif %}
+			<h2 class="text-white mb-3">Sponsorship Prospectus - {{ brand_name }} {{ city_name }}</h2>
 			<h3 class="text-white"><i class="far fa-calendar-alt me-2"></i>{{ date_string }} <i class="fas fa-map-marker-alt mx-2"></i>{{ location_string }}</h3>
-			<div class="hero-cta mt-5">
+			<div class="hero-cta mt-4">
 				<a class="btn btn-danger btn-lg" href="#buy" style="text-decoration:none;">Secure your Sponsorship</a>
 			</div>
 		</div>
@@ -569,34 +616,44 @@
 <section class="sp-section" id="opportunities">
   <div class="container">
     <h2 class="sp-section-title text-center">Sponsorship opportunities</h2>
+    {% if first_in_city %}
+    <div class="sp-launch-banner">
+      <div class="sp-launch-pill">First {{ brand_name }} in {{ city_name }} - 20% launch discount applied!</div>
+    </div>
+    {% endif %}
     <p class="sp-gbp-note text-center" style="font-size:1.04rem;margin-top:-.8rem;margin-bottom:1.5rem;">
       We are a London-based company organizing conferences worldwide.<br>
       Sponsors are invoiced in GBP / £ &mdash; British Pound Sterling.<br>
       The conversions are for reference and may not be 100% accurate.
     </p>
-    <p class="sp-gbp-note text-center" style="font-size:1.04rem;margin-top:-.5rem;margin-bottom:1.5rem;">
-      Convert:
+    <div class="sp-currency-row text-center">
       <span class="sp-currency-toggle">
         <span class="sp-currency-slider"></span>
+        <span class="sp-currency-label">Convert</span>
         {% for cur_code, cur_info in exchange_rates.items() %}<button class="sp-currency-btn{% if cur_code == 'GBP' %} active{% endif %}" data-currency="{{ cur_code }}" onclick="spSwitchCurrency('{{ cur_code }}')">{{ cur_code }}</button>{% endfor %}
       </span>
-    </p>
+    </div>
     <div class="row justify-content-center g-4 mt-2">
       {% for tier in sponsorship_tiers %}
       <div class="col-12 col-md-4">
-        <div class="sp-tier-card {% if tier.highlight %}sp-tier-highlight{% endif %}" data-tier-id="{{ tier.id }}">
-          {% if tier.highlight %}
-          <div class="sp-popular-badge">⭐ Most popular</div>
-          {% endif %}
-          <div class="sp-tier-name">{{ tier.name }}{% if tier.id not in ('startup_discount', 'food', 'clothing') %}<span class="sp-tier-original"></span>{% endif %}</div>
+        <div class="sp-tier-card" data-tier-id="{{ tier.id }}">
+          <div class="sp-tier-name">{% if first_in_city and tier.id == 'startup_discount' %}Launch partner{% else %}{{ tier.name }}{% endif %}{% if tier.id not in ('startup_discount', 'food', 'clothing') %}<span class="sp-tier-original"></span>{% endif %}</div>
           {% if tier.subtitle %}<div class="sp-tier-subtitle">{{ tier.subtitle }}</div>{% endif %}
           {% if tier.id == 'startup_discount' %}
           <div class="sp-tier-price">
+            {% if first_in_city %}
+            <label class="sp-discount-toggle-label sp-discount-locked" title="Launch edition: the 20% discount is always on">
+              <input type="checkbox" class="sp-discount-check" checked disabled>
+              <span class="sp-discount-switch"></span>
+              20% off
+            </label>
+            {% else %}
             <label class="sp-discount-toggle-label">
               <input type="checkbox" class="sp-discount-check" onchange="spToggleDiscount(this.checked)">
               <span class="sp-discount-switch"></span>
               {{ tier.price_label }}
             </label>
+            {% endif %}
           </div>
           {% else %}
           <div class="sp-tier-price"{% for cur_code, cur_data in tier.currencies.items() %} data-price-{{ cur_code|lower }}="{% if cur_data.price_label is defined %}{% if cur_data.price_label is mapping %}{{ cur_data.price_label[event_size] }}{% else %}{{ cur_data.price_label }}{% endif %}{% elif cur_data.price is defined %}{{ cur_data.symbol }}{{ cur_data.price[event_size] }}{% endif %}" data-dprice-{{ cur_code|lower }}="{% if cur_data.discounted_price_label is defined %}{% if cur_data.discounted_price_label is mapping %}{{ cur_data.discounted_price_label[event_size] }}{% else %}{{ cur_data.discounted_price_label }}{% endif %}{% elif cur_data.discounted_price is defined %}{{ cur_data.symbol }}{{ cur_data.discounted_price[event_size] }}{% endif %}"{% endfor %}>
@@ -606,9 +663,14 @@
           <div class="sp-tier-body">
             {% if tier.benefits or tier.requires %}
             <ul class="sp-tier-benefits">
+              {% if first_in_city and tier.id == 'startup_discount' %}
+              <li>Applied automatically: first {{ brand_name }} in {{ city_name }}</li>
+              <li>Valid on every package on this page</li>
+              {% else %}
               {% for b in tier.benefits %}
               <li>{{ b }}</li>
               {% endfor %}
+              {% endif %}
               {% if tier.requires %}
               <li class="sp-tier-warn">{{ tier.requires }}</li>
               {% endif %}
@@ -646,6 +708,7 @@
 (function() {
   var spCurrentCurrency = 'GBP';
   var spDiscountActive = false;
+  var spDiscountLocked = {{ 'true' if first_in_city else 'false' }};
 
   /* ── Tokenize a price string into symbol / number / text tokens ── */
   function spTokenize(text) {
@@ -666,15 +729,26 @@
   function spRenderStructure(el, text) {
     var tokens = spTokenize(text);
     el.textContent = '';
+    // Each run without spaces ("£1000", "£15pp") goes in a no-wrap .sp-amt, so a line only breaks at a space
+    var amt = null;
+    var put = function (node) {
+      if (!amt) { amt = document.createElement('span'); amt.className = 'sp-amt'; el.appendChild(amt); }
+      amt.appendChild(node);
+    };
     for (var i = 0; i < tokens.length; i++) {
       var tk = tokens[i];
       if (tk.t === 'txt') {
-        el.appendChild(document.createTextNode(tk.v));
+        var parts = tk.v.split(/(\s+)/);
+        for (var j = 0; j < parts.length; j++) {
+          if (!parts[j]) continue;
+          if (/^\s+$/.test(parts[j])) { el.appendChild(document.createTextNode(parts[j])); amt = null; }
+          else put(document.createTextNode(parts[j]));
+        }
       } else {
         var s = document.createElement('span');
         s.className = tk.t === 'sym' ? 'sp-cur-sym' : 'sp-num';
         s.textContent = tk.v;
-        el.appendChild(s);
+        put(s);
       }
     }
   }
@@ -753,8 +827,9 @@
     var toggle = btn.parentElement;
     var tRect = toggle.getBoundingClientRect();
     var bRect = btn.getBoundingClientRect();
+    var pad = parseFloat(getComputedStyle(toggle).paddingLeft) || 4;
     slider.style.width = bRect.width + 'px';
-    slider.style.transform = 'translateX(' + (bRect.left - tRect.left - 3) + 'px)';
+    slider.style.transform = 'translateX(' + (bRect.left - tRect.left - pad) + 'px)';
   }
 
   // Position slider on load
@@ -799,6 +874,7 @@
 
   /* ── Countdown + slide transition for discount toggle ────────── */
   window.spToggleDiscount = function(on) {
+    if (spDiscountLocked) on = true;
     spDiscountActive = on;
     var cc = spCurrentCurrency.toLowerCase();
     var priceAttr = on ? 'data-dprice-' + cc : 'data-price-' + cc;
@@ -826,6 +902,8 @@
     var sdCard = document.querySelector('.sp-tier-card[data-tier-id="startup_discount"]');
     if (sdCard) sdCard.classList.toggle('sp-discount-card-active', on);
   };
+
+  if (spDiscountLocked) window.spToggleDiscount(true);
 })();
 </script>
 
@@ -851,7 +929,7 @@
         <div style="display:flex; align-items:flex-start; gap:32px; margin-bottom:0;">
           <div style="flex:1; min-width:0;">
             <div class="sp-stats-s-title">Let's start with some numbers</div>
-            <div class="sp-stats-s-sub">Across all SREday editions worldwide</div>
+            <div class="sp-stats-s-sub">Across all {{ brand_name }} editions worldwide</div>
             <div class="sp-stats-big-numbers">
               <div class="sp-stats-big-num">
                 <div class="sp-stats-big-num-value">{{ total_attendees }}</div>
@@ -887,7 +965,7 @@
         <hr class="sp-stats-sep">
 
         <div class="sp-stats-s-title">Attendee profile</div>
-        <div class="sp-stats-s-sub">Based on past attendee information across sampled events</div>
+        <div class="sp-stats-s-sub">Based on anonymized past attendee stats</div>
 
         <div class="sp-stats-tldr">
           <strong>TLDR:</strong> A hands-on crowd of SREs, platform engineers, and DevOps practitioners from startups and enterprises — actively building and running production systems. Senior practitioners who care about reliability, observability, and incident management, figuring out how to make SRE work at scale.
@@ -1067,9 +1145,9 @@ function spToggleStats() {
   btn.setAttribute('aria-expanded', String(open));
 }
 
-// Auto-expand collapsible panels when reaching #stats / #faq via link, navbar or hash change
+// Auto-expand the stats panel when reaching #stats via link, navbar or hash change
 function spAutoExpand(hash) {
-  var map = { '#stats': ['sp-stats-toggle', 'spToggleStats'], '#faq': ['sp-faq-toggle', 'spToggleFaq'] };
+  var map = { '#stats': ['sp-stats-toggle', 'spToggleStats'] };
   var m = map[hash];
   if (!m) return;
   var btn = document.getElementById(m[0]);
@@ -1083,7 +1161,7 @@ function spAutoExpand(hash) {
 }
 document.addEventListener('DOMContentLoaded', function() {
   spAutoExpand(window.location.hash);
-  document.querySelectorAll('a[href="#stats"], a[href="#faq"]').forEach(function(a) {
+  document.querySelectorAll('a[href="#stats"]').forEach(function(a) {
     a.addEventListener('click', function() {
       setTimeout(function() { spAutoExpand(a.getAttribute('href')); }, 0);
     });
@@ -1097,9 +1175,9 @@ window.addEventListener('hashchange', function() { spAutoExpand(window.location.
 <section class="sp-section" id="already-sponsoring" style="background:#1a1a1a;">
   <div class="container">
     <h2 class="sp-section-title text-center">Confirmed sponsors</h2>
-    <div class="row logos justify-content-center" style="background:#fff;border-radius:16px;padding:20px 28px;margin:0 auto;">
+    <div class="row logos justify-content-center" style="background:#fff;border-radius:999px;padding:20px 60px;margin:0 auto;">
       {% for sponsor in sponsors %}
-      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="{{ sponsor.url }}" target="_blank"><img src="../sponsors/{{ sponsor.logo }}" alt=""></a></div>
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="{{ sponsor.url }}" target="_blank"><img src="../sponsors/{{ sponsor.logo }}" style="--trim:{{ sponsor.logo|logo_trim }}%" alt=""></a></div>
       {% endfor %}
     </div>
   </div>
@@ -1113,7 +1191,7 @@ window.addEventListener('hashchange', function() { spAutoExpand(window.location.
     <p class="text-center" style="color:#aaa;margin-top:-.6rem;margin-bottom:1.5rem;">Secure your sponsorship with <a href="https://www.linkedin.com/in/marek-pawlikowski/" target="_blank" rel="noopener noreferrer" style="color:#c49abc;">Mark Pawlikowski</a></p>
     <div class="row justify-content-center">
       <div class="col-12 col-lg-10 d-flex flex-wrap justify-content-center gap-3">
-        {% if calendly_sponsor_url %}<a href="{{ calendly_sponsor_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary sp-cta-btn">Hop on a call</a>{% endif %}
+        <a href="{{ calendly_sponsor_url or "https://calendly.com/sreday/30min" }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary sp-cta-btn">Hop on a call</a>
         <a href="{{ mailto }}" class="btn btn-primary sp-cta-btn">✉ Email Mark</a>
         <a href="https://wa.me/447307415008" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp sp-cta-btn"><i class="fab fa-whatsapp me-2"></i>DM Mark</a>
       </div>
@@ -1121,85 +1199,160 @@ window.addEventListener('hashchange', function() { spAutoExpand(window.location.
   </div>
 </section>
 
-{# ── FAQ button + expandable panel ──────────────────── #}
+{# ── FAQ accordion ────────────────────────────────────── #}
+{# Single source for the HTML accordion and the FAQPage JSON-LD below — edit here only #}
+{% set faq_items = [
+  {"q": "Who attends " ~ brand_name ~ " events?",
+   "a": "Mostly hands-on people working on real problems: across our events, roughly 59% are software, platform and DevOps engineers, 22% founders and engineering leaders, 14% business, consulting and product, and 5% ML/AI/data. The audience skews mid-to-senior. It works best if you bring team members who understand their world and can have real conversations. Anonymized job-title and company lists from past editions are available on request."},
+  {"q": "How many people will be there?",
+   "a": "This edition is set up for around " ~ attendees ~ " people. Registrations usually run a bit above the seat count, so expect a full room across the whole day - these are 9-to-5 community conferences, not evening meetups."},
+  {"q": "Can we combine items into a package?",
+   "a": "Yes. We price items separately so you can mix and match - booth plus a session plus leads is a common combination. If you have a specific budget in mind, tell us what it is and we'll put together something that works."},
+  {"q": "Do you offer discounts?",
+   "a": "Yes. Sponsoring 3 or more events across SREday, LLMday and PLATFORMday in a year gets 20% off the whole package. Early-stage startups (under $5M funding) also qualify for 20% off. If your budget is tight, we can talk."},
+  {"q": "What does the booth look like?",
+   "a": "A table (around 150 x 100 cm) with electricity, Wi-Fi and space for your roll-up banner. A monitor is available on request, and whatever you bring can go on top. You can set up on the day, up to one hour before doors open - it usually takes 15 to 30 minutes. The exact setup differs per venue, so if you want to bring a bigger screen or anything beyond the usual, check with us first."},
+  {"q": "How do the speaking slots work?",
+   "a": "Keynotes run in the morning with the full audience in the room - no parallel talks. Regular sessions run in the afternoon and may run alongside parallel tracks. Workshops are 60-minute hands-on slots. All are sold as separate items you can add to your package, and every talk is recorded and published on our YouTube channel a few weeks after the event, sponsored sessions included."},
+  {"q": "Do we get the attendee list, and when?",
+   "a": "The Conference Leads item includes the full attendee contact list. You receive the pre-event registration list in the week before the event, and the final list shortly after. Leads are sold alongside other items, not on their own."},
+  {"q": "How many passes do we get for our team?",
+   "a": "As many as you need - we'll share a sponsor code for your team. That said, for an event of around " ~ attendees ~ " people we'd recommend sending 2-3 people so the room doesn't tip toward vendors."},
+  {"q": "Can we host an event at our offices instead?",
+   "a": "Yes, and it's a good deal: hosts get the full set of sponsorship benefits - keynote, booth, attendee list and the rest - at no charge, in return for providing the venue. Get in touch if you have a space for 80+ people. More info at <a href='/host'>" ~ brand_domain ~ "/host</a>."},
+  {"q": "What do you need from us to get started?",
+   "a": "Three things: your full company name, the company address, and the signee's name, email and role. We'll send over a simple agreement and the invoice. Sponsorships are invoiced in GBP - British Pound Sterling; if your company is VAT-registered in the UK, 20% VAT applies on top."}
+] %}
 <section class="sp-section" id="faq" style="padding-top: 0; padding-bottom: 40px;">
   <div class="container">
-    <div class="text-center">
-      <button class="btn-stats" id="sp-faq-toggle" onclick="spToggleFaq()" aria-expanded="false">
-        FAQ
-        <span class="btn-stats-icon" aria-hidden="true">
-          <svg class="btn-stats-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none"
-               stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="1,1 7,7 13,1"/>
-          </svg>
-        </span>
-      </button>
-    </div>
-
-    <div class="sp-stats-panel" id="sp-faq-panel">
-      <div class="sp-faq-inner">
-
-        <p class="sp-faq-q">1. When do I need to confirm my sponsorship?</p>
-        <p class="sp-faq-a">We recommend locking it in at least one month before the event. Last-minute is possible, but it can be a bit rushed for your team.</p>
-
-        <p class="sp-faq-q">2. Do sponsors get free conference passes?</p>
-        <p class="sp-faq-a">Yes. The number of passes depends on your setup. Some teams send one speaker, others bring a bigger team. We'll figure it out together.</p>
-
-        <p class="sp-faq-q">3. Can I invite my own network or community?</p>
-        <p class="sp-faq-a">Yes. We can offer a few free passes for key people, plus discounted tickets for your wider community.</p>
-
-        <p class="sp-faq-q">4. You say you run "community events" - what's that at the core?</p>
-        <p class="sp-faq-a">Most attendees are hands-on people working on real problems every day. It works best if you bring team members who understand their world and can have real conversations, providing solutions for their struggles.</p>
-
-        <p class="sp-faq-q">5. How many people should we send?</p>
-        <p class="sp-faq-a">It's up to you. However, for an event of around 100 people, we'd suggest no more than five people from your team.</p>
-
-        <p class="sp-faq-q">6. When can we set up our booth?</p>
-        <p class="sp-faq-a">You can arrive on the day, up to one hour before the event starts. Booth/table setup usually takes 15 to 30 minutes.</p>
-
-        <p class="sp-faq-q">7. Can we bring a bigger screen for our booth?</p>
-        <p class="sp-faq-a">We provide a 24-inch monitor with HDMI and USB-C connectors. If you want a bigger TV, you can rent it out yourself, just check with us first so we make sure it fits your booth space.</p>
-
-        <p class="sp-faq-q">8. Do you offer discounts for multiple sponsorships?</p>
-        <p class="sp-faq-a">We price items separately so you can mix and match, based on the competition and what feels fair. If your budget is tight, we can talk.</p>
-
-        <div class="text-center" style="margin-top:32px;">
-          <button class="btn-stats-close" onclick="spToggleFaq(); setTimeout(function(){ document.getElementById('faq').scrollIntoView({behavior:'smooth'}); }, 10);">
-            Close FAQ
-            <span style="display:flex;align-items:center;">
-              <svg width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(180deg);">
-                <polyline points="1,1 7,7 13,1"/>
-              </svg>
-            </span>
-          </button>
-        </div>
-
+    <h2 class="sp-section-title text-center">FAQ</h2>
+    <div class="sp-faq-inner">
+      <div class="sp-faq-toolbar">
+        <button class="sp-faq-expand-all" id="sp-faq-expand-all" onclick="spFaqToggleAll()" aria-expanded="false">
+          <svg class="sp-faq-all-chevron" width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+          <span id="sp-faq-all-label">Show all</span>
+        </button>
       </div>
+      {% if first_in_city %}
+      {% set faq_items = [{"q": "Why 20% off?", "a": "It's our first " ~ brand_name ~ " in " ~ city_name ~ ". Every launch edition is a bit of an experiment, so the sponsors who join us from day one get 20% off as a thank-you for coming along for the ride."}] + faq_items %}
+      {% endif %}
+      {% for item in faq_items %}
+      <details class="sp-faq-item">
+        <summary class="sp-faq-q">{{ item.q }}</summary>
+        <div class="sp-faq-a-wrap"><div class="sp-faq-a">{{ item.a }}</div></div>
+      </details>
+      {% endfor %}
     </div>
   </div>
 </section>
-<script>
-function spToggleFaq() {
-  var btn   = document.getElementById('sp-faq-toggle');
-  var panel = document.getElementById('sp-faq-panel');
-  var open  = btn.classList.toggle('open');
-  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
-  btn.setAttribute('aria-expanded', String(open));
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for item in faq_items %}
+    { "@type": "Question",
+      "name": {{ item.q | tojson }},
+      "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | tojson }} }
+    }{{ "," if not loop.last }}
+    {% endfor %}
+  ]
 }
+</script>
+<script>
+// FAQ accordion: smooth unravel animation + show/hide all
+(function() {
+  var items = Array.prototype.slice.call(document.querySelectorAll('#faq .sp-faq-item'));
+  if (!items.length) return;
+  var allBtn = document.getElementById('sp-faq-expand-all');
+  var allLabel = document.getElementById('sp-faq-all-label');
+
+  items.forEach(function(d) {
+    var wrap = d.querySelector('.sp-faq-a-wrap');
+    d.dataset.expanded = d.open ? '1' : '0';
+    wrap.style.overflow = 'hidden';
+    wrap.style.transition = 'max-height .45s cubic-bezier(.4,0,.2,1)';
+    if (!d.open) wrap.style.maxHeight = '0px';
+    wrap.addEventListener('transitionend', function(ev) {
+      if (ev.propertyName !== 'max-height') return;
+      if (d.dataset.expanded === '1') { wrap.style.maxHeight = 'none'; }
+      else { d.open = false; }
+    });
+    d.querySelector('.sp-faq-q').addEventListener('click', function(e) {
+      e.preventDefault();
+      setExpanded(d, d.dataset.expanded !== '1', 0);
+      syncAllBtn();
+    });
+  });
+
+  function setExpanded(d, on, delay) {
+    if ((d.dataset.expanded === '1') === on) return;
+    d.dataset.expanded = on ? '1' : '0';
+    var wrap = d.querySelector('.sp-faq-a-wrap');
+    setTimeout(function() {
+      if (on) {
+        d.open = true;
+        wrap.style.maxHeight = '0px';
+        wrap.getBoundingClientRect();
+        wrap.style.maxHeight = wrap.scrollHeight + 'px';
+      } else {
+        if (wrap.style.maxHeight === 'none' || wrap.style.maxHeight === '') {
+          wrap.style.maxHeight = wrap.scrollHeight + 'px';
+          wrap.getBoundingClientRect();
+        }
+        wrap.style.maxHeight = '0px';
+      }
+    }, delay || 0);
+  }
+
+  function syncAllBtn(force) {
+    var all = (typeof force === 'boolean') ? force : items.every(function(d) { return d.dataset.expanded === '1'; });
+    allBtn.setAttribute('aria-expanded', String(all));
+    allLabel.textContent = all ? 'Hide all' : 'Show all';
+  }
+
+  function expandAll() {
+    var k = 0;
+    items.forEach(function(d) {
+      if (d.dataset.expanded === '1') return;
+      setExpanded(d, true, k * 45); k++;
+    });
+    syncAllBtn(true);
+  }
+  function collapseAll() {
+    var k = 0;
+    items.forEach(function(d) {
+      if (d.dataset.expanded !== '1') return;
+      setExpanded(d, false, k * 30); k++;
+    });
+    syncAllBtn(false);
+  }
+
+  window.spFaqToggleAll = function() {
+    if (items.every(function(d) { return d.dataset.expanded === '1'; })) collapseAll(); else expandAll();
+  };
+
+  // Reaching #faq via navbar link or hash unravels every question
+  function faqAutoExpand(hash) { if (hash === '#faq') expandAll(); }
+  document.addEventListener('DOMContentLoaded', function() { faqAutoExpand(window.location.hash); });
+  document.querySelectorAll('a[href="#faq"]').forEach(function(a) {
+    a.addEventListener('click', function() { setTimeout(expandAll, 0); });
+  });
+  window.addEventListener('hashchange', function() { faqAutoExpand(window.location.hash); });
+})();
 </script>
 
 {# ── Sister brands ───────────────────────────────────── #}
-<section class="sp-sisters-section">
+<section class="sp-sisters-section" id="sisters">
   <div class="container">
     <h2 class="sp-section-title text-center">Sister brands</h2>
     <p class="text-center" style="color:#aaa;margin-top:-.6rem;margin-bottom:1.5rem;">Other conferences we organize: in-person & online</p>
     <div class="sp-sisters">
-      <a href="https://llmday.com" target="_blank" rel="noopener noreferrer">
-        <img src="/assets/images/llmday_sticker.png" alt="LLMday">
+      {% for brand in sister_brands %}
+      <a href="{{ brand.url }}" target="_blank" rel="noopener noreferrer">
+        <img src="{{ brand.logo }}" alt="{{ brand.name }}">
       </a>
-      <a href="https://conf42.com" target="_blank" rel="noopener noreferrer">
-        <img src="/assets/images/conf42_sticker.png" alt="Conf42">
-      </a>
+      {% endfor %}
     </div>
   </div>
 </section>
@@ -1209,12 +1362,11 @@ function spToggleFaq() {
     <h2 class="sp-section-title text-center">Our Open Source Tools</h2>
     <p class="text-center" style="color:#aaa;margin-top:-.6rem;margin-bottom:1.5rem;">To help fellow community builders</p>
     <div class="sp-sisters">
-      <a href="https://cfp.ninja/" target="_blank" rel="noopener noreferrer">
-        <img src="/assets/images/cfpninja sticker.png" alt="CFP Ninja">
+      {% for tool in open_source_tools %}
+      <a href="{{ tool.url }}" target="_blank" rel="noopener noreferrer">
+        <img src="{{ tool.logo }}" alt="{{ tool.name }}">
       </a>
-      <a href="https://certified.fyi/" target="_blank" rel="noopener noreferrer">
-        <img src="/assets/images/certified fyi sticker.png" alt="Certified FYI">
-      </a>
+      {% endfor %}
     </div>
   </div>
 </section>

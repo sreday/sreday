@@ -73,7 +73,7 @@ EAGER_SRC = re.compile(r'(?:^|/)sponsors/|calendly\.com|lu\.ma/|luma\.com/', re.
 PRIORITY_PAGES = ("sponsorship.html", "host/index.html", "onboardsponsor/index.html")
 URL_RE = re.compile(r'url\(\s*(["\']?)([^"\')]+?)\1\s*\)')
 # SREday 2022-2024 archives are frozen: their built pages are deployed exactly as generated
-FROZEN_EVENTS = ("2022-", "2023-", "2024-")
+FROZEN_EVENTS = ()  # 2022-2024 events were brought onto the event template on 2026-12-11
 
 
 def frozen(path):
