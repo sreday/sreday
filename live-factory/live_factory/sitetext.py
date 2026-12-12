@@ -268,6 +268,8 @@ def public_captions(vid, lang_hint="en"):
         if ex.code in (403, 429):
             raise Refused("YouTube answered %d on the captions" % ex.code)
         return None, "captions not readable", None
+    except (OSError, ValueError):                 # a timeout or a dropped connection: skip, the next run retries
+        return None, "captions not readable", None
     c = _timedtext(raw)
     return (c, best.get("languageCode", "en"), best.get("kind") or "uploaded") if c else (None, "empty captions", None)
 
