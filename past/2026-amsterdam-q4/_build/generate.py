@@ -852,6 +852,14 @@ context["keynotes"] = keynotes
 # breaks' "talks_before" counts sheet rows; the merged-away rows are dropped
 # after the breaks go in. Everything else (pages, modals, counts) sees each
 # session once.
+# HELLO INTRO (Marek 2026-11-08): the intro is built in (see HELLO INTRO below the break sync), so an old "Hello ..."
+# entry in metadata breaks is dropped; its talks_before moves on to the next break, so every other break stays put
+_hello_bl = context.get("breaks") or []
+for _hi in range(len(_hello_bl) - 1, -1, -1):
+    if re.match(r"\s*hello\b", str(_hello_bl[_hi].get("title", "")), re.I):
+        _hello_old = _hello_bl.pop(_hi)
+        if _hi < len(_hello_bl) and int(_hello_old.get("talks_before") or 0) > 0:
+            _hello_bl[_hi]["talks_before"] = int(_hello_bl[_hi].get("talks_before") or 0) + int(_hello_old["talks_before"])
 _break_cuts = set()
 _rows_before = 0
 for _brk in context.get("breaks") or []:
@@ -1001,14 +1009,24 @@ context["tracks"] = tracks_ordered
 context["tracks_display"] = _planned_tracks or max(len(tracks_ordered), 1)
 
 # no keynotes (Marek 2026-10-06): the opening "Coffee break" (the break before the first talk) becomes "Registration and
-# coffee" - without a plenary to open the day, that slot is when people arrive and register
+# coffee" - without a plenary to open the day, that slot is when people arrive and register. On multi-track events the
+# Hello intro sits in that same opening group (Marek 2026-11-06: intro + coffee before the second track launches); without
+# keynotes registration comes first, so the intro waits until people are in.
 if not keynotes:
-    for _b in context.get("breaks") or []:
+    _bl = context.get("breaks") or []
+    _lead = []
+    for _b in _bl:
         if _b.get("opening"):
             continue
-        if int(_b.get("talks_before") or 0) == 0 and str(_b.get("title", "")).strip().lower() == "coffee break":
-            _b["title"] = "Registration and coffee"
-        break
+        if int(_b.get("talks_before") or 0) != 0:
+            break
+        _lead.append(_b)
+    _cof = next((b for b in _lead if str(b.get("title", "")).strip().lower() == "coffee break"), None)
+    if _cof is not None:
+        _cof["title"] = "Registration and coffee"
+        if _lead[0] is not _cof:
+            _bl.remove(_cof)
+            _bl.insert(_bl.index(_lead[0]), _cof)
 # insert breaks & wrap up into each track
 # a break with a NEGATIVE talks_before (-1, -2, ...) splits the keynotes instead:
 # it lands after that many keynotes of each day (e.g. -2 = after keynote 2), on
@@ -1121,6 +1139,60 @@ for _ti, _track in enumerate(tracks_ordered):
     if _toff(_track) and tracks[_track] and tracks[_track][-1].get("title") == "Wrap up":
         _same_day = tracks_ordered[_wd * (_ti // _wd):_wd * (_ti // _wd + 1)]
         tracks[_track][-1]["start_time"] = max(tracks[t][-1]["start_time"] for t in _same_day if tracks[t])
+
+# ── HELLO INTRO (Marek 2026-11-08) ───────────────────────────────────────────
+# Every day gets "Hello <city>!!! - short Intro to <brand>", 10 minutes carved out of a break that is already there, so
+# the listed breaks keep their even lengths (coffee 30, lunch 60) and the talks their even start times. It is never a
+# metadata break and can't be moved. We present before people split into rooms:
+# - one track that day: the first 10 minutes of the first lunch break
+# - several tracks: the last coffee break that ends before a second room starts its first talk (so an offset track
+#   still gets the intro in the morning); no coffee break before the split = the last break before it
+# A doors open / registration break (people still arriving) gives its LAST 10 minutes instead of the first.
+# Not with a 3rd-party schedule (schedule_embed): that agenda is the real one. Light blue in every schedule view.
+HELLO_MINUTES = 10
+_hello_rooms = context.get("rooms") or []
+_hello_where = str(_hello_rooms[0]).strip() if _hello_rooms else ""
+_hello_where = _hello_where[:1].upper() + _hello_where[1:]
+_hello_title = "Hello %s!!! - short Intro to %s" % (str(context.get("city_name") or "").strip(), str(context.get("brand_name") or "").strip())
+if context.get("city_name") and not context.get("schedule_embed"):
+    _hello_pd = max(len(tracks_ordered) // max(int(context.get("days") or 1), 1), 1)
+    for _hello_d in range(0, len(tracks_ordered), _hello_pd):
+        _hello_day = [t for t in tracks_ordered[_hello_d:_hello_d + _hello_pd] if tracks[t]]
+        _hello_brks = {}
+        for _t in _hello_day:
+            for _x in tracks[_t]:
+                if "_brk_idx" in _x and not _x.get("name") and int(_x.get("duration") or 0) > HELLO_MINUTES:
+                    _hello_brks.setdefault(_x["_brk_idx"], _x)
+        _hello_cands = sorted(_hello_brks.values(), key=lambda x: x["start_time"])
+        if len(_hello_day) == 1:
+            _hello_pick = next((x for x in _hello_cands if "lunch" in str(x.get("title", "")).lower()), None)
+        else:
+            _hello_firsts = sorted(min(x["start_time"] for x in tracks[t] if x.get("name"))
+                                   for t in _hello_day if any(x.get("name") for x in tracks[t]))
+            _hello_split = _hello_firsts[1] if len(_hello_firsts) > 1 else None
+            _hello_before = [x for x in _hello_cands if _hello_split is None
+                             or x["start_time"] + timedelta(minutes=int(x["duration"])) <= _hello_split]
+            _hello_pick = next((x for x in reversed(_hello_before) if "coffee" in str(x.get("title", "")).lower()),
+                               _hello_before[-1] if _hello_before else None)
+        if _hello_pick is None:
+            continue
+        _hello_last = bool(_hello_pick.get("opening")) or bool(re.search(r"doors open|registration", str(_hello_pick.get("title", "")), re.I))
+        for _t in _hello_day:
+            for _i, _x in enumerate(tracks[_t]):
+                if _x.get("_brk_idx") == _hello_pick["_brk_idx"] and not _x.get("name"):
+                    _x["duration"] = int(_x["duration"]) - HELLO_MINUTES
+                    _h = dict(title=_hello_title, comment=_hello_where, duration=HELLO_MINUTES, hello=True)
+                    if _hello_last:
+                        _h["start_time"] = _x["start_time"] + timedelta(minutes=_x["duration"])
+                        tracks[_t].insert(_i + 1, _h)
+                    else:
+                        _h["start_time"] = _x["start_time"]
+                        _x["start_time"] = _x["start_time"] + timedelta(minutes=HELLO_MINUTES)
+                        tracks[_t].insert(_i, _h)
+                    _h["end_time"] = _h["start_time"] + timedelta(minutes=HELLO_MINUTES)
+                    _x["end_time"] = _x["start_time"] + timedelta(minutes=_x["duration"])
+                    break
+# ── END HELLO INTRO ──────────────────────────────────────────────────────────
 
 # compute schedule time bracket
 schedule_start = datetime.datetime.fromisoformat(context.get("start_time")) - timedelta(minutes=_opening_minutes)
@@ -2448,7 +2520,8 @@ context['th'] = _TH_BRANDS.get(_tz_key) or {'layout': 'split', 'bg': '#111', 'wo
 # with. Then one card per sponsor, then per partner - sponsor or partner exactly as the home carousels split them
 # (../partners.yaml: non_sponsor_orgs, community_partners, sister_conferences_job_boards, minor_companies = partner;
 # hidden_duplicates get no card; Reliaburger is not listed there, so it is a sponsor, as on the carousel).
-_SP_PLACEHOLDER_MD5 = {'f9506377aab307012c4c3be41b572b1c', '4bd670b2998b63c3865770dfa8e948cd', 'ddb05183a86250b940d6e9b285fd4859'}  # ING Cedar
+_SP_PLACEHOLDER_MD5 = {'f9506377aab307012c4c3be41b572b1c', '4bd670b2998b63c3865770dfa8e948cd', 'ddb05183a86250b940d6e9b285fd4859',   # ING Cedar (2026-amsterdam-q4)
+                       '707a55be1a750e0cc3ee59f8b385f2fe', 'd8aa81e8207d86385b6ea397b1dca694', '0e06bc4a4f01c9346b878d3d86e52952'}   # the same photos as _event_template ships them (1320x740)
 try:
     with open('../partners.yaml', encoding='utf-8') as _f:
         _pcfg = yaml.load(_f, Loader=yaml.FullLoader) or {}
@@ -2581,6 +2654,26 @@ except Exception as _e:                                           # noqa: BLE001
     print('WARN sponsor cards: logos not trimmed (%s: %s)' % (type(_e).__name__, _e))
 context['teaser_talks'] = []
 _tz_shown ={id(_x) for _x in keynotes + talks}              # confirmed sessions (each repo sorts its rows into these)
+# a title that only says the talk isn't ready ("Coming Soon", "Title TBC", "Keynote - TBD", "???") greys the card out like a
+# missing one (Marek 2026-11-05): every piece between - | : / , ( ) must be one of these
+_TZ_PLACEHOLDERS = {
+    'tbd', 'tba', 'tbc', 'tbs', 'tbh', 'to be announced', 'to be confirmed', 'to be decided', 'to be determined',
+    'to be defined', 'to be revealed', 'to be shared', 'to be updated', 'to be added', 'to be finalised', 'to be finalized',
+    'to come', 'coming soon', 'coming shortly', 'soon', 'announced soon', 'announcing soon', 'revealed soon', 'reveal soon',
+    'more soon', 'more to come', 'details soon', 'more details soon', 'details to follow', 'stay tuned', 'watch this space',
+    'under wraps', 'will be announced', 'will be announced soon', 'will be confirmed', 'pending', 'title pending',
+    'topic pending', 'title tbd', 'title tbc', 'title tba', 'talk tbd', 'talk tbc', 'talk tba', 'topic tbd', 'topic tbc',
+    'topic tba', 'session tbd', 'session tbc', 'keynote tbd', 'keynote tbc', 'title coming soon', 'talk title coming soon',
+    'topic coming soon', 'talk coming soon', 'session coming soon', 'abstract coming soon', 'title to be announced',
+    'title to be confirmed', 'talk to be announced', 'topic to be announced', 'placeholder', 'untitled', 'untitled talk',
+    'no title', 'title', 'talk', 'topic', 'session', 'keynote', 'secret', 'secret talk', 'mystery talk', 'surprise',
+    'surprise talk', 'wip', 'work in progress', 'draft', 'na', 'none', 'null', 'xxx', 'lorem ipsum', 'later',
+}
+def _tz_placeholder_title(_s):
+    _s = re.sub(r'\bn/a\b', 'na', str(_s or '').lower().replace('\u2019', "'"))
+    _s = re.sub(r"[^\w\s'|:/,;()\[\]\u2013\u2014-]", ' ', _s)    # emoji, ?, !, ... and other decoration
+    _parts = [re.sub(r'\s+', ' ', _p).strip(" '") for _p in re.split(r'[-\u2013\u2014|:/,;()\[\]]+', _s)]
+    return all(_p in _TZ_PLACEHOLDERS for _p in _parts if _p)
 for _t in talks_raw:                                         # spreadsheet order
     if id(_t) not in _tz_shown or _t.get('merged_into'):
         continue
@@ -2592,7 +2685,7 @@ for _t in talks_raw:                                         # spreadsheet order
         continue
     # a card missing its photo or a real title is shown greyed out: no download, not in Download all / Duo / Trio /
     # Carousel, never rendered (Marek 2026-10-09)
-    _missing = [_w for _w, _gone in (('title', _title.strip(' .').lower() in ('', 'tbd', 'tba', 'tbc', 'to be announced', 'to be confirmed', 'to be decided')),
+    _missing = [_w for _w, _gone in (('title', _tz_placeholder_title(_title)),
                                      ('headshot', not _t.get('photo_url'))) if _gone]
     _title = _title or 'TBD'
     _org = (_t.get('organization') or '').strip()
