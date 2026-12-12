@@ -909,3 +909,28 @@ Postmortem: `postmortems/2026-12-04-sreday-2026-campinas-q4.md`. 15 talks in Por
   Descript edit to pay for.
 - A long demo wait is cut as silence: "the final is 65% of the cut" was 4 min 49 s of it, no words lost.
 - After stopping a `ship` by hand, the next one starts once the old `job.lock` is 3 minutes old.
+
+## Transcripts on the brand sites (Marek, 2026-12-12)
+
+"check how live talk factory handles transcripts, then find a way to put them for all published sre/llm/platform/pec
+talk secretly in, so that people can't read them but the robots can read and reference them ... let's add it to live
+talk factory as well".
+
+- **Source:** the proofread captions (`srt/<talk>.srt` - Descript's transcript of the final cut, proofread by Claude in
+  the talk's context; the file YouTube gets). `sitetext.py` joins the cues into paragraphs (a sentence end after 40 s,
+  always by 90 s), each with the second it starts at, and drops any spoken email address.
+- **Where:** `<brand repo>/<event folder>/_db/transcripts/<YouTube id>.txt` - `<seconds><TAB><paragraph>` per line,
+  `#` lines are notes (`# lang: es`). Every event folder whose talks.csv carries the id gets it, any brand.
+- **When:** only after the video is public: youtube.json `privacy: public`, or `publish_at` an hour gone. The brand
+  repos are public on GitHub, so an earlier push would publish the talk before its release.
+- **How it lands:** the catch-up, every round, every event on the computer (`sitetext.hand_over`); committed by path,
+  `pull --rebase --autostash`, pushed to main (site repos take direct pushes). A repo not on main, or a rebase
+  conflict, leaves the commit local with a line in the log; the next round tries again. By hand:
+  `python -m live_factory sitetext <event> [--dry]`.
+- **On the page:** `_build/transcripts.py` in each site repo (run by the root Makefile for every event it builds)
+  adds a closed `<details>` "Transcript" under the video of a page that shows exactly one video that is out; a video
+  still waiting for its release (`vr-after`) gets nothing until the build after the release. Closed, not invisible:
+  text hidden from people but shown to crawlers is "hidden text" in Google's spam policies and can cost the whole
+  site its place in search; a closed fold is the allowed form, and its raw HTML is what AI crawlers read.
+- **Older talks** (before the factory, or made on another computer): their text is not on this computer; see the
+  AEO guide (Desktop PDF, section on transcripts) for how they get backfilled.

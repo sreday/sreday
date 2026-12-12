@@ -32,6 +32,9 @@
   python -m live_factory unpause <event>               clear "edits paused" after checking the talk in Descript
   python -m live_factory publish                       update the Factory tab of sreday.com/factory now
   python -m live_factory youtube <event>               <event>/YouTube items.txt again (+ each talk's video link)
+  python -m live_factory sitetext <event> [--dry]      the transcripts of the talks whose video is public, folded
+                                                       under the video on the brand site (closed: crawlers read it);
+                                                       the catch-up does this every round
   python -m live_factory autopilot <event> on|off      the event runs on its own to YouTube: Claude approves the
                                                        cuts, the factory checks each final itself (no review in
                                                        Descript), the checked talks go to the brand's channel
@@ -245,6 +248,15 @@ def catchup(dry=False):
         except Exception as ex:                          # noqa: BLE001 - an event no longer in the brand repo
             print("%s %s: skipped - %s" % (stamp, event_id, ex))
             continue
+        # the transcripts of videos that went public since the last round, onto the brand site (sitetext.py,
+        # Marek 2026-12-12); every round, whatever else the event is doing, and never in the way of it
+        try:
+            from live_factory import sitetext
+            line = sitetext.hand_over(run, dry=dry)
+        except Exception as ex:                          # noqa: BLE001
+            line = "site transcripts not done - %s" % ex
+        if line:
+            print("%s %s: %s" % (stamp, event_id, line), flush=True)
         if not run.autopilot():
             # a step-by-step run cut off by a restart or a dead battery (Marek 2026-11-29: "make the update
             # seamless"): the approved talks carry on to Descript / the export - never further than `run` goes
@@ -419,6 +431,11 @@ def datetime_today():
 def dispatch(run, cmd, argv):
     if cmd in ("add", "unpause", "redo", "retry", "run", "ship", "analyse", "approve", "autopilot") and run.busy():
         raise SystemExit("a job is running on this event (%s) - wait for it to finish first" % run.busy())
+    if cmd == "sitetext":                                # the public videos' transcripts onto the brand site
+        from live_factory import sitetext
+        print(sitetext.hand_over(run, dry="--dry" in argv) or "%s: nothing to add (no public video with a transcript "
+              "missing from the site)" % run.ev["id"])
+        return
     if cmd == "add":
         day, rest = flag(argv[2:], "--day")
         track, rest = flag(rest, "--track")

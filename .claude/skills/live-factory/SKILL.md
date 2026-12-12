@@ -341,6 +341,14 @@ that isn't the brand's. Follow-ups: "fetch talk X" = `add` the new file, match, 
 "videos go first, only then thumbnails and subtitles - these can wait for the reset". The upload does this by itself
 (`ytupload.repair` comes after the last video); keep it so in anything uploaded by hand too.
 
+## Transcripts on the brand sites (Marek, 2026-12-12)
+
+Each talk's proofread captions go onto its page on the brand site once the video is public, folded under the video in
+a closed "Transcript" line (crawlers and AI assistants read it, visitors see one small line). The catch-up does it
+every round (`sitetext.py`); `python -m live_factory sitetext <event> --dry` shows what would go. Never before the
+release (`publish_at` + 1 h): the site repos are public. Never make it invisible (display:none, bot-only): Google
+calls that hidden text and can drop the whole site. Details: README "Transcripts on the brand sites".
+
 ## Talks in another language (Campinas: Portuguese + English; Montevideo: Spanish + English)
 
 `event_languages` in settings.yml lists the cities that mix languages; add a city there before `analyse`. Then it runs
