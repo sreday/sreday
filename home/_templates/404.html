@@ -20,6 +20,10 @@
         var from = '/' + map[i].from + '/', to = '/' + map[i].to + '/';
         if (p.indexOf(from) === 0) { location.replace(to + p.slice(from.length) + location.search + location.hash); return; }
       }
+      // slide decks live on the per-year file sites (2026-12-12): an old direct link to a deck is sent on
+      var files = {{ file_sites | default('') | tojson }};
+      var deck = p.match(/^\/(20\d\d)-[^\/]+\/slides\/[^\/]+\.pdf$/i);
+      if (files && deck) { location.replace(files.replace('{year}', deck[1]) + p); return; }
     })();
   </script>
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">

@@ -214,6 +214,14 @@ jobs:
       - name: Unused copies out of the event folders
         run: python _build/prune_copies.py static
 
+      # Slide decks never change, so each year's decks sit on their own small GitHub Pages site (repositories
+      # files-<year>, which fill themselves from this repository). A deck leaves this upload only once that site
+      # serves the same bytes. To switch off: delete the FILE_SITES line.
+      - name: Slide decks from the per-year file sites
+        env:
+          FILE_SITES: https://sreday.github.io/files-{year}
+        run: python _build/file_sites.py static
+
       - name: Page weight report
         continue-on-error: true   # report only: lists first-view/full-scroll bytes and any missing files
         run: python _build/page_weight.py static/index.html static/20*/index.html
