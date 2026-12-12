@@ -27,6 +27,7 @@ REF = re.compile(r'(?<![\w./%-])(?P<pre>/20\d\d-[\w-]+/|(?:\.\.?/)*)(?P<path>ass
 ROOT_REF = re.compile(r'(?<![\w./%-])/assets/[^' + STOP + r']+')
 CROSS = re.compile(r'(20\d\d-[\w-]+)/(assets/[^' + STOP + r']+)')
 CSS_URL = re.compile(r'url\(\s*(["\']?)([^)"\']+)\1\s*\)')
+WORD = re.compile(r'[\w%.+~@-]+')                          # a file name as it stands between slashes, quotes, spaces
 ICON = re.compile(r'("src"\s*:\s*")([^"/][^"]*)(")')         # site.webmanifest: icons relative to the manifest itself
 
 
@@ -129,19 +130,24 @@ def main():
 
         # 3. a copy goes only when nothing in the event still names it; a copy that stays keeps what it names in turn
         keep = {rel for rel in same if ev + '/' + rel in named_elsewhere}
-        left = '\n'.join(ROOT_REF.sub(' ', t) for t in texts.values()).lower()
+        words = lambda t: set(WORD.findall(ROOT_REF.sub(' ', t).lower()))   # every file-name-like word left in a text
+        left = set()
+        for t in texts.values():
+            left |= words(t)
         while True:
             more = set()
             for rel in same:
                 if rel in keep:
                     continue
                 name = posixpath.basename(rel).lower()
-                if any(re.search(r'(?<![\w-])' + re.escape(n), left) for n in {name, urllib.parse.quote(name).lower()}):
+                if name in left or urllib.parse.quote(name).lower() in left or not WORD.fullmatch(name):
                     more.add(rel)
             if not more:
                 break
             keep |= more
-            left += '\n' + '\n'.join(read(os.path.join(folder, rel)).lower() for rel in more if ext(rel) in TEXT)
+            for rel in more:
+                if ext(rel) in TEXT:
+                    left |= words(read(os.path.join(folder, rel)))
         for rel, size in same.items():
             if rel in keep:
                 kept += 1
