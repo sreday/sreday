@@ -35,6 +35,11 @@
   python -m live_factory sitetext <event> [--dry]      the transcripts of the talks whose video is public, folded
                                                        under the video on the brand site (closed: crawlers read it);
                                                        the catch-up does this every round
+  python -m live_factory sitetext --backfill [--dry] [--limit=N]
+                                                       older talks (before the factory, other computers): every
+                                                       talk video on the SREday/LLMday/PLATFORMday/PEC sites without
+                                                       a transcript gets one from the captions YouTube shows (no API
+                                                       allowance used); one push per repo at the end
   python -m live_factory autopilot <event> on|off      the event runs on its own to YouTube: Claude approves the
                                                        cuts, the factory checks each final itself (no review in
                                                        Descript), the checked talks go to the brand's channel
@@ -377,6 +382,11 @@ def main(argv):
         sys.exit(1 if print_doctor() else 0)
     if cmd == "catchup":
         sys.exit(catchup(dry="--dry" in argv[1:]))
+    if cmd == "sitetext" and "--backfill" in argv:      # older talks: YouTube's captions, every brand site
+        from live_factory import sitetext
+        lim = [a.split("=", 1)[1] for a in argv if a.startswith("--limit=")]
+        sitetext.backfill(pipeline.settings(), dry="--dry" in argv, limit=int(lim[0]) if lim else None)
+        return
     if cmd == "waiting" and (len(argv) < 2 or argv[1].startswith("--")):   # every event on this computer
         from live_factory import machine, waiting
         for event_id in sorted(machine.event_dirs(pipeline.settings())):

@@ -932,5 +932,11 @@ talk factory as well".
   still waiting for its release (`vr-after`) gets nothing until the build after the release. Closed, not invisible:
   text hidden from people but shown to crawlers is "hidden text" in Google's spam policies and can cost the whole
   site its place in search; a closed fold is the allowed form, and its raw HTML is what AI crawlers read.
-- **Older talks** (before the factory, or made on another computer): their text is not on this computer; see the
-  AEO guide (Desktop PDF, section on transcripts) for how they get backfilled.
+- **Older talks** (before the factory, or made on another computer): `python -m live_factory sitetext --backfill
+  [--dry] [--limit=N]` gives every talk video on the four brand sites that has no transcript file one from the captions
+  YouTube shows for it (ours where we uploaded them, YouTube's automatic ones otherwise), read from the player like any
+  viewer does - no Data API, so none of the upload allowance ("videos first"). A private or removed video is not
+  playable and is skipped, so nothing unreleased is written. 2.5 s between videos; if YouTube starts refusing (403/429,
+  a bot check) it stops and the rest waits for another run. One commit and push per repo at the end. A factory
+  transcript (proofread, trimmed to the final cut) later replaces a backfilled one for the same video. Marek said go
+  on 2026-12-12 (884 videos then).
