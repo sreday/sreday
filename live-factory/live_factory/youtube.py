@@ -74,6 +74,21 @@ def thumbnail_url(ev, talk):
     return "https://%s/%s/teasers/%s" % (ev["domain"], ev["folder"], urllib.parse.quote(talk["thumb"])) if ev["domain"] else ""
 
 
+# A finished event's thumbnails may live on the brand's per-year file site instead of the main site (2026-12-12:
+# the main site was over GitHub Pages' size limit; _build/file_sites.py in the website repo moves them once the file
+# site serves the same bytes). The main site is asked first, then this.
+FILE_SITES = {"sreday.com": "https://sreday.github.io/files-{year}"}
+
+
+def thumbnail_urls(ev, talk):
+    """Every address the talk's thumbnail can be at, the main site first."""
+    first = thumbnail_url(ev, talk)
+    base = FILE_SITES.get((ev.get("domain") or "").lower())
+    if not first or not base or not re.match(r"20\d\d-", ev.get("folder") or ""):
+        return [first] if first else []
+    return [first, "%s/%s/teasers/%s" % (base.replace("{year}", ev["folder"][:4]), ev["folder"], urllib.parse.quote(talk["thumb"]))]
+
+
 def block(ev, cfg, talk, chapters, written=None):
     """(title, description lines) in the channels' house style (89 published SREday / LLMday talks, 2026-10-16):
 
