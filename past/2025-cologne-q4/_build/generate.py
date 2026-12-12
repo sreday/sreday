@@ -565,6 +565,8 @@ def _event_over():
 if _event_over() and str(context.get('event_state') or '').strip() != 'after':
     print("Event over (24 h past its last day): event_state %s -> after" % context.get('event_state'))
     context['event_state'] = 'after'
+if _event_over():
+    context["schedule_wip"] = False   # set here, before any page is written: a finished event's schedule is what happened
 
 # FINAL STATS (Marek 2026-10-15): a past event shows its real numbers instead of the metadata estimates ("10+"
 # speakers, "100+" attendees). Speakers = the people on the talks.csv lineup (live rows; co-presented sessions and
@@ -854,7 +856,9 @@ context["keynotes"] = keynotes
 # session once.
 # HELLO INTRO (Marek 2026-11-08): the intro is built in (see HELLO INTRO below the break sync), so an old "Hello ..."
 # entry in metadata breaks is dropped; its talks_before moves on to the next break, so every other break stays put
-_hello_bl = context.get("breaks") or []
+# hello_in_breaks: true in metadata (a finished event that listed its own Hello slot, e.g. PLATFORMday San Francisco
+# 2026 Q4 at 13:10): that slot stays where it was and nothing is built in, so the published schedule is the one held.
+_hello_bl = [] if context.get("hello_in_breaks") else (context.get("breaks") or [])
 for _hi in range(len(_hello_bl) - 1, -1, -1):
     if re.match(r"\s*hello\b", str(_hello_bl[_hi].get("title", "")), re.I):
         _hello_old = _hello_bl.pop(_hi)
@@ -1050,7 +1054,7 @@ for track in tracks_ordered:
     for brk in breaks:
         if brk in keynote_breaks or brk in opening_breaks:
             continue
-        _n = brk.get("talks_before")
+        _n = int(brk.get("talks_before") or 0)   # a break without a number ("Doors open") sits before everything
         if _extra and _n > 0:                     # negative offset: the first block takes x more rows
             _n, _extra = _n + _extra, 0
         for i in range(_n):
@@ -1064,7 +1068,7 @@ for track in tracks_ordered:
         offset += 1
     new_order.append(dict(
         title="Wrap up",
-        comment="Scan each other's QR codes & head to a nearby pub!",
+        comment=context.get("wrap_up_comment") or "Scan each other's QR codes & head to a nearby pub!",   # metadata wrap_up_comment: the event's own line
         duration=0,
     ))
     # negative offset: the track starts x slots into the opening break(s), shortened from the end (gone at 0 min)
@@ -1148,13 +1152,14 @@ for _ti, _track in enumerate(tracks_ordered):
 # - several tracks: the last coffee break that ends before a second room starts its first talk (so an offset track
 #   still gets the intro in the morning); no coffee break before the split = the last break before it
 # A doors open / registration break (people still arriving) gives its LAST 10 minutes instead of the first.
-# Not with a 3rd-party schedule (schedule_embed): that agenda is the real one. Light blue in every schedule view.
+# Not with a 3rd-party schedule (schedule_embed): that agenda is the real one, nor with hello_in_breaks: true (the
+# event's own Hello break is kept as listed). Light blue in every schedule view.
 HELLO_MINUTES = 10
 _hello_rooms = context.get("rooms") or []
 _hello_where = str(_hello_rooms[0]).strip() if _hello_rooms else ""
 _hello_where = _hello_where[:1].upper() + _hello_where[1:]
 _hello_title = "Hello %s!!! - short Intro to %s" % (str(context.get("city_name") or "").strip(), str(context.get("brand_name") or "").strip())
-if context.get("city_name") and not context.get("schedule_embed"):
+if context.get("city_name") and not context.get("schedule_embed") and not context.get("hello_in_breaks"):
     _hello_pd = max(len(tracks_ordered) // max(int(context.get("days") or 1), 1), 1)
     for _hello_d in range(0, len(tracks_ordered), _hello_pd):
         _hello_day = [t for t in tracks_ordered[_hello_d:_hello_d + _hello_pd] if tracks[t]]
@@ -2425,7 +2430,8 @@ except ValueError:
 _tz_pct = 20 if _tz_days is None or _tz_days >= 21 else 40   # SRE40 / LLM40 / PLAT40 / PEC40 (Marek 2026-10-09, was 60)
 context['tz'] = {
     'scheme': _tz_k, 'dl': _tz_opposite(context.get('brand_color') or '#333'), 'ramp': _tz_ramp(), 'ramp45': _tz_ramp(135), 'sweeps': _tz_sweeps_svg(), 'sweeps_sunrise': _tz_sweeps_svg(_TZ_SUNRISE), 'sweeps_waves': _tz_sweeps_svg(_TZ_WAVES), 'sweeps_corners': _tz_sweeps_svg(_TZ_CORNERS), 'sweeps_halo': _tz_sweeps_svg(_TZ_HALO), 'logo': _tz_logo, 'logo_left': _tz_logo_left, 'blend': _tz_blend,
-    'free': bool(context['hero_event'].get('is_free')) or _tz_key == 'platformday',   # PLATFORMday is always free (Marek's rule), whatever Luma says
+    # PLATFORMday is free (Marek's rule), whatever Luma says - unless metadata says registration_free: false (London 2027 Q2 is paid)
+    'free': bool(context['hero_event'].get('is_free')) or (_tz_key == 'platformday' and context.get('registration_free') is None),
     # Marek 2026-10-08: no ball at all unless the event is on Luma (and Luma answered) AND has a confirmed venue -
     # Tel Aviv (free, in10t registration) and Campinas (paid, venue TBC, no Luma yet) show no ball, never a code nobody can use
     'show': (bool(context.get('luma_connected')) or (_tz_key == 'platformday' and bool(context.get('luma_evt')))) and not context.get('venue_tbc'), 'pct': _tz_pct, 'code': '%s%d' % (_tz_prefix, _tz_pct),
