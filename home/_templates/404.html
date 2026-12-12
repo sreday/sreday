@@ -23,6 +23,7 @@
       // slide decks live on the per-year file sites (2026-12-12): an old direct link to a deck is sent on
       var files = {{ file_sites | default('') | tojson }};
       var deck = p.match(/^\/(20\d\d)-[^\/]+\/slides\/[^\/]+\.pdf$/i);
+      if (!deck) deck = p.match(/^\/(20\d\d)-[^\/]+\/teasers\/[^\/]+\.png$/i);   // and to a finished event's video thumbnail
       if (files && deck) { location.replace(files.replace('{year}', deck[1]) + p); return; }
     })();
   </script>

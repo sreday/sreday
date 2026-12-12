@@ -385,15 +385,22 @@ def plain_still(run, key):
 
 def thumbnail_for(ev, talk, get=None):
     """((bytes, mime), "") of the talk's thumbnail from the website's teasers folder, or (None, why)."""
-    url = youtube.thumbnail_url(ev, talk)
-    if not url:
+    urls = youtube.thumbnail_urls(ev, talk)
+    if not urls:
         return None, "the brand has no domain - no thumbnail"
-    try:
-        r = (get or requests.get)(url, timeout=60)
-    except requests.RequestException as e:
-        return None, "thumbnail unreachable (%s)" % e
-    if r.status_code != 200 or not r.content:
-        return None, "no thumbnail at %s yet (%d)" % (url, r.status_code)
+    r, why = None, ""
+    for url in urls:                                    # the main site, then the year's file site
+        try:
+            r = (get or requests.get)(url, timeout=60)
+        except requests.RequestException as e:
+            r, why = None, why or "thumbnail unreachable (%s)" % e
+            continue
+        if r.status_code == 200 and r.content:
+            break
+        why = why or "no thumbnail at %s yet (%d)" % (url, r.status_code)
+        r = None
+    if r is None:
+        return None, why
     data = r.content
     if len(data) <= 2 * 1024 * 1024:
         return (data, "image/png"), ""

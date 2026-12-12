@@ -277,6 +277,19 @@ def youtube_tests():
     check("thumbnail over 2 MB -> JPEG", got and got[1] == "image/jpeg" and len(fake.thumb_png) > 2 << 20,
           (len(fake.thumb_png), got and got[1], why))
 
+    # a thumbnail that moved to the year's file site is found there
+    asked = []
+    def moved(url, timeout=None, **kw):
+        asked.append(url)
+        return types.SimpleNamespace(status_code=200 if "github.io/files-" in url else 404, content=b"png-bytes")
+    ev_s = dict(EV, domain="sreday.com", folder="2026-london-q3")
+    got, why = ytupload.thumbnail_for(ev_s, TALKS[0], get=moved)
+    check("thumbnail: main site first, then the file site", got and got[0] == b"png-bytes" and len(asked) == 2
+          and asked[0].startswith("https://sreday.com/2026-london-q3/teasers/")
+          and asked[1].startswith("https://sreday.github.io/files-2026/2026-london-q3/teasers/"), (asked, why))
+    got, why = ytupload.thumbnail_for(ev_s, TALKS[0], get=lambda url, timeout=None, **kw: types.SimpleNamespace(status_code=404, content=b""))
+    check("thumbnail nowhere -> said so, with the main address", got is None and "sreday.com" in why, why)
+
     # the wrong channel is refused before anything goes up
     wrong = FakeYouTube(channel="UCother", handle="@someone")
     ytupload.requests = types.SimpleNamespace(request=wrong.request, post=wrong.post, put=wrong.put, get=wrong.get,
