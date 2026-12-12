@@ -214,6 +214,12 @@ jobs:
       - name: Unused copies out of the event folders
         run: python _build/prune_copies.py static
 
+      # Each event folder also carried the whole template (styles, fonts, plugins, icons, stock pictures), byte for
+      # byte the same as the home page's /assets/ (2026-12-12, SREday: 159 MB in 46 folders). The pages now point at
+      # that one copy and the event's copy goes; a file an event changed stays. To switch off: delete this step.
+      - name: One shared copy of the template files
+        run: python _build/share_copies.py static
+
       # Slide decks never change, so each year's decks sit on their own small GitHub Pages site (repositories
       # files-<year>, which fill themselves from this repository). A deck leaves this upload only once that site
       # serves the same bytes. To switch off: delete the FILE_SITES line.
