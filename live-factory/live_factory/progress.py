@@ -10,6 +10,8 @@ issues: [str], finished: bool, running: bool} - plain words only; the workbench 
 import os
 import re
 
+MISSING_ASK = 0.30      # share of the lineup without a video above which the report asks about a missing recording
+
 from . import events, pipeline, ytupload
 
 # a talk's steps -> the mission shown for it, in order
@@ -143,6 +145,20 @@ def talk_row(key, title, t, yt_rec, held, cut, steps_total, shelf=None):
     return {"mission": mission, "percent": pct, "state": state}
 
 
+def missing_lines(no_rec, no_show, lineup_size):
+    """Plain lines for talks without a video. Under 30% of the lineup: a mention, nothing to do. 30%+: a question."""
+    out = []
+    if no_show:
+        out.append("No-show: %s" % ", ".join(no_show))
+    if no_rec:
+        if lineup_size and len(no_rec) >= MISSING_ASK * lineup_size:
+            out.append("%d of %d talks have no video (%s) - is a recording missing, a track or a day not added?"
+                       % (len(no_rec), lineup_size, ", ".join(no_rec)))
+        else:
+            out.append("No video for %s - normal for a live event, nothing to do" % ", ".join(no_rec))
+    return out
+
+
 def payload(event_id, run=None, runner=None):
     run = run or pipeline.Run(event_id)
     st, ev = run.state, run.ev
@@ -206,15 +222,20 @@ def payload(event_id, run=None, runner=None):
                      ytupload.shelved(run.cfg, ev["brand"]))
         rows.append(dict(r, name=k, title=t["title"]))
 
+    # Missing talks (Marek 2026-12-12): "live events have hiccups so it's OK" - a talk or one per track without a
+    # video is normal: one plain line, never a problem to fix. Only when a big chunk is gone (30%+ of the lineup) the
+    # report asks whether a recording was left out (a whole track or day not added).
     issues = []
+    no_show, no_rec = [], []
     for t in lineup:
         k = t["key"]
         if k in skipped and k not in cuts:
             why = skipped[k]
-            no_show = NO_SHOW.search(why or "") and not REC_GONE.search(why or "")
-            issues.append(("Missing speaker: %s" if no_show else "Missing recording for %s") % k)
+            gone = NO_SHOW.search(why or "") and not REC_GONE.search(why or "")
+            (no_show if gone else no_rec).append(k)
         elif k not in cuts and cuts:
-            issues.append("Missing recording for %s" % k)
+            no_rec.append(k)
+    issues += missing_lines(no_rec, no_show, len(lineup))
     for r in rows:
         if r["state"] == "problem":
             issues.append("%s: %s" % (r["name"], r["mission"]))

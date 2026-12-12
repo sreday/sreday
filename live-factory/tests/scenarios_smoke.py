@@ -148,9 +148,12 @@ def main():
           ("no sound" in str(dee.get("error")) and "before Descript" in str(dee.get("error"))), dee.get("error"))
     pg = progress.payload(run.ev["id"], run=run)
     issues = " | ".join(pg["issues"])
-    check("the progress page: missing recording, Dee needs a look, nothing about sound quality",
-          "Missing recording for Zed Missing" in issues and "Dee Silent" in issues and "sound" not in issues.lower(),
+    check("the progress page: missing recording mentioned calmly, Dee needs a look, nothing about sound quality",
+          "Zed Missing" in issues and "normal for a live event" in issues and "Dee Silent" in issues and "sound" not in issues.lower(),
           pg["issues"])
+    check("the progress page: a big gap (30%+) asks about a missing recording",
+          "a recording missing" in " | ".join(progress.missing_lines(["A", "B", "C"], [], 6))
+          and "normal" in " | ".join(progress.missing_lines(["A"], [], 6)), progress.missing_lines(["A", "B", "C"], [], 6))
     check("the progress page: four talks done", sum(1 for r in pg["talks"] if r["state"] == "done") == 4,
           [(r["name"], r["mission"]) for r in pg["talks"]])
     check("benefit of the doubt: Bo shipped AND on the progress page to watch", "Bo Chen" in up and
