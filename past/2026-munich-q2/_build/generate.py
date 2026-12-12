@@ -2785,6 +2785,19 @@ for talk in _talk_pages:
                                                                         _og_parse.quote(_th_by_talk[id(talk)])))
     with open(BASE_FOLDER + "/" + talk.get("short_url").replace(".html","")  + ".html", "w", encoding="utf-8") as f:
         f.write(env.get_template("talk.html").render(talk=talk, **_ctx))
+# A link that went out keeps working: metadata.yml "old_talk_links" (old page name: new page name) leaves a small
+# page at the old address that sends the visitor on (2026-12-12: the 2022-2024 sheets lost their co-speaker column,
+# which was part of seven talk addresses).
+_live_pages = {t.get("short_url") for t in _talk_pages}
+for _old, _new in (context.get('old_talk_links') or {}).items():
+    if _new not in _live_pages:
+        raise SystemExit("old_talk_links: %s points at %s, which is not a talk page of this event" % (_old, _new))
+    if _old in _live_pages:
+        continue
+    with open(BASE_FOLDER + "/" + _old + ".html", "w", encoding="utf-8") as f:
+        f.write('<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="%s.html">'
+                '<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=%s.html">'
+                '<a href="%s.html">This talk has moved</a>' % (_new, _new, _new))
 _os.makedirs(BASE_FOLDER + "/teasers", exist_ok=True)
 with open(BASE_FOLDER + "/teasers/index.html", "w", encoding="utf-8") as f:
     # the YouTube thumbnails never expire (Marek 2026-10-07: the talk videos go up after the event), so a past event's
