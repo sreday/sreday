@@ -7,8 +7,10 @@ the same file that goes to YouTube as captions. This step turns it into paragrap
 looks for it: <brand repo>/<event folder>/_db/transcripts/<YouTube id>.txt. The site's _build/transcripts.py folds it
 under the video on the talk page, closed (people see one small "Transcript" line, crawlers read the text).
 
-Never before the video is public: the brand repos are public, so a file pushed early would publish the talk before
-its release. A talk qualifies when youtube.json has its id and its publish_at has passed (or it was uploaded public).
+No waiting for the release (Marek 2026-12-12: "skip the delay for transcripts so it's easier to manage"): a talk
+qualifies as soon as youtube.json has its uploaded video id. The page is the gate instead: the site build adds the
+transcript only once the page shows the video as out (a video waiting for its release gets nothing), so visitors and
+crawlers see it from the release on. The file itself is in the public repo from the hand-over.
 Every event folder whose talks.csv shows that video gets the file (PEC London shows LLMday London's videos).
 
 The catch-up runs this every round for every event on the computer; `python -m live_factory sitetext <event> [--dry]`
@@ -27,6 +29,9 @@ import urllib.request
 
 from live_factory import events
 
+# SREday, LLMday, PLATFORMday, PEC only (Marek 2026-12-12: "in sre/llm/platform/pec - don't change how it works for
+# conf42"); Conf42 shows its transcripts openly through its own factory and build.
+BACKFILL_BRANDS = ("sreday", "llmday", "platformday", "pec")
 PARA_MIN = 40          # seconds: a paragraph closes at the first sentence end after this long
 PARA_MAX = 90          # seconds: and always by this long
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
@@ -95,23 +100,17 @@ def _file(paras, video_id, title, lang, source):
     return "\n".join(lines) + "\n"
 
 
-def is_public(rec, now):
-    if not rec.get("id") or rec.get("upload_status", "uploaded") != "uploaded":
-        return False
-    if rec.get("privacy") == "public":
-        return True
-    at = rec.get("publish_at") or ""
-    try:
-        when = datetime.datetime.strptime(at[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=datetime.timezone.utc)
-    except ValueError:
-        return False
-    return now >= when + datetime.timedelta(hours=1)    # an hour's margin for YouTube to flip it
+def is_ready(rec):
+    """Uploaded, with its video id: the transcript can go to the site (the page shows it from the release on)."""
+    return bool(rec.get("id")) and rec.get("upload_status", "uploaded") == "uploaded"
 
 
 def _folders_showing(cfg, video_id):
     """Every event folder (any brand) whose talks.csv shows this video."""
     hits = []
-    for _, path in events.all_events(cfg):
+    for event_id, path in events.all_events(cfg):
+        if event_id.split("-")[0] not in BACKFILL_BRANDS:   # the four brand sites with the fold; Conf42 is its own
+            continue
         try:
             with open(os.path.join(path, "_db", "talks.csv"), encoding="utf-8") as f:
                 if video_id in f.read():
@@ -131,9 +130,8 @@ def _repo_of(path):
     return out if code == 0 else None
 
 
-def hand_over(run, now=None, dry=False):
-    """Write the transcripts of this event's public videos into the site repos and push. Returns one line or None."""
-    now = now or datetime.datetime.now(datetime.timezone.utc)
+def hand_over(run, dry=False):
+    """Write the transcripts of this event's uploaded videos into the site repos and push. Returns one line or None."""
     try:
         with open(os.path.join(run.dir, "youtube.json"), encoding="utf-8") as f:
             yt = json.load(f)
@@ -147,7 +145,7 @@ def hand_over(run, now=None, dry=False):
         pass
     written = {}                                       # repo -> [paths]
     for key, rec in sorted(yt.items()):
-        if not isinstance(rec, dict) or not is_public(rec, now):
+        if not isinstance(rec, dict) or not is_ready(rec):
             continue
         srt = run.srt_path(key)
         if not os.path.exists(srt):
@@ -213,7 +211,6 @@ _CLIENTS = [
      "com.google.android.youtube/20.10.38 (Linux; U; Android 11) gzip"),
     ({"clientName": "WEB", "clientVersion": "2.20250101.00.00", "hl": "en"}, "Mozilla/5.0"),
 ]
-BACKFILL_BRANDS = ("sreday", "llmday", "platformday", "pec")
 YT_ID = re.compile(r"(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|live/|shorts/))([A-Za-z0-9_-]{11})")
 
 

@@ -1,5 +1,4 @@
 """Offline test of sitetext.py: SRT -> paragraphs, and the release gate (2026-12-12). python tests/sitetext_smoke.py"""
-import datetime
 import os
 import sys
 
@@ -20,13 +19,9 @@ assert "someone@example.com" not in " ".join(p for _, p in paras) and "[address]
 f = sitetext.as_file(SRT, "abcdefghijk", "A talk", "es")
 assert f.startswith("# A talk\n") and "# lang: es" in f and "\n0\t" in f
 
-now = datetime.datetime(2026, 12, 31, 12, 0, tzinfo=datetime.timezone.utc)
-up = {"id": "x", "upload_status": "uploaded", "privacy": "private"}
-assert not sitetext.is_public(dict(up, publish_at="2026-12-31T11:30:00Z"), now)      # inside the hour's margin
-assert sitetext.is_public(dict(up, publish_at="2026-12-31T09:00:00Z"), now)
-assert not sitetext.is_public(dict(up, publish_at="2027-01-09T09:00:00Z"), now)
-assert not sitetext.is_public(dict(up, publish_at=""), now)
-assert sitetext.is_public(dict(up, privacy="public"), now)
-assert not sitetext.is_public({"id": "x", "upload_status": "failed", "privacy": "public"}, now)
-assert not sitetext.is_public({"privacy": "public"}, now)
+up = {"id": "x", "upload_status": "uploaded", "privacy": "private", "publish_at": "2027-01-09T09:00:00Z"}
+assert sitetext.is_ready(up)                                   # no waiting for the release: the page is the gate
+assert sitetext.is_ready({"id": "x"})
+assert not sitetext.is_ready({"id": "x", "upload_status": "failed"})
+assert not sitetext.is_ready({"privacy": "public"})
 print("sitetext smoke: ok (%d paragraphs)" % len(paras))
