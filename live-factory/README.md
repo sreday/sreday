@@ -921,8 +921,9 @@ talk factory as well".
   always by 90 s), each with the second it starts at, and drops any spoken email address.
 - **Where:** `<brand repo>/<event folder>/_db/transcripts/<YouTube id>.txt` - `<seconds><TAB><paragraph>` per line,
   `#` lines are notes (`# lang: es`). Every event folder whose talks.csv carries the id gets it, any brand.
-- **When:** only after the video is public: youtube.json `privacy: public`, or `publish_at` an hour gone. The brand
-  repos are public on GitHub, so an earlier push would publish the talk before its release.
+- **When:** as soon as the video is uploaded (youtube.json has its id). Marek 2026-12-12: "skip the delay for
+  transcripts so it's easier to manage". The page is the gate: the site shows the transcript only once the video is
+  out (below). The file is in the public repo from the hand-over.
 - **How it lands:** the catch-up, every round, every event on the computer (`sitetext.hand_over`); committed by path,
   `pull --rebase --autostash`, pushed to main (site repos take direct pushes). A repo not on main, or a rebase
   conflict, leaves the commit local with a line in the log; the next round tries again. By hand:

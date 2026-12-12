@@ -289,7 +289,7 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
-- **2026-12-12** - Each talk's transcript goes on its page on the brand site once the video is public: one small, closed "Transcript" line under the video, so search engines and AI assistants can read and quote the talk while visitors see nothing new. It is the same proofread text that goes to YouTube as captions, and the catch-up adds it by itself (never before the release, the site repos are public).
+- **2026-12-12** - Each talk's transcript goes on its page on the brand site once the video is public: one small, closed "Transcript" line under the video, so search engines and AI assistants can read and quote the talk while visitors see nothing new. It is the same proofread text that goes to YouTube as captions; the catch-up adds it by itself as soon as the video is uploaded, and the page shows it from the release on.
 - **2026-12-06** - Black screen in the middle of a talk (the picture gone, only the sound) is filled with the closest picture: the slide or shared screen before it stays up, or the first picture after when the talk opens on black.
 - **2026-12-06** - A very quiet recording (desk recordings at -57 dB, LLMday Montevideo) is made louder before anything else reads it - a boosted copy in the work folder, the recording itself untouched. A separate sound recording is only left out where it has no sound at all; low is never "silent" any more.
 - **2026-12-07** - Old videos waiting to be deleted in YouTube Studio now get a **golden bin** thumbnail (same in the Conf42 factory), so every one to remove looks the same.

@@ -345,8 +345,9 @@ that isn't the brand's. Follow-ups: "fetch talk X" = `add` the new file, match, 
 
 Each talk's proofread captions go onto its page on the brand site once the video is public, folded under the video in
 a closed "Transcript" line (crawlers and AI assistants read it, visitors see one small line). The catch-up does it
-every round (`sitetext.py`); `python -m live_factory sitetext <event> --dry` shows what would go. Never before the
-release (`publish_at` + 1 h): the site repos are public. Never make it invisible (display:none, bot-only): Google
+every round (`sitetext.py`), as soon as the video is uploaded (Marek: "skip the delay"); the page shows it only once
+the video is out. `python -m live_factory sitetext <event> --dry` shows what would go. Older talks:
+`sitetext --backfill` (YouTube's captions). Never make it invisible (display:none, bot-only): Google
 calls that hidden text and can drop the whole site. Details: README "Transcripts on the brand sites".
 
 ## Talks in another language (Campinas: Portuguese + English; Montevideo: Spanish + English)
