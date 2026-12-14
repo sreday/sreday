@@ -941,3 +941,18 @@ talk factory as well".
   a bot check) it stops and the rest waits for another run. One commit and push per repo at the end. A factory
   transcript (proofread, trimmed to the final cut) later replaces a backfilled one for the same video. Marek said go
   on 2026-12-12 (884 videos then).
+
+## Learned from a real day: SREday Hyderabad 2026 Q2 (2026-12-14, from a partner's YouTube streams)
+
+- The material can be a partner's public live streams. Fetch each stream at 1080p H.264 + m4a (`yt-dlp -f 137+140`),
+  name the files by their start time (the stream's `release_timestamp` gives the order and the gaps between streams),
+  then `add` them as usual: the factory keeps its own read-only copies.
+- An event long past its five weeks would go public at upload. Set `video_release` in the event's metadata.yml to a
+  date about two weeks ahead first, so the videos land private and can be looked at.
+- A stream is a wide stage shot: slides are filmed off the projector, so slide talks are held for the deck like any
+  other projector recording; speeches and panels ship.
+- Talks of another room can be merged into the streamed room late in the day - read the whole afternoon, not only the
+  planned track.
+- A stream has stretches where a hand microphone was off (levels 20 dB under speech, nothing in the transcript): cut
+  the talk in two parts around it and say so under "check".
+
