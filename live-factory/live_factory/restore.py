@@ -37,6 +37,8 @@ deck.json (written by Claude; every field but "pages" optional):
           {"bars": {"title": "...", "items": [{"label", "value", "text"}], "max": 100}}
           {"table": {"head": [...], "rows": [[...]]}}   {"code": "..."}   {"quote": "...", "by": "..."}
           {"image": {"state": 7, "crop": [x0, y0, x1, y1], "caption": "..."}}  a piece of the real frame (0..1)
+          {"image": {"state": 7, "crop": [...], "file": "img-ai/3.jpg", "caption": "Picture restored with AI"}}
+                                              the same piece redrawn by an image model from that crop, kept faithful
   inline: **bold**, ==accent colour==.
 """
 import datetime
@@ -490,6 +492,11 @@ def _images(run, key, deck):
         for b in blocks or []:
             if isinstance(b, dict) and "image" in b:
                 im = b["image"]
+                if im.get("file"):                        # a picture restored with an image model from the real crop
+                    f = os.path.join(base, im["file"])    # (Marek 2026-12-15); kept beside the deck, under img-ai/
+                    if os.path.exists(f):
+                        out[json.dumps(im, sort_keys=True)] = "file://" + f.replace("\\", "/")
+                        continue
                 st = states.get(int(im.get("state") or 0))
                 if not st:
                     continue

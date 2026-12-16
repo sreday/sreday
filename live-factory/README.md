@@ -972,6 +972,15 @@ Code: `live_factory/restore.py`, test `tests/restore_smoke.py`. Only for talks h
   be read; the rest goes into the page's `"unread"` list and stays off the page. The transcript settles a doubtful
   word, it adds nothing. Pictures on a slide are pieces of the real frame (`{"image": {"state", "crop"}}`), never
   generated. A live demo gets no pages: it stays as filmed.
+- **Pictures** (Marek 2026-12-15: "we need elevenlabs to step in to restore proper images - faithful
+  reconstruction") - a picture on a slide (an illustration, a diagram drawing, a screenshot collage) is redrawn by an
+  image model from the crop of the real frame: ElevenLabs connector, `gemini-nano-banana-3`, one take
+  (`generations_count` 1), the prompt "restore: remove haze and colour cast, keep the same scene, people, poses,
+  signs and text, add nothing". The result goes to `restored/<talk>/img-ai/N.jpg` and into the page as
+  `{"image": {..., "file": "img-ai/N.jpg", "caption": "Picture restored with AI"}}`. Each one is compared with its
+  crop before it goes in (same people, same count, same signs); one that drifts keeps the real crop. Photos of real
+  people (the speaker's portrait, profile screenshots) are never redrawn: they stay crops. About 305 credits
+  (5 cents) a picture, from the ElevenLabs plan.
 - **Build** - `restore <event> "<talk>" --build`: one headless Chrome print (a profile of its own) to
   `restored/<talk>.pdf`, the sticker "Deck restored with AI from the recording" on every page (checked), then the
   picture pass against it: `restored/<talk>/before-after.jpg`. The PDF is not in `decks/`, not in the site's
