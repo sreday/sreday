@@ -1011,4 +1011,29 @@ Code: `live_factory/restore.py`, test `tests/restore_smoke.py`. Only for talks h
   went out with a restored one.
 - First run, Hyderabad Q2: Atulpriya Sharma, 48 slide states in 20 minutes, 34 pages, 10 things left unread (QR
   codes, two source lines, a logo, a line drawing).
+- **Learned on the six Hyderabad decks (2026-12-15/16):**
+  - **The slide list can be written by hand.** Slides that share one template, text that builds up faintly, or a
+    camera that pans and zooms give a wrong automatic list (too few states, or dozens of false ones). Then find the
+    changes yourself (2 frames a second, grey 480x270, share of pixels that changed; for faint text builds a
+    high-pass of the screen area compared with 2 frames earlier), write `states.json` by hand with a `"by_hand"`
+    note, and keep the automatic one beside it as `states.auto.json`.
+  - **A talk can open on the recording.** The first page is normally stretched back to the talk's start. When the
+    camera stays on the speaker for the first minutes, put a first state with no page and `"video": true`: the
+    recording plays until the first real slide (Vinay Gattu: 116 s).
+  - **Pages:** `"body"` and `"columns"` can be used on one page; `\n` in a text is a line break;
+    `~~crossed out~~` is drawn struck through.
+  - **Cleaner picture sources:** when the camera stands still, average up to 40 full-size frames of that slide
+    (median), crop, stretch each colour channel (1st to 99.5th percentile), enlarge to 1400 px wide - the image
+    model gets a far better start than from one frame.
+  - **Logos are left out, never redrawn** - a logo the image model redrew (also the event's corner mark) is painted
+    out of the picture.
+  - **Small print the image model made up is blurred** (name plates, dashboard labels, book spines). Text is kept
+    only when it reads the same in a 5x zoom of the source.
+  - **A real person whose face is not readable in the source** gets no AI picture: the real crop, or nothing.
+  - **A talk that is one live demo ships as filmed.** No deck exists to wait for or to restore (Sathpal Singh: a
+    browser from start to end). Release the hold with a note in the cut's `"held_done"`, approve, ship.
+  - **Check the timed sheet** (`restore.timed`): each sampled moment shows the page next to the frame; a low
+    "shown" share with matching pages is fine (demos, speaker close-ups), a mismatch is a wrong state time.
+  - **The cut's expected last words can be wrong.** When the end check keeps failing, listen to what is actually
+    said at the end and correct `ends.last` (Ram Iyengar passed on the sixth try, with the right words).
 
