@@ -956,3 +956,41 @@ talk factory as well".
 - A stream has stretches where a hand microphone was off (levels 20 dB under speech, nothing in the transcript): cut
   the talk in two parts around it and say so under "check".
 
+## Restored decks: the last resort for a deck that never came (Marek, 2026-12-15)
+
+"How feasible is it to recreate decks in a simpler version, based on the video, if we have the video but the deck is
+missing, say, 1 month after the event? We could then add a sticker saying 'deck restored with AI'" - then "add to
+factory as last resort - make the factory prepare these as needed, to be then proposed to get served after one month
+elapses" and "suggest replacing the truncated video properly if the actual decks make it into the dump".
+Code: `live_factory/restore.py`, test `tests/restore_smoke.py`. Only for talks held with "waiting for the deck".
+
+- **Prepare** - `restore <event> ["<talk>" ...]` (the catch-up does it by itself once the event is 3 weeks old): the
+  slide area of the picture and every slide change in it are found (a change is heard where it is biggest, on a 16x9
+  grid - thin grey text on white moves the average of the area hardly at all), one sharp frame per slide goes to
+  `<work>/restored/<talk>/frames/` with `restore_brief.md`. Local, free, the recordings only read.
+- **Read** - Claude reads the frames into `restored/<talk>/deck.json` (format at the top of restore.py). Only what can
+  be read; the rest goes into the page's `"unread"` list and stays off the page. The transcript settles a doubtful
+  word, it adds nothing. Pictures on a slide are pieces of the real frame (`{"image": {"state", "crop"}}`), never
+  generated. A live demo gets no pages: it stays as filmed.
+- **Build** - `restore <event> "<talk>" --build`: one headless Chrome print (a profile of its own) to
+  `restored/<talk>.pdf`, the sticker "Deck restored with AI from the recording" on every page (checked), then the
+  picture pass against it: `restored/<talk>/before-after.jpg`. The PDF is not in `decks/`, not in the site's
+  `slides/`, not in the Drive deck dump: nothing picks it up by itself, and it is never offered as "Download slides".
+- **Propose** - `waiting` adds to the held talk "restored deck prepared - proposed as last resort from <date>", and
+  from that date "restored deck ready - proposed as last resort". The date: 30 days after the event, and at least 7
+  days after the speaker was asked (Claude's addition, so a fresh request gets a chance).
+- **Serve** - only on the person's word, `restore <event> "<talk>" --serve`: the cut gets `"deck"`,
+  `"deck_restored": true` and `"deck_match": "loose"` (or `"picture": "deck"` + `"slides"` marks from the slide
+  changes when the picture matches under half the talk), the hold is cleared, `ship` sends it. The video's
+  description gets "Slides restored with AI from the recording."
+- **The real deck arrives** - before `--serve`: the catch-up ships the talk with it as for any held talk. After:
+  `waiting` shows a `[replace]` item, and `restore <event> "<talk>" --replace` puts the cut back and redoes the talk
+  with the real deck. YouTube cannot swap a video's file: a never-public old video is deleted (the redo rule); a
+  public one stays up unlisted, out of the playlist, its description starting with a pointer to the new one (views
+  and comments stay with the old one - the suggestion says so).
+- **Late decks, old events** - the brand repos' Deck dump job stops 14 days after an event; the catch-up starts it
+  for the event once a day (`gh workflow run deckdump.yml -f event=<folder>`) while a talk is held for its deck or
+  went out with a restored one.
+- First run, Hyderabad Q2: Atulpriya Sharma, 48 slide states in 20 minutes, 34 pages, 10 things left unread (QR
+  codes, two source lines, a logo, a line drawing).
+

@@ -832,7 +832,8 @@ def plan_from_words(deck_path, segments, start, end, every=10.0, pace_w=0.05, sk
     skipped = [str(p + 1) for p in range(P) if p not in shown and sets[p]]
     if skipped:
         notes.append("pages with words not placed: %s" % ", ".join(skipped))
-    return {"deck": deck_path, "pages": segs, "near": [], "night": {"on": False}, "colour": None, "shown": 1.0,
+    return {"deck": deck_path, "pages": segs, "near": [], "night": {"on": False}, "colour": None,
+            "shown": round(sum(x["t1"] - x["t0"] for x in segs) / max(1.0, end - start), 3),
             "screen": 0.0, "samples": nb, "notes": notes, "words_matched": round(matched, 2),
             "sample_log": [{"t": round(start + (b + 0.5) * step, 1), "page": p, "score": round(float(score[b, p]), 2)}
                            for b, p in enumerate(page_of)]}
@@ -849,14 +850,16 @@ def plan_from_marks(deck_path, marks, start, end):
         for x in str(v).split(":"):
             n = n * 60 + float(x)
         return n
-    ms = sorted((secs(m["at"]), int(m["page"]) - 1) for m in marks)
+    # "page": 0 (or "video") = the recording from here on, until the next mark: a live demo in a talk whose slides
+    # are otherwise shown from the deck (restore.py, 2026-12-15)
+    ms = sorted((secs(m["at"]), -1 if str(m["page"]).lower() in ("0", "video") else int(m["page"]) - 1) for m in marks)
     segs = []
     for i, (t, p) in enumerate(ms):
         t1 = ms[i + 1][0] if i + 1 < len(ms) else end
-        if t1 <= start or t >= end:
+        if t1 <= start or t >= end or p < 0:
             continue
         segs.append({"t0": max(start, t), "t1": min(end, t1), "page": p})
-    if segs:
+    if segs and ms and ms[0][1] >= 0:
         segs[0]["t0"] = start
     n = len(deck_text(deck_path))
     bad = sorted({s["page"] + 1 for s in segs if not 0 <= s["page"] < n})
@@ -865,7 +868,8 @@ def plan_from_marks(deck_path, marks, start, end):
     notes = ["deck: %s (%d pages)" % (os.path.basename(deck_path), n),
              "slideshow from the cut's slide times (\"picture\": \"deck\", \"slides\"): no picture in the recording, "
              "%d page change(s), %d of %d pages shown" % (len(segs), len({s["page"] for s in segs}), n)]
-    return {"deck": deck_path, "pages": segs, "near": [], "night": {"on": False}, "colour": None, "shown": 1.0,
+    return {"deck": deck_path, "pages": segs, "near": [], "night": {"on": False}, "colour": None,
+            "shown": round(sum(x["t1"] - x["t0"] for x in segs) / max(1.0, end - start), 3),
             "screen": 0.0, "samples": 0, "notes": notes, "sample_log": []}
 
 

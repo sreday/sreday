@@ -269,6 +269,24 @@ class YouTube:
         r = self.call("DELETE", API + "/videos", params={"id": video_id})
         return r.status_code in (200, 204), r.text[:200]
 
+    def retire(self, video_id, pointer):
+        """A public video replaced by a better one stays reachable (links people shared keep working) but steps
+        aside: unlisted, and its description starts with the pointer line. (ok, why)"""
+        st = self.status(video_id)
+        if not st:
+            return False, "its status could not be read"
+        sn = st.get("snippet") or {}
+        desc = sn.get("description") or ""
+        if not desc.startswith(pointer):
+            desc = clean_text(pointer + "\n\n" + desc, 4900)
+        body = {"id": video_id,
+                "snippet": {k: v for k, v in {"title": sn.get("title"), "description": desc,
+                                              "categoryId": sn.get("categoryId") or "28", "tags": sn.get("tags"),
+                                              "defaultLanguage": sn.get("defaultLanguage")}.items() if v},
+                "status": {"privacyStatus": "unlisted", "selfDeclaredMadeForKids": False, "embeddable": True}}
+        r = self.call("PUT", API + "/videos", params={"part": "snippet,status"}, json=body)
+        return r.status_code == 200, r.text[:200]
+
 
 # ---- the parts that need no network (tested offline) -------------------------------------------------------------
 
@@ -352,9 +370,9 @@ def tags_for(ev, talk, cfg=None):
     return out
 
 
-def video_body(ev, cfg, talk, chapters, written=None, now=None, lang="en"):
+def video_body(ev, cfg, talk, chapters, written=None, now=None, lang="en", extra=None):
     """The videos.insert body and its notes: everything that used to be pasted from YouTube items.txt."""
-    title, lines = youtube.block(ev, cfg, talk, chapters, written)
+    title, lines = youtube.block(ev, cfg, talk, chapters, written, extra)
     desc = "\n".join(lines).rstrip()
     yt = cfg.get("youtube") or {}
     privacy, when, note = release_plan(ev, cfg, now)
@@ -630,6 +648,8 @@ def event_pass(run, keys=None, yt=None, now=None):
     want_id = channel_for(cfg, ev["brand"]) or yt.c.get("channel_id")
     yt.check_channel(want_id, handle_of(ev.get("channel_url")))
     playlist_id = linked
+    from . import restore
+    restored_keys = {c["key"] for c in run.cuts()["cuts"] if c.get("deck_restored")} if hasattr(run, "cuts") else set()
     for key in todo:
         t, talk = run.state["talks"][key], talks.get(key)
         final = run.final_path(key)
@@ -641,9 +661,14 @@ def event_pass(run, keys=None, yt=None, now=None):
             continue
         ch = ((t.get("steps") or {}).get("chapters") or {}).get("chapters") or []
         lang = t.get("language") or "en"
-        body, note = video_body(ev, cfg, talk, ch, t.get("yt_title"), now, lang)
+        # a talk served with a deck rebuilt from the video says so under the video (restore.py, Marek 2026-12-15)
+        restored = key in restored_keys
+        body, note = video_body(ev, cfg, talk, ch, t.get("yt_title"), now, lang,
+                                [restore.DESCRIPTION_LINE] if restored else None)
         rec = {"title": body["snippet"]["title"], "privacy": body["status"]["privacyStatus"],
                "redone": len(t.get("redone") or []), "file": os.path.basename(final)}
+        if restored:
+            rec["restored"] = True
         if body["status"].get("publishAt"):
             rec["publish_at"] = body["status"]["publishAt"]
         old = done.get(key) or {}
@@ -669,12 +694,32 @@ def event_pass(run, keys=None, yt=None, now=None):
                 gone = yt.delete(old["id"])[0]
             rec["replaces"] = (old.get("replaces") or []) + [old["id"]]
             rec["old_deleted"] = bool(gone)
-            if not gone:
+            retired = False
+            if not gone and st and old.get("restored") and not restored:
+                # the speaker's own deck replaced a restored one after the video went public (Marek 2026-12-15:
+                # "suggest replacing the truncated video properly"): the old video is not deleted - unlisted, out of
+                # the playlist, and it points to this one
+                retired, why = yt.retire(old["id"], "A better version of this talk, with the speaker's own slides: "
+                                                    "https://youtu.be/%s" % vid)
+                if retired:
+                    try:
+                        for item_id, v, _ in (yt.playlist_items(playlist_id or linked) if (playlist_id or linked) else []):
+                            if v == old["id"]:
+                                yt.remove_item(item_id)
+                    except Exception:                     # noqa: BLE001 - the playlist pass tidies up later
+                        pass
+                    rec["old_retired"] = (old.get("old_retired") or []) + [old["id"]]
+                    rec["old_note"] = "it has been public - kept unlisted with a pointer to this one (%s)" % old["id"]
+                else:
+                    rec["old_note"] = "it has been public and could not be set unlisted (%s) - %s" % (why[:80], old["id"])
+            if not gone and not retired:
                 rec["old_note"] = ("its status could not be read" if not st else "it has been public") + \
                     " - delete %s in YouTube Studio" % old["id"]
                 # Marek 2026-12-06: "the videos to be deleted should remain without the custom thumbnail, so they are
                 # easy to spot and delete" - the API can't take a thumbnail off, so it gets the golden bin (2026-12-07)
                 rec["old_plain"] = (old.get("old_plain") or []) + [{"id": old["id"], "done": False}]
+            if retired:
+                rec.pop("old_plain", None)                # it stays on purpose: no golden bin on it
             if old.get("sheet"):
                 rec["sheet"] = old["sheet"]
         rec.update(id=vid, url="https://youtu.be/%s" % vid, uploaded_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -699,7 +744,8 @@ def event_pass(run, keys=None, yt=None, now=None):
         yield "youtube: %s -> %s (%s%s)%s%s" % (
             key, rec["url"], rec["privacy"], ", public at %s UTC" % rec["publish_at"][:16].replace("T", " ")
             if rec.get("publish_at") else "", "", (" - replaces %s (%s)" % (rec["replaces"][-1], "deleted, it was never "
-            "public" if rec.get("old_deleted") else "still on YouTube: delete it in Studio")) if rec.get("replaces") else "")
+            "public" if rec.get("old_deleted") else "kept unlisted, pointing to this one" if rec.get("old_retired") else
+            "still on YouTube: delete it in Studio")) if rec.get("replaces") else "")
     if not getattr(run, "hold_extras", False):            # ship: talks may still be coming - their videos first
         yield from repair(yt, run, done, talks, playlist_title, linked)
     yield from playlist_order(yt, run, done, playlist_title, linked)

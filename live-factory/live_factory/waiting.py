@@ -11,6 +11,8 @@ Read from what the factory already knows, never kept by hand (except the notes):
   - talks the factory stopped (a failed step) and why;
   - finished talks the self-check called problematic;
   - free notes: <work folder>/waiting.json ([{"text", "since", "done"}]) - `wait <event> add "..."`, `wait <event> done N`.
+  - the last resort for a held deck (restore.py): "restored deck ... proposed as last resort (from <date>)" on the
+    held talk, and, for a talk that shipped with a restored deck, a "replace" item once the speaker's own deck is in.
 Descript leftovers need a Descript call: `leftovers <event>` (the ship report lists them too).
 """
 import datetime
@@ -129,8 +131,28 @@ def items(run, fetch=False):
             nxt = "no answer for %d days - nudge again" % age
         else:
             nxt = "waiting for them"
+        if not deck and "deck" in (h.get("why") or "").lower():
+            # the last resort (restore.py, Marek 2026-12-15): a deck rebuilt from the video, proposed a month on
+            from . import restore
+            prop = restore.proposal(run, c)
+            if prop:
+                nxt = "%s; %s" % (nxt, prop)
         out.append({"kind": "held", "talk": c["key"], "what": h.get("why") or "held", "next": nxt,
                     "since": h.get("since", "")})
+    # talks that went out with a restored deck and whose real deck has come in since: suggest the proper video
+    # (Marek 2026-12-15: "suggest replacing the truncated video properly if the actual decks make it into the dump")
+    for c in cuts.get("cuts", []):
+        if not c.get("deck_restored"):
+            continue
+        from . import restore
+        real = restore.real_deck(run, c["key"], fetch=fetch)
+        if real:
+            out.append({"kind": "replace", "talk": c["key"],
+                        "what": "it shipped with a restored deck and the speaker's own deck is in now (%s)" % (
+                            "deck dump" if real.startswith("origin/main:") else os.path.basename(real)),
+                        "next": "replace the video with the real slides? `restore <event> \"%s\" --replace` (a public "
+                                "video stays up unlisted with a pointer to the new one; its views stay with it)" % c["key"],
+                        "since": ""})
     for s in cuts.get("skipped", []):
         why = s.get("why", "")
         noshow = "no-show" in why.lower() or "did not show" in why.lower()

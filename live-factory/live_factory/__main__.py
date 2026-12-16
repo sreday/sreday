@@ -59,6 +59,15 @@
                                                        talks not cut, stopped, problematic, notes; every event when
                                                        none is named (--fetch: look on the brand repo's main first)
   python -m live_factory waiting <event> add "text"    a free note on the list; `waiting <event> done N` ticks it off
+  python -m live_factory restore <event> ["<talk>" ...] the last resort for a deck that never came (restore.py): one
+                                                       sharp frame per slide of every talk held for its deck (or
+                                                       the talks named) + restore_brief.md for Claude to read into
+                                                       deck.json. Nothing ships.
+  python -m live_factory restore <event> "<talk>" --build   deck.json -> restored/<talk>.pdf (sticker on every page)
+                                                       + the before/after sheet; `waiting` then proposes it, from a
+                                                       month after the event
+  python -m live_factory restore <event> "<talk>" --serve   on the person's word: the talk ships with the restored deck
+  python -m live_factory restore <event> "<talk>" --replace the speaker's own deck came in later: redo with it
   python -m live_factory catchup [--dry]               the scheduled job (login + every 3 h, see SETUP.md): a line in
                                                        local/catchup.log every round; the app started again (no
                                                        browser) while an event has work; a run cut off (dead battery,
@@ -262,6 +271,16 @@ def catchup(dry=False):
             line = "site transcripts not done - %s" % ex
         if line:
             print("%s %s: %s" % (stamp, event_id, line), flush=True)
+        # the last resort for decks that never came (restore.py, Marek 2026-12-15): once the event is three weeks old
+        # the frames of every talk still held for its deck are made ready to be read, and the Deck dump job - which
+        # stops looking 14 days after an event - is started for the event once a day, so a late deck still lands
+        try:
+            from live_factory import restore
+            if not run.busy():
+                for line in restore.catchup(run, dry=dry):
+                    print("%s %s: %s" % (stamp, event_id, line), flush=True)
+        except Exception as ex:                          # noqa: BLE001 - never in the way of the uploads
+            print("%s %s: restored decks not looked at - %s" % (stamp, event_id, str(ex)[:160]), flush=True)
         if not run.autopilot():
             # a step-by-step run cut off by a restart or a dead battery (Marek 2026-11-29: "make the update
             # seamless"): the approved talks carry on to Descript / the export - never further than `run` goes
@@ -648,6 +667,39 @@ def dispatch(run, cmd, argv):
             notes[n - 1]["done"] = datetime_today()
             waiting.save_notes(run, notes)
         print(waiting.text(run, fetch="--fetch" in rest))
+    elif cmd == "restore":
+        from live_factory import restore
+        rest = [a for a in argv[2:] if not a.startswith("--")]
+        flags = {a for a in argv[2:] if a.startswith("--")}
+        known = {c["key"] for c in run.cuts()["cuts"]}
+        if set(rest) - known:
+            raise SystemExit("no cut for: %s" % ", ".join(sorted(set(rest) - known)))
+        if flags & {"--build", "--serve", "--replace"} and len(rest) != 1:
+            raise SystemExit("name one talk")
+        try:
+            if "--build" in flags:
+                with run.job("restore"):
+                    pdf, notes = restore.build(run, rest[0])
+                    print("\n".join(["%s: restored deck built" % rest[0]] + ["  " + n for n in notes]), flush=True)
+                    if "--no-preview" not in flags:
+                        pv = restore.preview(run, rest[0])
+                        print("  the pages cover %d%% of the talk by what is on screen" % round(100 * pv["shown"]))
+                        print("\n".join("  before/after: " + s for s in pv["sheets"]))
+            elif "--serve" in flags:
+                print("\n".join(restore.serve(run, rest[0])))
+            elif "--replace" in flags:
+                print("\n".join(restore.replace(run, rest[0])))
+            else:
+                keys = rest or [c["key"] for c in run.cuts()["cuts"] if restore.held_for_deck(c)]
+                if not keys:
+                    print("no talk is held for its deck")
+                with run.job("restore"):
+                    for k in keys:
+                        rec = restore.prepare(run, k, force="--again" in flags, on_progress=lambda m: print("  " + m, flush=True))
+                        print("%s: %d slide state(s) - %s" % (k, len(rec["states"]),
+                                                             os.path.join(restore.folder(run, k), "restore_brief.md")), flush=True)
+        except (ValueError, RuntimeError) as ex:
+            raise SystemExit(str(ex))
     elif cmd == "status":
         print(json.dumps(pipeline.summary(run.state), indent=1))
     else:

@@ -184,6 +184,19 @@ every wrap-up. LOOK at the recording first: a screen share (Meet/Zoom) already h
 pointing to `<site>/deckdump/?event=<folder>`), and let `catchup` ship it when the deck lands. Notes:
 `waiting <event> add "..."` / `done N`.
 
+**Restored decks - the last resort** (Marek 2026-12-15; `live_factory/restore.py`, README "Restored decks"): a talk
+still held for its deck gets a simpler deck rebuilt from the video. The factory does the frames
+(`restore <event> ["<talk>"]`, the catch-up by itself 3 weeks after the event) and `waiting` says "frames for a
+restored deck are ready - to be read": then YOU read `<work>/restored/<talk>/restore_brief.md` and its frames and
+write `deck.json` next to it (format at the top of restore.py) - only what you can read, the rest into `"unread"`,
+never guessed; pictures are crops of the real frame; a demo gets no pages - and run
+`restore <event> "<talk>" --build`, then look at `restored/<talk>/before-after.jpg`. That is all: the talk stays
+held and `waiting` proposes it from a month after the event (and a week after the speaker was asked). Serving is
+the person's word only: `restore <event> "<talk>" --serve`, then `ship`. Never put a restored PDF in `decks/`, the
+site's `slides/` or the deck dump. A `[replace]` item in `waiting` = the speaker's own deck came in after the talk
+shipped with a restored one: tell the person (views stay with the old video) and on their word
+`restore <event> "<talk>" --replace`, then `ship`.
+
 Other commands: `status <event>`, `retry <event> "<talk>"`, `redo <event> "<talk>" "why"` (cut again + fresh
 Descript composition "<talk> (redo N)" on the next run), `unpause <event>`, `publish` (Factory logs tab of the website),
 `frame <event> r1 h:mm:ss` (one still - look at it with Read), `draft`, `brief`.
