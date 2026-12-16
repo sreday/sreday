@@ -39,7 +39,7 @@ deck.json (written by Claude; every field but "pages" optional):
           {"image": {"state": 7, "crop": [x0, y0, x1, y1], "caption": "..."}}  a piece of the real frame (0..1)
           {"image": {"state": 7, "crop": [...], "file": "img-ai/3.jpg", "caption": "Picture restored with AI"}}
                                               the same piece redrawn by an image model from that crop, kept faithful
-  inline: **bold**, ==accent colour==, a line break (\\n) is kept.
+  inline: **bold**, ==accent colour==, ~~crossed out~~, a line break (\\n) is kept.
 """
 import datetime
 import html
@@ -609,7 +609,9 @@ def marks(run, key):
     out, last, end = [], None, None
     for s in states:
         pg = page_of.get(s["n"], 0)                       # a state no page stands for (a demo): the recording
-        if pg != last and (pg or out):
+        # the first page covers the talk's start, unless the opening state says "video": true (set by hand: the
+        # camera stays on the speaker for the first minutes, Vinay Gattu 2026-12-16) - then the recording opens
+        if pg != last and (pg or out or s.get("video")):
             # a short gap before the state is the slide coming in: the page changes where the gap starts
             at = end if end is not None and 0 < s["t0"] - end <= 6 else s["t0"]
             out.append({"at": at, "page": pg})
