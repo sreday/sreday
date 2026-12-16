@@ -289,6 +289,7 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-12-16** - Reliaburger talks (keynotes, talks, workshops about Reliaburger) always go up: they are never held for a missing deck, a failed check or a waiting review. What was off is named in the report as a note.
 - **2026-12-16** - Videos that went out with a restored deck no longer say so in their description; the line was taken off the six Hyderabad videos too.
 - **2026-12-16** - First restored decks are out: six SREday Hyderabad talks went up with slides rebuilt from the video (logos left out rather than redrawn, unreadable small print left out or blurred, never invented). A talk that is one live demo from start to end has no deck to restore and ships as filmed. A restored deck can now start on the recording when the speaker talks for a while before the first slide.
 - **2026-12-15** - A talk whose deck never arrives is no longer stuck: as a last resort the factory rebuilds a simpler deck from the video (unreadable bits left out, never invented) and proposes it on the Waiting list a month after the event. Nothing ships with it until someone says so. If the speaker's own deck turns up later, the list suggests replacing the video with the real slides.
