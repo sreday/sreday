@@ -978,9 +978,18 @@ Code: `live_factory/restore.py`, test `tests/restore_smoke.py`. Only for talks h
   (`generations_count` 1), the prompt "restore: remove haze and colour cast, keep the same scene, people, poses,
   signs and text, add nothing". The result goes to `restored/<talk>/img-ai/N.jpg` and into the page as
   `{"image": {..., "file": "img-ai/N.jpg"}}`. Each one is compared with its
-  crop before it goes in (same people, same count, same signs); one that drifts keeps the real crop. Photos of real
-  people (the speaker's portrait, profile screenshots) are never redrawn: they stay crops. About 305 credits
-  (5 cents) a picture, from the ElevenLabs plan.
+  crop before it goes in (same people, same count, same signs); one that drifts keeps the real crop. About 305
+  credits (5 cents) a picture, from the ElevenLabs plan.
+  Settings Marek approved on the first deck ("okay I like it, save settings", 2026-12-15):
+  - every picture is restored, the speaker's portrait and photo collages too ("this should also be restored with
+    AI"); the portrait prompt adds "same man/woman, same face, do not beautify, do not change identity", and the
+    result (always 16:9) is cut back to the crop's own shape;
+  - a QR code the model redrew is a guess: painted out in the page colour, never left to be scanned;
+  - a slide caught twice gives two near-identical pictures: keep ONE, the clean one (no dark edge, no skew), and
+    look at both in full size before choosing (the first time the skewed one was kept);
+  - no labels on the pages;
+  - before showing or shipping, render the PDF's picture pages and look at them in true colour
+    (`picture.render_pdf` gives RGB, cv2 writes BGR: flip, or the check shows blue pictures).
 - **Build** - `restore <event> "<talk>" --build`: one headless Chrome print (a profile of its own) to
   `restored/<talk>.pdf`, no label on the pages (Marek 2026-12-15 after the trial: "drop the pills marking restoration - just ship without"; the sticker and the picture captions are off, `STICKER = ""`), then the
   picture pass against it: `restored/<talk>/before-after.jpg`. The PDF is not in `decks/`, not in the site's
