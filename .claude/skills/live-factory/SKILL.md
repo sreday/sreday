@@ -189,7 +189,7 @@ still held for its deck gets a simpler deck rebuilt from the video. The factory 
 (`restore <event> ["<talk>"]`, the catch-up by itself 3 weeks after the event) and `waiting` says "frames for a
 restored deck are ready - to be read": then YOU read `<work>/restored/<talk>/restore_brief.md` and its frames and
 write `deck.json` next to it (format at the top of restore.py) - only what you can read, the rest into `"unread"`,
-never guessed; pictures on slides are redrawn faithfully through the ElevenLabs connector from the crop of the real frame (README "Pictures": nano-banana-3, one take, compare with the crop before use), photos of real people stay crops; a demo gets no pages - and run
+never guessed; pictures on slides are redrawn faithfully through the ElevenLabs connector from the crop of the real frame (README "Pictures" has the settings Marek approved: nano-banana-3, one take, every picture incl. the speaker portrait, redrawn QR codes painted out, one picture per slide, no labels on pages, look at the built pages in true colour before showing); a demo gets no pages - and run
 `restore <event> "<talk>" --build`, then look at `restored/<talk>/before-after.jpg`. That is all: the talk stays
 held and `waiting` proposes it from a month after the event (and a week after the speaker was asked). Serving is
 the person's word only: `restore <event> "<talk>" --serve`, then `ship`. Never put a restored PDF in `decks/`, the
