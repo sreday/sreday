@@ -1734,7 +1734,7 @@ class Run:
                 continue
             cut = next((c for c in self.cuts()["cuts"] if c["key"] == talk["key"]), {})
             title, desc = youtube.block(self.ev, self.cfg, talk, ch, t.get("yt_title"),
-                                        [restore.DESCRIPTION_LINE] if cut.get("deck_restored") else None)
+                                        [restore.DESCRIPTION_LINE] if cut.get("deck_restored") and restore.DESCRIPTION_LINE else None)
             lines += ["=" * 78, "%s - %s" % (talk["key"], talk["title"]), "=" * 78,
                       "FILE: %s" % os.path.basename(self.final_path(talk["key"])),
                       "THUMBNAIL: %s" % youtube.thumbnail_url(self.ev, talk), "",

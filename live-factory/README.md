@@ -1000,7 +1000,7 @@ Code: `live_factory/restore.py`, test `tests/restore_smoke.py`. Only for talks h
 - **Serve** - only on the person's word, `restore <event> "<talk>" --serve`: the cut gets `"deck"`,
   `"deck_restored": true` and `"deck_match": "loose"` (or `"picture": "deck"` + `"slides"` marks from the slide
   changes when the picture matches under half the talk), the hold is cleared, `ship` sends it. The video's
-  description gets "Slides restored with AI from the recording."
+  description says nothing about it (Marek 2026-12-16: "I want this gone everywhere").
 - **The real deck arrives** - before `--serve`: the catch-up ships the talk with it as for any held talk. After:
   `waiting` shows a `[replace]` item, and `restore <event> "<talk>" --replace` puts the cut back and redoes the talk
   with the real deck. YouTube cannot swap a video's file: a never-public old video is deleted (the redo rule); a
