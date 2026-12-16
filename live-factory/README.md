@@ -977,12 +977,12 @@ Code: `live_factory/restore.py`, test `tests/restore_smoke.py`. Only for talks h
   image model from the crop of the real frame: ElevenLabs connector, `gemini-nano-banana-3`, one take
   (`generations_count` 1), the prompt "restore: remove haze and colour cast, keep the same scene, people, poses,
   signs and text, add nothing". The result goes to `restored/<talk>/img-ai/N.jpg` and into the page as
-  `{"image": {..., "file": "img-ai/N.jpg", "caption": "Picture restored with AI"}}`. Each one is compared with its
+  `{"image": {..., "file": "img-ai/N.jpg"}}`. Each one is compared with its
   crop before it goes in (same people, same count, same signs); one that drifts keeps the real crop. Photos of real
   people (the speaker's portrait, profile screenshots) are never redrawn: they stay crops. About 305 credits
   (5 cents) a picture, from the ElevenLabs plan.
 - **Build** - `restore <event> "<talk>" --build`: one headless Chrome print (a profile of its own) to
-  `restored/<talk>.pdf`, the sticker "Deck restored with AI from the recording" on every page (checked), then the
+  `restored/<talk>.pdf`, no label on the pages (Marek 2026-12-15 after the trial: "drop the pills marking restoration - just ship without"; the sticker and the picture captions are off, `STICKER = ""`), then the
   picture pass against it: `restored/<talk>/before-after.jpg`. The PDF is not in `decks/`, not in the site's
   `slides/`, not in the Drive deck dump: nothing picks it up by itself, and it is never offered as "Download slides".
 - **Propose** - `waiting` adds to the held talk "restored deck prepared - proposed as last resort from <date>", and

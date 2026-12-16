@@ -13,7 +13,7 @@ A talk held with "waiting for the deck" (slides filmed off a projector, unreadab
   2. read     (Claude) the frames are read into <work>/restored/<talk>/deck.json - only what can be read; what
        cannot goes into the page's "unread" list and is left out, never guessed.
   3. build    deck.json -> HTML pages in one plain house layout -> <work>/restored/<talk>.pdf (one headless Chrome
-       print), the sticker on every page, then the picture pass against it: restored/<talk>/before-after.jpg.
+       print), no label on the pages, then the picture pass against it: restored/<talk>/before-after.jpg.
        The PDF is NOT in decks/ and not on the site: nothing picks it up by itself.
   4. propose  `waiting` shows it - "proposed as last resort" once the event ended LAST_RESORT_DAYS ago and the
        speaker was asked ASK_DAYS ago; before that "proposed from <date>". Nothing ships.
@@ -53,7 +53,9 @@ import numpy as np
 
 from . import media, picture
 
-STICKER = "Deck restored with AI from the recording"
+# Marek 2026-12-15, after seeing the trial: "drop the pills marking restoration - just ship without". Nothing is
+# drawn on the pages (no sticker, no picture captions); the video's description still says the slides were restored.
+STICKER = ""
 DESCRIPTION_LINE = "Slides restored with AI from the recording."
 PREPARE_DAYS = 21          # the catch-up prepares the frames once the event is this old
 LAST_RESORT_DAYS = 30      # proposed no sooner than this after the event ...
@@ -348,7 +350,7 @@ def _block(b, images):
         if not src:
             return ""
         return '<figure><img src="%s">%s</figure>' % (
-            html.escape(src), '<figcaption>%s</figcaption>' % _inline(im["caption"]) if im.get("caption") else "")
+            html.escape(src), '<figcaption>%s</figcaption>' % _inline(im["caption"]) if im.get("caption") and STICKER else "")
     return ""
 
 
@@ -446,7 +448,7 @@ def page_html(page, theme, images):
     else:
         inner = head + ('<div class="fit">%s</div>' % body if body else "")
     foot = '<div class="footer">%s</div>' % _inline(page["footer"]) if page.get("footer") else ""
-    return '<section class="%s" style="%s">%s%s<div class="sticker">%s</div></section>' % (cls, style, inner, foot, STICKER)
+    return '<section class="%s" style="%s">%s%s%s</section>' % (cls, style, inner, foot, '<div class="sticker">%s</div>' % STICKER if STICKER else "")
 
 
 def deck_html(deck, images):
@@ -532,9 +534,10 @@ def build(run, key):
     notes = ["%d page(s): %s" % (len(texts), dst)]
     if len(texts) != len(deck["pages"]):
         raise RuntimeError("the PDF has %d pages, deck.json %d - a page overflowed" % (len(texts), len(deck["pages"])))
-    bare = [i + 1 for i, t in enumerate(texts) if STICKER.lower() not in re.sub(r"\s+", " ", t or "").lower()]
-    if bare:
-        raise RuntimeError("page(s) %s carry no sticker" % bare)
+    if STICKER:
+        bare = [i + 1 for i, t in enumerate(texts) if STICKER.lower() not in re.sub(r"\s+", " ", t or "").lower()]
+        if bare:
+            raise RuntimeError("page(s) %s carry no sticker" % bare)
     def personal(t):                                  # an address at company.com / example.com on a slide is a sample
         mails = [m for m in re.findall(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)", t or "")
                  if m.lower() not in ("company.com", "example.com", "example.org", "acme.com")]
