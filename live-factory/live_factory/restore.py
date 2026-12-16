@@ -39,7 +39,7 @@ deck.json (written by Claude; every field but "pages" optional):
           {"image": {"state": 7, "crop": [x0, y0, x1, y1], "caption": "..."}}  a piece of the real frame (0..1)
           {"image": {"state": 7, "crop": [...], "file": "img-ai/3.jpg", "caption": "Picture restored with AI"}}
                                               the same piece redrawn by an image model from that crop, kept faithful
-  inline: **bold**, ==accent colour==.
+  inline: **bold**, ==accent colour==, a line break (\\n) is kept.
 """
 import datetime
 import html
@@ -293,7 +293,7 @@ def brief(run, key, rec):
 def _inline(s):
     t = html.escape(str(s))
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
-    return re.sub(r"==(.+?)==", r'<span class="ac">\1</span>', t)
+    return re.sub(r"==(.+?)==", r'<span class="ac">\1</span>', t).replace("\n", "<br>")
 
 
 def _bullets(items):
