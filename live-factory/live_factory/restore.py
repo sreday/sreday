@@ -30,7 +30,7 @@ deck.json (written by Claude; every field but "pages" optional):
               "layout": "content" | "title" | "statement" | "picture" (one {"image"} block, full page),
               "bg" / "fg" / "accent": overrides for this page,
               "kicker": "PROMISE 1", "title": "...", "subtitle": "...", "title_side": "top" | "left" | "right",
-              "body": [block, ...]  or  "columns": [[block, ...], [block, ...]],
+              "body": [block, ...]  and/or  "columns": [[block, ...], ...] (body first, full width),
               "footer": "...", "unread": ["small print bottom left"]}]}
   blocks: {"bullets": ["text", {"text": "...", "sub": ["..."]}]}   {"text": "..."}   {"heading": "..."}
           {"cards": [{"heading", "text", "bullets", "fill"}]}       {"steps": ["A", "B", "C"]} (boxes with arrows)
@@ -436,7 +436,7 @@ def page_html(page, theme, images):
         "<h1>%s</h1>" % _inline(page["title"]) if page.get("title") else "",
         '<div class="sub">%s</div>' % _inline(page["subtitle"]) if page.get("subtitle") else ""])
     if page.get("columns"):
-        body = '<div class="cols">%s</div>' % "".join(
+        body = "".join(_block(b, images) for b in page.get("body") or []) + '<div class="cols">%s</div>' % "".join(
             "<div>%s</div>" % "".join(_block(b, images) for b in col) for col in page["columns"])
     else:
         body = "".join(_block(b, images) for b in page.get("body") or [])
