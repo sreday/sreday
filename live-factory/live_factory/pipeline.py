@@ -34,7 +34,8 @@ from concurrent.futures import ThreadPoolExecutor
 import requests
 import yaml
 
-from . import (analyse, audiosync, ends, events, language, machine, media, picture, precheck, proofread, saturation, segment,
+from . import (analyse, audiosync, ends, events, language, machine, media, picture, precheck, proofread, restore, saturation,
+               segment,
                selfcheck, stereo, youtube, ytupload)
 from .descript import Descript
 
@@ -1731,7 +1732,9 @@ class Run:
             if not t or not t.get("finished") and not ch:
                 missing.append(talk["key"])
                 continue
-            title, desc = youtube.block(self.ev, self.cfg, talk, ch, t.get("yt_title"))
+            cut = next((c for c in self.cuts()["cuts"] if c["key"] == talk["key"]), {})
+            title, desc = youtube.block(self.ev, self.cfg, talk, ch, t.get("yt_title"),
+                                        [restore.DESCRIPTION_LINE] if cut.get("deck_restored") else None)
             lines += ["=" * 78, "%s - %s" % (talk["key"], talk["title"]), "=" * 78,
                       "FILE: %s" % os.path.basename(self.final_path(talk["key"])),
                       "THUMBNAIL: %s" % youtube.thumbnail_url(self.ev, talk), "",

@@ -89,7 +89,7 @@ def thumbnail_urls(ev, talk):
     return [first, "%s/%s/teasers/%s" % (base.replace("{year}", ev["folder"][:4]), ev["folder"], urllib.parse.quote(talk["thumb"]))]
 
 
-def block(ev, cfg, talk, chapters, written=None):
+def block(ev, cfg, talk, chapters, written=None, extra=None):
     """(title, description lines) in the channels' house style (89 published SREday / LLMday talks, 2026-10-16):
 
         SREday Austin 2026 Q2 - May 11, 2026
@@ -110,6 +110,8 @@ def block(ev, cfg, talk, chapters, written=None):
         needed = re.findall(r"\{(\w+)\}", tpl)
         if all(values.get(n) for n in needed):
             lines.append(tpl.format(**values))
+    if extra:                                            # e.g. "Slides restored with AI from the recording." (restore.py)
+        lines += [""] + list(extra)
     if chapters:
         lines += ["", "Chapters"] + ["%s %s" % (c["at"], c["title"]) for c in chapters]
     return title_for(ev, cfg, talk, written), lines
