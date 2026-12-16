@@ -664,7 +664,7 @@ def event_pass(run, keys=None, yt=None, now=None):
         # a talk served with a deck rebuilt from the video says so under the video (restore.py, Marek 2026-12-15)
         restored = key in restored_keys
         body, note = video_body(ev, cfg, talk, ch, t.get("yt_title"), now, lang,
-                                [restore.DESCRIPTION_LINE] if restored else None)
+                                [restore.DESCRIPTION_LINE] if restored and restore.DESCRIPTION_LINE else None)
         rec = {"title": body["snippet"]["title"], "privacy": body["status"]["privacyStatus"],
                "redone": len(t.get("redone") or []), "file": os.path.basename(final)}
         if restored:

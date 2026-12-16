@@ -176,9 +176,8 @@ def main():
     title, desc = youtube.block({"title": "T", "brand_name": "B", "brand": "b", "event_url": "", "site_url": "", "cfp_url": "",
                                  "channel_url": ""}, {"youtube": {"title_max": 100, "description": ["{event}"]}},
                                 {"name": "Ann Lee", "title": "Budgets", "page": "x"}, [{"at": "00:00", "title": "Intro"}],
-                                None, [restore.DESCRIPTION_LINE])
-    check("the description says the slides were restored, above the chapters",
-          restore.DESCRIPTION_LINE in desc and desc.index(restore.DESCRIPTION_LINE) < desc.index("Chapters"), desc)
+                                None, [restore.DESCRIPTION_LINE] if restore.DESCRIPTION_LINE else None)
+    check("the description says nothing about restored slides", not any("restored" in l.lower() for l in desc), desc)
 
     run.data["cuts"][0].pop("deck_match")
     run.data["cuts"][0]["held"] = {"why": "waiting for the deck", "since": fresh[:10]}

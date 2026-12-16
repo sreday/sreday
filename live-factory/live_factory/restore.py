@@ -18,7 +18,7 @@ A talk held with "waiting for the deck" (slides filmed off a projector, unreadab
   4. propose  `waiting` shows it - "proposed as last resort" once the event ended LAST_RESORT_DAYS ago and the
        speaker was asked ASK_DAYS ago; before that "proposed from <date>". Nothing ships.
   5. serve    on the person's word: the cut gets the restored deck, the hold is cleared, the talk ships. The video's
-       description says the slides were restored.
+       description says nothing about it (Marek 2026-12-16).
 
 A real deck always wins. Before `serve` the catch-up ships the talk with it as for any held talk. After `serve`,
 `waiting` suggests replacing the video (`restore <event> "<talk>" --replace`): redo with the speaker's own deck; a
@@ -54,9 +54,9 @@ import numpy as np
 from . import media, picture
 
 # Marek 2026-12-15, after seeing the trial: "drop the pills marking restoration - just ship without". Nothing is
-# drawn on the pages (no sticker, no picture captions); the video's description still says the slides were restored.
+# drawn on the pages (no sticker, no picture captions); and nothing under the video says it either (2026-12-16).
 STICKER = ""
-DESCRIPTION_LINE = "Slides restored with AI from the recording."
+DESCRIPTION_LINE = ""   # nothing under the video says the slides were restored (Marek 2026-12-16: "I want this gone everywhere")
 PREPARE_DAYS = 21          # the catch-up prepares the frames once the event is this old
 LAST_RESORT_DAYS = 30      # proposed no sooner than this after the event ...
 ASK_DAYS = 7               # ... and this long after the speaker was asked (the hold's "since")

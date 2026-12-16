@@ -110,7 +110,7 @@ def block(ev, cfg, talk, chapters, written=None, extra=None):
         needed = re.findall(r"\{(\w+)\}", tpl)
         if all(values.get(n) for n in needed):
             lines.append(tpl.format(**values))
-    if extra:                                            # e.g. "Slides restored with AI from the recording." (restore.py)
+    if extra:                                            # extra lines above the chapters (none in use)
         lines += [""] + list(extra)
     if chapters:
         lines += ["", "Chapters"] + ["%s %s" % (c["at"], c["title"]) for c in chapters]
