@@ -35,3 +35,18 @@ fetched five months after the event (2026-06-27).
 - The eight held talks ship by themselves when their decks land (catch-up), or on Marek's word without decks.
 - An email address for Deepanshu Kalra.
 - A training-room recording, if one exists, for the five talks not in the streams.
+
+## 2026-12-15/16: the held talks went out on restored decks
+
+- Marek asked for restored decks as the factory's last resort and approved the look on the first one. Shipped with
+  restored decks: Atulpriya Sharma, Chakravarthy Komaravolu, Sagar Utekar, Deepanshu Kalra, Ram Iyengar, Vinay Gattu.
+  Sathpal Singh shipped as filmed: his whole talk is a live web app in a browser, there is no deck. All private
+  until 2026-12-28, with thumbnail, playlist and captions; links on the site and in the sheet.
+- **The automatic slide list failed twice**: same-template slides with faint text builds, and a camera that pans.
+  Fixed by hand lists (`by_hand`), now a documented practice.
+- **The first page covered 116 s of speaker close-up** (Vinay Gattu). New: a first state with `"video": true`.
+- **The image model invented small print and redrew logos.** Blurred, painted out; the rule is in the README.
+- **Ram Iyengar's end check failed five times**: the expected last words in the cut were wrong, not the time.
+- Cost: about 305 ElevenLabs credits a picture from the plan, no overage; Descript as for any talk.
+- Left: an address for Deepanshu Kalra; the five training-room talks have no recording; the finished videos were
+  checked by sheets and frames, not watched end to end.

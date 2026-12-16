@@ -196,6 +196,11 @@ the person's word only: `restore <event> "<talk>" --serve`, then `ship`. Never p
 site's `slides/` or the deck dump. A `[replace]` item in `waiting` = the speaker's own deck came in after the talk
 shipped with a restored one: tell the person (views stay with the old video) and on their word
 `restore <event> "<talk>" --replace`, then `ship`.
+When the automatic slide list is wrong (same-template slides, faint builds, a moving camera) write `states.json` by
+hand (`"by_hand"` note, automatic list kept as `states.auto.json`); a first state with no page and `"video": true`
+opens the video on the recording; logos are left out, never redrawn; small print the image model made up is blurred;
+no AI picture of a person whose face is not readable; a talk that is one live demo ships as filmed (release the
+hold with a note, approve, ship). One talk at a time. README "Learned on the six Hyderabad decks" has the details.
 
 Other commands: `status <event>`, `retry <event> "<talk>"`, `redo <event> "<talk>" "why"` (cut again + fresh
 Descript composition "<talk> (redo N)" on the next run), `unpause <event>`, `publish` (Factory logs tab of the website),
