@@ -293,6 +293,7 @@ def brief(run, key, rec):
 def _inline(s):
     t = html.escape(str(s))
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    t = re.sub(r"~~(.+?)~~", r'<s style="text-decoration-color:#d5483c">\1</s>', t)
     return re.sub(r"==(.+?)==", r'<span class="ac">\1</span>', t).replace("\n", "<br>")
 
 
