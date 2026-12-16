@@ -3,7 +3,7 @@
   env/bin/python tests/restore_smoke.py          (Windows: env\\Scripts\\python.exe tests\\restore_smoke.py)
 
 A generated clip with three "slides" on a lit screen: the slide area and the three states are found and a frame is
-written for each; a deck.json becomes a PDF with the same number of pages and the sticker on every one (needs Chrome;
+written for each; a deck.json becomes a PDF with the same number of pages and no label drawn on them (needs Chrome;
 skipped with a line without it); `waiting` says "proposed from <date>" before the month is up and "proposed" after;
 `serve` writes the cut and releases the hold, uploading nothing; a real deck arriving afterwards makes `waiting`
 suggest the replacement and `replace` puts the cut back; the old public video is set unlisted with a pointer.
@@ -135,7 +135,7 @@ def main():
     with open(os.path.join(base, "deck.json"), "w", encoding="utf-8") as f:
         json.dump(deck, f)
     page = restore.deck_html(deck, {})
-    check("every page carries the sticker", page.count(restore.STICKER) == 3)
+    check("no restoration label is drawn on the pages", "restored with AI" not in page and page.count("<section") == 3)
     check("text is escaped", "&lt;" in restore._inline("<b>"))
     check("marks follow the states", restore.marks(run, "Ann Lee") == [{"at": rec["states"][0]["t0"], "page": 1},
                                                                          {"at": rec["states"][1]["t0"], "page": 2},
