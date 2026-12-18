@@ -1982,6 +1982,12 @@ try:
             _blurb = ''
         if _blurb:
             _ll.append('- Who it is for: %s' % _blurb)
+        if context.get('event_theme'):             # this edition's own theme (metadata.yml)
+            _ll.append('- Theme: %s' % context['event_theme'])
+        if context.get('event_hours'):
+            _ll.append('- Hours: %s' % context['event_hours'])
+        if context.get('invite_only'):
+            _ll.append('- Entry: %s' % context['invite_only'])
         _rooms = len(context.get('rooms') or []) or 1
         if context.get('attendees'):
             _ll.append('- Size: about %s people, %d track%s' % (context.get('attendees'), _rooms, '' if _rooms == 1 else 's'))
