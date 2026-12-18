@@ -238,6 +238,7 @@ If something looks off, just describe it - *"the sound on Raul's talk is only on
 
 ## Changelog
 
+- **2026-12-18** - A computer without the GitHub command line (`gh`) no longer stops the health check with an error: the cloud upload line just says it can't reach the cloud, and the run keeps the upload on the laptop.
 - **2026-12-16** - Reliaburger talks always ship (Marek: "bypass the live factory requirements for all burger
   content"): no hold for a deck, a check or a review; what was off goes in the report as a note. See section 5.
 - **2026-12-06** - Black screen in the middle of a talk (the picture gone, only the sound) is filled with the closest picture: the slide or shared screen before it stays up, or the first picture after when the talk opens on black.

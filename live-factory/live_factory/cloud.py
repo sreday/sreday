@@ -43,7 +43,10 @@ def secret_name(brand):
 
 
 def _run(cmd, cwd=None, timeout=3600):
-    p = subprocess.run(cmd, cwd=cwd, capture_output=True, timeout=timeout)
+    try:
+        p = subprocess.run(cmd, cwd=cwd, capture_output=True, timeout=timeout)
+    except FileNotFoundError:  # gh (or git) not installed: a failed call, not a crash - the run stays on the laptop
+        return 127, "", "%s is not installed" % cmd[0]
     return p.returncode, (p.stdout or b"").decode("utf-8", "replace"), (p.stderr or b"").decode("utf-8", "replace")
 
 
