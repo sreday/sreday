@@ -3,6 +3,34 @@
    platform). metadata.yml: in10t_event: <id>, optional in10t_theme: dark. The widget is in10t's own embed script. #}
 <div class="text-start" data-in10t-event="{{ in10t_event }}"{% if in10t_theme %} data-theme="{{ in10t_theme }}"{% endif %} style="max-width: 720px; margin: 0 auto;"></div>
 <script src="https://in10t.ai/embed.js" async></script>
+{% elif register_url %}
+{# Registration on the local organiser's own page instead of Luma (Marek 2026-12-19, SREday Pune: OpsMeet by gogoai.dev).
+   metadata.yml: register_url, register_label ("Register on OpsMeet"). Their page refuses frames (frame-ancestors 'none'),
+   so it is a button in the same tinted shard as the Luma frame. #}
+<style>
+  .reg-col { position: relative; width: 80%; max-width: 640px; margin: 0 auto; text-align: center; }
+  .reg-glow { position: absolute; left: 50%; top: 50%; width: 110%; height: 120%; transform: translate(-50%, -50%); z-index: 0; pointer-events: none;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--brand) 62%, transparent), color-mix(in srgb, var(--brand) 26%, transparent) 55%, transparent); }
+  .reg-shard { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 32px 20px; border-radius: 26px;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--brand) 22%, rgba(255,255,255,.5)), color-mix(in srgb, var(--brand) 8%, rgba(255,255,255,.25)));
+    -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid color-mix(in srgb, var(--brand) 25%, #fff);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 24px 60px -24px color-mix(in srgb, var(--brand) 60%, transparent); }
+  .reg-shard p { margin: 0; }
+  .reg-shard a.reg-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px 14px; border-radius: 999px;
+    font-weight: 600; font-size: 1rem; line-height: 1.2; text-decoration: none; border: 0;
+    background: var(--brand) !important; color: #fff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 8px 22px -10px var(--brand); }
+  .reg-shard a.reg-btn span { transition: transform .2s; }
+  .reg-shard a.reg-btn:hover span { transform: translateX(3px); }
+  @media (max-width: 760px) { .reg-col { width: 100%; } }
+</style>
+<div class="reg-col">
+  <div class="reg-glow"></div>
+  <div class="reg-shard">
+    {% if invite_only %}<p class="lead">{{ invite_only }}</p>{% endif %}
+    <a class="reg-btn" href="{{ register_url }}" target="_blank" rel="noopener">{{ register_label or 'Register' }} <span>→</span></a>
+  </div>
+</div>
 {% elif not luma_evt %}
 <div class="text-center py-5">
   {# invite_only in metadata.yml: the line people see instead (Marek 2026-12-18, SREday Pune) #}

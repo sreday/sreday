@@ -1950,7 +1950,9 @@ _aeo_ld['organizer'] = {'@type': 'Organization', 'name': context.get('brand_name
 _aeo_perf = _aeo_people()
 if _aeo_perf:
     _aeo_ld['performer'] = _aeo_perf
-if context.get('luma_evt') and not _aeo_after:
+if context.get('register_url') and not _aeo_after:    # registration on the organiser's own page (metadata register_url)
+    _aeo_ld['offers'] = {'@type': 'Offer', 'url': context['register_url'], 'availability': 'https://schema.org/InStock'}
+elif context.get('luma_evt') and not _aeo_after:
     _aeo_offer_url = _aeo_lp.get('url') or 'https://lu.ma/event/%s' % context['luma_evt']
     _aeo_offers = [dict({'@type': 'Offer', 'name': _o['name'], 'price': '%.2f' % (_o['cents'] / 100.0), 'priceCurrency': _o['currency'],
                          'url': _aeo_offer_url, 'availability': 'https://schema.org/InStock'},
@@ -1998,7 +2000,9 @@ try:
             _who = ' and '.join('%s%s' % (_p['name'], (' (%s)' % _p['worksFor']['name']) if _p.get('worksFor') else '')
                                 for _p in _aeo_persons(_t))
             _ll.append('- %s%s' % (str(_t['title']).strip(), (' - ' + _who) if _who else ''))
-    if not _aeo_after and context.get('luma_evt'):
+    if not _aeo_after and context.get('register_url'):
+        _ll += ['', '## Tickets', '- %s: %s' % (context.get('register_label') or 'Register', context['register_url'])]
+    elif not _aeo_after and context.get('luma_evt'):
         _ll += ['', '## Tickets']
         _offs = context.get('luma_offers') or []
         for _o in _offs:
