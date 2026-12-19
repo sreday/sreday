@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Gabriel Okiri: Automate the Work, Not the Thinking: Why Disaster Recovery Comes First | SREday London 2026 Q3</title>
+	<link rel="canonical" href="https://sreday.com/2026-london-q3/Gabriel_Okiri_Admiral_Group_Plc_Automate_the_Work__Not_the_Thinking_Why_Disaster_Recovery_Comes_Firs">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Gabriel Okiri: Automate the Work, Not the Thinking: Why Disaster Recovery Comes First | SREday London">
+	<meta property="og:description" content="Automation promises speed but speed without judgment is how a routine storage migration corrupts a live production database in minutes. While reducing EBS storage across a 142-server fleet targeting...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2026-london-q3/Gabriel_Okiri_Admiral_Group_Plc_Automate_the_Work__Not_the_Thinking_Why_Disaster_Recovery_Comes_Firs">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/891c3a080c2d26f3.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/891c3a080c2d26f3.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Gabriel Okiri: Automate the Work, Not the Thinking: Why Disaster Recovery Comes First | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Gabriel Okiri: Automate the Work, Not the Thinking: Why Disaster Recovery Comes First | SREday London">
+	<meta name="twitter:description" content="Automation promises speed but speed without judgment is how a routine storage migration corrupts a live production database in minutes. While reducing EBS storage across a 142-server fleet targeting...">
+	<meta name="twitter:image" content="https://sreday.com/og/891c3a080c2d26f3.jpg">
+	<meta name="twitter:image:alt" content="Gabriel Okiri: Automate the Work, Not the Thinking: Why Disaster Recovery Comes First | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Automation promises speed but speed without judgment is how a routine storage migration corrupts a live production database in minutes. While reducing EBS storage across a 142-server fleet targeting...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Twitter conversion tracking base code -->
+<script>
+	!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+	},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+	a=t.getElementsByTagName(n)[0],_later(function(){a.parentNode.insertBefore(u,a)}))}(window,document,'script');
+	twq('config','ofo1h');
+	</script>
+	<!-- End Twitter conversion tracking base code -->
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Automate the Work, Not the Thinking: Why Disaster Recovery Comes First",
+ "description": "Automation promises speed but speed without judgment is how a routine storage migration corrupts a live production database in minutes. While reducing EBS storage across a 142-server fleet targeting roughly 8TB of savings worth an estimated $8,000–$15,000 one database server had quietly fallen outside the disaster recovery checklist. When the automation ran, that single blind spot let a live rsync corrupt roughly 700GB of production data. This talk pulls back the curtain on the reliability engineering behind the recovery: reading metrics and logs in real time to confirm system health, why keeping the old volume until verification turned near-disaster into a clean rollback, and why the real failure wasn’t the script it was a gap in DR coverage nobody caught until production found it. You’ll leave with a principle every SRE should tattoo on their runbooks: disaster recovery has to cover every system by default, not just the ones you remembered because automation is only ever as safe as the recovery plan standing behind it.",
+ "thumbnailUrl": [
+  "https://sreday.com/2026-london-q3/teasers/Gabriel%20Okiri.png",
+  "https://i.ytimg.com/vi/EaJMDw6DmCA/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/EaJMDw6DmCA",
+ "url": "https://sreday.com/2026-london-q3/Gabriel_Okiri_Admiral_Group_Plc_Automate_the_Work__Not_the_Thinking_Why_Disaster_Recovery_Comes_Firs.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2026-10-29T09:00:00+01:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2026-london-q3/#event",
+  "name": "SREday London 2026 Q3",
+  "url": "https://sreday.com/2026-london-q3/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Everyman Canary Wharf, Level -2, Upper Bank St, Crossrail Pl, Canary Wharf Estate, London E14 5AR, UK",
+    "addressCountry": "United Kingdom"
+   }
+  },
+  "startDate": "2026-09-24T09:30:00+01:00",
+  "endDate": "2026-09-24T17:00:00+01:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Gabriel Okiri",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Admiral Group Plc"
+   },
+   "sameAs": "https://www.linkedin.com/in/okirigabriel/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday London 2026 Q3"
+ ],
+ "transcript": "So I'll be talking on, um, how to optimize the work and optimize the thinking, and I'll be sharing my experience on a particular project I worked on that, um, actually taught me a great, um, lesson and also, um, why SRE is, um, important. Right. Um, yeah, so I didn't start at the-- as a DevOps engineer. I started as a software developer, um, front-end, then I did a bit of back-end. But what actually made me transition into cloud and, and also, um, security, also platform was, there was a time where we had a production issue and, um, our DevOps engineer then, which happens to be my manager, had to just call, uh, like pick up, um, two o'clock and started debugging while we developers were asleep. Then I was like, \"Mm, I need to just, um, go into this thing,\" because I love to know what-- how things work, how the infrastructure work, how, um, the-- everything works, right? So, um, yeah. Now, the project. So, um, the project I actually worked on was a, um, cost optimization plan. Yeah, a project and… Our team then, we discovered that our environment, we were actually using, um, much resources, a lot of resources, right? And it was actually costing the organization eight tons of money every year, i-just in the queue environment and in the production environment. And I was given the task, \"Okay, um, yeah, Gabriel, you have to do this. You said you are good at cost optimization, right? It has to be time for you to optimize the cost for us.\" Right. And, um, w-I had to do an audit, um, and all of that. So this was, uh, this was what I actually found out. But doing this, right, it was not just as easy as, you know, if you are using, um, cloud platforms, AWS, GCP, Azure, you can't actually scale down the volumes. You can only scale up, right? And now that was, uh, actually one of the blocker, right, that I had to think about is, um, how can I actually, um, scale down these volumes without having to, um, have any negative impact on the production, um, environment? Right. So first of all, what I did was I had to, um, audit the environment because that is the first thing you do. Audit the environment, make sure that everything you are, you are doing, um, is actually right. Um, I used Ansible scripts. I guess I should be more nice. So, yeah. So I used, um, Ansible scripts, and the Ansible scripts, um, what it does was go into the account, um, check for, um, every services we are running, the cost, the-- go into the servers, check for the availability, the usage, and all of that, right? So after doing all of, all of those things, right, um, the entire, um, servers, right, we have over one hundred and forty-two servers, and we have eight gig-- eight terabyte of storage that was just wasting, right? And it was costing, um, up to eight to fifteen k In May, which was actually, uh, what the organization wants to actually reduce that, um, particular cost. Now, I was thinking, automation alone is just a, um, safety net, right? So one thing is-- one thing that actually, um, made, um, this project, um, actually a, a lesson to me was because, number one, everything wants to automate, everything wants to actually save cost, but they don't actually have a safety net of, okay, what is the disaster recovery plan ahead, right? It's not just, um, I can automate, I can do all of these things, but what is my, um, disaster recovery plan? What if something happens? What can I do? What if something happens? How can this be, uh, mitigated, right? So first thing I, I did was I, I audited before I did the automation one. So the as-the Ansible script actually ran everything. Um, it actually was telling me what I was changing, the downstream DRs and all of that. And now, um, monitoring by default, right? So if it change, if there's any, um, issues, because I have my, um, monitoring set up by default, right? I have my, um, alerting, my metrics, my, um, logs, my health checks set up, right? So at that time, if anything happens, I'm actually going to, um, know. And rollback plan. I have a rollback plan where if anything happens, yes, I can actually, um, roll back to that. And now the automation started, right? So what I wrote on the, um, on the Ansible script was, number one, do the audit, then send that as a CSV file to, um, the storage bucket. Then I can show my managers. Then after my managers approved, then I started, right. Now, I started working on the automation. First of all, the automation should create, um, a snapshot of all the servers, the affected servers. After that, it should, um, then create a new, um, volume, mount the volume on the server, format the volume, and transfer because I was doing a file transfer from a volume to another, um, volume, right. Now, all of this was working fine and all of that. And after everything finished, because it was actually done with off-peak hours, right, to ensure that no users was actually, um, we had a maintenance, um, mode on, so, um, we were in a safe space there. And after doing all of this, right, everything looks fine at first. Everything was working fine. And I discovered that, um, we have actually lost seven hundred gigabytes of datas, live, live datas, live user datas, right. And now I was thinking, was it me or was it the, um, script, right? Now- Okay, let me just go back. Yeah. So I was looking all over this, um, the, the script. So after checking, after seeing, um, everything, I discovered that my script actually omitted a step. What was the step? The step was to stop my running applications before transferring. Right. I did my dry run and everything works fine, but after doing that, it's, uh, that was the step. And what actually made me know, um, this was because of my, um, alerting. Right. I have set up, um, health check. I set up my monitoring. I discovered that I was actually, um, receiving multiple alerts of failed health checks, failed health check, but, you know, as a, um, as an engineer, I would just be like, \"Oh, that's false positive. Let, let me just continue working,\" and just, just keep working, keep working, and you go far before you realize, \"Oh, I should have checked that.\" But it's, it kept coming because we use different, um, tools to actually, um, run our, um, logging and, um, alerting. Now, that was the issue, right? But what actually saved me was, number one, the monitoring caught it in real time, right? And which is one thing that I actually, um, enjoy doing so much. In every project I do, I make sure my monitoring is actually set. No matter, no matter what, I make sure that if, if I'm trying to deploy an application or build a new platform, my monitoring is actually checked. My alerts, my, um, my security monitoring, my logging, my… All of that are actually, um, checked. Now, what actually saved it was, um, we have started monitoring. Right. So health check failure for our Belenus application layer solved the problem, right? Now, the transfer is done. I was done with the, um, task, right? But I was not done. I was just starting because now we have seven hundred, um, gigabyte of data that is lost, and now I have to fix, mitigate it. Now, this now drive me to another one where if I haven't created the snapshot, if I, I haven't, um, cre-- um, created, um, an AMI snapshot and also the volume snapshot, those datas are gone, right? Are gone. So which-- Now brings me to, um, every team always wants to, um, want to automate, we want to do this, we want to do that, but next thing we actually want to, um- You have to, um, do a proper backup plan, right? Because everyone wants to, oh, I, I, I can do this. No one, no one wants to prepare for a, an incident, right? No one wants to prepare for an incident. They just want to… It is going to work. Let's just hope it works. So when that, when that oops comes alive, they'll be like, \"I, I told you. Yeah, we, we don't need, we don't need that.\" But a roll back plan, fine. A roll back plan might be a little bit costly at that time because, you know, you need to create a, um, snapshot, and those snapshots have to, um, stay in your account for some time before you get everything ready, then you delete this thing, right. Now, after that, I actually had to roll back to the previous, uh, to the snapshot that I created. Because before, um, doing the migration, I created the snapshots, right? And when I got the issue, I actually rolled back to the previous, um, snapshot and everything. Then checking my script again, then I saw, oh, my script didn't actually stop my services. It's just-- And you know, one thing about Postgres service or MySQL is if you don't stop it, it just keep… It, it, it works. So your, your-- It just keeps sending, um, dummy datas, datas, different, um, datas, not your actual, um, datas, right? Then I fixed the issue and then I ran. Now, I would say the script wasn't the failure, the checklist was, right? Because I did all my checklist and made sure that, okay, everything was working fine, but I didn't sit down with my script and, um, check everything one by one. Okay, I've done the snapshot. And that's another problem with all engineers. Yeah, we are good at what we do, but most times we, we don't do a second look of, um… Um, that's why it's great to have all these, um, AIs because they can actually help us cross-check. Okay, you have done this, you have done that. This and this. Can we even just cross-check it? So I… The script wasn't the failure, the checklist was. So what it looked like, to a solution at the blog, what I was to do was fix it and move on. But what it was actually was it got to disaster recovery, um, coverage. Because one server is not just enough to make your, um, your proof of concept right. You have to make sure this is done across multiple servers before you can confirm, okay, yeah, this is, um, working. And then Okay. Yeah. So, um, before I come to this point, so what I then did was, um, I, um, ran a, um, test server, did a, a test then to make sure that my script actually, um, does this. And like I, like I said, it was, um, an off-peak hour. It was in the night, right? My teammate was sleeping. I was the only one awake. So I started around twelve, 12:15. I did the first one thinking I'm done, I have to go back to sleep. Then I knew that that night was going to be a long night. So I had to start again from-- After, um, migrating everything back, after, um, rolling back, I have to start again from the scratch just to make sure every details are… Now, I wrote here, right? This is why the every team need a disaster recovery and business, um, continuity plan. This same issue happened, um, not this same way, but it happened in one of the project I actually worked on where one of our, um, engineers, um, resigned, but, um, our-- the API keys, the database credential was actually, um, leaked, right? And now we started receiving different requests to download or drop the database. But since I've, I've actually, um, I created a, um, an, um, a snapshot that runs every day, every six hours, right? So in case there's an issue, we can actually go back to that pa-- um, uh, snapshot. That was what actually, um, helped me, right? So I wrote it's not just, um, servers, right? Databases, Kubernetes, Docker, every application needs a proper disaster recovery and, um, business continuity plan. Disaster recovery restores, um, systems. I wrote a business continuity keeps the business running. I was-- After this, um, I was imagining if I didn't do a backup, what would happen to the business? question is maybe I would, I would have been having more now. But because it is-- it was, um, it was a financial, um, organization and people data are very, very, um, important, right? But what I actually believe, so this is another point. This is a lesson I learned that what I actually believe this now is automation without discipline isn't a shortcut. It's a liability wearing a shortcut, um, a shortcut skirt, right? So this is you are, um, you are actually able enough to automate. You have a lot of automation tools out there. There's no need to actually, um, go through a process of what, what am I doing? Like this I'm doing, is it actually right? Can I have a, um, proof of concept for this? Do I just run this, um, blindly but rely on it to just work? It is good, right? I love to-- I love to automate a lot, but one thing that actually comes to my mind when I automate is I want, I want to make sure that with what and if this happens, what is my backup plan? What do I do? Make sure that… Now, I read here SRE isn't a, um, process of its own. It is what stood between one missing step and a real disaster, right? So to me, SRE is not, um, is not a, um, is a, is not a skill. S-SRE is a, I will, I will put it like, is a lifestyle, right? Because every engineer is-- should not just, \"Oh, I'm an SRE engineer, so I don't have any business to do with others. I'm a developer. I don't have any business to do with SRE.\" No. As a developer, right SRE is very, very important, right? Because your code, your database structures, all of that needs to be carefully monitored. Just like you're running a pipeline or running your, um, code and discover that there's, um, there's a bug in your code, right? You don't expect the DevOps to send you, um, the screenshots that, \"Oh, you have a bug in your code, please fix.\" By default, it's an alerting tool that allows you as a developer to fix your issue. Then even if it's a DevOps issue, yeah, we can actually fix that. So, uh, again, another point here. A rollback plan you haven't tested isn't a plan. It's a gift you are hoping, um, for nobody, um, to get called on, which I said, right? So everything just wants to automate, um, a new tool, right? But they don't want to actually, um, test the plan. Okay, this thing that we're doing, right? And that's why, um, everything, right, that I've, that I've worked with, I've-- I always do a proof of concept and a spike where I make sure, okay, this thing I'm doing right, I'll test it in an environment, a sandbox environment, to make sure everything works right. And when I move to, to production, I'll make sure that ev- all my monitoring, all my SRE, and everything is actually working fine. And another point I wrote here is, automate the work and never the, um, thinking. So a script can execute a plan faster than any of us would, right? But it cannot decide whether the plan is s- actually safe, right? So a pipeline script can actually, um, execute deployment very fast. Instead of going to the servers, um, you SSH into the server, you download your dependencies, then run your application, right? A pipeline can actually do all of that. A script can do that. But it cannot decide whether the plan is actually safe, which is what I learned from the project I actually did, right? Now, the scripts actually made everything faster. But it didn't-- It-- The script did not deploy me, right? It, it did not decide whether the plan was actually safe. It just ran it, right? Just because I've, I've given it the, um, the privilege to just run, then it ran it. Now, what actually makes a script actually safe to run is when we actually, like, uh, have a proper check, our checklist done, right, on that particular, um, script. So the judgment needs to be verified by a human before the script ever run. I mean, I, I checked everything, but there was a part I didn't check, which is to, um, stop the applications before doing my-- do, doing migration, right? Which was what made me restart, um, everything again, even without the team knowing, right? I mean, my, my managers knew though, because they got the, um, the alerts, right? Now, I, I wrote another point here, right? Um, SRE is not just a-- even just a ski-skill. It's a concept that every engineer needs, right? So as an engineer, alerting is important, health check is important, logs is important, metrics is important. And I know there are a lot of, um, SRE tools out there, right, that actually does, um, all of these things. So it's a good thing. Okay, how good we can't create, we can't build our, um, own because, um, then we're using OpenSearch, um, Datadog, yeah, and, and, um, ELK Stack, right? So now, first of all, the alert, right? It f-it fired the problem. The problem alert was data corruption, right? So the first thing was it actually fired an health check failure that this database is not, um, is, is not, um, successful, right? Then I, I got it. Then the, the third one was logs, right? I actually checked the logs. I was seeing like a raw, raw data. Okay, data was not writing, there was no, um, throughput, there was nothing. Then I checked, um, the metrics. There was no database connection. There was, um, nothing, right? So SRE is not just a, um, skill that, okay, I need to learn SRE. It's a concept that every engineer needs, right? And now I, I love to-- I love concept a lot, and I wrote here, tools change and concept don't, right? So, um, most of, um, engineers, right, everyone loves, um, to learn new tool. Oh, there's a new tool, there's a new right tool, there's a new, um, coding tool, there's a automation script. But no one wants to actually understand the concept, right? Now, concept is different from a new tool. Concept is understanding the foundation, the building block of something. For example, I am a platform engineer, right? I am a DevOps engineer I don't understand the concept of monitoring or concept of orchestration, I will be choosing tool a lot. Okay, there's this new tool for monitoring, then you learn it. There's, there's this new tool for, um, logging, then you, then you learn it. Now, I will have a whole bunch of tools, but not, not understanding the concept because I can join a new organization today and the, and the next thing they say is, \"Okay, we are using this, um, particular tool,\" right? Just like, um, another example is, um, CI/CD pipeline, right? We have Jenkins, we have, um, GitHub Actions, we have GitLab, uh, Workflows, we have Bamboo and all of that, right? So if I only-- if an engineer only knows each of these tools one by one, right, and now the company said they want to use another tool, just because you don't understand the concept, right? And what is the concept? All pipelines are the same, just different, um, different syntax or different, um, lab-labels, right? Because at the end, you have your build, you have your, um, deploy, you have your test, and you have your, um, package, right? They're all the same, but the tools are different. The syntax are different. The way you write GitHub Actions is different from the way you write Jenkins. The way you write Jenkins is different from the way you write, um, Bamboo, right? So I can decide to use Ansible today and something else come up in… Now, in less than three years now, you can use a tool today and next two months is another one, right, and that same tool that is out, people are building stuffs. Now- I, I actually memorized the first one, how, how, how to use it. Then I get to an interview, they ask me have I used this before? I can say, \"Oh, I've only used Jenkins.\" No. CI/CD pipeline. Have I used CI/CD pipeline? Yes, I've used CI/CD pipeline, and these are what I've been able to do with CI/CD pipeline. And I may not know the tool, but I can actually learn it and use well because I already understand the, um, concept. And one of my favorite, um, tech, um, creator on Twitter, the, um, Tech with Liana, yeah, she actually spoke on this same, um, thing too, where she talked-- talked about different engineers don't have need, um, to understand the concepts, just the tool alone. Now, what, uh, what concept does, right? Rollback path. This is a concept, right? Verified backup. Monitored change, right? So these are concepts, right? With these, I don't need to actually know a tool. If I know this, I can decide on the tool I need that can actually give me, um, what I, um, want. Now, the framework. Three things that must be verified before you trust the automation is…"
+}</script>
+	
+<meta name="build" content="8aa7d19a61e3">
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script>_later(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CQ2KV6LK8G';document.head.appendChild(s)})</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CQ2KV6LK8G');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17496979257');
+</script>
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	.theme-bg-primary {
+		background: #713660;
+	}
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+	}
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.9); color: var(--brand); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html">
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	<div id="home" class="hero-block">
+		<div id="hero-carousel" class="hero-carousel carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+			<div class="carousel-inner">
+				
+				<div class="carousel-item tinted active" style="background:url('../photos/london-2023-0.webp?v=6f56e3ec71') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-1.webp?v=39516b3bea') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-2.webp?v=2ec69187b6') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-3.webp?v=16d497ef3f') no-repeat center; background-size: cover;"></div>
+				
+			</div>
+
+		</div>
+		<div class="container">
+			<div class="hero-text-block text-center" style="max-width: 100%;">
+				<h1 class="logo retro mb-4"><img src="/assets/images/sreday_sticker.webp?v=d9588af3ae" alt="SREday" style="height: 200px;"></h1>
+				
+				<h2 class="text-white mb-3">Site Reliability, DevOps and Cloud</h2>
+				<h3 class="text-white"><i class="far fa-calendar-alt me-2"></i>September 24, 2026 <i class="fas fa-map-marker-alt mx-2"></i>Everyman Canary Wharf, London, UK</h3>
+				<div class="hero-cta hero-cta-row">
+					
+					<ul class="social-list list-inline" style="margin:0;">
+						<li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+						<li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+					</ul>
+					
+					<a class="btn btn-secondary btn-lg cta-right" href="https://www.youtube.com/playlist?list=PLLqIwpl2bIio" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="white" style="vertical-align:middle;margin-right:6px"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>Playlist</a>
+					
+			    </div>
+				
+			</div><!--//hero-text-block-->
+		</div><!--//container-->
+
+	</div><!--//hero-block-->
+	
+
+	<div class="stats-block theme-bg-primary text-white py-4 text-center">
+		<div class="container">
+			<div class="row">
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">1</div>
+						<div class="unit">Day</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						
+						
+						<div class="number">31</div>
+						<div class="unit">Speakers</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">3</div>
+						<div class="unit">Tracks</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">220</div>
+						<div class="unit">Attendees</div>
+					</div><!--//item-->
+				</div><!--//col-->
+			</div>
+		</div><!--//container-->
+	</div><!--//stats-block-->
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+<section id="speakers-section" class="speakers-section section spk-glass">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <h1 class="section-heading talk-title is-mid text-center mb-4">Automate the Work, Not the Thinking: Why Disaster Recovery Comes First</h1>
+    <p class="talk-line aeo-hidden">Talk by Gabriel Okiri (Admiral Group Plc) at SREday London 2026 Q3, September 24, 2026, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Gabriel Okiri.webp?v=698b0b5d50" class="card-img-top rounded-0" alt="Gabriel Okiri"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/okirigabriel/" aria-label="Gabriel Okiri on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Gabriel Okiri</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Admiral Group Plc</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=9" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:09</a> So I'll be talking on, um, how to optimize the work and optimize the thinking, and I'll be sharing my experience on a particular project I worked on that, um, actually taught me a great, um, lesson and also, um, why SRE is, um, important. Right. Um, yeah, so I didn't start at the-- as a DevOps engineer. I started as a software developer, um, front-end, then I did a bit of back-end. But what actually made me transition into cloud and, and also, um, security, also platform was, there was a time where we had a production issue and, um, our DevOps engineer then, which happens to be my manager, had to just call, uh, like pick up, um, two o'clock and started debugging while we developers were asleep.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=57" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:57</a> Then I was like, "Mm, I need to just, um, go into this thing," because I love to know what-- how things work, how the infrastructure work, how, um, the-- everything works, right? So, um, yeah. Now, the project. So, um, the project I actually worked on was a, um, cost optimization plan. Yeah, a project and… Our team then, we discovered that our environment, we were actually using, um, much resources, a lot of resources, right? And it was actually costing the organization eight tons of money every year, i-just in the queue environment and in the production environment. And I was given the task, "Okay, um, yeah, Gabriel, you have to do this.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=101" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:41</a> You said you are good at cost optimization, right? It has to be time for you to optimize the cost for us." Right. And, um, w-I had to do an audit, um, and all of that. So this was, uh, this was what I actually found out. But doing this, right, it was not just as easy as, you know, if you are using, um, cloud platforms, AWS, GCP, Azure, you can't actually scale down the volumes. You can only scale up, right? And now that was, uh, actually one of the blocker, right, that I had to think about is, um, how can I actually, um, scale down these volumes without having to, um, have any negative impact on the production, um, environment? Right. So first of all, what I did was I had to, um, audit the environment because that is the first thing you do.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=148" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:28</a> Audit the environment, make sure that everything you are, you are doing, um, is actually right. Um, I used Ansible scripts. I guess I should be more nice. So, yeah. So I used, um, Ansible scripts, and the Ansible scripts, um, what it does was go into the account, um, check for, um, every services we are running, the cost, the-- go into the servers, check for the availability, the usage, and all of that, right? So after doing all of, all of those things, right, um, the entire, um, servers, right, we have over one hundred and forty-two servers, and we have eight gig-- eight terabyte of storage that was just wasting, right? And it was costing, um, up to eight to fifteen k In May, which was actually, uh, what the organization wants to actually reduce that, um, particular cost.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=196" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:16</a> Now, I was thinking, automation alone is just a, um, safety net, right? So one thing is-- one thing that actually, um, made, um, this project, um, actually a, a lesson to me was because, number one, everything wants to automate, everything wants to actually save cost, but they don't actually have a safety net of, okay, what is the disaster recovery plan ahead, right? It's not just, um, I can automate, I can do all of these things, but what is my, um, disaster recovery plan? What if something happens? What can I do? What if something happens? How can this be, uh, mitigated, right? So first thing I, I did was I, I audited before I did the automation one. So the as-the Ansible script actually ran everything.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=240" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:00</a> Um, it actually was telling me what I was changing, the downstream DRs and all of that. And now, um, monitoring by default, right? So if it change, if there's any, um, issues, because I have my, um, monitoring set up by default, right? I have my, um, alerting, my metrics, my, um, logs, my health checks set up, right? So at that time, if anything happens, I'm actually going to, um, know. And rollback plan. I have a rollback plan where if anything happens, yes, I can actually, um, roll back to that. And now the automation started, right? So what I wrote on the, um, on the Ansible script was, number one, do the audit, then send that as a CSV file to, um, the storage bucket. Then I can show my managers.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=286" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:46</a> Then after my managers approved, then I started, right. Now, I started working on the automation. First of all, the automation should create, um, a snapshot of all the servers, the affected servers. After that, it should, um, then create a new, um, volume, mount the volume on the server, format the volume, and transfer because I was doing a file transfer from a volume to another, um, volume, right. Now, all of this was working fine and all of that. And after everything finished, because it was actually done with off-peak hours, right, to ensure that no users was actually, um, we had a maintenance, um, mode on, so, um, we were in a safe space there. And after doing all of this, right, everything looks fine at first.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=331" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:31</a> Everything was working fine. And I discovered that, um, we have actually lost seven hundred gigabytes of datas, live, live datas, live user datas, right. And now I was thinking, was it me or was it the, um, script, right? Now- Okay, let me just go back. Yeah. So I was looking all over this, um, the, the script. So after checking, after seeing, um, everything, I discovered that my script actually omitted a step. What was the step? The step was to stop my running applications before transferring. Right. I did my dry run and everything works fine, but after doing that, it's, uh, that was the step. And what actually made me know, um, this was because of my, um, alerting.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=379" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:19</a> Right. I have set up, um, health check. I set up my monitoring. I discovered that I was actually, um, receiving multiple alerts of failed health checks, failed health check, but, you know, as a, um, as an engineer, I would just be like, "Oh, that's false positive. Let, let me just continue working," and just, just keep working, keep working, and you go far before you realize, "Oh, I should have checked that." But it's, it kept coming because we use different, um, tools to actually, um, run our, um, logging and, um, alerting. Now, that was the issue, right? But what actually saved me was, number one, the monitoring caught it in real time, right? And which is one thing that I actually, um, enjoy doing so much. In every project I do, I make sure my monitoring is actually set. No matter, no matter what, I make sure that if, if I'm trying to deploy an application or build a new platform, my monitoring is actually checked.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=429" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:09</a> My alerts, my, um, my security monitoring, my logging, my… All of that are actually, um, checked. Now, what actually saved it was, um, we have started monitoring. Right. So health check failure for our Belenus application layer solved the problem, right? Now, the transfer is done. I was done with the, um, task, right? But I was not done. I was just starting because now we have seven hundred, um, gigabyte of data that is lost, and now I have to fix, mitigate it. Now, this now drive me to another one where if I haven't created the snapshot, if I, I haven't, um, cre-- um, created, um, an AMI snapshot and also the volume snapshot, those datas are gone, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=476" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:56</a> Are gone. So which-- Now brings me to, um, every team always wants to, um, want to automate, we want to do this, we want to do that, but next thing we actually want to, um- You have to, um, do a proper backup plan, right? Because everyone wants to, oh, I, I, I can do this. No one, no one wants to prepare for a, an incident, right? No one wants to prepare for an incident. They just want to… It is going to work. Let's just hope it works. So when that, when that oops comes alive, they'll be like, "I, I told you. Yeah, we, we don't need, we don't need that." But a roll back plan, fine. A roll back plan might be a little bit costly at that time because, you know, you need to create a, um, snapshot, and those snapshots have to, um, stay in your account for some time before you get everything ready, then you delete this thing, right.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=525" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:45</a> Now, after that, I actually had to roll back to the previous, uh, to the snapshot that I created. Because before, um, doing the migration, I created the snapshots, right? And when I got the issue, I actually rolled back to the previous, um, snapshot and everything. Then checking my script again, then I saw, oh, my script didn't actually stop my services. It's just-- And you know, one thing about Postgres service or MySQL is if you don't stop it, it just keep… It, it, it works. So your, your-- It just keeps sending, um, dummy datas, datas, different, um, datas, not your actual, um, datas, right? Then I fixed the issue and then I ran. Now, I would say the script wasn't the failure, the checklist was, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=572" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:32</a> Because I did all my checklist and made sure that, okay, everything was working fine, but I didn't sit down with my script and, um, check everything one by one. Okay, I've done the snapshot. And that's another problem with all engineers. Yeah, we are good at what we do, but most times we, we don't do a second look of, um… Um, that's why it's great to have all these, um, AIs because they can actually help us cross-check. Okay, you have done this, you have done that. This and this. Can we even just cross-check it? So I… The script wasn't the failure, the checklist was. So what it looked like, to a solution at the blog, what I was to do was fix it and move on. But what it was actually was it got to disaster recovery, um, coverage. Because one server is not just enough to make your, um, your proof of concept right.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=619" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:19</a> You have to make sure this is done across multiple servers before you can confirm, okay, yeah, this is, um, working. And then Okay. Yeah. So, um, before I come to this point, so what I then did was, um, I, um, ran a, um, test server, did a, a test then to make sure that my script actually, um, does this. And like I, like I said, it was, um, an off-peak hour. It was in the night, right? My teammate was sleeping. I was the only one awake. So I started around twelve, 12:15. I did the first one thinking I'm done, I have to go back to sleep. Then I knew that that night was going to be a long night. So I had to start again from-- After, um, migrating everything back, after, um, rolling back, I have to start again from the scratch just to make sure every details are… Now, I wrote here, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=669" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:09</a> This is why the every team need a disaster recovery and business, um, continuity plan. This same issue happened, um, not this same way, but it happened in one of the project I actually worked on where one of our, um, engineers, um, resigned, but, um, our-- the API keys, the database credential was actually, um, leaked, right? And now we started receiving different requests to download or drop the database. But since I've, I've actually, um, I created a, um, an, um, a snapshot that runs every day, every six hours, right? So in case there's an issue, we can actually go back to that pa-- um, uh, snapshot. That was what actually, um, helped me, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=713" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:53</a> So I wrote it's not just, um, servers, right? Databases, Kubernetes, Docker, every application needs a proper disaster recovery and, um, business continuity plan. Disaster recovery restores, um, systems. I wrote a business continuity keeps the business running. I was-- After this, um, I was imagining if I didn't do a backup, what would happen to the business? question is maybe I would, I would have been having more now. But because it is-- it was, um, it was a financial, um, organization and people data are very, very, um, important, right? But what I actually believe, so this is another point. This is a lesson I learned that what I actually believe this now is automation without discipline isn't a shortcut.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=759" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:39</a> It's a liability wearing a shortcut, um, a shortcut skirt, right? So this is you are, um, you are actually able enough to automate. You have a lot of automation tools out there. There's no need to actually, um, go through a process of what, what am I doing? Like this I'm doing, is it actually right? Can I have a, um, proof of concept for this? Do I just run this, um, blindly but rely on it to just work? It is good, right? I love to-- I love to automate a lot, but one thing that actually comes to my mind when I automate is I want, I want to make sure that with what and if this happens, what is my backup plan? What do I do? Make sure that… Now, I read here SRE isn't a, um, process of its own. It is what stood between one missing step and a real disaster, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=806" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:26</a> So to me, SRE is not, um, is not a, um, is a, is not a skill. S-SRE is a, I will, I will put it like, is a lifestyle, right? Because every engineer is-- should not just, "Oh, I'm an SRE engineer, so I don't have any business to do with others. I'm a developer. I don't have any business to do with SRE." No. As a developer, right SRE is very, very important, right? Because your code, your database structures, all of that needs to be carefully monitored. Just like you're running a pipeline or running your, um, code and discover that there's, um, there's a bug in your code, right? You don't expect the DevOps to send you, um, the screenshots that, "Oh, you have a bug in your code, please fix."</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=848" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:08</a> By default, it's an alerting tool that allows you as a developer to fix your issue. Then even if it's a DevOps issue, yeah, we can actually fix that. So, uh, again, another point here. A rollback plan you haven't tested isn't a plan. It's a gift you are hoping, um, for nobody, um, to get called on, which I said, right? So everything just wants to automate, um, a new tool, right? But they don't want to actually, um, test the plan. Okay, this thing that we're doing, right? And that's why, um, everything, right, that I've, that I've worked with, I've-- I always do a proof of concept and a spike where I make sure, okay, this thing I'm doing right, I'll test it in an environment, a sandbox environment, to make sure everything works right. And when I move to, to production, I'll make sure that ev- all my monitoring, all my SRE, and everything is actually working fine.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=897" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:57</a> And another point I wrote here is, automate the work and never the, um, thinking. So a script can execute a plan faster than any of us would, right? But it cannot decide whether the plan is s- actually safe, right? So a pipeline script can actually, um, execute deployment very fast. Instead of going to the servers, um, you SSH into the server, you download your dependencies, then run your application, right? A pipeline can actually do all of that. A script can do that. But it cannot decide whether the plan is actually safe, which is what I learned from the project I actually did, right? Now, the scripts actually made everything faster. But it didn't-- It-- The script did not deploy me, right? It, it did not decide whether the plan was actually safe.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=945" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:45</a> It just ran it, right? Just because I've, I've given it the, um, the privilege to just run, then it ran it. Now, what actually makes a script actually safe to run is when we actually, like, uh, have a proper check, our checklist done, right, on that particular, um, script. So the judgment needs to be verified by a human before the script ever run. I mean, I, I checked everything, but there was a part I didn't check, which is to, um, stop the applications before doing my-- do, doing migration, right? Which was what made me restart, um, everything again, even without the team knowing, right? I mean, my, my managers knew though, because they got the, um, the alerts, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=989" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:29</a> Now, I, I wrote another point here, right? Um, SRE is not just a-- even just a ski-skill. It's a concept that every engineer needs, right? So as an engineer, alerting is important, health check is important, logs is important, metrics is important. And I know there are a lot of, um, SRE tools out there, right, that actually does, um, all of these things. So it's a good thing. Okay, how good we can't create, we can't build our, um, own because, um, then we're using OpenSearch, um, Datadog, yeah, and, and, um, ELK Stack, right? So now, first of all, the alert, right? It f-it fired the problem. The problem alert was data corruption, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=1033" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:13</a> So the first thing was it actually fired an health check failure that this database is not, um, is, is not, um, successful, right? Then I, I got it. Then the, the third one was logs, right? I actually checked the logs. I was seeing like a raw, raw data. Okay, data was not writing, there was no, um, throughput, there was nothing. Then I checked, um, the metrics. There was no database connection. There was, um, nothing, right? So SRE is not just a, um, skill that, okay, I need to learn SRE. It's a concept that every engineer needs, right? And now I, I love to-- I love concept a lot, and I wrote here, tools change and concept don't, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=1079" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:59</a> So, um, most of, um, engineers, right, everyone loves, um, to learn new tool. Oh, there's a new tool, there's a new right tool, there's a new, um, coding tool, there's a automation script. But no one wants to actually understand the concept, right? Now, concept is different from a new tool. Concept is understanding the foundation, the building block of something. For example, I am a platform engineer, right? I am a DevOps engineer I don't understand the concept of monitoring or concept of orchestration, I will be choosing tool a lot. Okay, there's this new tool for monitoring, then you learn it. There's, there's this new tool for, um, logging, then you, then you learn it.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=1123" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:43</a> Now, I will have a whole bunch of tools, but not, not understanding the concept because I can join a new organization today and the, and the next thing they say is, "Okay, we are using this, um, particular tool," right? Just like, um, another example is, um, CI/CD pipeline, right? We have Jenkins, we have, um, GitHub Actions, we have GitLab, uh, Workflows, we have Bamboo and all of that, right? So if I only-- if an engineer only knows each of these tools one by one, right, and now the company said they want to use another tool, just because you don't understand the concept, right? And what is the concept? All pipelines are the same, just different, um, different syntax or different, um, lab-labels, right? Because at the end, you have your build, you have your, um, deploy, you have your test, and you have your, um, package, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=1172" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:32</a> They're all the same, but the tools are different. The syntax are different. The way you write GitHub Actions is different from the way you write Jenkins. The way you write Jenkins is different from the way you write, um, Bamboo, right? So I can decide to use Ansible today and something else come up in… Now, in less than three years now, you can use a tool today and next two months is another one, right, and that same tool that is out, people are building stuffs. Now- I, I actually memorized the first one, how, how, how to use it. Then I get to an interview, they ask me have I used this before? I can say, "Oh, I've only used Jenkins." No. CI/CD pipeline. Have I used CI/CD pipeline? Yes, I've used CI/CD pipeline, and these are what I've been able to do with CI/CD pipeline. And I may not know the tool, but I can actually learn it and use well because I already understand the, um, concept.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=1221" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:21</a> And one of my favorite, um, tech, um, creator on Twitter, the, um, Tech with Liana, yeah, she actually spoke on this same, um, thing too, where she talked-- talked about different engineers don't have need, um, to understand the concepts, just the tool alone. Now, what, uh, what concept does, right? Rollback path. This is a concept, right? Verified backup. Monitored change, right? So these are concepts, right? With these, I don't need to actually know a tool. If I know this, I can decide on the tool I need that can actually give me, um, what I, um, want. Now, the framework. Three things that must be verified before you trust the automation is… And now, since I've understood the concepts already, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=1267" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:07</a> That was what made me understand, okay, I need to set up a monitoring for this thing. I need to make sure I have a rollback plan for this thing. I need to make sure I have a proper, um, checks for this thing, right? Now, these are the three things that we must actually check before we trust an automation. Number one is a, a verified rollback path, right? Not just assuming, right? But you must verify it. You must actually test it and see that it works. Number two is an untouched, um, backup. Right. Now, the backup is not, um, a, uh, a, a backup for, um, you know, like three months ago or two weeks ago. An immediate, um, backup, right, stays in place until the new state is co-- is confirmed, right, which was what happened there.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=1310" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:50</a> So after the project was done and I, I actually ran everything again, everything was successful, we had to leave the, um, backup for two weeks. We had to make sure everything that was done was actually working fine, because if it was not working fine, definitely you just need to make sure you mitigate all of that. And the, the third one was, um, coverage for every system that differs. Not just one, uh, okay, um, I remember, oh, I need to do coverage for, um, Volume Eight. I need to go do coverage for, um, for my, um, servers. No. For everything, I need to actually do, um, coverage for and make sure this is all on my slide. So automation is only ever safe as the recovery, um, plan standing, um, behind it.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=1355" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:35</a> So what, in essence, is, um… As an engineer, right, we must make sure that In every project, no matter how small the project is, right, SRE is very, very important. SRE has saved a lot of business, which is monitoring, alerting, um, logging, and also, um, even down to, uh, backups, right? Because some organizations say, "Hey, we only take backups once in a month, and that's it." What if something happens today, right? Are you able to recover, um, lost datas? Are you able to make sure that, um, datas are actually up to date, right? Because every organization, everyone wants to actually jump on this new tool, jump on this new tool.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EaJMDw6DmCA?t=1397" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:17</a> Before I install any new tool on my, um, on a particular project I'm working on with, I make sure that I have a backup. For example, before I install maybe, um, do a patch on my, um, servers, right? I make sure that I have a backup of my snapshots and also my backup of my server. So when that patch actually fails, right, then I can roll back before I can, before we can replan again, right? So that is it. That is, um, the end of my talk is, um, automation is we can never actually, um, automate the thinking, but we can, um, automate the, um, process. Yeah.</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Abstract</h5>
+                <p><p>Automation promises speed but speed without judgment is how a routine storage migration corrupts a live production database in minutes. While reducing EBS storage across a 142-server fleet targeting roughly 8TB of savings worth an estimated $8,000–$15,000 one database server had quietly fallen outside the disaster recovery checklist. When the automation ran, that single blind spot let a live rsync corrupt roughly 700GB of production data. This talk pulls back the curtain on the reliability engineering behind the recovery: reading metrics and logs in real time to confirm system health, why keeping the old volume until verification turned near-disaster into a clean rollback, and why the real failure wasn’t the script it was a gap in DR coverage nobody caught until production found it. You’ll leave with a principle every SRE should tattoo on their runbooks: disaster recovery has to cover every system by default, not just the ones you remembered because automation is only ever as safe as the recovery plan standing behind it.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Bio</h5>
+                <p><p>Gabriel Okiri is a Senior Platform, DevOps &amp; Cloud Security Engineer with 5+ years of experience spanning financial services, logistics, and AI. My work centers on infrastructure automation, cloud reliability, and recovering production systems when things go sideways because they always eventually do. I have also built AI agents and MCP (Model Context Protocol) integrations that help DevOps teams offload repetitive troubleshooting so they can focus on the judgment calls that actually matter.</p></p>
+              </div>
+              
+
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/EaJMDw6DmCA?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/EaJMDw6DmCA/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/EaJMDw6DmCA" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup and tickets</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.cockroachlabs.com/" target="_blank"><img src="../sponsors/cockroachlabs.png?v=83595ff1d8" style="--trim:31%" alt="Cockroach Labs"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://imply.io/" target="_blank"><img src="../sponsors/imply.webp?v=32ce340e5b" style="--trim:33%" alt="Imply"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://goteleport.com/" target="_blank"><img src="../sponsors/teleport.png?v=9393778bfc" style="--trim:36%" alt="Teleport"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.xurrent.com/" target="_blank"><img src="../sponsors/xurrent.webp?v=090d39f196" style="--trim:38%" alt="Xurrent"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://reliaburger.com/" target="_blank"><img src="../sponsors/reliaburger.webp?v=6b7d053a1c" style="--trim:7%" alt="Reliaburger"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$1K-5K"><span>$1K-5K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$5K-10K"><span>$5K-10K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$10K-25K"><span>$10K-25K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$25K+"><span>$25K+</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #8a4175; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #e73830; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: underline; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer py-5 theme-bg-primary">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        <div class="py-4 text-center">
+            <video class="lazy-loop" poster="/assets/maupa GIF.poster.webp?v=a31d6d6197" aria-label="SREday Maupa" muted loop playsinline preload="none" style="width:400px;max-width:100%;height:auto;aspect-ratio:1/1;"><source data-src="/assets/maupa GIF.mov?v=1fcff7e491" type='video/quicktime; codecs="hvc1"'><source data-src="/assets/maupa GIF.webm?v=48617e2b00" type="video/webm"></video>
+        </div>
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=66c966f305"></script>
+<script defer src="/assets/js/community.js?v=225c4aa3b8" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: loops load and play only while on screen */(function(){var vs=document.querySelectorAll('video.lazy-loop');if(!vs.length)return;var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType)))return;function go(v){if(!v.dataset.on){v.dataset.on=1;if(v.dataset.src){v.src=v.dataset.src}else{v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src});v.load()}}var p=v.play();p&&p.catch&&p.catch(function(){})}if(!('IntersectionObserver'in window)){vs.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go(e.target):e.target.pause()})},{rootMargin:'300px'});vs.forEach(function(v){io.observe(v)})})()</script>
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

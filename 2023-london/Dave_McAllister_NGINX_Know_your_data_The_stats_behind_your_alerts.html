@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Dave McAllister: Know your data: The stats behind your alerts | SREday London 2023</title>
+	<link rel="canonical" href="https://sreday.com/2023-london/Dave_McAllister_NGINX_Know_your_data_The_stats_behind_your_alerts">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Dave McAllister: Know your data: The stats behind your alerts | SREday London">
+	<meta property="og:description" content="Quick, what&#x27;s the difference between mean, mode and median? Review how statistical behavior impacts alerting. Learn why a median is best for historical anomaly. Jump into distributions, data...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2023-london/Dave_McAllister_NGINX_Know_your_data_The_stats_behind_your_alerts">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/342aefe9d8a25f6a.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/342aefe9d8a25f6a.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Dave McAllister: Know your data: The stats behind your alerts | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Dave McAllister: Know your data: The stats behind your alerts | SREday London">
+	<meta name="twitter:description" content="Quick, what&#x27;s the difference between mean, mode and median? Review how statistical behavior impacts alerting. Learn why a median is best for historical anomaly. Jump into distributions, data...">
+	<meta name="twitter:image" content="https://sreday.com/og/342aefe9d8a25f6a.jpg">
+	<meta name="twitter:image:alt" content="Dave McAllister: Know your data: The stats behind your alerts | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Quick, what's the difference between mean, mode and median? Review how statistical behavior impacts alerting. Learn why a median is best for historical anomaly. Jump into distributions, data...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Twitter conversion tracking base code -->
+<script>
+	!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+	},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+	a=t.getElementsByTagName(n)[0],_later(function(){a.parentNode.insertBefore(u,a)}))}(window,document,'script');
+	twq('config','ofo1h');
+	</script>
+	<!-- End Twitter conversion tracking base code -->
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Know your data: The stats behind your alerts",
+ "description": "Quick, what's the difference between mean, mode and median? Review how statistical behavior impacts alerting. Learn why a median is best for historical anomaly. Jump into distributions, data alignment challenges and the trouble with sampling. Walk out with a deeper understanding of your metrics.",
+ "thumbnailUrl": [
+  "https://sreday.com/2023-london/teasers/Dave%20McAllister.png",
+  "https://i.ytimg.com/vi/oA2z3-dSCrQ/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/oA2z3-dSCrQ",
+ "url": "https://sreday.com/2023-london/Dave_McAllister_NGINX_Know_your_data_The_stats_behind_your_alerts.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2023-10-19T09:00:00+01:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2023-london/#event",
+  "name": "SREday London 2023",
+  "url": "https://sreday.com/2023-london/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Crossrail Place, Canary Wharf, E14 5AR, London, UK, Level -2",
+    "addressCountry": "UK"
+   }
+  },
+  "startDate": "2023-09-14T09:00:00+01:00",
+  "endDate": "2023-09-15"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Dave McAllister",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "NGINX"
+   },
+   "sameAs": "https://www.linkedin.com/in/davemc/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday London 2023"
+ ],
+ "transcript": "to be or not to be that Tis the question whether it is nobler in the mind or some of the slings and errors about rage fortune and yes I can keep going through that but I won't um so this talk is probably a little different um and honestly it started a while ago but I'm going to start it off by the the standard audience challenge what's the difference between amine a median and a mode and looking around the room I could see people immediately start going through their their knowledge and probably pretty close about 75 percent feel like they know what I mean is and about 50 think they know what a mo on a median is and 10 can remember what a mode means but if you remembered all three of them let's do the extra credit question what's the ninth DD kind number and we'll give you the answer to that at the end of this talk so I'm Dave McAllister I'm an open source technologist for a little company called nginx we were acquired by F5 in 2017. nginx is an open source web server load balancer reverse proxy product and about 40 of all internet traffic in the world run through nginx on a daily basis that's one of our 68 open source projects and my job is to work around with all of those but I've done another different talk having a background end of the observability space for a while this was the data rules the rules of observability and in that talk every single time someone would come up and ask me to go deeper into literally one slide and so I threw together this talk that was basically let's look at the stats behind the numbers what your software is telling you and it rapidly discovered that this is the most popular talk that I've ever written in my entire life this I've had it submitted 15 times I've had 12 acceptances um and fortunately it doesn't really matter but it'll hopefully we'll give you some things that you have never thought of before for this I've been open source since before it was called open source I started with Samba 2.0 Linux 0.93 way back in the Dark Ages and since then I've been really focused on right now monitoring open Telemetry and the thing that if you haven't paid any attention to called webassembly you need to learn about webassembly so that's the shorthand version so monitoring is a numbers game and our numbers generally are time stamped and they're key value pairs so this is the metrics rules metrics are what the value is and what the value means in terms of this and they're there but data to be useful we need to be able to aggregate it we need to analyze it and generally speaking we need to be able to visualize it those three things lead us into dealing with the statistics side of the house so let's look at some of these questions that come up here how do you deal with outliers in your data how do you recognize an outlier in your data how do you know a representative value between two different types of data in this case I'm pointing out that speed and rate are not the same thing and you may think of them the same way but they actually get treated different when we look at a statistical basis here and then how do you represent rate of change because there are different ways of representing rate of change what is your dashboard telling you about that data so when an alert occurs you really know what it means so let's start by defining a couple of things so I've got I think 61 data points up here an amine is the central tendency it represents the average value of a set of data quite a few few of us talk about them as averages in Excel spreadsheets you find an average you don't find a mean the median is the middle value of a sorted data set so sort your data pick the one in the middle if it's an even number add the two together and create an arithmetic average for that and the mode is the one that appears the most often in this case my mean is 5.444 my median is six and my mode is one or is it so in this case is it 4.13 is it 2.79 it matters remember that first question I asked you to find a mean a median and a mode well there are actually lots of different means in the world for this so the one we're most familiar with is arithmetic but there's a harmonic being a geometric mean we can have trimmed means we can have weighted means we can have moving means we could have k-means which are part of a grouping structure what are the means around our group points for this each of these has its own particular use each of these is implemented in monitoring software on almost all cases camine is the one that's kind of kind of fuzzy at this point every one of them will give you a vastly different result for this and what a job does is to make like an unlike comparisons easier so this one when I said what does this mean this is probably what every one of you thought of there's an arithmetic mean add the numbers together divide by the number of items in there and that gives you this arithmetic mean this by the way is a central point in a normal distribution curve but it is not necessarily the 50 percent point is only the 50 point if your mean is zero and your standard deviation is one and that's why it can be very useful to understand the differences here between when we're moving into this space about what the fifty percent point is and what the Middle Point the mean point is for this and it's generally used for comparing to previous conditions so we find an average we figure out and then we look at the next number and see where it compares to that average value for that and in Time series we tend to do this as a continual flowing process we either move them as blocks or we continually add the new items to them this gets us into a scale problem for that but in this case I'm looking at a load balancer my load balancer is got 2K of a possible 5K 301k you can read the numbers here the arithmetic mean simply says how many requests per seconds going into this divided by three and I have 13.33 requests per second very simple very straightforward is it useful well the interesting aspect is that arithmetic means will always give you the highest possible value in a mean and when we look at a geometric mean it has a very different and slightly more complex and challenging mathematics for this in this one we multiply all the numbers together and we take the nth root until computers came along nobody went past about the third level geometric mean finding a cube root but for instance finding a geometric mean of a thousand items means finding the thousandth root of that that mean that number that gets calculated out it can get really hairy really fast computers are fast enough to do this when we look at it from a devops the SRE relationship here it looks at things like what's our deploys per unit of time because these are vastly different and can be vastly structured in different ways and they change interestingly enough exponentially we tend to maybe put them out in a linear format but the actual mode of change is exponential so if you're looking at exponential or you're looking at changes where the changes are varying this is really good mttr mean time to repair or throughput similar problem up here I'm looking at a load balancer structure doing that this structure geometric mean works out to 6.52 requests per second and if you remember the other one was 13.33 which one's right well the interesting thing is what this is actually showing you is what this would look like if you were running on a single computer with all that capacity and so if you built a single computer that could run the um 6600 requests per second you'd actually only be using about six percent six to six and a half percent so this gives you an indication of what your actual use pattern is that the arithmetic mean more than doubled or roughly doubled so geometric means a really useful when we're trying to accrete other things together so that we can look at what it would look like as a single stable environment now the last one is harmonic and harmonic means are take the reciprocals of all those numbers and then divide that sum into the number of items that you're dealing with and once again this devops engineering space here it's performance within a range so this one tends to float as the as the the middle though the lowest point sorry for this and it is an indication of latency it's very useful in telling you what the behavior structure is going to look like it is incredibly useful when you're looking at more complex environments and by the way it helps you find outliers so using the harmonic gives you some really great information about what your outlier structures look like so slightly different model I have three four computers they're running at current loads here the harmonic mean is 19.19 however if one of them Peaks up here and all of a sudden it moves up to 80 percent my node 4 moves to 80 my Note 3 dropped to ten percent here all of a sudden I'm now at 32. and so once again I'm now looking at and seeing what my overall use as if this was a single environment my throughput numbers have changed for the structures my harmonic means give you some really cool data catch sorry hate to do this to you because I really like like talking about these there's a problem with both the harmonic and the geometric mean you may not have the number zero in your data set taking a reciprocal of a zero gives you infinity or gives you an undefined you can't use that taking it for a geometric means you're multiplying by zero then the result is zero and who cares what number of routes you take because your answer is going to be zero or undefined and so when you have data that you can drop the zeros it's incredibly useful but you need to understand that there are limitations around that structure and by the way anytime you're working with something that has a peak value that has jumped the level it has this 10 to 80 percent there's always some risk in the actual statistics showing you what you're looking for so median incredibly underused and this by the way is the topic that caused this talk to come into being was a discussion around median structures it's the center value of a sorted list again sort your list take the center value you're done and unlike the mean the arithmetic mean the median is always the 50 point in a normal curve most things do Wrap out to normal curves and what happens though is that they tend to track themselves and after they stabilize down you'll notice they're actually pretty close here's where it becomes interesting when we start looking at at structures around that the median will give you some really great outlier information and the outlier information looks kind of like this first of all this is called a measure of variability and the measure of availability says how my numbers behave if I give you the number the mean is 23 you don't have a lot of other information is my range is 20 points that means that my mean 50 point here has 10 points below and 10 points above and so you now have a value point that comes into play we see this a lot where we're looking at the the structures in this and but there are lots of other pieces standard deviation is the one that's probably the most common but this thing called IQR falls into this category that is helps us Target outliers then this rule of thumb called the outlier formula and the LIF formula says you take the Q3 Point Break your data into four pieces the q1 point is the variance between right after the 25 Point Q2 is in the middle Q3 is at 75. subtract the Q3 from the q1 and you get this interquartile range this is the vast majority of your distribution curve and what then happens is that you take the structure the IQR this is the visual model for this that IQR is that middle piece you multiply the IQR by one and a half and you'll end up with the structures IQR below q1 taking that structure everything to that left would be considered an outlier and everything to this right would be an outlier in short there are dragons out there using the old-fashioned map structures that gives you a very quick way of determining whether you are in an outlier situation or not in an outlier situation depending on your use of data either outliers is something you want to alert on or there's something you want to ignore depending on which way your data is moving so miss the button for this so I just said for instance that we can have this mean and median construct the difference is that the median does not change drastically over time after it is stabilized out when you add a new data point to it the median doesn't change may move by one point but the mean can jump drastically this means that when you're looking at alerts if you are dependent on the data being stable you expected the data point to be always at a particular point the median is stable value and in historical analysis when you're looking at things like everything that's happened last Thursday and the previous six Thursdays the median will actually give you a stable Viewpoint because when you've jumped to this mean basis your mean does not go back down to your median point it will slip back down over time if it returns to the values this means that when you are looking at alerting structures if you're looking at a baseline stability you use the median if you're looking at comparisons to the current state of the world use the mean but keep in mind that that will massively impact your learning structures you may miss alerts or you may get more false alerts based on what your structures look like so see this a lot in things like anomaly detection or response rate response time monitoring where things expect to be stable we expect response times to be and I don't know you know minutes we expect e-commerce things to go through in 3.7 seconds if you have a jump your alerts will no longer work and by the way just because I decided to do this this is what it would look like with harmonic in there and again you can see for instance that the mean and the harmonic are different keep in mind that the harmonic is always the lowest value you'll see inside of that I mean and harmonic move a little bit but the mean has a pretty good jump inside of here for a single point outlier harmonics no zeros by the way if you're using one of the p-values p50 P90 P95 congratulations you're already using the mean it's just a shifted mean and calculating a p-value very honestly take that same sorted list count the number of items that you have in there multiply it by your 95 value and then count the number of items and that'll give you your P95 point it's very simple very straightforward so strongly recommend looking at those okay mode the last of the the big three here most common recurring item and interestingly enough not usually used a lot in day-to-day active devops it's inferential we'll see this show up for instance in log analysis or possibly security monitoring we'll also see it show up in Behavior monitoring a lot so this will tell you that certain things are happening recurring in observability space for instance we know that basically when we see bad tracing it's pretty much down to five or less items causing the same problem every single time no matter how many items there are it's about five for that those five will pop out on a mode chart you'll see them as the extended model for that and log analysis it's really an essential piece to help identify again what's common in our pathways so the mode is really straightforward again count everything sort everything count the numbers that are there and it pretty much comes out the nice thing is every single piece I've talked about by the way is built into every piece of monitoring software I've ever seen and so we don't use them very often but they're all there because we tend to default to the common default characteristics so I Sidetrack here because I just mentioned inferential there's there's two concepts that show up in stats one of them is descriptive and one of them is inferential descriptive says use every single piece of data to reach to make your your number appear the inferential says pick the sampling of the data that you want so use the set of data that you've chosen to use to find what your values look like here they're both used for visualization we find a lot more things used in in descriptive for visualization because it's easy to track the trends and descriptive we're not biasing our own results for that inferential samples the data the samples you use to draw conclusions and so it's used to test again against ideas or predictions that things we think might lead to this it visualizes but that sampling thing can be a real pain so monitoring does have this data problem and that's the fact that we have a whole lot of data back when I was working with a company called scalar which does Log search the largest data set we ever ran into was a company that produced 43 terabytes of log files on an hourly basis imagine how big that data set is they wanted to add tracing to it and the number went up to about 92 terabytes per hour you cannot deal with that much data you have to sample unfortunately and so we start aggregating these segments we start aggregating the samples down a little bit to provide some other pieces and there are multiple kinds of sampling there's this random sampling model stratified cluster somatic or purposeful standards in Myspace in this this observability space it really breaks down to kind of two basic types one's called Head base sampling and one's called tail based sampling for that head-based sampling says when I start I'm going to just randomly pick things I'm going to sample the first one here and the 15th one and the 27th one I have no idea what the results are the second side tail base sampling says I have certain criteria and at the end of this when I know what the results are I will then sample that meet the criteria in short tailbase sampling isn't really sampling it's actually you're defining and filtering versus sampling so it's a misnomer and a misnamed environment for that but in a head-based sampling given this is my sample Choice here I've got all these different things here but when I sample it I see that I've got a time that's at 1.2 seconds and I have one little error that shows up when I look at the entire descriptive data set here I actually have lots of little errors that are showing up here and I have traces out here in the 29 to 40 percent range and so this is where sampling can start giving you some real bad problems here it changes your behavior from descriptive to this inferential model here and it can hide outlier Behavior so when we start looking at doing this we need to be aware that we may not be able to see all the data or be able to backtrack to all of the data that's involved in that therefore maybe a combination of certain amount of head base and tail-based sampling is the best approach or maybe keeping a differential set for 15 minutes which turns out to be roughly the arithmetic average of how long it takes to do a forensic study on a bug of data but it's a necessary evil we just cannot deal with that much data and that leads us into descriptions or those distributions and most of us are familiar with normal but there's lots of distributions here beta you may be familiar with well probably more commonly called for you A B testing so it's a one to one comparison of two items for that a couple of interesting ones that I want to talk about Weibel is one of them and I'll talk a little bit but again slight sidetracked on this thing around standard deviation so again variability measures the variability it identifies Trends and outliers but it identifies Trends and outliers in a normal distribution model if you do not have a normal distribution standard deviation is useful but not meaningful for that and by the way it is never a percentage base it's only if you make it into a percentage then it becomes percentage based but in a standard distribution"
+}</script>
+	
+<meta name="build" content="4c043330096d">
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script>_later(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CQ2KV6LK8G';document.head.appendChild(s)})</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CQ2KV6LK8G');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17496979257');
+</script>
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	.theme-bg-primary {
+		background: #713660;
+	}
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+	}
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.9); color: var(--brand); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html">
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	<div id="home" class="hero-block">
+		<div id="hero-carousel" class="hero-carousel carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+			<div class="carousel-inner">
+				
+				<div class="carousel-item tinted active" style="background:url('../photos/london-2023-0.webp?v=6f56e3ec71') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-1.webp?v=39516b3bea') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-2.webp?v=2ec69187b6') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-3.webp?v=16d497ef3f') no-repeat center; background-size: cover;"></div>
+				
+			</div>
+
+		</div>
+		<div class="container">
+			<div class="hero-text-block text-center" style="max-width: 100%;">
+				<h1 class="logo retro mb-4"><img src="/assets/images/sreday_sticker.webp?v=d9588af3ae" alt="SREday" style="height: 200px;"></h1>
+				
+				<h2 class="text-white mb-3">Site Reliability, DevOps and Cloud</h2>
+				<h3 class="text-white"><i class="far fa-calendar-alt me-2"></i>Sep 14-15, 2023 <i class="fas fa-map-marker-alt mx-2"></i>London, UK</h3>
+				<div class="hero-cta hero-cta-row">
+					
+					<ul class="social-list list-inline" style="margin:0;">
+						<li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href="https://chat.whatsapp.com/KS1ce0jAHmNGAiOAoZG6zo"><i class="fab fa-whatsapp fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href=""><i class="fab fa-linkedin fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+						<li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+					</ul>
+					
+					<a class="btn btn-secondary btn-lg cta-right" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK5LRi_slmoU6K8qwo-OubrW" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="white" style="vertical-align:middle;margin-right:6px"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>Playlist</a>
+					
+			    </div>
+				
+			</div><!--//hero-text-block-->
+		</div><!--//container-->
+
+	</div><!--//hero-block-->
+	
+
+	<div class="stats-block theme-bg-primary text-white py-4 text-center">
+		<div class="container">
+			<div class="row">
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">2</div>
+						<div class="unit">Days</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						
+						
+						<div class="number">52</div>
+						<div class="unit">Speakers</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">6</div>
+						<div class="unit">Tracks</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">250+</div>
+						<div class="unit">Attendees</div>
+					</div><!--//item-->
+				</div><!--//col-->
+			</div>
+		</div><!--//container-->
+	</div><!--//stats-block-->
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+<section id="speakers-section" class="speakers-section section spk-glass">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <h1 class="section-heading talk-title text-center mb-4">Know your data: The stats behind your alerts</h1>
+    <p class="talk-line aeo-hidden">Talk by Dave McAllister (NGINX) at SREday London 2023, Sep 14-15, 2023, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Dave McAllister.webp?v=2c9db90e4b" class="card-img-top rounded-0" alt="Dave McAllister"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/davemc/" aria-label="Dave McAllister on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Dave McAllister</h5>
+            <div class="card-text mb-3">
+              <div class="meta">NGINX</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> to be or not to be that Tis the question whether it is nobler in the mind or some of the slings and errors about rage fortune and yes I can keep going through that but I won't um so this talk is probably a little different um and honestly it started a while ago but I'm going to start it off by the the standard audience challenge what's the difference between amine a median and a mode and looking around the room I could see people immediately start going through their their knowledge and probably pretty close about 75 percent feel like they know what I mean is and about 50 think they know what a mo on a median is and 10 can remember what a mode means but if you remembered all three of them let's do the extra credit question what's the ninth DD kind number and we'll give you the answer to that at the end of this talk so I'm Dave McAllister I'm an open source technologist for a little company called nginx we were acquired by F5 in 2017. nginx is an open source web server load balancer reverse proxy product and about 40 of all internet traffic in the world run through nginx on a daily basis that's one of our 68 open source projects and my job is to work around with all of those but I've done another different talk having a background end of the observability space for a while this was the data rules the rules of observability and in that talk every</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=93" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:33</a> single time someone would come up and ask me to go deeper into literally one slide and so I threw together this talk that was basically let's look at the stats behind the numbers what your software is telling you and it rapidly discovered that this is the most popular talk that I've ever written in my entire life this I've had it submitted 15 times I've had 12 acceptances um and fortunately it doesn't really matter but it'll hopefully we'll give you some things that you have never thought of before for this I've been open source since before it was called open source I started with Samba 2.0 Linux 0.93 way back in the Dark Ages and since then I've been really focused on right now monitoring open Telemetry and the thing that if you haven't paid any attention to called webassembly you need to learn about webassembly so that's the shorthand version so monitoring is a numbers game and our numbers generally are time stamped and they're key value pairs so this is the metrics rules metrics are what the value is and what the value means in terms of this and they're there but data to be useful we need to be able to aggregate it we need to analyze it and generally speaking we need to be able to visualize it those three things lead us into dealing with the statistics side of the house so let's look at some of these questions that come up here how do you deal with outliers in your data how do you recognize an outlier in your data how do</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=188" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:08</a> you know a representative value between two different types of data in this case I'm pointing out that speed and rate are not the same thing and you may think of them the same way but they actually get treated different when we look at a statistical basis here and then how do you represent rate of change because there are different ways of representing rate of change what is your dashboard telling you about that data so when an alert occurs you really know what it means so let's start by defining a couple of things so I've got I think 61 data points up here an amine is the central tendency it represents the average value of a set of data quite a few few of us talk about them as averages in Excel spreadsheets you find an average you don't find a mean the median is the middle value of a sorted data set so sort your data pick the one in the middle if it's an even number add the two together and create an arithmetic average for that and the mode is the one that appears the most often in this case my mean is 5.444 my median is six and my mode is one or is it so in this case is it 4.13 is it 2.79 it matters remember that first question I asked you to find a mean a median and</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=280" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:40</a> a mode well there are actually lots of different means in the world for this so the one we're most familiar with is arithmetic but there's a harmonic being a geometric mean we can have trimmed means we can have weighted means we can have moving means we could have k-means which are part of a grouping structure what are the means around our group points for this each of these has its own particular use each of these is implemented in monitoring software on almost all cases camine is the one that's kind of kind of fuzzy at this point every one of them will give you a vastly different result for this and what a job does is to make like an unlike comparisons easier so this one when I said what does this mean this is probably what every one of you thought of there's an arithmetic mean add the numbers together divide by the number of items in there and that gives you this arithmetic mean this by the way is a central point in a normal distribution curve but it is not necessarily the 50 percent point is only the 50 point if your mean is zero and your standard deviation is one and that's why it can be very useful to understand the differences here between when we're moving into this space about what the fifty percent point is and what the Middle Point the mean point is for this</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=371" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:11</a> and it's generally used for comparing to previous conditions so we find an average we figure out and then we look at the next number and see where it compares to that average value for that and in Time series we tend to do this as a continual flowing process we either move them as blocks or we continually add the new items to them this gets us into a scale problem for that but in this case I'm looking at a load balancer my load balancer is got 2K of a possible 5K 301k you can read the numbers here the arithmetic mean simply says how many requests per seconds going into this divided by three and I have 13.33 requests per second very simple very straightforward is it useful well the interesting aspect is that arithmetic means will always give you the highest possible value in a mean and when we look at a geometric mean it has a very different and slightly more complex and challenging mathematics for this in this one we multiply all the numbers together and we take the nth root until computers came along nobody went past about the third level geometric mean finding a cube root but for instance finding a geometric mean of a thousand items means finding the thousandth root of that that mean that number that gets calculated out it can get really hairy really fast computers are fast enough to do this</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=464" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:44</a> when we look at it from a devops the SRE relationship here it looks at things like what's our deploys per unit of time because these are vastly different and can be vastly structured in different ways and they change interestingly enough exponentially we tend to maybe put them out in a linear format but the actual mode of change is exponential so if you're looking at exponential or you're looking at changes where the changes are varying this is really good mttr mean time to repair or throughput similar problem up here I'm looking at a load balancer structure doing that this structure geometric mean works out to 6.52 requests per second and if you remember the other one was 13.33 which one's right well the interesting thing is what this is actually showing you is what this would look like if you were running on a single computer with all that capacity and so if you built a single computer that could run the um 6600 requests per second you'd actually only be using about six percent six to six and a half percent so this gives you an indication of what your actual use pattern is that the arithmetic mean more than doubled or roughly doubled so geometric means a really useful when we're trying to accrete other things together so that we can look at what it</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=559" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:19</a> would look like as a single stable environment now the last one is harmonic and harmonic means are take the reciprocals of all those numbers and then divide that sum into the number of items that you're dealing with and once again this devops engineering space here it's performance within a range so this one tends to float as the as the the middle though the lowest point sorry for this and it is an indication of latency it's very useful in telling you what the behavior structure is going to look like it is incredibly useful when you're looking at more complex environments and by the way it helps you find outliers so using the harmonic gives you some really great information about what your outlier structures look like so slightly different model I have three four computers they're running at current loads here the harmonic mean is 19.19 however if one of them Peaks up here and all of a sudden it moves up to 80 percent my node 4 moves to 80 my Note 3 dropped to ten percent here all of a sudden I'm now at 32. and so once again I'm now looking at and seeing what my overall use as if this was a single environment my throughput numbers have changed for the structures my harmonic means give you some really cool data</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=652" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:52</a> catch sorry hate to do this to you because I really like like talking about these there's a problem with both the harmonic and the geometric mean you may not have the number zero in your data set taking a reciprocal of a zero gives you infinity or gives you an undefined you can't use that taking it for a geometric means you're multiplying by zero then the result is zero and who cares what number of routes you take because your answer is going to be zero or undefined and so when you have data that you can drop the zeros it's incredibly useful but you need to understand that there are limitations around that structure and by the way anytime you're working with something that has a peak value that has jumped the level it has this 10 to 80 percent there's always some risk in the actual statistics showing you what you're looking for so median incredibly underused and this by the way is the topic that caused this talk to come into being was a discussion around median structures it's the center value of a sorted list again sort your list take the center value you're done and unlike the mean the arithmetic mean the median is always the 50 point in a normal curve most things do Wrap out to normal curves and what happens though is that they tend to track themselves and after they</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=744" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:24</a> stabilize down you'll notice they're actually pretty close here's where it becomes interesting when we start looking at at structures around that the median will give you some really great outlier information and the outlier information looks kind of like this first of all this is called a measure of variability and the measure of availability says how my numbers behave if I give you the number the mean is 23 you don't have a lot of other information is my range is 20 points that means that my mean 50 point here has 10 points below and 10 points above and so you now have a value point that comes into play we see this a lot where we're looking at the the structures in this and but there are lots of other pieces standard deviation is the one that's probably the most common but this thing called IQR falls into this category that is helps us Target outliers then this rule of thumb called the outlier formula and the LIF formula says you take the Q3 Point Break your data into four pieces the q1 point is the variance between right after the 25 Point Q2 is in the middle Q3 is at 75.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=822" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:42</a> subtract the Q3 from the q1 and you get this interquartile range this is the vast majority of your distribution curve and what then happens is that you take the structure the IQR this is the visual model for this that IQR is that middle piece you multiply the IQR by one and a half and you'll end up with the structures IQR below q1 taking that structure everything to that left would be considered an outlier and everything to this right would be an outlier in short there are dragons out there using the old-fashioned map structures that gives you a very quick way of determining whether you are in an outlier situation or not in an outlier situation depending on your use of data either outliers is something you want to alert on or there's something you want to ignore depending on which way your data is moving so miss the button for this so I just said for instance that we can have this mean and median construct the difference is that the median does not change drastically over time after it is stabilized out when you add a new data point to it the median doesn't change may move by one point but the mean can jump drastically this means that when you're looking at alerts if you are dependent on the data being</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=917" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:17</a> stable you expected the data point to be always at a particular point the median is stable value and in historical analysis when you're looking at things like everything that's happened last Thursday and the previous six Thursdays the median will actually give you a stable Viewpoint because when you've jumped to this mean basis your mean does not go back down to your median point it will slip back down over time if it returns to the values this means that when you are looking at alerting structures if you're looking at a baseline stability you use the median if you're looking at comparisons to the current state of the world use the mean but keep in mind that that will massively impact your learning structures you may miss alerts or you may get more false alerts based on what your structures look like so see this a lot in things like anomaly detection or response rate response time monitoring where things expect to be stable we expect response times to be and I don't know you know minutes we expect e-commerce things to go through in 3.7 seconds if you have a jump your alerts will no longer work and by the way just because I decided to do this this is what it would look like with harmonic in there and again you can see for instance that the mean and the harmonic are different keep in mind that the harmonic is always the lowest value you'll see inside of that I mean and</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=1012" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:52</a> harmonic move a little bit but the mean has a pretty good jump inside of here for a single point outlier harmonics no zeros by the way if you're using one of the p-values p50 P90 P95 congratulations you're already using the mean it's just a shifted mean and calculating a p-value very honestly take that same sorted list count the number of items that you have in there multiply it by your 95 value and then count the number of items and that'll give you your P95 point it's very simple very straightforward so strongly recommend looking at those okay mode the last of the the big three here most common recurring item and interestingly enough not usually used a lot in day-to-day active devops it's inferential we'll see this show up for instance in log analysis or possibly security monitoring we'll also see it show up in Behavior monitoring a lot so this will tell you that certain things are happening recurring in observability space for instance we know that basically when we see bad tracing it's pretty much down to five or less items causing the same problem every single time no matter how many items there are it's about five for that those five will pop out on a mode chart you'll see them as the extended model for that and log analysis it's really an essential piece</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=1108" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:28</a> to help identify again what's common in our pathways so the mode is really straightforward again count everything sort everything count the numbers that are there and it pretty much comes out the nice thing is every single piece I've talked about by the way is built into every piece of monitoring software I've ever seen and so we don't use them very often but they're all there because we tend to default to the common default characteristics so I Sidetrack here because I just mentioned inferential there's there's two concepts that show up in stats one of them is descriptive and one of them is inferential descriptive says use every single piece of data to reach to make your your number appear the inferential says pick the sampling of the data that you want so use the set of data that you've chosen to use to find what your values look like here they're both used for visualization we find a lot more things used in in descriptive for visualization because it's easy to track the trends and descriptive we're not biasing our own results for that inferential samples the data the samples you use to draw conclusions and so it's used to test again against ideas or predictions that things we think might lead to this it visualizes but that sampling thing can be a real pain so monitoring does have this data problem</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=1201" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:01</a> and that's the fact that we have a whole lot of data back when I was working with a company called scalar which does Log search the largest data set we ever ran into was a company that produced 43 terabytes of log files on an hourly basis imagine how big that data set is they wanted to add tracing to it and the number went up to about 92 terabytes per hour you cannot deal with that much data you have to sample unfortunately and so we start aggregating these segments we start aggregating the samples down a little bit to provide some other pieces and there are multiple kinds of sampling there's this random sampling model stratified cluster somatic or purposeful standards in Myspace in this this observability space it really breaks down to kind of two basic types one's called Head base sampling and one's called tail based sampling for that head-based sampling says when I start I'm going to just randomly pick things I'm going to sample the first one here and the 15th one and the 27th one I have no idea what the results are the second side tail base sampling says I have certain criteria and at the end of this when I know what the results are I will then sample that meet the criteria in short tailbase sampling isn't really sampling it's actually you're defining and filtering versus sampling so it's a misnomer and a misnamed environment for</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=1294" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:34</a> that but in a head-based sampling given this is my sample Choice here I've got all these different things here but when I sample it I see that I've got a time that's at 1.2 seconds and I have one little error that shows up when I look at the entire descriptive data set here I actually have lots of little errors that are showing up here and I have traces out here in the 29 to 40 percent range and so this is where sampling can start giving you some real bad problems here it changes your behavior from descriptive to this inferential model here and it can hide outlier Behavior so when we start looking at doing this we need to be aware that we may not be able to see all the data or be able to backtrack to all of the data that's involved in that therefore maybe a combination of certain amount of head base and tail-based sampling is the best approach or maybe keeping a differential set for 15 minutes which turns out to be roughly the arithmetic average of how long it takes to do a forensic study on a bug of data but it's a necessary evil we just cannot deal with that much data and that leads us into descriptions or those distributions and most of us are familiar with normal but there's lots of distributions here beta you may be familiar with well probably more commonly called for you A B testing so it's a one to one comparison of two items for that a couple of interesting ones that I want to talk about Weibel is one of them and</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=1389" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:09</a> I'll talk a little bit but again slight sidetracked on this thing around standard deviation so again variability measures the variability it identifies Trends and outliers but it identifies Trends and outliers in a normal distribution model if you do not have a normal distribution standard deviation is useful but not meaningful for that and by the way it is never a percentage base it's only if you make it into a percentage then it becomes percentage based but in a standard distribution 68 of the data live within a one standard deviation plus or minus all the way out to three out plus and minus so six items here and 99.7 and so you could easily calculate the the distribution or the standard deviation use force times this and hit your 95 percent mark and it's easy to keep this as a running total it's very easy to keep this math going going forward here lead times recovery times anomalies and alerts where they fall into these things but you also see standard deviation used a lot in SLO SLI measurements so new distribution probably to a lot of you here is called weibo weibull is time to failure and this is a very simple example and I I admit it for this don't ask the math the math is another</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=1484" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:44</a> three or four pages of stuff and I don't want to go into that for this but r fortunately has all these really cool things that you can just call and do Weibel and by the way things like datadog or Splunk or elastic I believe all allow you to make our calls and so you can just call off to an R routine and actually produce this in this case you can see over here I've got some some items here the disk drives fail after 500 hours the standard destroy the solid state drives 2500 hours and I want to know what my chances are of having an affair occur in in this case three thousand hours and it turns out when I run this through here the odds of something failure occurring is roughly 30 percent and that's an interesting piece of information because it is taking into effect that you've probably had a failure beforehand but at 300 3 000 hours you're probably going to have a 30 chance of a failure and so interesting distribution for you to be able to do forecasting on when things fail if you have data on software errors weibull will actually also do that type of structure as well it will start giving you indications of where you might see other things exponential is the other one I want to touch here and this one is about sort of the rate of things so exponential in this case I'm looking</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=1577" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:17</a> at user request rival times and we've got 120 that came in at five seconds down to 10 coming in in 20 seconds here we use this in network performance a lot we see this in user request messaging services you know um yeah mqtt or amqp one of those again our ask will do this for you the math is quite quite hairy and I just make my R calls here using that model I can say that my rate is 0.42 and if I say what are the chances of me seeing a message come in in 10 seconds and the odds are roughly 40 percent and so this will give you the Baseline for looking at your messaging as alerts to be able to say do I have outliers in my messaging structure okay Side pet peeve time this is a common statement in our industry that statistics on scale are not your friend and it's wrong the issue is that probability on scale is not your friend the probability States the odds of something going wrong statistics will help us determine what that probability is the statistics just measure and give us an indicator probability indicates an action that could occur from something so if you have a one out of 10 chance of something happening that's not a statistic that's a probability curve and so this is</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=1669" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">27:49</a> something that's showing up a lot and sorry it's pet peeve you can completely ignore me on this but honestly it just drives me up the wall a little bit okay so some common pitfalls here ignoring scale so if you are showing something and your scale is one to ten on one side and one to 50 million on the other side and you put them on the same graph the scales don't match and they are not meaningful if you're showing a 20 point difference between something between 130 and 150 and a 20 point difference between something that's 30 and 50 scale matters we see this commonly people ignore scale for this looking at the wrong Central measure we look talked a little bit about this looking at means when you should be looking at medians looking at medians when you should be looking at means we'll get to the the next one confusing correlation with causation I'll talk about that in a minute failing to see biases and this shows up in sampling a lot you you tend to choose the things that you know could go wrong but that means you're missing all the things that you don't know could go wrong so we have biases in that data set here and then getting causation backwards is is my fifth one on this one and it's an interesting interesting structure so causation versus correlation this is number of letters in the winning words in the US's Scripps National Spelling Bee correlate almost exactly to the number of people killed by poisonous</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=1763" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">29:23</a> spiders the U.S okay and I mean if you just look at the curve you'd go oh my God I hope they never have anti-dishestablishmentarianism show up as a word because we're gonna have a lot of people dying from spider bites this there's no correlation the number of movies that Kevin Bacon appears in and the number of people who die in swimming pools is an almost exact correlation there's no causation I know of I've seen some of his recent films so maybe there is but nonetheless keep that in mind for instance that the last bullet I talked about for this one getting causation backwards the common example for this is we know that there is a correlation between people drinking heavily and depression but what is what does drinking cause depression or does depression cause drinking well y'all are all sres you're here at an SRE conference we all know that end users cause depression and drinking so keep that in mind and so I want to do a quick you know summary here statistics are how we analyze our metrics and we use that to build our aggregations and to build our visualization this most choices we make use very few of these things but understanding the reasoning behind it and what they really mean can be really useful and sometimes using other things can mean very meaningful and give you clear insights into your data</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=1858" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">30:58</a> um there's a lot more that can be covered in this space we can talk about P values and the null hypothesis we can talk about Bayes theorem conditional probability or why what goes uh The Price is Right in the U.S had three doors and why if they opened one door you should switch your choices for this the data manipulation how people manipulate their data to get the results that they want for this visual miscues how we visually misrepresent our data structure you have to wait for the next time for that and I want to finish with my favorite quote because it applies to everything that we all do here the most effective debugging tool is still careful thought coupled with judiciously placed print statements Ryan kernigan wrote this Unix beginners for 1979 and it is still useful today and the ninth DD kind number is this 42 items long and basically a DD kind number measures the number of mononodal intersections that can occur so if you have nine different blocks across as a 42 digit possible pathways through there so with that I'd like to thank y'all for listening to me today um you can find me on LinkedIn you can find these slides on GitHub and if you really want to chat the nginx open source Community is there as well thanks enjoy the rest of the show [Applause] and I'll place my BET right now I've</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=1953" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">32:33</a> never had a question yeah probably uh is David with us yeah okay so there's a slight change in the program after David's it should be end but you can come but we will have Rogero and uh his colleague I forgot the name uh yeah I'm talking right after all right cool so let's get plugged you have a question so I'm coming so yeah it's uh really quick so let's say um nobody wants to admit this but let's say if you're a really really bad at math and you work as an SRE and worse in observability what should you do to let's say make sense make better sense of your data just by looking at your presentation I found like a new universe out there uh and yeah should I should I study on it or should I make my manager send me to trainings or no um there's a I can't remember the name of the the book but there's a I think it's called statistics for the rest of us um it's a very straightforward very</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=2045" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">34:05</a> simple clear-cut description of almost everything I talked about um and if you're interested in looking at the sampling there's a open source open Telemetry book called practical open Telemetry which has the single best description of sampling that I have ever seen in my life by Daniel Blanco is that O'Reilly yeah um no no a press a press take a look at the beginning the the guide to statistics I actually find it just enjoyable reading I handed it to my wife who doesn't tend to like to read things like that and it's just fascinating going through this and going oh so that's what that meant so really useful thank you first of all thanks for your talk uh we loved it I loved it and it reminds me it talks about performance Engineers where we look at the outliers instead of the yes um I was more interesting on the sampling stuff because uh when I when you look around with the various customers using open Telemetry as of now they are the ones setting the sampling and some some people says I don't want to spend much money I'm going to put a one percent two percent and which I think it's a mistake you mentioned um do you think that we should have a dynamic sampling where the system that store the data sees that there is no deviations or it's</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=2140" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">35:40</a> standard nothing's changed so then you can reduce the sampling rate and then once there is a difference in the value then you can adjust to say give me more data so then we have a more accurate view of the data coming in in the system uh actually I what you just described is is pretty close to what I would recommend having having done this for a while um I call it purposeful sampling if you and it depends on what your use case is looking like if you are trying to debug problems we know that basically 15 minutes of descriptive data will tell you where and what the problem exists and so save everything for 15 minutes treat it like a log rotate problem and just literally save everything for 15 minutes at the end of 15 minutes save the metrics for the entire set and save what we would use as tail based things that have triggered our alert structures that will give us two things I can always go back and look for things the unknown unknowns that I didn't know could occur it will also let me record and monitor the things I know that did go wrong and how they improve in the future the reason I'm saying it's a little use case is if you're using observability techniques for security reasons you need two years of data not 15 minutes and therefore you're probably just going to do sampling from a tail based approach of saying you triggered something I'm going to save you so metrics are not hard to save metrics are small timestamp</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=2235" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">37:15</a> key value pair it's when we get into logs and traces and now when we get into profiling that's going to be more of a challenge so uh uh I guess now there's there's no sampling decisions based on what you described so you have to wait until openmp is fully implemented on all the open television sdks there are some people working on this this purposeful uh sampling and there are certain monitoring tools that have this partially built in so by the way I do not work for a monitoring company at this point in my life but for instance honeycomb has this concept for saving events for a period of time and then structuring them down I'm not sure it's my viewpoint is quite complete enough but it's there open Telemetry actually builds in the ability to do head and tail based samplings so that's that's really straightforward and very simple to deal with thanks thanks sure there's one behind you um great presentation by the uh I have a question like I think so it is slide number four uh which has a load balancer in front of it you showed three nodes and load balancer in front of it right uh I can see there is uneven distribution of request right and if there is an uneven distribution of requests there has to be something with the algorithm right so why are we like why in the slide you are calculating number of requests per</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=2328" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">38:48</a> second as per the nodes why not on the load balancer which we actually make more sense on the load balancer rather than the nodes so the it's partially it was partially a deliberately constructed item however when you're actually doing load balancing your your job is not to meet the maximum load balancing your job is to actually load balance across the board so there's your structure matches the appropriate traffic requirements and depending on your the nature of your structure if you are doing a a rolling structure you know this one gets this one this one gets this one this one gets this one this one gets one this one gets one it's less of a problem if your load balancer structure is is similar to the way that we treat them sorry small project base here where it is actually firing off separate worker structures for this you want to go to the minimum structures because otherwise you're going to be burning CPU that and memory that you don't need to burn and so using a lower lower model for that gives me actually a more accurate load balancer result to my computer structure may not give me you know purely load balancer but load balancers run on something and so we want to to minimize that structure and using that one will give you a lower structure for minimizing your your infrastructure resources so uh I suppose</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/oA2z3-dSCrQ?t=2422" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">40:22</a> you told your I think uh this is what this is what happens when I do a 30 minute talk versus the one hour talk so uh basically this has happened between the workers right so within the same program so so that in terms doesn't Define nodes that Define workers so right you're actually calculating on workers rather than the nodes right and that's how nginx also you know distributes yeah that's that's how nginx serves out yeah but yeah the load balancer is a slightly different model but it's similar yeah thanks again I'll turn this over to my next speaker thank you</p></div></details>
+</div><!--//card-->
+          <div class="card-footer text-muted">
+            <ul class="social-list list-inline mb-0">
+              <li class="list-inline-item"><a  href="https://twitter.com/dwmcallister"><i class="fab fa-twitter fa-fw"></i></a></li>
+              
+            </ul><!--//social-list-->
+          </div>
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Abstract</h5>
+                <p><p>Quick, what's the difference between mean, mode and median? Review how statistical behavior impacts alerting. Learn why a median is best for historical anomaly. Jump into distributions, data alignment challenges and the trouble with sampling. Walk out with a deeper understanding of your metrics.</p></p>
+              </div>
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <p><p>Quick, what's the difference between the mean, the mode and the median? Which mean do you mean? Do you need a Gaussian or a normal distribution? How do you measure trends? Does "p" mean percentage? (Hint: No.) And does your choice impact the alerts and observations you get from your observability tools?
+Come get refreshed on the impact some basic choices in statistical behavior can have on what gets triggered. Learn why a median might be the choice for historical anomaly or sudden change. Jump into Gaussian distributions, data alignment challenges and the trouble with sampling. Walk out with a deeper understanding of your metrics and what they might tell you.</p></p>
+              </div>
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Bio</h5>
+                <p><p>Currently providing technical evangelism for NGINX, Dave works with DevOps, developers and architects to understand the advantages of modern microservice architectures and orchestration to solve large-scale distributed systems challenges, especially with open source and its innovation. Dave has been a champion for open systems and open source from the early days of Linux, through open distributed file systems like XFS, GFS, and GlusterFS to today's world of clouds and containers. He often speaks on topics such as the real-world issues associated with emerging software architectures and practices, on open source software and on creating new technology companies. Dave has spoken on technical topics like distributed request tracing, modern monitoring practices, open sources projects from both corporations and foundation views, and on how open source innovations powers todays world.
+Dave was named as one of the top ten pioneers in open source by Computer Business Review, having cut his teeth on Linux and compilers before the phrase "open source" was coined. Well versed in trivia, he won a Golden Penguin in 2002. When he's not talking, you can find him hiking with his trusty camera, trying to keep up with his wife.</p></p>
+              </div>
+              
+
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/oA2z3-dSCrQ?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/oA2z3-dSCrQ/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/oA2z3-dSCrQ" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup and tickets</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://oxfordknight.co.uk/" target="_blank"><img src="../sponsors/oxfordknight.png?v=6230aed1c6" style="--trim:19%" alt="Oxford Knight"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://rootly.com" target="_blank"><img src="../sponsors/rootly.webp?v=4c5515f2d9" style="--trim:33%" alt="Rootly"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.stormforge.io/?utm_medium=website&utm_source=conference-website&utm_campaign=2023-09_sreday" target="_blank"><img src="../sponsors/stormforge.webp?v=0dee792db5" style="--trim:24%" alt="StormForge"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://devitjobs.uk" target="_blank"><img src="../sponsors/devitjobs.webp?v=ba47fa7e9e" style="--trim:23%" alt="DevITjobs"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://qubit-labs.com/" target="_blank"><img src="../sponsors/qubit.webp?v=bbc777ff2c" style="--trim:30%" alt="Qubit Labs"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://unpack.tech" target="_blank"><img src="../sponsors/unpack.webp?v=4956335118" style="--trim:15%" alt="unpack.tech"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$1K-5K"><span>$1K-5K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$5K-10K"><span>$5K-10K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$10K-25K"><span>$10K-25K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$25K+"><span>$25K+</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:mark@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #8a4175; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #e73830; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: underline; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:mark@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer py-5 theme-bg-primary">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://chat.whatsapp.com/KS1ce0jAHmNGAiOAoZG6zo"><i class="fab fa-whatsapp fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href=""><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        <div class="py-4 text-center">
+            <video class="lazy-loop" poster="/assets/maupa GIF.poster.webp?v=a31d6d6197" aria-label="SREday Maupa" muted loop playsinline preload="none" style="width:400px;max-width:100%;height:auto;aspect-ratio:1/1;"><source data-src="/assets/maupa GIF.mov?v=1fcff7e491" type='video/quicktime; codecs="hvc1"'><source data-src="/assets/maupa GIF.webm?v=48617e2b00" type="video/webm"></video>
+        </div>
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=66c966f305"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: loops load and play only while on screen */(function(){var vs=document.querySelectorAll('video.lazy-loop');if(!vs.length)return;var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType)))return;function go(v){if(!v.dataset.on){v.dataset.on=1;if(v.dataset.src){v.src=v.dataset.src}else{v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src});v.load()}}var p=v.play();p&&p.catch&&p.catch(function(){})}if(!('IntersectionObserver'in window)){vs.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go(e.target):e.target.pause()})},{rootMargin:'300px'});vs.forEach(function(v){io.observe(v)})})()</script>
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

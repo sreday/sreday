@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Steve McGhee: Achieving DORA outcomes by building reliability capabilities into your platform | SREday San Francisco 2024</title>
+	<link rel="canonical" href="https://sreday.com/2024-san-francisco/Steve_McGhee_Google_Keynote_Achieving_DORA_outcomes_by_building_reliability_capabilities_into_your_p">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Steve McGhee: Achieving DORA outcomes by building reliability capabilities into your platform | SREday San Francisco">
+	<meta property="og:description" content="Infrastructure breaks, but systems can persist! We really want systems that withstand unavoidable failures. Abstractly, we understand that. In this talk, Steve presents concepts like spanning failure...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2024-san-francisco/Steve_McGhee_Google_Keynote_Achieving_DORA_outcomes_by_building_reliability_capabilities_into_your_p">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/ab9fc0ed716e477e.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/ab9fc0ed716e477e.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Steve McGhee: Achieving DORA outcomes by building reliability capabilities into your platform | SREday San Francisco">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Steve McGhee: Achieving DORA outcomes by building reliability capabilities into your platform | SREday San Francisco">
+	<meta name="twitter:description" content="Infrastructure breaks, but systems can persist! We really want systems that withstand unavoidable failures. Abstractly, we understand that. In this talk, Steve presents concepts like spanning failure...">
+	<meta name="twitter:image" content="https://sreday.com/og/ab9fc0ed716e477e.jpg">
+	<meta name="twitter:image:alt" content="Steve McGhee: Achieving DORA outcomes by building reliability capabilities into your platform | SREday San Francisco">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Infrastructure breaks, but systems can persist! We really want systems that withstand unavoidable failures. Abstractly, we understand that. In this talk, Steve presents concepts like spanning failure...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Twitter conversion tracking base code -->
+<script>
+	!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+	},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+	a=t.getElementsByTagName(n)[0],_later(function(){a.parentNode.insertBefore(u,a)}))}(window,document,'script');
+	twq('config','ofo1h');
+	</script>
+	<!-- End Twitter conversion tracking base code -->
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Achieving DORA outcomes by building reliability capabilities into your platform",
+ "description": "Infrastructure breaks, but systems can persist! We really want systems that withstand unavoidable failures. Abstractly, we understand that. In this talk, Steve presents concepts like spanning failure domains and using generic mitigations, as well as introducing a lab environment where teams can experiment with these directly and a community where we can discuss it all, memes and all.",
+ "thumbnailUrl": [
+  "https://sreday.com/2024-san-francisco/teasers/Steve%20McGhee.png",
+  "https://i.ytimg.com/vi/qkjtfVYGebg/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/qkjtfVYGebg",
+ "url": "https://sreday.com/2024-san-francisco/Steve_McGhee_Google_Keynote_Achieving_DORA_outcomes_by_building_reliability_capabilities_into_your_p.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2024-07-27T09:00:00-07:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2024-san-francisco/#event",
+  "name": "SREday San Francisco 2024",
+  "url": "https://sreday.com/2024-san-francisco/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Harness HQ",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "San Francisco",
+    "streetAddress": "55 Stockton St, San Francisco, CA 94108, United States",
+    "addressCountry": "USA"
+   }
+  },
+  "startDate": "2024-06-22T09:00:00-07:00",
+  "endDate": "2024-06-22"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Steve McGhee",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Google"
+   },
+   "sameAs": "https://www.linkedin.com/in/stevemcghee/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday San Francisco 2024"
+ ],
+ "transcript": "I'm Steve uh I will explain things in just a minute um this is a website you can just go to conversations. dora. deev it asks a bunch of questions which I think are interesting and it's doing that right now as you can see um but I'm actually going to switch slides because or switch to the slides because that's why I'm actually here um does it work when I push the button yeah okay so today I'm going to talk about Dora and SRE and platforms and labs this is a joke based on a meme based on a t-shirt I think based on the Beatles I'm not really sure so if you know any of these words you know that they're all kind of overlapping um and so hopefully we will help delineate the overlapping of that uh so this is me in black and white uh This Is Me In Color um I'm a reliability Advocate I made that job up it's not real um basically I was an S for a long time uh I have there's one person in the audience who's been an S longer than me maybe more but I know of one I won't name that person and I work with Cloud customers to like talk about what s even is actually um I was a customer for a while I left Google for a while and uh learned how to move from on-prem to cloud and it was very very very very hard so I get it um most of the time what I do now is I speak with Cloud customers when they're building an SRE uh you know team or they already have one and they're trying to see what they could do better about them um or they're just just getting started so there's there's a wide range of of things that I do here but essentially it's the words there I help companies to build robust reliable systems with resilient sustainable teams in the cloud wow I got all the words in there Lauren did I get them all pretty close good um and I worked on a bunch of s stuff inside of Google like I call this Etc SRE it just all the other not search not like a little bit of ads but you know all the other stuff okay it messed up on my screen but it's good on this screen okay so this is the recipe for today we're going to start with a hook we're going to go into a lecture we're going to talk about a lab which is kind of a weird idea uh and then we're going to talk about production so first is the hook uh this is this is a a small enough audience where we can actually do this um whenever I asked this question in a room I did this at S3 con where there was like thousands of people in a room um and I've done it in a room with two people and every time I get half and half so let's try it uh everyone who says yes raise your hand yes you can do this everyone who says no raise your hand not quite half and half but not not directly all yeses are all knows right this is my favorite part about this question is that it's not clear right like there is there is a discussion to be had here um a lot of the discussion is this is just a poorly phrased question basically that's fine uh but but the point is like there are actually two mentalities going on here I'm going to say yes you can build more reliable things out of less reliable things you just have to kind of Be Clever about it uh the example I give is raid so you have discs they have like less than one nine of availability like they break all the time especially if you have millions of them but you can build a sand out of them which has all of the nines like it's those super good right and you trade off with complexity and you have to like make sure that the the discs don't fail at the same time like you probably shouldn't buy them all from the same vendor in the same batch for example like they all they actually all fail together that's not good things like that but but you can do it you just have to like engineer it a little bit okay so this is what I call the pyramids of reliability so the old model is this sorry was question the pyramids of reliability uh the old model which is basically uh if you kind of naively uh think that if you have a two NES application you need to have three NES backends means you need to have four NES infrastructure which means you have five nines of I don't know Cooling and water supply and six nines of power and right kind of makes sense this is like intuitive uh this is this is actually how a lot of people think the entire internet works uh it's actually also wrong um so cloud looks like this you can build more reliable things out of less reliable things see slide one see the hook right um but what it means is that you have to do more work at the top and like the work that you do at the bottom is actually less helpful um so you'll see in a second uh actually why don't I just go forward but um the a way to think about this is you can build uh you know Gmail or something like that's highly available out of VMS but the VMS do not have five nines like each VM that you buy from a cloud vendor has like two and a half nines like I dare you to find like a VM out in the world that that is highly highly highly available it does not exist um so this is why this happens so when you move something from the the old place to the new place it it falls over right and that's because uh you know we had assumptions on the left and the assumptions are different on the right and oh God it doesn't work like blame the cloud ah you could blame the cloud that that's that's fine um the problem is really if your if your brain is on the left and your feet are on the right you're going to have a bad time right if you're thinking in the left way and you're you're you're building in like an on Prem structure and you're you're you're building with all these Concepts right that works it's fine like it's been working for 50 years you can keep doing that but if you're in the cloud don't keep your head on the left bring your head over to the right you have to just change the way you're thinking this is also why we see when things like this happen the infrastructure teams get blamed because they can't fix the thing and it's because of this mismatch right and it really sucks because the infrastructure teams get a lot of hassle because they're like you you used to be able to fix all the stuff all the time and now you can't what's the deal and then they're like well it's because you need to make the app better I don't know what to tell you right we only have so many controls on this Cloud thing so it's a bum but it's true okay um is this messing up on your side I keep getting these weird okay that's fine um so the why is this happening uh basically distributed systems happened um they didn't used to exist um they've actually been in Academia for like 50 years but they're kind of coming into like real life in the past uh 20 10 15 some of those numbers um also scale happened so we have what we call Warehouse scale Computing we have a lot of computers now whereas we used to have just kind of some um also it's around the world SAS is a thing and really just customers expectations have changed right we expect things to always be running all the time like downtime is no longer acceptable please come back later you know outside of our maintenance window you see that you're like get out right like I want to talk to your manager um so you know things have changed this I'm not making this up like this thing you know the world has changed a bit this is um kind of awesome that I just got this point out to me yesterday so take a second to read this the best part about this whole thing you might not be able to see because it's at the bottom uh this was written in 2007 so this is Jesse Robbins you may have heard of Jesse Robbins started a little company called Chef worked at a little company called Amazon uh the things in color are the things you should look at uh Reliable Software on an unreliable platform that scales horizontally so it's not the platform that saves the day it's the software okay now we're on to the lecture that was the hook I I hope I hope I have your attention Okay so this is the you may have seen this before proclaims uh you know we can't keep hiring operators if we want our business to scale we can't hire them linearly to the business so for every hundred customers we cannot hire one operator because we have a cab billion businesses or or or customers and so there's not enough operators in the world so we need to do this thing instead called sublinear scaling and sublinear scaling is just like the effect of Sr um I think it was actually realized later after s been going for a while like oh that's what we're doing right um but it turns out it's a good idea um and how do we do it through Automation and tooling and blah blah blah shared responsibility basically go read the books on the how but this this is the the effect on the business is that the business can not be constrained by the number of operators like that would be bad like we cannot get any more business sir because uh we don't have enough people in the server room that would be a bad problem to tell your you know manager or whatever okay this is another fun uh thing this this might ring true to you I don't know how to a exponential graph in slides so this is actually just a quarter of a circle it's not exactly an exponential curve but you get it um but this is somewhat true right so the further you go along this curve uh the more costly it gets and for every dollar spent on reliability you get less and less reliability one way of thinking about this is every nine you want costs 10 times as much as the last one so basically the farther you hill climb the steeper it gets and it sucks right so what is the kind of the the thing to learn from this curve uh don't aim too high up the hill right if you don't need to go high up the hill don't right so if someone's like how many nines should we have and we're like I don't know all of them right the the cost of all the nines is all the money right so if you'd like to spend all of your money on uh non-functional requirements go for it but uh you will run out of business so the thing that happened though is Google happened to be running this thing called Google ads and it had uh three attributes that I think are important first one is that seconds actually mattered so if you remember what Google ads is it was a real time ad auction business so if Google ads was down for one second all the ads that would have been served in that second are just gone there is no retry it's a real-time auction right also the next thing is that this business had very high margins turned out to be one of the best businesses in the history of businesses great um so that means they could afford to Hill Climb a lot and the last one is the scale also turned out to be quite huge and so see also previous slides it got bigger and bigger bigger we needed all the things so when we talk about things at Google having like all the nines it's because of that so if your business doesn't have these three characteristics do not aim for the top right corner of this graph I recommend lower okay other things to kind of describe and Define uh faure domains is a thing uh in Cloud we talk about zones and regions uh there are more depending on the products that you're using so if you're using a database it's like the database or like the table right if you're using kubernetes it's like the cluster and think of it as like a metroad doll right so you're going to have like a region and then a Zone and then a uh you know a cluster and then the cluster you're going to have like a pod and then the Pod there's like a container and then in the container there's like process and you know if any one of the outer ones fails it takes down all the ones inside of it so this is what failure domains are the abstract ones in Cloud we'll just focus on those are regions and zones so uh when you're uh designing these systems and you want them to be more reliable these are the things you should think about specifically around how you're making changes to your system so first of all you don't want to have one failure domain that would be bad because if that one breaks you're out of luck right instead you want to have more than one and then once you have more than one you want to only touch one at a time right so this is avoiding coordinated failure right so if you touch both of them at once and it's you touch them poorly they both fall over at the same time no good right that that's pretty straightforward uh we call this gradual change uh the other thing that's a little trickier is if you touch one and it breaks and then all the stuff that was going to that one then breaks the other one that's called cascading failure that's a little bit more tricky I don't have an exact recipe for how to avoid that but like being aware of that as a problem is super important so you want to apply gradual change to your system in a way that doesn't result in cascading failure everybody with me so far these are all good ideas I think okay this is kind of the the the hot take stop changing tabs on me um so I I want you to design for success by providing what we call exit paths right and then the way to remember this is I want you to run away from your problems so when there's a problem don't try to fix it right this this is actually a better idea um what you're trying to do is is do these running aways in a way that avoids these coordinated and cascading failures right you want to have failure happen within one failure domain um and there are a few ways that have been published about this if you can't read the bottom I apologize there's a thing called generic mitigations uh there's a link I'll make sure sure that this these notes get out to everybody but uh basically O'Reilly published a very small paper from a googler named Jennifer mace about what is it mean to do draining spilling rolling back freezing degrading hospitalizing upsizing and block listing all of these things are neat because they have nothing to do with the application or the technology or the product or anything you can actually apply these methodologies to like all the things independently so uh Macy is is is what we call her she said she kept changing teams inside of Google uh different products totally different like Geo to search to maps to whatever and she kept doing the same stuff right and it didn't matter what she was working on she she kept finding she was doing the same activities so we published it so this is a good idea you should be able to do this if you can't do this already you know you want to think about how can we do this how can we do spilling how can we do degrading blah blah blah the definitions are in the the the dock I won't Define them here okay so when we're building all this stuff we want to know if it's working this is where Dora comes in I have the shirt on and everything um really what we care about is speed and stability sometimes we call this velocity and reliability uh we have these four metrics in the Dora so Dora is devops research and Associates or something like that it's a research program on devops basically we do a survey of thousands of companies out in the world every year and then we do a bunch of like math and then we publish like hey this this this works this doesn't what we found and this has been going on for 10 years if you've read the book accelerate that's the same thing um so we we found that these four measurements help predict or they help they help you know if what you're doing is working or not um so the the kind of the snarky line we like to say is that Dora helps you to get better at getting better so you if you if what you're doing to the system is actually helping or not the these numbers will tell you if it's if it's working or not so my my suggestion is to follow this silly diagram that I totally stole from from devops land so you start by measuring those four metrics just see how you're doing and and this is not for your whole or but for the smallest unit of a team as you can like one group of people that's working on a thing together uh and you figure out what your bottlenecks are what's holding you back um there's a whole bunch of capabilities on D.D that you can read um if you show these to a team they will point at one they'll be like this one we are bad at this right you don't have to try too hard they they know what they're looking for um and then you find a capability to improve and you improve it so that might be uh building some software it might be buying a product whatever and then you want enable that capability for the team and other teams um in as in the form of a product so this is an internal product that you're providing to your customers who are developers at your company uh you'll see where I'm going here in just a second this is this is your platform uh make sure you gather feedback from these devs from these customers like you should have a product manager for example right you should have release notes you should have advertising right um and then you release a version of your platform and see if it works then you measure those those door metrics again and you just go for ever and ever and ever and ever and you never stop this is how you make progress within your company to make sure that everybody is able to improve their velocity and their reliability uh instead of just throwing darts and being like I don't know if it's any better like follow this and it actually works keeps doing it okay um so so the thing that you're building is a platform this is sometimes called an IDP internal developer platform it's just a piece of software it's just an abstraction in front of production your developers are your customers the guy in the blue shirt uh he wants to be able to you know make a new service and so he goes to some UI or he issues some command over the terminal or whatever um and the IDP just uh basically codifies a bunch of best practices and these might be like best practices from your industry or best practices coming from your cloud provider or best practices coming from your ceso like we must do these things like policies right so instead of the guy in the blue shirt having to know all these things this is what we do in computer science we provide abstractions right so you just push this button and get all these golden paths this is what we call this right and essentially these come down to you know templates and blah blah blah blah but uh it's a way for these developers to to build a new service that is like adherent to all the things we want to do that that's all a platform is uh a joke we like to say is like if you don't have a platform today yes you do uh you just don't call it that um and so if your platform is like go talk to soand so and they will get you the thing you have people as a platform and if your way to get a new piece of infrastructure is to file a ticket you have paperwork as a platform right either of these are still platforms they're just not as cool as this one I guess okay so this is uh an example of an application or a product it's made of services which run on resources in a cloud somewhere like VMS and discs and stuff the thing at the bottom I hope you can see it the green thing at the bottom is the platform so it has like how you develop how you do cicd how you run and how you manage things we're going to look at that so we're not going to focus on the actual product being built here we're going to focus on the other thing so this is how you might break it down bunch of stuff these are a bunch of products from Google right so we have Cloud build and artifact registry and blah blah blah you don't have to use those you can use whatever you want right but but you have to put a bunch of products together and you have to use them together to get code into production so you can actually run it um the the colors are you know which ones are Google which ones are are not um while you're doing that there's another abstraction that I want you to think about and this is archetypes so this is basically the footprint of the application "
+}</script>
+	
+<meta name="build" content="652da9bb5a22">
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script>_later(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CQ2KV6LK8G';document.head.appendChild(s)})</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CQ2KV6LK8G');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17496979257');
+</script>
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	.theme-bg-primary {
+		background: #713660;
+	}
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+	}
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.9); color: var(--brand); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html">
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	<div id="home" class="hero-block">
+		<div id="hero-carousel" class="hero-carousel carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+			<div class="carousel-inner">
+				
+				<div class="carousel-item tinted active" style="background:url('../photos/sreday-san-francisco-2024-0.webp?v=472c83668f') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/sreday-san-francisco-2024-1.webp?v=734d2032e0') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/sreday-san-francisco-2024-2.webp?v=8138d4ffb8') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/sreday-san-francisco-2024-3.webp?v=30edb5da27') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/sreday-san-francisco-2024-4.webp?v=6641d24993') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/sreday-san-francisco-2024-5.webp?v=e5d92ae6f2') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-0.webp?v=6f56e3ec71') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-1.webp?v=39516b3bea') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-2.webp?v=2ec69187b6') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-3.webp?v=16d497ef3f') no-repeat center; background-size: cover;"></div>
+				
+			</div>
+
+		</div>
+		<div class="container">
+			<div class="hero-text-block text-center" style="max-width: 100%;">
+				<h1 class="logo retro mb-4"><img src="/assets/images/sreday_sticker.webp?v=d9588af3ae" alt="SREday" style="height: 200px;"></h1>
+				
+				<h2 class="text-white mb-3">Site Reliability, DevOps and Cloud</h2>
+				<h3 class="text-white"><i class="far fa-calendar-alt me-2"></i>June 22, 2024 <i class="fas fa-map-marker-alt mx-2"></i>San Francisco, USA</h3>
+				<div class="hero-cta hero-cta-row">
+					
+					<ul class="social-list list-inline" style="margin:0;">
+						<li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href="https://chat.whatsapp.com/KS1ce0jAHmNGAiOAoZG6zo"><i class="fab fa-whatsapp fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+						<li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+					</ul>
+					
+					<a class="btn btn-secondary btn-lg cta-right" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK7pQ-1UlTvD01uR42dUr-NQ" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="white" style="vertical-align:middle;margin-right:6px"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>Playlist</a>
+					
+			    </div>
+				
+			</div><!--//hero-text-block-->
+		</div><!--//container-->
+
+	</div><!--//hero-block-->
+	
+
+	<div class="stats-block theme-bg-primary text-white py-4 text-center">
+		<div class="container">
+			<div class="row">
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">1</div>
+						<div class="unit">Day</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						
+						
+						<div class="number">12</div>
+						<div class="unit">Speakers</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">1</div>
+						<div class="unit">Track</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">100+</div>
+						<div class="unit">Attendees</div>
+					</div><!--//item-->
+				</div><!--//col-->
+			</div>
+		</div><!--//container-->
+	</div><!--//stats-block-->
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+<section id="speakers-section" class="speakers-section section spk-glass">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <h1 class="section-heading talk-title is-mid text-center mb-4"><span class="kn-pill">Keynote</span>Achieving DORA outcomes by building reliability capabilities into your platform</h1>
+    <p class="talk-line aeo-hidden">Talk by Steve McGhee (Google) at SREday San Francisco 2024, June 22, 2024, San Francisco.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Steve McGhee.webp?v=ad9864c380" class="card-img-top rounded-0" alt="Steve McGhee"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/stevemcghee/" aria-label="Steve McGhee on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Steve McGhee</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Google</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> I'm Steve uh I will explain things in just a minute um this is a website you can just go to conversations. dora. deev it asks a bunch of questions which I think are interesting and it's doing that right now as you can see um but I'm actually going to switch slides because or switch to the slides because that's why I'm actually here um does it work when I push the button yeah okay so today I'm going to talk about Dora and SRE and platforms and labs this is a joke based on a meme based on a t-shirt I think based on the Beatles I'm not really sure so if you know any of these words you know that they're all kind of overlapping um and so hopefully we will help delineate the overlapping of that uh so this is me in black and white uh This Is Me In Color um I'm a reliability Advocate I made that job up it's not real um basically I was an S for a long time uh I have there's one person in the audience who's been an S longer than me maybe more but I know of one I won't name that person and I work with Cloud customers to like talk about what s even is actually um I was a customer for a while I left Google for a while and uh learned how to move from on-prem to cloud and it was very very very very hard so I get it um most of the time what I do now is I speak with Cloud customers when they're building an SRE uh you know team or they already have one and they're trying to see what they could do better about them um or they're just just getting started so there's there's a wide range of of things that I do here but essentially it's the words there I help companies to build robust reliable systems with resilient sustainable teams in the cloud</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=92" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:32</a> wow I got all the words in there Lauren did I get them all pretty close good um and I worked on a bunch of s stuff inside of Google like I call this Etc SRE it just all the other not search not like a little bit of ads but you know all the other stuff okay it messed up on my screen but it's good on this screen okay so this is the recipe for today we're going to start with a hook we're going to go into a lecture we're going to talk about a lab which is kind of a weird idea uh and then we're going to talk about production so first is the hook uh this is this is a a small enough audience where we can actually do this um whenever I asked this question in a room I did this at S3 con where there was like thousands of people in a room um and I've done it in a room with two people and every time I get half and half so let's try it uh everyone who says yes raise your hand yes you can do this everyone who says no raise your hand not quite half and half but not not directly all yeses are all knows right this is my favorite part about this question is that it's not clear right like there is there is a discussion to be had here um a lot of the discussion is this is just a poorly phrased question basically that's fine uh but but the point is like there are actually two mentalities going on here I'm going to say yes you can build more reliable things out of less reliable things you just have to kind of Be Clever about it uh the example I give is raid so you have discs they have like less than one nine of availability like they break all the time especially if you have millions of them but you can build a sand out of them which has all of the nines like it's those super good right and you trade off with complexity and you have to like make sure that the the discs don't fail at the same time like you probably shouldn't buy them all from the same vendor in the same batch for</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=185" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:05</a> example like they all they actually all fail together that's not good things like that but but you can do it you just have to like engineer it a little bit okay so this is what I call the pyramids of reliability so the old model is this sorry was question the pyramids of reliability uh the old model which is basically uh if you kind of naively uh think that if you have a two NES application you need to have three NES backends means you need to have four NES infrastructure which means you have five nines of I don't know Cooling and water supply and six nines of power and right kind of makes sense this is like intuitive uh this is this is actually how a lot of people think the entire internet works uh it's actually also wrong um so cloud looks like this you can build more reliable things out of less reliable things see slide one see the hook right um but what it means is that you have to do more work at the top and like the work that you do at the bottom is actually less helpful um so you'll see in a second uh actually why don't I just go forward but um the a way to think about this is you can build uh you know Gmail or something like that's highly available out of VMS but the VMS do not have five nines like each VM that you buy from a cloud vendor has like two and a half nines like I dare you to find like a VM out in the world that that is highly highly highly available it does not exist um so this is why this happens so when you move something from the the old place to the new place it it falls over right and that's because uh you know we had assumptions on the left and the assumptions are different on the right</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=277" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:37</a> and oh God it doesn't work like blame the cloud ah you could blame the cloud that that's that's fine um the problem is really if your if your brain is on the left and your feet are on the right you're going to have a bad time right if you're thinking in the left way and you're you're you're building in like an on Prem structure and you're you're you're building with all these Concepts right that works it's fine like it's been working for 50 years you can keep doing that but if you're in the cloud don't keep your head on the left bring your head over to the right you have to just change the way you're thinking this is also why we see when things like this happen the infrastructure teams get blamed because they can't fix the thing and it's because of this mismatch right and it really sucks because the infrastructure teams get a lot of hassle because they're like you you used to be able to fix all the stuff all the time and now you can't what's the deal and then they're like well it's because you need to make the app better I don't know what to tell you right we only have so many controls on this Cloud thing so it's a bum but it's true okay um is this messing up on your side I keep getting these weird okay that's fine um so the why is this happening uh basically distributed systems happened um they didn't used to exist um they've actually been in Academia for like 50 years but they're kind of coming into like real life in the past uh 20 10 15 some of those numbers um also scale happened so we have what we call Warehouse scale Computing we have a lot of computers now whereas we used to have just kind of some um also it's around the world SAS is a thing and really just customers expectations have changed right we expect things to always be running all the time like downtime is no longer acceptable please come back later you know outside of our maintenance window</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=370" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:10</a> you see that you're like get out right like I want to talk to your manager um so you know things have changed this I'm not making this up like this thing you know the world has changed a bit this is um kind of awesome that I just got this point out to me yesterday so take a second to read this the best part about this whole thing you might not be able to see because it's at the bottom uh this was written in 2007 so this is Jesse Robbins you may have heard of Jesse Robbins started a little company called Chef worked at a little company called Amazon uh the things in color are the things you should look at uh Reliable Software on an unreliable platform that scales horizontally so it's not the platform that saves the day it's the software okay now we're on to the lecture that was the hook I I hope I hope I have your attention Okay so this is the you may have seen this before proclaims uh you know we can't keep hiring operators if we want our business to scale we can't hire them linearly to the business so for every hundred customers we cannot hire one operator because we have a cab billion businesses or or or customers and so there's not enough operators in the world so we need to do this thing instead called sublinear scaling and sublinear scaling is just like the effect of Sr um I think it was actually realized later after s been going for a while like oh that's what we're doing right um but it turns out it's a good idea um and how do we do it through Automation and tooling and blah blah blah shared responsibility basically go read the books on the how but this this is the the effect on the business is that the business can not be</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=462" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:42</a> constrained by the number of operators like that would be bad like we cannot get any more business sir because uh we don't have enough people in the server room that would be a bad problem to tell your you know manager or whatever okay this is another fun uh thing this this might ring true to you I don't know how to a exponential graph in slides so this is actually just a quarter of a circle it's not exactly an exponential curve but you get it um but this is somewhat true right so the further you go along this curve uh the more costly it gets and for every dollar spent on reliability you get less and less reliability one way of thinking about this is every nine you want costs 10 times as much as the last one so basically the farther you hill climb the steeper it gets and it sucks right so what is the kind of the the thing to learn from this curve uh don't aim too high up the hill right if you don't need to go high up the hill don't right so if someone's like how many nines should we have and we're like I don't know all of them right the the cost of all the nines is all the money right so if you'd like to spend all of your money on uh non-functional requirements go for it but uh you will run out of business so the thing that happened though is Google happened to be running this thing called Google ads and it had uh three attributes that I think are important first one is that seconds actually mattered so if you remember what Google ads is it was a real time ad auction business so if Google ads was down for one second all the ads that would have been served in that second are just gone there is no retry it's a real-time auction right also the next thing is that this business had very high margins turned out to be one of the best businesses in the history of</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=555" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:15</a> businesses great um so that means they could afford to Hill Climb a lot and the last one is the scale also turned out to be quite huge and so see also previous slides it got bigger and bigger bigger we needed all the things so when we talk about things at Google having like all the nines it's because of that so if your business doesn't have these three characteristics do not aim for the top right corner of this graph I recommend lower okay other things to kind of describe and Define uh faure domains is a thing uh in Cloud we talk about zones and regions uh there are more depending on the products that you're using so if you're using a database it's like the database or like the table right if you're using kubernetes it's like the cluster and think of it as like a metroad doll right so you're going to have like a region and then a Zone and then a uh you know a cluster and then the cluster you're going to have like a pod and then the Pod there's like a container and then in the container there's like process and you know if any one of the outer ones fails it takes down all the ones inside of it so this is what failure domains are the abstract ones in Cloud we'll just focus on those are regions and zones so uh when you're uh designing these systems and you want them to be more reliable these are the things you should think about specifically around how you're making changes to your system so first of all you don't want to have one failure domain that would be bad because if that one breaks you're out of luck right instead you want to have more than one and then once you have more than one you want to only touch one at a time right so this is avoiding coordinated failure right so if you touch both of them at once and it's you touch them poorly they both fall over at the same time no good</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=649" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:49</a> right that that's pretty straightforward uh we call this gradual change uh the other thing that's a little trickier is if you touch one and it breaks and then all the stuff that was going to that one then breaks the other one that's called cascading failure that's a little bit more tricky I don't have an exact recipe for how to avoid that but like being aware of that as a problem is super important so you want to apply gradual change to your system in a way that doesn't result in cascading failure everybody with me so far these are all good ideas I think okay this is kind of the the the hot take stop changing tabs on me um so I I want you to design for success by providing what we call exit paths right and then the way to remember this is I want you to run away from your problems so when there's a problem don't try to fix it right this this is actually a better idea um what you're trying to do is is do these running aways in a way that avoids these coordinated and cascading failures right you want to have failure happen within one failure domain um and there are a few ways that have been published about this if you can't read the bottom I apologize there's a thing called generic mitigations uh there's a link I'll make sure sure that this these notes get out to everybody but uh basically O'Reilly published a very small paper from a googler named Jennifer mace about what is it mean to do draining spilling rolling back freezing degrading hospitalizing upsizing and block listing all of these things are neat because they have nothing to do with the application or the technology or the product or anything you can actually</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=741" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:21</a> apply these methodologies to like all the things independently so uh Macy is is is what we call her she said she kept changing teams inside of Google uh different products totally different like Geo to search to maps to whatever and she kept doing the same stuff right and it didn't matter what she was working on she she kept finding she was doing the same activities so we published it so this is a good idea you should be able to do this if you can't do this already you know you want to think about how can we do this how can we do spilling how can we do degrading blah blah blah the definitions are in the the the dock I won't Define them here okay so when we're building all this stuff we want to know if it's working this is where Dora comes in I have the shirt on and everything um really what we care about is speed and stability sometimes we call this velocity and reliability uh we have these four metrics in the Dora so Dora is devops research and Associates or something like that it's a research program on devops basically we do a survey of thousands of companies out in the world every year and then we do a bunch of like math and then we publish like hey this this this works this doesn't what we found and this has been going on for 10 years if you've read the book accelerate that's the same thing um so we we found that these four measurements help predict or they help they help you know if what you're doing is working or not um so the the kind of the snarky line we like to say is that Dora helps you to get better at getting better so you if you if what you're doing to the system is actually helping or not the these numbers will tell you if it's if it's working or not so my my suggestion is to follow this silly diagram that I</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=835" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:55</a> totally stole from from devops land so you start by measuring those four metrics just see how you're doing and and this is not for your whole or but for the smallest unit of a team as you can like one group of people that's working on a thing together uh and you figure out what your bottlenecks are what's holding you back um there's a whole bunch of capabilities on D.D that you can read um if you show these to a team they will point at one they'll be like this one we are bad at this right you don't have to try too hard they they know what they're looking for um and then you find a capability to improve and you improve it so that might be uh building some software it might be buying a product whatever and then you want enable that capability for the team and other teams um in as in the form of a product so this is an internal product that you're providing to your customers who are developers at your company uh you'll see where I'm going here in just a second this is this is your platform uh make sure you gather feedback from these devs from these customers like you should have a product manager for example right you should have release notes you should have advertising right um and then you release a version of your platform and see if it works then you measure those those door metrics again and you just go for ever and ever and ever and ever and you never stop this is how you make progress within your company to make sure that everybody is able to improve their velocity and their reliability uh instead of just throwing darts and being like I don't know if it's any better like follow this and it actually works keeps doing it okay um so so the thing that you're building is a platform this is sometimes called an IDP internal developer platform it's just a piece of software it's just an abstraction in front of production your developers are your customers the guy in the blue shirt</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=929" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:29</a> uh he wants to be able to you know make a new service and so he goes to some UI or he issues some command over the terminal or whatever um and the IDP just uh basically codifies a bunch of best practices and these might be like best practices from your industry or best practices coming from your cloud provider or best practices coming from your ceso like we must do these things like policies right so instead of the guy in the blue shirt having to know all these things this is what we do in computer science we provide abstractions right so you just push this button and get all these golden paths this is what we call this right and essentially these come down to you know templates and blah blah blah blah but uh it's a way for these developers to to build a new service that is like adherent to all the things we want to do that that's all a platform is uh a joke we like to say is like if you don't have a platform today yes you do uh you just don't call it that um and so if your platform is like go talk to soand so and they will get you the thing you have people as a platform and if your way to get a new piece of infrastructure is to file a ticket you have paperwork as a platform right either of these are still platforms they're just not as cool as this one I guess okay so this is uh an example of an application or a product it's made of services which run on resources in a cloud somewhere like VMS and discs and stuff the thing at the bottom I hope you can see it the green thing at the bottom is the platform so it has like how you develop how you do cicd how you run and how you manage things we're going to look at that so we're not going to focus on the actual product being built here we're going to</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=1021" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:01</a> focus on the other thing so this is how you might break it down bunch of stuff these are a bunch of products from Google right so we have Cloud build and artifact registry and blah blah blah you don't have to use those you can use whatever you want right but but you have to put a bunch of products together and you have to use them together to get code into production so you can actually run it um the the colors are you know which ones are Google which ones are are not um while you're doing that there's another abstraction that I want you to think about and this is archetypes so this is basically the footprint of the application that you're deploying um and if you see these like uh columns are failure domains specifically their zones and regions and so when you deploy a service you basically get a choice you can say do I want to deploy in one failure domain or two or three or four or five or whatever right and being able to make this Choice ahead of time is super important because if I can do this effectively uh I know I can perform some mitigations right so if I if I'm in two zones I I know I can handle some types of failures but not others and maybe some tooling will help me do that so providing these abstractions these archetypes to your developers through that portal allows them to make good choices right it helps them be able to not just like pick random places to deploy their software but follow a pattern uh here's one of them this is our old friend hot cold right active passive zones that's all this is so there's a bunch of like you know describers here uh you know the the cost is double because you have to run two of the things um it can only survive a Zone failure not a regional failure right um</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=1114" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:34</a> the complexity is really low this is really easy this is actually very good for software that you don't have the source code to right if it's your software you just want to deploy twice uh maybe you only want to you know maybe you have to pay per license or something like that this is a very effective way to make something you know just a little bit more reliable so like if if one isn't good enough the answer is you know get another one right pretty straightforward uh this is how you do it on Google um an example the numbers are theoretical like you can definitely do worse than this but like the ceiling of your SLO in a system like this is basically three and a bit nines so 99.98% uh that's pretty good right like you probably don't need that much more than that for like a piece of off-the-shelf software like having two turns out hot cold pretty good um it gets more complicated here's the rest of them uh there's documents online that that show this more uh the one on the far right is the global one that's like the the the Google Borg model essentially it's like you know run it in all the places all the time um it is expensive but you can you can be highly available from it uh you can also run different archetypes on the same infrastructure so you don't need different setups for each of these so this is one pool of six clusters running in six different zones across two regions and I can run one service globally one multis zonally one active passive right so I can make these choices ahead of time because I I know you know the one on the far right is not that not that important you know it's as low on that curve I want to spend that much money because if it's down it's not a big deal but the one on the left is the thing that makes us money so I want to spend all the money on it I want to deploy it globally and maybe it's like</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=1206" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:06</a> highly latency sensitive or something like that again this curve right you can follow this curve for each service that you deploy and what I'm suggesting here is that instead of having a continuous curve of every choice ever you make it discreet right you quantize the curve you give them five choices through your platform and you say pick one right and if it's the wrong one they can just change it right um so how do we do this in real life we use a lab to learn how to do this so this is a thing I made up um it is a place to play around so when I give you this lecture you're like oh that sounds great but like I got a production to run here buddy I'm not just going to like mess with it uh this the idea here is like we want to give you a place to to try these things out um so we built an MVP of a platform and it's free and everything I call it rap uh because acronyms uh it's called the reliable app platforms uh thing on I don't know so it's an MVP of a platform it's really really basic I I I I'm not super it is not a product I could not charge any money for this uh but it has basic cicd it has these ideas of archetypes uh it's running multicluster so you can have things running in different places it's got some basic observability you can just use it you can spin it up there's a bunch of terraform it costs $50 a day to run because it's running a bunch of infrastructure in a bunch of places so like be advised it is not free right it is it costs money on the Cloud um this is what it looks like these are a bunch of screenshots with a bunch of like labels on it so like it's real it works uh if you see this one with the colors down here uh this is the thing called</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=1298" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:38</a> hipster shop or microservices demo what we've done is we've run it in a way so like some services in this app are running dual zone some are running single zon some are running globally or multi- regionally just to show that you can do it um we have a fun little demo where we we run this and then we like you know take out a cluster to be like oh the cluster fell over what do we do and like turns out the the app is still running right because we have slos we can see like it's it survived it's great so how do we put this into production once we've tested things in the lab and we're like ah this is fun we should totally do it one thing that's important is you don't need to have every app and every product and every service on the same platform right away right you can introduce them like slowly also you can work with people right you can give them carrots not sticks and you can suggest you know the the people who are ready to try something out you guys go first and see how it works and have them be your your early customers right uh do not please do not set an adoption okr right like we're going to have 45% of production by the end of the year bad plan like this this is bad incentives especially not at the very beginning uh do do not waterfall this you're not going to you're not going to guess the future correctly turns out so this is like a silly example of how it might work it's like over time you're going to introduce capabilities to your platform I just made some up um it takes a while to build them each in so they follow this little pattern um this is the platform itself you build this and then separately you introduce services so they get adopted onto your platform they were running on something else before now they're running on your thing um start with the lowrisk ones please um I</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=1392" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:12</a> was at a place where we built this and then we put the billing platform or the billing service on it right away and it all fell over it was really bad don't do that like don't do not put the important one on first um that's that's the that's the example you don't do right if the thing needs like dual region and it's not ready yet it's going to fall over and you're not gonna be happy so instead just push it back let it let it wait a bit so get uh confidence in your capabilities before you adopt them for your important stuff I think this is the last slide okay parting shots so get better at getting better start with D metrics make sure that it's working um Define slos at your front door if you're just getting started don't don't measure deep in your system first start at the top stop where the start where the customers are know if the system is is working or not uh apply gradual change through failure domains build capabilities through your platforms uh there's this concept of s adjacency Kyle I know I've said this in the past and I didn't Define it very well but basically it's the idea of like if a team gets a bunch of SES to build some stuff for them make sure that they share that with other teams too right you don't have to have s on your team to benefit from having SES next door right if you share these tools you share this platform with everybody else we all win um make sure you practice in the lab and of course uh focus on learning and writing things down right so if you have a problem you have a failure learn from it learn about your system uh write retro WR design docs Etc that's it I spoke so fast okay I think that's it um these are these are these are more links about Dora all right where do we start who's got a question how do you select Dora metrics maybe you can give an</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=1485" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:45</a> example um so the the the Dora metrics are stable there's there's there's four Dora metrics um how you implement them is specific to your product so like uh you know how often you deploy is pretty straightforward conceptually but if you have seven ways of deploying you have to implement it seven different times right and you have to Bubble it up to a report to you know your leadership or to yourselves or whatever in sever different ways and so the the work is actually in the you know tying you know the metric to the concept um so there is a project on GitHub called Four Keys um it is freely available it has a bunch of examples has a bunch of implementations uh you will never get it you know right out of the box where it just works you you have to work at it a bit um there's also the idea of uh time to failure um and so how do you measure that um it's very important I know we just talked about mttb or mttf and mtbf before it's really important that you don't over index on these numbers when you have like a a a strong diversity of outages uh mttr is actually only good for a bunch of distribution of things that are self-similar if if all your outages are different from each other having having the mean of those like gives you nothing you're just you're just losing a bunch of data so only uh you know come up with these numbers these statistics on very similar events and also frankly if you're having a bunch of outages that are all the same you have other problems right like don't don't really bother with with those statistics too or don't put too much Credence into them um I know that it's in the the Dora metrics we've actually changed it to not be just meantime between any failures but specifically</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=1578" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:18</a> meantime between failed rollouts so specifically uh how long does it take you to uh uh yeah how long does it take you to recover from a failed roll out which is essentially how fast is your roll back and that is something you can actually measure and you can actually improve on and so forth um I hope that answer your question just wait a sec so that we record your question Steve I I love your work on application archetypes I mean that is feels like it's feeling a badly needed a whole in the industry um I'm curious in your experience has have you seen that thinking get adopted by people who are new to kubernetes or is that General like hey we've been at it four or five years and we've seen some of the problems um I think it's so so this actually I have to give credit where it's du Anna barenberg and Brad Calder wrote a paper uh in the ACM that actually defined this stuff I just took it and made it into slides basically um but it's useful right um and it's also on cloud.com it's a lot easier to read then the the paper is very dense but it's very good you should read it um I've seen teams use it that have a dedicated platforms team that have tried a bunch of ad hoc stuff over time and they're like this is too much like there's too many choices uh we want to just simplify things um and then so snapping to these Five Points like they didn't know what to snap to when we showed them this talk they're like those are good we're going to use those um I've also seen teams who are just getting started and they're just adopting this from the beginning so I think I think both can work but it has been uh so specifically we had at the last cloudex we had AZ which is a big</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=1671" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">27:51</a> Bank down in um Australia New Zealand uh they're using it directly and and they're building it into their system and it's working quite well for them so I know it is useful it's not just theoretical so I want I want more people to try it though tell me if it works for you hey hey Steve so so how do you convince the leadership to keep funding these sorts so these things take time right so right so after an incident there's some initial like okay we're going to fund this but like how do you convince them to keep funding it over time to get it like all the way over the final what what what patterns have you seen that actually work yeah um the the the thing that actually seems to be important is to like come at it from two directions right so having a Bottoms Up and a top down seems to be kind of the only way that really works which is having a team which is like motivated to to to do the these good these best practices or these these these good ways of working or whatever but also having someone who's in the leadership Circle who can vouch for them right so uh the joke we have is like you need to have a a chief reliability officer probably don't call them that right like that's probably a bad idea because like you know reliability is everybody's problem it shouldn't be one person whatever okay you probably shouldn't have a ceso either but you all do so who knows um but like having someone who can represent the reliability efforts to like the board and like you know the CTO and like the people who are signing the checks to say like no actually this is pretty important like we need to stick with it uh is super super important the uh apart from that uh the door work is actually pretty good too in terms of um being able to relate uh the fact that you know you you're attaining high velocity and high reliability</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/qkjtfVYGebg?t=1765" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">29:25</a> actually results in good what we call business outcomes which basically means makes money uh it's shorthand in the business world so the the two outcomes that we measure in Dora are does it make money and do are people happy um and doing this stuff like makes both of those numbers go up and this is this is why we do these surveys um you're going to have questions about causation versus correlation this is something else in the middle right this is predictivity right so we can we can say that you know teams who do these things it predicts that they have this outcome is it causal eh kind of um but like over and over again we see this prediction come true and come true and come true people who don't do them it goes the other way right so if you um are mean to your employees turns out they quit um and it turns out also if your system is unreliable your customers quit too so you you don't make money so um you do need to have uh leadership who can listen to uh data that's important so having that person in the room to do that translation is is very helpful it is it still an open question um I I don't have a perfect answer for you</p></div></details>
+</div><!--//card-->
+          <div class="card-footer text-muted">
+            <ul class="social-list list-inline mb-0">
+              <li class="list-inline-item"><a  href="https://twitter.com/@stevemcghee"><i class="fab fa-twitter fa-fw"></i></a></li>
+              
+            </ul><!--//social-list-->
+          </div>
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Abstract</h5>
+                <p><p>Infrastructure breaks, but systems can persist! We really want systems that withstand unavoidable failures. Abstractly, we understand that. In this talk, Steve presents concepts like spanning failure domains and using generic mitigations, as well as introducing a lab environment where teams can experiment with these directly and a community where we can discuss it all, memes and all.</p></p>
+              </div>
+              
+              
+              
+
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/qkjtfVYGebg?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/qkjtfVYGebg/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/qkjtfVYGebg" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup and tickets</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://cardinalhq.io/" target="_blank"><img src="../sponsors/cardinal.webp?v=3f7fce32c2" style="--trim:32%" alt="Cardinal"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.codejet.ai/" target="_blank"><img src="../sponsors/codejet.webp?v=96e9e5974a" style="--trim:29%" alt="Codejet"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.env0.com/" target="_blank"><img src="../sponsors/env0.webp?v=43d351f0bf" style="--trim:38%" alt="env0"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.runwhen.com/" target="_blank"><img src="../sponsors/runwhen.webp?v=a296d447e7" style="--trim:33%" alt="RunWhen"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.starterai.dev/" target="_blank"><img src="../sponsors/starterai.webp?v=31f6720601" style="--trim:0%" alt="StarterAI"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show/" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US" checked><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK"><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$1K-5K"><span>$1K-5K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$5K-10K"><span>$5K-10K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$10K-25K"><span>$10K-25K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$25K+"><span>$25K+</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:mark@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #8a4175; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #e73830; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: underline; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:mark@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer py-5 theme-bg-primary">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://chat.whatsapp.com/KS1ce0jAHmNGAiOAoZG6zo"><i class="fab fa-whatsapp fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        <div class="py-4 text-center">
+            <video class="lazy-loop" poster="/assets/maupa GIF.poster.webp?v=a31d6d6197" aria-label="SREday Maupa" muted loop playsinline preload="none" style="width:400px;max-width:100%;height:auto;aspect-ratio:1/1;"><source data-src="/assets/maupa GIF.mov?v=1fcff7e491" type='video/quicktime; codecs="hvc1"'><source data-src="/assets/maupa GIF.webm?v=48617e2b00" type="video/webm"></video>
+        </div>
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=66c966f305"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: loops load and play only while on screen */(function(){var vs=document.querySelectorAll('video.lazy-loop');if(!vs.length)return;var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType)))return;function go(v){if(!v.dataset.on){v.dataset.on=1;if(v.dataset.src){v.src=v.dataset.src}else{v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src});v.load()}}var p=v.play();p&&p.catch&&p.catch(function(){})}if(!('IntersectionObserver'in window)){vs.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go(e.target):e.target.pause()})},{rootMargin:'300px'});vs.forEach(function(v){io.observe(v)})})()</script>
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

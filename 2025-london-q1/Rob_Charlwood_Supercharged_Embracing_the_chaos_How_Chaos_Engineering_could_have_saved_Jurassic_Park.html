@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Rob Charlwood: Embracing the chaos: How Chaos Engineering could have saved Jurassic Park | SREday London 2025 Q1</title>
+	<link rel="canonical" href="https://sreday.com/2025-london-q1/Rob_Charlwood_Supercharged_Embracing_the_chaos_How_Chaos_Engineering_could_have_saved_Jurassic_Park">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Rob Charlwood: Embracing the chaos: How Chaos Engineering could have saved Jurassic Park | SREday London">
+	<meta property="og:description" content="What do dinosaurs and distributed systems have in common? Both are complex, unpredictable, and prone to catastrophic incidents without proper safeguards. In this talk, we’ll explore how the...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2025-london-q1/Rob_Charlwood_Supercharged_Embracing_the_chaos_How_Chaos_Engineering_could_have_saved_Jurassic_Park">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/fed5d8a3434966ba.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/fed5d8a3434966ba.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Rob Charlwood: Embracing the chaos: How Chaos Engineering could have saved Jurassic Park | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Rob Charlwood: Embracing the chaos: How Chaos Engineering could have saved Jurassic Park | SREday London">
+	<meta name="twitter:description" content="What do dinosaurs and distributed systems have in common? Both are complex, unpredictable, and prone to catastrophic incidents without proper safeguards. In this talk, we’ll explore how the...">
+	<meta name="twitter:image" content="https://sreday.com/og/fed5d8a3434966ba.jpg">
+	<meta name="twitter:image:alt" content="Rob Charlwood: Embracing the chaos: How Chaos Engineering could have saved Jurassic Park | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="What do dinosaurs and distributed systems have in common? Both are complex, unpredictable, and prone to catastrophic incidents without proper safeguards. In this talk, we’ll explore how the...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Twitter conversion tracking base code -->
+<script>
+	!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+	},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+	a=t.getElementsByTagName(n)[0],_later(function(){a.parentNode.insertBefore(u,a)}))}(window,document,'script');
+	twq('config','ofo1h');
+	</script>
+	<!-- End Twitter conversion tracking base code -->
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Embracing the chaos: How Chaos Engineering could have saved Jurassic Park",
+ "description": "What do dinosaurs and distributed systems have in common? Both are complex, unpredictable, and prone to catastrophic incidents without proper safeguards. In this talk, we’ll explore how the principles of Chaos Engineering could have prevented the incident at Jurassic Park. We’ll dissect critical moments where chaos exposed hidden weaknesses in the park’s systems and show how intentional experiments, fault injection, and game days could have turned a disaster into a success story. In this talk you'll learn how embracing chaos in a controlled way can strengthen your systems, your teams, and, perhaps, your dinosaur filled theme parks.",
+ "thumbnailUrl": [
+  "https://sreday.com/2025-london-q1/teasers/Rob%20Charlwood.png",
+  "https://i.ytimg.com/vi/NcNSN5MOiYk/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/NcNSN5MOiYk",
+ "url": "https://sreday.com/2025-london-q1/Rob_Charlwood_Supercharged_Embracing_the_chaos_How_Chaos_Engineering_could_have_saved_Jurassic_Park.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2025-05-01T09:00:00+00:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2025-london-q1/#event",
+  "name": "SREday London 2025 Q1",
+  "url": "https://sreday.com/2025-london-q1/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Everyman Canary Wharf, Crossrail Pl, London E14 5AR, UK",
+    "addressCountry": "United Kingdom"
+   }
+  },
+  "startDate": "2025-03-27T09:00:00+00:00",
+  "endDate": "2025-03-28T17:00:00+00:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Rob Charlwood",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Supercharged"
+   },
+   "sameAs": "https://www.linkedin.com/in/robcharlwood/"
+  }
+ ],
+ "keywords": [
+  "platform",
+  "SREday",
+  "SREday London 2025 Q1"
+ ],
+ "transcript": "Morning everyone. I'm Rob Talwood from Supercharged. Today I thought I'd take a little bit of time to talk about talk to you about site reliability engineering and chaos engineering. So I thought we'd have a bit of fun with this one and basically talk about how site reliability engineering when combined with good chaos engineering could have saved Jurassic Park. So first up, hands up if anybody hasn't seen Jurassic Park yet. Okay, warning, spoiler alert. Okay, obviously given the intended audience, I'm going to keep this section fairly brief, but for anybody that is new to S sur, I was just going to cover very simply what it is, the sorts of things that we do, and then that will tie in later with the case study on Jurassic Park. So at reliability engineering, it combines various engineering disciplines to build and maintain reliable, resilient, scalable, performance systems and services. So one of my favorite quotes on this was actually from an engineer at Google, which is class S sur implements DevOps. So DevOps being your underlying working practices, good collaboration, shared ownership, shared accountability, joint responsibility and collaboration across all teams, getting rid of knowledge silos and things like that. And then S sur is effectively a way of working on top of that unlocks extra extra ways of working and extra principles to improve the way that your services run a little bit better. So we like to operate under the assumption that failure is inevitable. So everything that we're doing, we're building with failure in mind. We're always thinking, how can this fail? And actually, we want it to fail because when we fail, we learn. And what we when we learn, we actually end up loving failure and we actively go out of our way to cause trouble. Just to touch briefly on some of the stuff that we do, I'm again I'm going to keep this high level. Not going to go into too much detail here given the nature of the audience. And this is an exhaustive list obviously but it just gives a high level overview for anybody that is new to S sur. So we define and manage SLOs's along with and we do this by collaborating with key stakeholders and product owners to establish customer focused service level indicators, service level objectives, service level agreements and error budgets. These metrics are then used to measure the systems performance but always from a customer's perspective. So when you're thinking about defining your SLOs's, somebody actually gave a really good talk on this yesterday about how you define your SLOs's where you put your SLOs's in into your flow and this and where you track your SLOs's. Somebody actually did a really good talk on this yesterday. Apologies, I forget their name, but they should be done from a customer's point of view. What does the customer care about? You as an engineer, you might care, oh, I've got a cafka cluster in my infrastructure and I want to know if the the back the queue is backing up and it's not being processed quick enough. Your customer doesn't care about that. your customer doesn't know about it. Your customer knows, all your customer knows is does the service work. And so SLOs's are designed to enable us to track customer happiness effectively and customer trust. So that kind of leads on to error budget management. We the error budgets which are based off of your SLOs's allow us to balance innovation and reliability by adhering to agreed upon budgets as defined by your SLOs's. If you have an SLO that says I've got three nines three 9 of availability then you know you have.1% failure rate or allowable failure I should say and what this does is it enables innovation. It allows you to be creative and it gives you headroom to make changes without directly affecting your customer. So we partner with product owners and development teams to ensure the correct choices are made as to whether that whether they prioritize new features over resiliency, reliability, and performance improvements. So if they're burning through their error budget very quickly, then there's a good chance they need to stop development on new features and products and let's focus on what matters to the customer, which is the service is reliable, quick, and doing exactly what they want it to do. We also handle instant response and management. So we develop and maintain incident response playbooks. We also handle disaster recovery and backups. We monitor systems to detect and respond to incidents quickly. And generally after an incident has happened, we'll lead the post incident reviews. So we'll carry out blameless postmortems which identify the root cause and then we help the service teams or any other teams that we might be working with write fixes that prevent recurrence of that problem. We automate operations. So we build automation tooling to reduce toil and remove manual intervention especially in repetitive tasks. Humans are lazy. We don't like doing things over and over and engineers are especially lazy. And it also removes the opportunity for human error. It's so easy to fat finger a command on a production database and drop all your tables. So we focus on things as code. Infrastructure as code, monitoring as code, services as code, config as code. Anything that we can codify and version is generally really liked by SR engineers and we do this so that we can standardize infrastructure management, standardize infrastructure orchestration and also standardize our deployment processes as well. We automate monitoring, logging, alerting and scaling activities and we automate the checking and enforcing of guardrails at different levels of the platform. So you have might have certain security guard rails that you want to adhere to. I worked previously for a bank. They had a lot of security guardrails. You might have just config guardrails that you want to adhere to to make sure that things are running in a certain way. And so we can check these at various levels. So we can check them during continuous integration, continuous delivery while things are being built. We can also even do things at runtime. So we can actively monitor and check running services. Just touching on what we spoke about before. So monitoring, observing, and alerting. So, we implement monitoring systems to track system health and and performance. And we build dashboards and alerts to provide visibility into system behavior. If we don't know what our system is doing, we're in trouble. And everything that we do is based off of the quality of our data. We're making decisions off of the quality of our data. And if we don't have good observability, telemetry metrics, traces, good SLOs's, good meaningful SLOs's, we're not in a position where we can troubleshoot or handle incident of incidents effectively. So we spend a lot of time making sure that these things are correct within a system. I've touched on this before, but yeah, we implement the monitoring and tracking of the SLOs's so that we know how the services are performing from our customers perspective, not just what an engineer cares about. Is the current is the customer currently getting a 10-second latency when logging in? We want to know. We also invested observability tools to gain useful insights into log metrics and traces. So, as you're probably all aware, we get data from all kinds of sources, all kinds of places in all kinds of different formats. And in order to get the most out of that data, we need to be able to collect it, aggregate it, and report on it. So, we spend quite a lot of time either using pre-existing tooling or building own our own tooling that allows us to make better use of that data that we're getting in. And we also build high quality alerting to bring the correct teams in at the correct times. So, we don't want to be waking up somebody in one team at 2 a.m. if it's not even their service. So, making sure that we've got the right things in place. Capacity planning. So we analyze system usage trends to ensure infrastructure availability and scalability. So there'll be certain days of the year where your service is especially busy. So in a bank generally the last day of the month when people get paid is pretty busy. We tend to get about 28 million hits a day on loon. So you can analyze your trend or analyze your usage gen over periods of days, weeks, months, years and see where those trends are. You'll still get the odd unexpected spike if something happen in the news and everybody tries to use the service, but by and large you can get a good feeling of the hours of the day, the hours of the month, the week, the year that are most busy. We perform load testing and capacity analysis to avoid over underprovisioning. So, we don't have want to have too little resource provisioned. Otherwise, we're going to have very unhappy customers sitting around not being able to access the service. But we also don't want to overprovision because then we're costing the company money unnecessarily for resources that are being totally underutilized. We optimize system performance to meet business goals. So specifically thinking about things like PinOps. Certain service teams might have specific budgets that they have to adhere to as part of their projects. And so we can work with them to analyze their performance, see where they can reduce resource consumption, reduce compute in order to meet their B in order to meet their budgets. We also ensure that the system can handle expected and unexpected spikes in loads. This kind of touches what we've talked about before. We need to be able to handle the days where we know we're going to be busy, but also the days where we've got no clue and it's just suddenly something's blown up and you're getting 28 30 million hits. We build resilient systems. So, we design fault tolerant architecture to ensure high availability. We implement redundancy and failover mechanisms. touched on this before, but we define and test disaster recovery plans and we conduct chaos engineering experiments to test and improve system resilience and ensure that all the mechanisms that we put in place to ensure reliability work is expected. There's no point in having a multi-reional failover. If you never test your failover, it might not work. So, we want to make sure those things that we put in place, if we're specifying multiple replicas of our service, are we getting multiple replicas? If we kill off certain pods, certain number of pods within our service, does the service still respond? If we have autoscaling on our cubes nodes to handle spikes in traffic, does that work when we throw load through it? Does it work? Does it scale up and back down? We need to know these things to make sure that the things that we're actually putting in place to ensure that we're reliable actually work. We also handle change management. So we develop develop automated and controlled deployment pipelines to reduce the risk from CI/CD changes. Implement progressive rollbacks sorry progressive rollouts. So for example, canary deployments and handle graceful roll backs if required. We actively review and test changes and we monitor and track metrics such as DORA to measure the performance of our engineering teams. So it's really nice to know how well our teams are performing. So we like to know how frequently our our engineers are deploying their services. If they're deploying 5 10 times a day, that's great. They're doing really well. But if they're only deploying once a month and they're deploying 10,000 lines of code, that's not so great. There's a bit of smell there. Probably something that we need to look into. Lead time to changes. How long does it take code to get from GitHub all the way through to production? How quickly can we deploy features and products? Meantime to recovery. When things do go wrong, how long does it take to restore our service and bring things back to normal? And then lastly, change rate failure. So, how often do our service teams deploy a change which breaks something? And these are all really useful metrics not just for the engineering teams themselves but also upper management as well who want to want to be able to see where they where can where where they can start to make improvements from a more strategic position. So with all that in mind and a grounding in S sur we're now going to take a little trip into Jurassic Park. As I mentioned there are spoilers ahead. So what I'll do is I'll cover the disaster, what the problem was, and then the ways in which site reliability engineering and chaos engineering could have been used to mitigate either entirely or at least offset some of the problems caused. So Jurassic Park's issues stem from a lack of resilience and reliability planning, lack of capacity planning, and a lack of testing, which suring could have helped them to uncover early on before they opened the park and people got eaten. First disaster, human error and insider threats. So, we've got a he's a T-Rex hacking there. So, Dennis Nedri was able to gain unrestricted root access to the park systems and was not confronted or held accountable at any point until it was far too late. So, he had root access. He could do whatever he wanted. He had unilateral control over every system in the park. So, how could we have fixed this? We could have used monitoring and alerting, monitoring and auditing. And we could have also harnessed chaos engineering here as well. So we can use chaos engineering to run bad actor tests that check for resiliency against people trying to do things maliciously from an internal perspective and also protect against bad configs which comes back to the guardrails that we were talking about earlier. The chaos engineering might have revealed that they probably need to add in some security auditing and alerting certain systems certain confidential systems with sensitive data. We want to know who's accessing access accessing them and when and why they're accessing them. And if they're accessing something they shouldn't, we should be being alerted. Monitoring of critical systems. So, for example, the security camera system was shut down, allowing him to steal the dinosaur embryos. We want to know when those systems are being shut down and alerted. Role- based access control. So within their systems they should have been giving engineers or people within the team the minimum required privileges to do their job effectively and that kind of touches also touches on zero trust policies as well. Assume that everyone is either malicious or incompetent. Generally speaking if they'd had these things in place they might have caught Dennis Nedri before he even wrote a single line the single line of malicious code. And then the continuous monitoring of the configs to ensure validity and compliance with the security guardrails. by making sure that people aren't changing configs that they shouldn't be and making sure that people aren't turning off security cameras or turning off dinosaur fences. So that was then shortly followed by our power system failure. I'm quite proud of this slide because it works on two levels. It could be T-Rex the band or it could also be AC/DC which I liked. So the problem loss of power causes critical systems like fences, dinosaur tracking and security protocols to go offline. So we could have fixed this with redundancy, high availability and failover. And again chaos engineering could have be used extensively here. So we could have used chaos engineering to conduct power off and degraded power experiments to see where the weak points of the system are and expose single points of failure. that would have revealed, okay, we probably want to put in some backup redundant power supplies. There's no good just having one single power grid. We probably want some backup there, even if it's diesel generators. The ability for the power supplies to fail over to alternate power sources if they're, I don't know, if they're running gas by default for their power or whatever it might be, can they fail over to some batteries that are charged by solar power or hydro hydro power? The dinosaur tracking systems, they were all built into the core platform. Could they have had tagging in each into each of the individual dinosaurs with handheld batterypowered remotes that showed them where the dinosaurs were? Isolation of critical systems. As we all know, the velociaptors are rather nasty creatures, and you probably want them on their own dedicated power supply with their own dedicated backup isolated away from the rest of the systems in the park. and systems spread across multiple data centers on or off the island or even into cloud across multiple clouds. They had one data center and when it went down everything went down. So this was then followed by network and communication outages. So when the systems fail, communication across the park's various networks and departments break down. This isolates staff and leaves them unable to coordinate an effective response in the crisis. People can't talk to each other. they can't fix a problem. So, we handle this with incident response and management. And again, chaos engineering could be used effectively here to improve your processes. So, we could have used chaos engineering to take down their primary communication network to see how well their protocols and policies held up. Did people follow the guidelines correctly? Are the guidelines accurate? Are the emergency response scenarios accurate? Do they do the engineers do the right thing and do they make good decisions during an incident? So having clear communication protocols, runbooks and playbooks, break glass and escalation processes. So most places, especially in somewhere like Jurassic Park, you'd probably want to put your production systems under break glass access for elevated access in emergencies, but by default, people have minimum required permissions. A backup communication process. This gets overlooked so often when we think about how do we communicate at work. Most of us are using Teams or Slack or some other chatbased variant. What if there's a massive power outage across all of London and Google, AWS, and Azure's data centers all go down. Slack, Teams all live on top of that. How are you going to communicate your outage? Can you get on a phone? But having a backup communication protocol, how do you talk to each other if your primary means of communication aren't there? High quality alerting. So we touched on this before, clear disaster recovery and backup protocols. And then this has been touched on a few times in various different talks, but having regular game days. You can combine chaos engineering with regular game days to test your flow from an instant from end to end and see how your engineers respond. So the next disaster we had was a failure in the containment systems. So, the fences around the dinosaur enclosures fell without warning. This leads to a breakout of especially dangerous dinosaurs like the T-Rex and the Velociraptor. So, we could have tried to tackle or at least mitigate this with SLI, SLOs's, and alerting. And again, chaos engineering could have been used. So it could have been used to run periodic fencing failure drills to see what happens if specific paddocks in the park lost power and then prioritize which mitigation work to do. So if there's certain paddocks that are particularly susceptible to power loss, they could put extra resiliency in and redundancy in around those particular paddocks. SLI and SLOs's could have been used to monitor containment systems like the fences to ensure they operating at a safe level. From a customer perspective, I don't want to get eaten when I'm at your theme park. And then alerting could have been put in place to notify the engineers when the power supply is degraded or unstable or disrupted. And that also applies to other things as well. So if they'd known or had more ad"
+}</script>
+	
+<meta name="build" content="49adb4e1391e">
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script>_later(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CQ2KV6LK8G';document.head.appendChild(s)})</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CQ2KV6LK8G');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17496979257');
+</script>
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	.theme-bg-primary {
+		background: #713660;
+	}
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+	}
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.9); color: var(--brand); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html">
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	<div id="home" class="hero-block">
+		<div id="hero-carousel" class="hero-carousel carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+			<div class="carousel-inner">
+				
+				<div class="carousel-item tinted active" style="background:url('../photos/london-2023-0.webp?v=6f56e3ec71') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-1.webp?v=39516b3bea') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-2.webp?v=2ec69187b6') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-3.webp?v=16d497ef3f') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-0.webp?v=93408224bd') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-1.webp?v=afdace342b') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-2.webp?v=9613b6cc38') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-3.webp?v=e90869425e') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-4.webp?v=e027907d42') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-5.webp?v=d4b542d59f') no-repeat center; background-size: cover;"></div>
+				
+			</div>
+
+		</div>
+		<div class="container">
+			<div class="hero-text-block text-center" style="max-width: 100%;">
+				<h1 class="logo retro mb-4"><img src="/assets/images/sreday_sticker.webp?v=d9588af3ae" alt="SREday" style="height: 200px;"></h1>
+				
+				<h2 class="text-white mb-3">Site Reliability, DevOps and Cloud</h2>
+				<h3 class="text-white"><i class="far fa-calendar-alt me-2"></i>March 27-28, 2025 <i class="fas fa-map-marker-alt mx-2"></i>London, UK</h3>
+				<div class="hero-cta hero-cta-row">
+					
+					<ul class="social-list list-inline" style="margin:0;">
+						<li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+						<li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+					</ul>
+					
+					<a class="btn btn-secondary btn-lg cta-right" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK6Pp2BUGfwKKlBCHRWnsmgk" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="white" style="vertical-align:middle;margin-right:6px"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>Playlist</a>
+					
+			    </div>
+				
+			</div><!--//hero-text-block-->
+		</div><!--//container-->
+
+	</div><!--//hero-block-->
+	
+
+	<div class="stats-block theme-bg-primary text-white py-4 text-center">
+		<div class="container">
+			<div class="row">
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">2</div>
+						<div class="unit">Days</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						
+						
+						<div class="number">58</div>
+						<div class="unit">Speakers</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">6</div>
+						<div class="unit">Tracks</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">150</div>
+						<div class="unit">Attendees</div>
+					</div><!--//item-->
+				</div><!--//col-->
+			</div>
+		</div><!--//container-->
+	</div><!--//stats-block-->
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+<section id="speakers-section" class="speakers-section section spk-glass">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <h1 class="section-heading talk-title is-mid text-center mb-4">Embracing the chaos: How Chaos Engineering could have saved Jurassic Park</h1>
+    <p class="talk-line aeo-hidden">Talk by Rob Charlwood (Supercharged) at SREday London 2025 Q1, March 27-28, 2025, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Rob Charlwood.webp?v=23208b1c13" class="card-img-top rounded-0" alt="Rob Charlwood"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/robcharlwood/" aria-label="Rob Charlwood on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Rob Charlwood</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Supercharged</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> Morning everyone. I'm Rob Talwood from Supercharged. Today I thought I'd take a little bit of time to talk about talk to you about site reliability engineering and chaos engineering. So I thought we'd have a bit of fun with this one and basically talk about how site reliability engineering when combined with good chaos engineering could have saved Jurassic Park. So first up, hands up if anybody hasn't seen Jurassic Park yet. Okay, warning, spoiler alert. Okay, obviously given the intended audience, I'm going to keep this section fairly brief, but for anybody that is new to S sur, I was just going to cover very simply what it is, the sorts of things that we do, and then that will tie in later with the case study on Jurassic Park.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=50" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:50</a> So at reliability engineering, it combines various engineering disciplines to build and maintain reliable, resilient, scalable, performance systems and services. So one of my favorite quotes on this was actually from an engineer at Google, which is class S sur implements DevOps. So DevOps being your underlying working practices, good collaboration, shared ownership, shared accountability, joint responsibility and collaboration across all teams, getting rid of knowledge silos and things like that. And then S sur is effectively a way of working on top of that unlocks extra extra ways of working and extra principles to improve the way that your services run a little bit better. So we like to operate under the assumption that failure is inevitable. So everything that we're doing, we're building with failure in mind. We're always thinking, how can this fail? And actually, we want it to fail because when we fail, we learn. And what we when we learn, we actually end up loving failure and we actively go out of our way to cause trouble. Just to touch briefly on some of the stuff that we do, I'm again I'm going to keep this high level. Not going to go into too much detail here given the nature of the audience. And this is an exhaustive list obviously but it just gives a high level overview for anybody that is new to S sur. So we define and manage SLOs's along with and we do this by collaborating with key stakeholders and product owners to establish customer focused service level indicators, service level objectives, service level agreements and error budgets. These metrics are then used to measure the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=143" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:23</a> systems performance but always from a customer's perspective. So when you're thinking about defining your SLOs's, somebody actually gave a really good talk on this yesterday about how you define your SLOs's where you put your SLOs's in into your flow and this and where you track your SLOs's. Somebody actually did a really good talk on this yesterday. Apologies, I forget their name, but they should be done from a customer's point of view. What does the customer care about? You as an engineer, you might care, oh, I've got a cafka cluster in my infrastructure and I want to know if the the back the queue is backing up and it's not being processed quick enough. Your customer doesn't care about that. your customer doesn't know about it. Your customer knows, all your customer knows is does the service work. And so SLOs's are designed to enable us to track customer happiness effectively and customer trust. So that kind of leads on to error budget management. We the error budgets which are based off of your SLOs's allow us to balance innovation and reliability by adhering to agreed upon budgets as defined by your SLOs's. If you have an SLO that says I've got three nines three 9 of availability then you know you have.1% failure rate or allowable failure I should say and what this does is it enables innovation. It allows you to be creative and it gives you headroom to make changes without directly affecting your customer.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=226" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:46</a> So we partner with product owners and development teams to ensure the correct choices are made as to whether that whether they prioritize new features over resiliency, reliability, and performance improvements. So if they're burning through their error budget very quickly, then there's a good chance they need to stop development on new features and products and let's focus on what matters to the customer, which is the service is reliable, quick, and doing exactly what they want it to do. We also handle instant response and management. So we develop and maintain incident response playbooks. We also handle disaster recovery and backups. We monitor systems to detect and respond to incidents quickly. And generally after an incident has happened, we'll lead the post incident reviews. So we'll carry out blameless postmortems which identify the root cause and then we help the service teams or any other teams that we might be working with write fixes that prevent recurrence of that problem. We automate operations. So we build automation tooling to reduce toil and remove manual intervention especially in repetitive tasks. Humans are lazy. We don't like doing things over and over and engineers are especially lazy. And it also removes the opportunity for human error. It's so easy to fat finger a command on a production database and drop all your tables. So we focus on things as code.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=304" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:04</a> Infrastructure as code, monitoring as code, services as code, config as code. Anything that we can codify and version is generally really liked by SR engineers and we do this so that we can standardize infrastructure management, standardize infrastructure orchestration and also standardize our deployment processes as well. We automate monitoring, logging, alerting and scaling activities and we automate the checking and enforcing of guardrails at different levels of the platform. So you have might have certain security guard rails that you want to adhere to. I worked previously for a bank. They had a lot of security guardrails. You might have just config guardrails that you want to adhere to to make sure that things are running in a certain way. And so we can check these at various levels. So we can check them during continuous integration, continuous delivery while things are being built. We can also even do things at runtime. So we can actively monitor and check running services. Just touching on what we spoke about before. So monitoring, observing, and alerting. So, we implement monitoring systems to track system health and and performance. And we build dashboards and alerts to provide visibility into system behavior. If we don't know what our system is doing, we're in trouble. And everything that we do is based off of the quality of our data. We're making decisions off of the quality of our data. And if we don't have good observability, telemetry metrics, traces, good SLOs's, good meaningful SLOs's, we're not in a position where we can troubleshoot or handle incident of incidents effectively. So we spend a lot of time making sure that these things</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=397" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:37</a> are correct within a system. I've touched on this before, but yeah, we implement the monitoring and tracking of the SLOs's so that we know how the services are performing from our customers perspective, not just what an engineer cares about. Is the current is the customer currently getting a 10-second latency when logging in? We want to know. We also invested observability tools to gain useful insights into log metrics and traces. So, as you're probably all aware, we get data from all kinds of sources, all kinds of places in all kinds of different formats. And in order to get the most out of that data, we need to be able to collect it, aggregate it, and report on it. So, we spend quite a lot of time either using pre-existing tooling or building own our own tooling that allows us to make better use of that data that we're getting in. And we also build high quality alerting to bring the correct teams in at the correct times. So, we don't want to be waking up somebody in one team at 2 a.m.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=454" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:34</a> if it's not even their service. So, making sure that we've got the right things in place. Capacity planning. So we analyze system usage trends to ensure infrastructure availability and scalability. So there'll be certain days of the year where your service is especially busy. So in a bank generally the last day of the month when people get paid is pretty busy. We tend to get about 28 million hits a day on loon. So you can analyze your trend or analyze your usage gen over periods of days, weeks, months, years and see where those trends are. You'll still get the odd unexpected spike if something happen in the news and everybody tries to use the service, but by and large you can get a good feeling of the hours of the day, the hours of the month, the week, the year that are most busy. We perform load testing and capacity analysis to avoid over underprovisioning. So, we don't have want to have too little resource provisioned. Otherwise, we're going to have very unhappy customers sitting around not being able to access the service. But we also don't want to overprovision because then we're costing the company money unnecessarily for resources that are being totally underutilized. We optimize system performance to meet business goals. So specifically thinking about things like PinOps. Certain service teams might have specific budgets that they have to adhere to as part of their projects. And so we can work with them to analyze their performance, see where they can reduce resource consumption, reduce compute in order to meet their B in order to meet their budgets.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=540" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:00</a> We also ensure that the system can handle expected and unexpected spikes in loads. This kind of touches what we've talked about before. We need to be able to handle the days where we know we're going to be busy, but also the days where we've got no clue and it's just suddenly something's blown up and you're getting 28 30 million hits. We build resilient systems. So, we design fault tolerant architecture to ensure high availability. We implement redundancy and failover mechanisms. touched on this before, but we define and test disaster recovery plans and we conduct chaos engineering experiments to test and improve system resilience and ensure that all the mechanisms that we put in place to ensure reliability work is expected. There's no point in having a multi-reional failover. If you never test your failover, it might not work.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=584" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:44</a> So, we want to make sure those things that we put in place, if we're specifying multiple replicas of our service, are we getting multiple replicas? If we kill off certain pods, certain number of pods within our service, does the service still respond? If we have autoscaling on our cubes nodes to handle spikes in traffic, does that work when we throw load through it? Does it work? Does it scale up and back down? We need to know these things to make sure that the things that we're actually putting in place to ensure that we're reliable actually work. We also handle change management. So we develop develop automated and controlled deployment pipelines to reduce the risk from CI/CD changes. Implement progressive rollbacks sorry progressive rollouts. So for example, canary deployments and handle graceful roll backs if required. We actively review and test changes and we monitor and track metrics such as DORA to measure the performance of our engineering teams. So it's really nice to know how well our teams are performing. So we like to know how frequently our our engineers are deploying their services. If they're deploying 5 10 times a day, that's great. They're doing really well. But if they're only deploying once a month and they're deploying 10,000 lines of code, that's not so great. There's a bit of smell there. Probably something that we need to look into. Lead time to changes.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=656" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:56</a> How long does it take code to get from GitHub all the way through to production? How quickly can we deploy features and products? Meantime to recovery. When things do go wrong, how long does it take to restore our service and bring things back to normal? And then lastly, change rate failure. So, how often do our service teams deploy a change which breaks something? And these are all really useful metrics not just for the engineering teams themselves but also upper management as well who want to want to be able to see where they where can where where they can start to make improvements from a more strategic position. So with all that in mind and a grounding in S sur we're now going to take a little trip into Jurassic Park. As I mentioned there are spoilers ahead. So what I'll do is I'll cover the disaster, what the problem was, and then the ways in which site reliability engineering and chaos engineering could have been used to mitigate either entirely or at least offset some of the problems caused. So Jurassic Park's issues stem from a lack of resilience and reliability planning, lack of capacity planning, and a lack of testing, which suring could have helped them to uncover early on before they opened the park and people got eaten.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=727" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:07</a> First disaster, human error and insider threats. So, we've got a he's a T-Rex hacking there. So, Dennis Nedri was able to gain unrestricted root access to the park systems and was not confronted or held accountable at any point until it was far too late. So, he had root access. He could do whatever he wanted. He had unilateral control over every system in the park. So, how could we have fixed this? We could have used monitoring and alerting, monitoring and auditing. And we could have also harnessed chaos engineering here as well. So we can use chaos engineering to run bad actor tests that check for resiliency against people trying to do things maliciously from an internal perspective and also protect against bad configs which comes back to the guardrails that we were talking about earlier. The chaos engineering might have revealed that they probably need to add in some security auditing and alerting certain systems certain confidential systems with sensitive data. We want to know who's accessing access accessing them and when and why they're accessing them. And if they're accessing something they shouldn't, we should be being alerted. Monitoring of critical systems.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=792" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:12</a> So, for example, the security camera system was shut down, allowing him to steal the dinosaur embryos. We want to know when those systems are being shut down and alerted. Role- based access control. So within their systems they should have been giving engineers or people within the team the minimum required privileges to do their job effectively and that kind of touches also touches on zero trust policies as well. Assume that everyone is either malicious or incompetent. Generally speaking if they'd had these things in place they might have caught Dennis Nedri before he even wrote a single line the single line of malicious code. And then the continuous monitoring of the configs to ensure validity and compliance with the security guardrails.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=834" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:54</a> by making sure that people aren't changing configs that they shouldn't be and making sure that people aren't turning off security cameras or turning off dinosaur fences. So that was then shortly followed by our power system failure. I'm quite proud of this slide because it works on two levels. It could be T-Rex the band or it could also be AC/DC which I liked. So the problem loss of power causes critical systems like fences, dinosaur tracking and security protocols to go offline. So we could have fixed this with redundancy, high availability and failover. And again chaos engineering could have be used extensively here. So we could have used chaos engineering to conduct power off and degraded power experiments to see where the weak points of the system are and expose single points of failure. that would have revealed, okay, we probably want to put in some backup redundant power supplies.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=889" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:49</a> There's no good just having one single power grid. We probably want some backup there, even if it's diesel generators. The ability for the power supplies to fail over to alternate power sources if they're, I don't know, if they're running gas by default for their power or whatever it might be, can they fail over to some batteries that are charged by solar power or hydro hydro power? The dinosaur tracking systems, they were all built into the core platform. Could they have had tagging in each into each of the individual dinosaurs with handheld batterypowered remotes that showed them where the dinosaurs were? Isolation of critical systems. As we all know, the velociaptors are rather nasty creatures, and you probably want them on their own dedicated power supply with their own dedicated backup isolated away from the rest of the systems in the park. and systems spread across multiple data centers on or off the island or even into cloud across multiple clouds.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=943" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:43</a> They had one data center and when it went down everything went down. So this was then followed by network and communication outages. So when the systems fail, communication across the park's various networks and departments break down. This isolates staff and leaves them unable to coordinate an effective response in the crisis. People can't talk to each other. they can't fix a problem. So, we handle this with incident response and management. And again, chaos engineering could be used effectively here to improve your processes. So, we could have used chaos engineering to take down their primary communication network to see how well their protocols and policies held up.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=986" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:26</a> Did people follow the guidelines correctly? Are the guidelines accurate? Are the emergency response scenarios accurate? Do they do the engineers do the right thing and do they make good decisions during an incident? So having clear communication protocols, runbooks and playbooks, break glass and escalation processes. So most places, especially in somewhere like Jurassic Park, you'd probably want to put your production systems under break glass access for elevated access in emergencies, but by default, people have minimum required permissions. A backup communication process. This gets overlooked so often when we think about how do we communicate at work. Most of us are using Teams or Slack or some other chatbased variant. What if there's a massive power outage across all of London and Google, AWS, and Azure's data centers all go down. Slack, Teams all live on top of that. How are you going to communicate your outage? Can you get on a phone? But having a backup communication protocol, how do you talk to each other if your primary means of communication aren't there? High quality alerting. So we touched on this before, clear disaster recovery and backup protocols. And then this has been touched on a few times in various different talks, but having regular game days. You can combine chaos engineering with regular game days to test your flow from an instant from end to end and see how your engineers respond. So the next disaster we had was a failure in the containment systems.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=1079" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:59</a> So, the fences around the dinosaur enclosures fell without warning. This leads to a breakout of especially dangerous dinosaurs like the T-Rex and the Velociraptor. So, we could have tried to tackle or at least mitigate this with SLI, SLOs's, and alerting. And again, chaos engineering could have been used. So it could have been used to run periodic fencing failure drills to see what happens if specific paddocks in the park lost power and then prioritize which mitigation work to do. So if there's certain paddocks that are particularly susceptible to power loss, they could put extra resiliency in and redundancy in around those particular paddocks. SLI and SLOs's could have been used to monitor containment systems like the fences to ensure they operating at a safe level. From a customer perspective, I don't want to get eaten when I'm at your theme park.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=1127" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:47</a> And then alerting could have been put in place to notify the engineers when the power supply is degraded or unstable or disrupted. And that also applies to other things as well. So if they'd known or had more advanced warning of the storm that was incoming, they could have make they take some extra steps to premmitigate the problems the ex the extra problems that the storm brought. The storm compounded their issues and made things worse. So the next disaster was that everything was manual. So, a large proportion of the park's systems are manual and require some kind of intervention from a human being. This obviously put the staff at jeopardy when walking across the park to turn the power back on with velociraptors loose. So, as we all know, Mr. Arnold said, "Just got to walk across the park and flick the circuit breakers to bring the power back." And as we all know, it didn't end well for him. This then obviously allowed human error and to creep into activities or decision-m at a time where people are under incredible duress. So when there's an ongoing incident, people are stressed. People don't always make the best choices, which is why your data quality needs to be so good. Your monitoring needs to be so good so that you're making decisions based on sound data and not hunch or emotion. So we handle this or at least mitigate some of this by automating. So chaos engineering could have helped to surface and highlight some of the key steps within your within the Jurassic Park organization that were done manually. If they're trying to run a chaos scenario and they realize they have to run a script in order to allow part of the failover to bring the system</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=1222" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:22</a> back online, then there's an area there that they can focus on. There's an area that they can improve to automate and take away some of that that manual intervention. So it also removes the chance for human error, removes duress and stress and poor decision-m from the process. And also computers are built to do repetitive tasks and we're not really. And as a nice bonus, obviously it saves us engineers time and it saves Jurassic Park money. So multi-system failures. So we had what we had was effectively a cascading domino effect of problems within the park. Started with the power shutdown which is then followed by the network and communications loss and then by the containment failures. And what this shows is that it just shows how vulnerable the park was to unexpected instance and how tightly coupled and interconnected things were. So we could have handled this with chaos engineering. So chaos engineering allows us to carry out controlled experiments against our infrastructure in a safe way to allow us to quickly and easily find problems with our systems or services. As was discussed in one of the other talks, you can run this in production if you're mature enough and your SR is mature enough and your chaos engineering knowledge is mature enough.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=1304" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:44</a> I suggest starting out in a pre-production environment somewhere where ideally that you can run load testing because you want to run this under production levels of load. You want there's no good stress testing and chaos testing your system if you've only got one request a second going through it. So you want to be running this in an environment where you can run your load testing at the same time. What I love about chaos engineering is that it's really granular and very powerful. So tests can be run in parallel so things go wrong at once or they can be run in serial so one thing goes wrong and the next thing goes wrong or they can be run in a mixture. You can basically mix and match however you want to create really interesting scenarios in which your services could go down. It's very powerful in that you can test individual components within a system or you can test like entire user journeys from end to end. It allows us to prove over it allows you to prove your high availability and failover mechanisms work correctly. It allows you to prove your runbooks and your playbooks. It allows you to prove your instant response management. So how you communicate and the escalation processes. It allows us to find and address single points of failure. And most importantly, it allows us to expose interdependencies and likelihood for cascading failures. So we'll be able to see by carrying out these tests, is there a chain here? Is there a knock- on domino effect? And how can we decouple those systems and make them more resilient within themselves? And as a nice side effect, you understand how your system behaves and responds in a controlled manner. and you learn a lot about your system. Even just running the simplest of tests, you</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=1399" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:19</a> can learn a hell of a lot about the way that your system works. So, I'm going to leave you with Dr. and Malcolm. So, life finds a way, but so does chaos. I do actually run some chaos engineering master classes. You can register for your interest using the lefth hand QR code. And there is a master class happening in Bristol in May where I'll be going into detail about chaos engineering specifically live real world scenarios. And so please do register. And last but not least, I just like to thank sorry day for having me. It's been really good. Feel free to reach out to me on LinkedIn. And I'll leave you with a final quote here. Chaos engineering teaches us a valuable truth. Stability is an illusion. Your system is one unexpected outage away from achieving true enlightenment.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=1447" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:07</a> Thank you. Are there any questions? I'm not sure I've got time. Got time. Okay. Any questions? It's right at the back there. Yeah. Yeah. Great presentation. Yeah. The only pity is that you didn't show that to the HRO team before the last Friday outage, but it's time to do that. One question. How many systems components application do you have in controll? Yeah. So how big should be the system to consider it that really house engineering? Oh I see. Yeah. So you can run chaos engineer. My my general advice is even if you're like a small startup with relatively small services get it in early get the benefit of it and start using it early. You don't need to have huge amounts of services for this to be justifiable. You can get away with doing it later. So if you're building a fairly new service, a fair fairly small service, you could get away with just doing FMEAs and taking what you learn from those to like manually probe and write in mitigation or have a smoke test with it as part of your CI/CD pipeline.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=1518" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:18</a> But if you've got the expertise and the time and the resource there, it doesn't really matter. You can start really small and then your character engineering will grow with you or as your systems grow and you find that you actually need it more you can then look to bring it in at a later point but there's no kind of like set point as to when you can use it really. I personally prefer the earlier the better. Okay. Okay. And last question. Yeah. Assuming that we are new to the cow engineering where should we start? What do you recommend? One of the co-hosts I think wrote a book which is quite good. I'm not sure he's not sure if he's here. Yeah. So there there is a book on chaos engineering. Where else? So I would start with just like picking maybe one of the open source tools. So you've got Litmus Chaos, you've got Gremlin, Chaos Monkey. There's a few kind of open- source ones that you can use that are really easy to get started and you don't need a whole bunch of expertise to use.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=1575" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:15</a> The documentation on them is all pretty good. It's just generally speaking, it's a case of installing an agent or an operator onto your infrastructure and then conducting your experiments. So, you can get started pretty easily. Unfortunately, there isn't a whole lot of really high quality documentation available on this. I think it's still a fairly new area. It's also worth looking It's also worth looking at the there's a couple of books on system design. I'll see if I can find the names of them, but they teach you how to think about building systems that are resilient and reliable on a kind kind of larger scale, and it helps you to tease out the scenarios that you might want to test. But what you might what you generally find is that if you're doing an FMEA on your service, you actually find that the things that you care about and you want to test actually fall out of that and you can actually define them off of your FMEAs and start with those and then expand as your service grows and your maturity with chaos engineering improves.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=1634" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">27:14</a> Great. Thank you very much and really great presentation. Thank you. One more. I echo it's it was really good presentation indeed. I have the privilege to talk to a lot of S sur teams, DevOps teams and it's interesting to see that usually they wait until an incident happen before they bring some of these principles and on board them in their day-to-day. what sort of change in the mindset you think these teams need to have before waiting for an incident and apply beforehand to prevent it? Yeah, it's a good question. So I guess the biggest thing culturally is expecting failure, working with the expectation that your service is never going to operate 100%. Software engineers, they it works on my machine, it's cool, they think it's just going to work flawlessly a lot of the time. And so it's about getting engineers that are writing the services to think about failure from the offset. Every as soon as they're writing their services as they're writing it, thinking how could this line of code fail? How could this line of code fail?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/NcNSN5MOiYk?t=1698" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">28:18</a> How could this function fail? So actually getting them to start thinking as a team or a group of teams starting to think about expecting failure at every point and trying to premitigate it at every point. as probably the biggest mindset shift outside of just having good DevOps practices within your organization. Shared accountability, shared ownership, and shared responsibility. I think if you've got teams that are collaborating well and working well with no or less in the way of knowledge silos, it makes handling these sorts of incidents and implementing this sort of thing a lot easier and you'll have less kind of push back.</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Abstract</h5>
+                <p><p>What do dinosaurs and distributed systems have in common? Both are complex, unpredictable, and prone to catastrophic incidents without proper safeguards. In this talk, we’ll explore how the principles of Chaos Engineering could have prevented the incident at Jurassic Park. We’ll dissect critical moments where chaos exposed hidden weaknesses in the park’s systems and show how intentional experiments, fault injection, and game days could have turned a disaster into a success story.</p>
+<p>In this talk you'll learn how embracing chaos in a controlled way can strengthen your systems, your teams, and, perhaps, your dinosaur filled theme parks.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Bio</h5>
+                <p><p>Rob Charlwood Fractional CTO | SRE Expert | Cloud Expert | Techincal Speaker</p>
+<p>Currently working as Lead Site Reliability Engineer at Lloyds Bank, Rob spearheads the SRE team responsible for mission-critical IBS services like Logon. He is at the forefront of transforming vital customer journeys by migrating them to Google Cloud Platform (GCP).</p>
+<p>With nearly 20 years of engineering expertise spanning infrastructure, DevOps, SRE, software, and web development, Rob excels in designing scalable, secure, and high-performance cloud infrastructure. His portfolio boasts delivering exceptional projects for renowned organisations, including Deloitte, BBC, HMRC, Google, The FA Premier League, FIFA, UEFA, Major League Soccer, Shell, and Mars.</p>
+<p>A seasoned cloud practitioner, Rob has deep experience with GCP, AWS, and Azure, as well as mastery of Kubernetes, Terraform, CI/CD pipelines, and programming languages like Go, Python, and JavaScript. Beyond technical prowess, he thrives in fast-paced environments, solving complex problems with creativity, adaptability, and a collaborative spirit.</p>
+<p>Passionate about knowledge sharing, Rob actively contributes to the Open Source Community, co-organises the Django Bristol and Bath Users Group (DBBUG), and regularly speaks at local and industry events, including DevOps Bristol meet ups.</p></p>
+              </div>
+              
+
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/NcNSN5MOiYk?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/NcNSN5MOiYk/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/NcNSN5MOiYk" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup and tickets</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://atlasgo.io/" target="_blank"><img src="../sponsors/atlas.webp?v=a4efc6590b" style="--trim:13%" alt="Atlas"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://cast.ai/" target="_blank"><img src="../sponsors/cast_ai.png?v=6e5e2f419c" style="--trim:37%" alt="CAST AI"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.densify.com/" target="_blank"><img src="../sponsors/densify.webp?v=82ab616dc1" style="--trim:36%" alt="Densify"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://newrelic.com/" target="_blank"><img src="../sponsors/new relic.webp?v=2dcfa8dd1d" style="--trim:27%" alt="New Relic"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show/" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://linktr.ee/k8sug" target="_blank"><img src="../sponsors/k8sug.webp?v=f00e763275" style="--trim:24%" alt="K8SUG"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$1K-5K"><span>$1K-5K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$5K-10K"><span>$5K-10K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$10K-25K"><span>$10K-25K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$25K+"><span>$25K+</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #8a4175; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #e73830; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: underline; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer py-5 theme-bg-primary">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        <div class="py-4 text-center">
+            <video class="lazy-loop" poster="/assets/maupa GIF.poster.webp?v=a31d6d6197" aria-label="SREday Maupa" muted loop playsinline preload="none" style="width:400px;max-width:100%;height:auto;aspect-ratio:1/1;"><source data-src="/assets/maupa GIF.mov?v=1fcff7e491" type='video/quicktime; codecs="hvc1"'><source data-src="/assets/maupa GIF.webm?v=48617e2b00" type="video/webm"></video>
+        </div>
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=66c966f305"></script>
+<script defer src="/assets/js/community.js?v=225c4aa3b8" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: loops load and play only while on screen */(function(){var vs=document.querySelectorAll('video.lazy-loop');if(!vs.length)return;var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType)))return;function go(v){if(!v.dataset.on){v.dataset.on=1;if(v.dataset.src){v.src=v.dataset.src}else{v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src});v.load()}}var p=v.play();p&&p.catch&&p.catch(function(){})}if(!('IntersectionObserver'in window)){vs.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go(e.target):e.target.pause()})},{rootMargin:'300px'});vs.forEach(function(v){io.observe(v)})})()</script>
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

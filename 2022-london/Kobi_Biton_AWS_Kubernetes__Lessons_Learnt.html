@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Kobi Biton: Kubernetes, Lessons Learnt | SREday London 2022</title>
+	<link rel="canonical" href="https://sreday.com/2022-london/Kobi_Biton_AWS_Kubernetes__Lessons_Learnt">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Kobi Biton: Kubernetes, Lessons Learnt | SREday London">
+	<meta property="og:description" content="This session will focus on lesson learnt from architecting and deploying (large) kubernetes clusters at production environments. The lessons are all real world, Ones that me and the customers have...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2022-london/Kobi_Biton_AWS_Kubernetes__Lessons_Learnt">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/81d38da555089601.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/81d38da555089601.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Kobi Biton: Kubernetes, Lessons Learnt | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Kobi Biton: Kubernetes, Lessons Learnt | SREday London">
+	<meta name="twitter:description" content="This session will focus on lesson learnt from architecting and deploying (large) kubernetes clusters at production environments. The lessons are all real world, Ones that me and the customers have...">
+	<meta name="twitter:image" content="https://sreday.com/og/81d38da555089601.jpg">
+	<meta name="twitter:image:alt" content="Kobi Biton: Kubernetes, Lessons Learnt | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="This session will focus on lesson learnt from architecting and deploying (large) kubernetes clusters at production environments. The lessons are all real world, Ones that me and the customers have...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="assets/css/theme.css?v=370a23e806">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Twitter conversion tracking base code -->
+<script>
+	!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+	},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+	a=t.getElementsByTagName(n)[0],_later(function(){a.parentNode.insertBefore(u,a)}))}(window,document,'script');
+	twq('config','ofo1h');
+	</script>
+	<!-- End Twitter conversion tracking base code -->
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Kubernetes, Lessons Learnt",
+ "description": "This session will focus on lesson learnt from architecting and deploying (large) kubernetes clusters at production environments. The lessons are all real world, Ones that me and the customers have experienced. If I can \"Save\" one soul I have done my part :-)",
+ "thumbnailUrl": [
+  "https://sreday.com/2022-london/teasers/Kobi%20Biton.png",
+  "https://i.ytimg.com/vi/0i-GtIVLkr8/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/0i-GtIVLkr8",
+ "url": "https://sreday.com/2022-london/Kobi_Biton_AWS_Kubernetes__Lessons_Learnt.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2022-10-20T09:00:00+01:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2022-london/#event",
+  "name": "SREday London 2022",
+  "url": "https://sreday.com/2022-london/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Design District, North Greenwich, London",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "The Bureau, The Gateway Pavilions, Peninsula Square, London SE10 0QE, UK",
+    "addressCountry": "UK"
+   }
+  },
+  "startDate": "2022-09-15T09:00:00+01:00",
+  "endDate": "2022-09-16"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Kobi Biton",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "AWS"
+   },
+   "sameAs": "https://www.linkedin.com/in/kobib/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday London 2022"
+ ],
+ "transcript": "[Music] so I'm Kobe Beaton uh I work for AWS as my former colleague here thank you for joining I'm pretty happy to be here in person I think I have a spoken person for more than a year and a half I'm based in Munich we'll talk about a little bit about myself in a sec uh and this session is kubernetes Lessons Learned the idea is I'm working with strategic customers across emea and worked with them and there are some scars on my back from from large-scale kubernetes clusters with customers and I wanted to share those with you and maybe those will help you I'm sure that I'm not going to surprise you probably in most of those lessons but I was surprised on how customers are approaching or adapting the learning those lessons and which mechanism they implemented to make sure that those will not repeat or even prevention and mitigation hence I created that particular session if you want to talk to me I'm I'm a Twitter uh I can also share my email and opinions here expressed are solely mind and not any view of my employer I have to say that now we can start so that's me five years old 22 years in the industry 10 years in AWS multiple roles uh mainly Tech executive roles I act as a specialist CTO for customers in AWS I consider myself a disrupter and mentor um I've managed and built many teams of Architects and nowadays I I'm enjoying to work with the top strategic customers when I say strategic it's if I have to break it down it's customers who for example serve hundreds of millions of users across the world and have pretty large deployments in anything not only kubernetes whether it comes to data analytics Etc above all I'm a proud father and a proud husband so uh yeah people ask me what kubernetes is so it's not just a container orchestrator I always say it's a microcosmos right uh it's like something inside something right so so basically it's uh it's it's so funny that I call it a miniature Universe right it has its own apis its own networking its own storage model and life are not easier nowadays for application developers because now they have to reason about infrastructural Parts as well with kubernetes right uh when you go when you do a function on when you write a function and you throw it on either Lambda or any other function as a service for that matter of fact you don't care about anything but suddenly when a developer comes to kubernetes kubernetes is not that good in connecting the infrastructure layer to the application or if you ask me if you have a code and you want to run it it's pretty tough there yeah so we have fargate and and and and gke auto GK Auto clustering Etc and these are all nice but use but once you get to a certain scale and you're running containers on compute it becomes really complex and quite honestly I don't think that nowadays we still have a good a good layer to connect between the application the developers and the infrastructure that challenges that kubernetes comes yeah maybe service mesh is a start if you ask me but it's a start it's just bringing in the application the networking into the application layer that's how I see service mesh but it still lacks the understanding of which Stacks am I running on top of that how would my go code run so that's this is just my my my impression with those little bit islands of kubernetes as a micro Cosmos yeah so enough for me five years old alrighty the first lesson Sleeping with the Enemy Q proxy and IP tables who hasn't been beaten from that raise the hand oh that's not a lot okay so I don't know if you know but uh the core kubernetes networking is actually rely on that pretty old-school technological IP tables in the kernel it's a pretty strong when it went out it's uh it implements a connection tracking mechanism in the kernel I actually wrote few things there and this is pretty pretty strong and Q proxy what you know in in the uh what you know in kubernetes is is basically implementing uh proxy that uses heavily uh the iptables mechanism generating your cluster IPS range for example how you communicate between pod to Services doing all this Kung Fu dinat table pre-routing those of you who work with networking and that means that your nodes that are busy with connections per second will be tracked by a table on the Kernel side and the default parameters in the kernels and the connection tracking table are quite not generous if you were running busy clusters or busy workloads it doesn't have to be a cluster people tell me Kobe I have a cluster of 100 nodes that's not a big cluster yeah but it depends on your workload you may have a workload that is running huge amount of short-lived TCP UDP connections which are being tracked and you will wake up one day at 3am and you will find yourself within intermittent failed connection not understanding why this is one of the reasons and if you do a d message on the Node and it doesn't matter where AWS Azure gcp it's really not doesn't matter where your physical data center servers you will see that particular message and when you see that message ah the pot and you probably see a downtime intermittent downtime so what can we do to overcome that or to even reason and understand that there are a couple of things we can do here in a postmortem that I've worked with my customers uh first of all monitor the connection tracking table that's pretty important it's really easy to monitor that right you can graph that in parameters or what not that will that gets into the category of preventing early detection second not less important understand the root cause don't just monitor understand the root cause accessories why did Mike table got exhausted maybe I have this bad code that someone wrote on a low level inside the container just that this doing actually a TCP have seen attacks because it doesn't know how to use the libraries it's your responsibility to understand what was the root cause for that and I'll tell you why in a second a couple of things ahead with other customers as a rapid fix to mitigate when you have that problem when you woke up consider to increase the connection track you can increase the connection track table that tracks the connections and generates that problem but don't increase something because you don't understand after that why did you need to increase that because you're going to meet that problem again if you have a culprit pattern and don't try to increase that from the cctl on the Node kubernetes is a microcosmos you should do it through queue proxy parameters that will sustain reboots and whatnot other customers I work with as an architect we use dedicated node groups to solve that problem how we simply this decided to logically group very busy connection per second applications and we'll talk about that soon on an application that you must run on your kubernetes clusters such as core DNS and we'll get to that I'm bridging to the next slide but if you have a workload which is uh has a tendency to create that problem try to segregate it into a specific node group with pod anti-affinity rules and make sure that they're the contract table will be high that's that's the best practice I give my customers try to solve it architecture wise and not SRE wise don't deal with the problem deal with the root cause ask the why and segregate that make sure that you keep the Linux kernel always up to date the iptable the net filter are modules that gets fixed gets fixes and performance do that don't run on Old kernels your Linux networking stack is super important when running kubernetes yep customers that I work with now testing a new technology called ebpf how many of you are familiar with ebpf anyone running it in production let's chat after that I'm interested so I'm doing a session really soon on psyllium and ebpf in AWS and abpf will solve that with ebpf you can ultimately get rid of Q proxy and iptables right you can do it today with ipv ipvs mode but that hasn't seemed to catch quite a lot of tension because it has a lot of still open issues there and the compatibility with Cube proxy and IP table Still Remains the best compatibility but with those limitations as your show ebpf is here to replace the whole idea of Kernel networking I'm not going to get into that in that session but think of ebpf as a networking stack that lives on the user space instead of the kernel so enjoying both words you can look at the kernel what's going on with your packets and talk to the kubernetes API at the same time in a single program protect the program not where you were thinking when you did core DNS right yeah okay it was the DNS right nobody believed when I when I worked with my customers who said with ahead and outage of cord DNS for five times I said what it's like the 17 technology from DARPA in U.S what's wrong with DNS it's always working no core DNS is a critical component for service Discovery in kubernetes um you may wake up one night with intermittent intermittent failed connection DNS client resolve error in application timeouts and that can happen not only because of your networking issue it could be the pattern that I've seen with customers it's a cascading failure pattern not an immediate pattern so you start to see teams saying hey I don't know why this we deployed like a new code two weeks ago and you ultimately say as an srir it's probably something with your code and we see some Connection close disconnections it takes some time to to connect between those two micro Services it can be really tough I had a customer it took six months to understand in a huge cluster of 1000 micro services that eventually it was timeouts for DNS because you have to monitor that and even if you monitor core DNS you have to monitor and do a unit testing to make sure that your DNS performance are not hindered it's a pretty complex word the NS and kubernetes what can trigger that particular problem lesson number one remember the contract table I mean DNS queries are tracked folks they can kill your cluster yes and they can kill your DNS resolution so it's like an Inception you might have overloaded core DNS pods out of the box they come with a simple CPU and memory how do you know that you're not killing those right in terms of performance monitor that you might get into a connection rate limitation not going to get into it which Cloud providers but some Cloud providers might tell you hey there is a limit to the amount of DNS packets that the interface can handle so think of spreading those workloads across multiple in a horizontal manner DNS can scale really well horizontally there's no reason you know what let me go back there's no immediate Reason to Run vertically scaled DNS power unless you have a very specific use case foreign if you're rapidly scaling in kubernetes clusters and you have core DNS replica on those that could cause intermittent connection think of it right core DNS of spreader you're doing a scaling right and it will scale in will kill the core DNS and until new ones gets replaced by the replica set in the deployment you have vulnerability to a small scale DNS capacity on your cluster right I know it's it's very weird to think about that but kubernetes has a lot of moving Parts behind the scene which we simply don't think on and Court DNS out of the box folks it's a configuration for my son two replicas without Affinity you understand that two replicas it should be performant test says that it can do thousands of ports but again what is your use case who tested that performance right maybe you have this application which is completely using crazy DNS without the cache then two replicas let alone in a single fault domain could cause a lot of harm and we'll see how we mitigate that yeah let's let's see a simple representation of this cluster with core DNS that's like a typical cluster where you have DNS clients DNS clients it's I refer to any pod that uses DNS and all pods you'll probably DNS if they communicate with services and pods around the world or or any other igorous connectivity outside to the Internet so you start this is the default by the way kubernetes two PODS of core DNS that no one knows if they're going to hit the same node or not right that's the default deployment right and that's funny right and this is where the problems start you should have seen a red circle but the background is not good so just take it just focus on the QB and S2 replicas that's not good right so what do we do right we have a few things to do we can the first thing to do is to scale the DNS there is a thing called DNS autoscaler so that's the first thing you want to do in all your kubernetes clusters HPA folks only specifically for DNS it can grow as your cores or your nodes are growing through the cluster life cycle and this is what it will do simply add additional replicas of cube DNS or core DNS Cube DNS is just to remember to keep the naming convention uh before core DNS so that's your first thing scale that but it's is it the only thing I would argue that not the next thing you want to do and you don't see that on the slide unfortunately is to also set what we call Port anti-affinity you don't want all the core DNS spots to hit certain nodes so how do you do that you can you can add a port anti-affinity on the hostname and that will equally or supposed to equally spread them as designed to the best effort across multiple nodes so these are the first two things I would do yeah but is that all you can do no we talked about separating core DNS into its own dedicated note group so this is a setup a really simple and an extension to the to the slide you just saw we're creating a specific node group I call it the admin node group that's a very familiar pattern with customers that I work with they take all the admin all the cluster Auto scaler deployments all the ingresses right controllers all the operators and they use dedicated virtual machines just for that particular purpose why because normally they can control it better there they can control when they scale out they can control when they scale in how they scale out how many replicas and it's probably one of the best patterns I've seen if you are running really large clusters and you want to control your operational environment and you do a taint and tolerations just to make sure that no uh not related pod lengths don't do not selector not selectors are where you play spots in nodes they don't repel them right things and tolerates you actually repel pod you say hey dear pod you don't belong here right so 10 installerations for all the administrative and don't be shy use network based instances go to those who do really good networking not do really good necessarily CPU or memory right because you need network network needs High packet per second so do the design well and it's not hard to do that in kubernetes and then what you can do you see the DNS client you can run them on spot instances right or any other cheap compute why because you don't care if they die with the core DNS on them right because you have this admin layer there which has the core DNS right so you can So eventually this is a cascading event also for a better architecture which is also most cost effective if you ask me but is it enough yes for most cases but if you have a really busy cluster with really busy DNS let's say that you are scraping the internet for machine learning algorithm and and and you have this and means of data that you need to download from various websites this would work but this means that you will have to add more and more core DNS which could be expensive if the internet would work without the cache we will be doomed when you do Google the chances that you actually get to a server that serves you dynamically is slim to none today right that's what you should think in kubernetes and DNS as well so if you have a DNS killer application you'd want to look at node local DNS not local DNS in its simple term let's not complicate it it's core DNS the same it's on the same manufacturer as we call it today and it's just implementing a first cache layer for DNS on the Node level that's all it's a demon set that will run core DNS and I'm not going to get into configuration you can grab me for a coffee or at lunch and I'm going to chat a little bit more about that but basically think of that the first DNS call doesn't go to the DNS virtual IP or the cluster IP it first goes to locally to a DNS instance and caches the result so if there is a cache hit will simply not even go to not even use the connection tracking table folks it will automatically get that from the local replica and if there is a cache Miss only if there is a cache miss you don't see that unfortunately the background here is but there is an arrow it will actually hit the core DNS service endpoint right and this could be extremely useful in killing connection tracking issues because local DNS calls are not tracked but it has its Robux like everything in architecture you have to balance things it uses host networking I don't like it security wise so your node your your your node local DNS pod will have full access to the network namespace of the node and people like me don't like it right you have to understand the implication of that and moreover this will add extra load on every node right it's another pod that you have to manage and also monitor right so think about that okay postmortem DNS Auto scaler not local DNS dedicated node group and all the things I talked about lesson number one done with animations let's go back to my PDF so you wake up at the night and then something is work with your cluster you don't understand you look at core DNS you look at all your monitoring system and you have all those fancy tools and you still don't understand what's going on right but you see the manifestation the manifestation is really interesting you start to see that worker nodes are getting into not ready state and getting to ready State you're doing Cube cattle exact log and in and and you see in intermittent API errors there that you're not able to complete that you check the network everything in the network looks okay the network guy wakes up and says hey it's your problem you know it's not always the network it goes back to sleep but you were smart enough to understand that the API is a limited capacity in kubernetes to serve requests whether it's read or write and if you had a graph that graph would do something like that and maybe something went wrong during the night and some kind of an operator or that that you've installed because it was super cool you looked at the cncf website you installed that and it's working really great but you didn't understand that this actually lists your clusters objects every two minutes right and there is a machine learning job that needs to understand the completed status of the pods and it happens in 3 AM and this is why you woke up uh I can't sorry oh sorry yeah so here is a representation of this cool operator that you installed but if you look at the code of the operator or you really need to read me or you take a look at even the API server logs you will understand that this operator installs as a demon set on your 1000 nodes and every few minutes it's actually doing a list of all the pods to get status of the pods yeah that's pretty cool but when you do a list on objects in kubernetes API right you get all the information that you don't need you may need a single uh status there so the lesson here is try to understand when you install operators and Demon sets what do they actually do and what is the impact on the API if you have operators which are listing as demon says this could be uh quite critical my recommendation try to stick to operators which are uh if they have to do list at least from a single instance and not the demons that maybe a deployment right but that could kill your cluster if you don't understand it and it could be also fluent"
+}</script>
+	
+<meta name="build" content="20795879da25">
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script>_later(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CQ2KV6LK8G';document.head.appendChild(s)})</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CQ2KV6LK8G');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17496979257');
+</script>
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	.theme-bg-primary {
+		background: #713660;
+	}
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+	}
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.9); color: var(--brand); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html">
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	<div id="home" class="hero-block">
+		<div id="hero-carousel" class="hero-carousel carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+			<div class="carousel-inner">
+				
+				<div class="carousel-item tinted active" style="background:url('../photos/london-2022-0.webp?v=93408224bd') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-1.webp?v=afdace342b') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-2.webp?v=9613b6cc38') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-3.webp?v=e90869425e') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-4.webp?v=e027907d42') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-5.webp?v=d4b542d59f') no-repeat center; background-size: cover;"></div>
+				
+			</div>
+
+		</div>
+		<div class="container">
+			<div class="hero-text-block text-center" style="max-width: 100%;">
+				<h1 class="logo retro mb-4"><img src="/assets/images/sreday_sticker.webp?v=d9588af3ae" alt="SREday" style="height: 200px;"></h1>
+				
+				<h2 class="text-white mb-3">Site Reliability, DevOps and Cloud</h2>
+				<h3 class="text-white"><i class="far fa-calendar-alt me-2"></i>Sep 15-16, 2022 <i class="fas fa-map-marker-alt mx-2"></i>London, UK</h3>
+				<div class="hero-cta hero-cta-row">
+					
+					<ul class="social-list list-inline" style="margin:0;">
+						<li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href="https://chat.whatsapp.com/KS1ce0jAHmNGAiOAoZG6zo"><i class="fab fa-whatsapp fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href=""><i class="fab fa-linkedin fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+						<li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href=""><i class="fab fa-youtube fa-fw"></i></a></li>
+					</ul>
+					
+					<a class="btn btn-secondary btn-lg cta-right" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK7w-EyvCQjEfRQhf9gjL4Aw" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="white" style="vertical-align:middle;margin-right:6px"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>Playlist</a>
+					
+			    </div>
+				
+			</div><!--//hero-text-block-->
+		</div><!--//container-->
+
+	</div><!--//hero-block-->
+	
+
+	<div class="stats-block theme-bg-primary text-white py-4 text-center">
+		<div class="container">
+			<div class="row">
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">2</div>
+						<div class="unit">Days</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						
+						
+						<div class="number">29</div>
+						<div class="unit">Speakers</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">2</div>
+						<div class="unit">Tracks</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">150+</div>
+						<div class="unit">Attendees</div>
+					</div><!--//item-->
+				</div><!--//col-->
+			</div>
+		</div><!--//container-->
+	</div><!--//stats-block-->
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+<section id="speakers-section" class="speakers-section section spk-glass">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <h1 class="section-heading talk-title text-center mb-4">Kubernetes, Lessons Learnt</h1>
+    <p class="talk-line aeo-hidden">Talk by Kobi Biton (AWS) at SREday London 2022, Sep 15-16, 2022, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Kobi Biton.webp?v=c8b17e4360" class="card-img-top rounded-0" alt="Kobi Biton"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/kobib/" aria-label="Kobi Biton on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Kobi Biton</h5>
+            <div class="card-text mb-3">
+              <div class="meta">AWS</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> [Music] so I'm Kobe Beaton uh I work for AWS as my former colleague here thank you for joining I'm pretty happy to be here in person I think I have a spoken person for more than a year and a half I'm based in Munich we'll talk about a little bit about myself in a sec uh and this session is kubernetes Lessons Learned the idea is I'm working with strategic customers across emea and worked with them and there are some scars on my back from from large-scale kubernetes clusters with customers and I wanted to share those with you and maybe those will help you I'm sure that I'm not going to surprise you probably in most of those lessons but I was surprised on how customers are approaching or adapting the learning those lessons and which mechanism they implemented to make sure that those will not repeat or even prevention and mitigation hence I created that particular session if you want to talk to me I'm I'm a Twitter uh I can also share my email and opinions here expressed are solely mind and not any view of my employer I have to say that now we can start so that's me five years old 22 years in the industry 10 years in AWS multiple</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=94" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:34</a> roles uh mainly Tech executive roles I act as a specialist CTO for customers in AWS I consider myself a disrupter and mentor um I've managed and built many teams of Architects and nowadays I I'm enjoying to work with the top strategic customers when I say strategic it's if I have to break it down it's customers who for example serve hundreds of millions of users across the world and have pretty large deployments in anything not only kubernetes whether it comes to data analytics Etc above all I'm a proud father and a proud husband so uh yeah people ask me what kubernetes is so it's not just a container orchestrator I always say it's a microcosmos right uh it's like something inside something right so so basically it's uh it's it's so funny that I call it a miniature Universe right it has its own apis its own networking its own storage model and life are not easier nowadays for application developers because now they have to reason about infrastructural Parts as well with kubernetes right uh when you go when you do a function on when you write a function and you throw it on either Lambda or any other function as a service for that matter of fact you don't care about anything but suddenly when a developer comes to kubernetes kubernetes is not that good in connecting the infrastructure layer to the application or if you ask me if</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=188" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:08</a> you have a code and you want to run it it's pretty tough there yeah so we have fargate and and and and gke auto GK Auto clustering Etc and these are all nice but use but once you get to a certain scale and you're running containers on compute it becomes really complex and quite honestly I don't think that nowadays we still have a good a good layer to connect between the application the developers and the infrastructure that challenges that kubernetes comes yeah maybe service mesh is a start if you ask me but it's a start it's just bringing in the application the networking into the application layer that's how I see service mesh but it still lacks the understanding of which Stacks am I running on top of that how would my go code run so that's this is just my my my impression with those little bit islands of kubernetes as a micro Cosmos yeah so enough for me five years old alrighty the first lesson Sleeping with the Enemy Q proxy and IP tables who hasn't been beaten from that raise the hand oh that's not a lot okay so I don't know if you know but uh the core kubernetes networking is actually rely on that pretty old-school technological IP tables in the kernel it's a pretty strong when it went out it's uh it implements a connection tracking mechanism in the kernel I actually wrote</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=282" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:42</a> few things there and this is pretty pretty strong and Q proxy what you know in in the uh what you know in kubernetes is is basically implementing uh proxy that uses heavily uh the iptables mechanism generating your cluster IPS range for example how you communicate between pod to Services doing all this Kung Fu dinat table pre-routing those of you who work with networking and that means that your nodes that are busy with connections per second will be tracked by a table on the Kernel side and the default parameters in the kernels and the connection tracking table are quite not generous if you were running busy clusters or busy workloads it doesn't have to be a cluster people tell me Kobe I have a cluster of 100 nodes that's not a big cluster yeah but it depends on your workload you may have a workload that is running huge amount of short-lived TCP UDP connections which are being tracked and you will wake up one day at 3am and you will find yourself within intermittent failed connection not understanding why this is one of the reasons and if you do a d message on the Node and it doesn't matter where AWS Azure gcp it's really not doesn't matter where your physical data center servers you will see that particular message and when you see that message ah the pot and you probably see a downtime</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=376" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:16</a> intermittent downtime so what can we do to overcome that or to even reason and understand that there are a couple of things we can do here in a postmortem that I've worked with my customers uh first of all monitor the connection tracking table that's pretty important it's really easy to monitor that right you can graph that in parameters or what not that will that gets into the category of preventing early detection second not less important understand the root cause don't just monitor understand the root cause accessories why did Mike table got exhausted maybe I have this bad code that someone wrote on a low level inside the container just that this doing actually a TCP have seen attacks because it doesn't know how to use the libraries it's your responsibility to understand what was the root cause for that and I'll tell you why in a second a couple of things ahead with other customers as a rapid fix to mitigate when you have that problem when you woke up consider to increase the connection track you can increase the connection track table that tracks the connections and generates that problem but don't increase something because you don't understand after that why did you need to increase that because you're going to meet that problem again if you have a culprit pattern and don't try to increase that from the cctl on the Node kubernetes is a microcosmos you should do it through</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=471" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:51</a> queue proxy parameters that will sustain reboots and whatnot other customers I work with as an architect we use dedicated node groups to solve that problem how we simply this decided to logically group very busy connection per second applications and we'll talk about that soon on an application that you must run on your kubernetes clusters such as core DNS and we'll get to that I'm bridging to the next slide but if you have a workload which is uh has a tendency to create that problem try to segregate it into a specific node group with pod anti-affinity rules and make sure that they're the contract table will be high that's that's the best practice I give my customers try to solve it architecture wise and not SRE wise don't deal with the problem deal with the root cause ask the why and segregate that make sure that you keep the Linux kernel always up to date the iptable the net filter are modules that gets fixed gets fixes and performance do that don't run on Old kernels your Linux networking stack is super important when running kubernetes yep customers that I work with now testing a new technology called ebpf how many of you are familiar with ebpf anyone running it in production let's chat after that I'm interested</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=567" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:27</a> so I'm doing a session really soon on psyllium and ebpf in AWS and abpf will solve that with ebpf you can ultimately get rid of Q proxy and iptables right you can do it today with ipv ipvs mode but that hasn't seemed to catch quite a lot of tension because it has a lot of still open issues there and the compatibility with Cube proxy and IP table Still Remains the best compatibility but with those limitations as your show ebpf is here to replace the whole idea of Kernel networking I'm not going to get into that in that session but think of ebpf as a networking stack that lives on the user space instead of the kernel so enjoying both words you can look at the kernel what's going on with your packets and talk to the kubernetes API at the same time in a single program protect the program not where you were thinking when you did core DNS right yeah okay it was the DNS right nobody believed when I when I worked with my customers who said with ahead and outage of cord DNS for five times I said what it's like the 17 technology from DARPA in U.S what's wrong with DNS it's always working no core DNS is a critical component for service Discovery in kubernetes um you may wake up one night with intermittent intermittent failed connection DNS client resolve error in</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=661" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:01</a> application timeouts and that can happen not only because of your networking issue it could be the pattern that I've seen with customers it's a cascading failure pattern not an immediate pattern so you start to see teams saying hey I don't know why this we deployed like a new code two weeks ago and you ultimately say as an srir it's probably something with your code and we see some Connection close disconnections it takes some time to to connect between those two micro Services it can be really tough I had a customer it took six months to understand in a huge cluster of 1000 micro services that eventually it was timeouts for DNS because you have to monitor that and even if you monitor core DNS you have to monitor and do a unit testing to make sure that your DNS performance are not hindered it's a pretty complex word the NS and kubernetes what can trigger that particular problem lesson number one remember the contract table I mean DNS queries are tracked folks they can kill your cluster yes and they can kill your DNS resolution so it's like an Inception you might have overloaded core DNS pods out of the box they come with a simple CPU and memory how do you know that you're not killing those right in terms of performance monitor that you might get into a connection rate limitation not going to get into it which Cloud providers but some Cloud providers might tell you</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=754" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:34</a> hey there is a limit to the amount of DNS packets that the interface can handle so think of spreading those workloads across multiple in a horizontal manner DNS can scale really well horizontally there's no reason you know what let me go back there's no immediate Reason to Run vertically scaled DNS power unless you have a very specific use case foreign if you're rapidly scaling in kubernetes clusters and you have core DNS replica on those that could cause intermittent connection think of it right core DNS of spreader you're doing a scaling right and it will scale in will kill the core DNS and until new ones gets replaced by the replica set in the deployment you have vulnerability to a small scale DNS capacity on your cluster right I know it's it's very weird to think about that but kubernetes has a lot of moving Parts behind the scene which we simply don't think on and Court DNS out of the box folks it's a configuration for my son two replicas without Affinity you understand that two replicas it should be performant test says that it can do thousands of ports but again what is your use case who tested that performance right maybe you have this application which is completely using crazy DNS without the cache then two replicas let alone in a single fault domain could cause a lot of harm and we'll see how we mitigate that</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=848" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:08</a> yeah let's let's see a simple representation of this cluster with core DNS that's like a typical cluster where you have DNS clients DNS clients it's I refer to any pod that uses DNS and all pods you'll probably DNS if they communicate with services and pods around the world or or any other igorous connectivity outside to the Internet so you start this is the default by the way kubernetes two PODS of core DNS that no one knows if they're going to hit the same node or not right that's the default deployment right and that's funny right and this is where the problems start you should have seen a red circle but the background is not good so just take it just focus on the QB and S2 replicas that's not good right so what do we do right we have a few things to do we can the first thing to do is to scale the DNS there is a thing called DNS autoscaler so that's the first thing you want to do in all your kubernetes clusters HPA folks only specifically for DNS it can grow as your cores or your nodes are growing through the cluster life cycle and this is what it will do simply add additional replicas of cube DNS or core DNS Cube DNS is just to remember to keep the naming convention uh before core DNS so that's your first thing scale that but it's is it the only thing I would argue that not the next thing you want to do and you don't see that on the slide unfortunately is to also set what we call Port anti-affinity you don't want</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=942" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:42</a> all the core DNS spots to hit certain nodes so how do you do that you can you can add a port anti-affinity on the hostname and that will equally or supposed to equally spread them as designed to the best effort across multiple nodes so these are the first two things I would do yeah but is that all you can do no we talked about separating core DNS into its own dedicated note group so this is a setup a really simple and an extension to the to the slide you just saw we're creating a specific node group I call it the admin node group that's a very familiar pattern with customers that I work with they take all the admin all the cluster Auto scaler deployments all the ingresses right controllers all the operators and they use dedicated virtual machines just for that particular purpose why because normally they can control it better there they can control when they scale out they can control when they scale in how they scale out how many replicas and it's probably one of the best patterns I've seen if you are running really large clusters and you want to control your operational environment and you do a taint and tolerations just to make sure that no uh not related pod lengths don't do not selector not selectors are where you play spots in nodes they don't repel them right things and tolerates you actually repel pod you say hey dear pod you don't belong here right</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=1035" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:15</a> so 10 installerations for all the administrative and don't be shy use network based instances go to those who do really good networking not do really good necessarily CPU or memory right because you need network network needs High packet per second so do the design well and it's not hard to do that in kubernetes and then what you can do you see the DNS client you can run them on spot instances right or any other cheap compute why because you don't care if they die with the core DNS on them right because you have this admin layer there which has the core DNS right so you can So eventually this is a cascading event also for a better architecture which is also most cost effective if you ask me but is it enough yes for most cases but if you have a really busy cluster with really busy DNS let's say that you are scraping the internet for machine learning algorithm and and and you have this and means of data that you need to download from various websites this would work but this means that you will have to add more and more core DNS which could be expensive if the internet would work without the cache we will be doomed when you do Google the chances that you actually get to a server that serves you dynamically is slim to none today right that's what you should think in kubernetes and DNS as well so if you have a DNS killer application you'd want to look at node local DNS not local DNS in its simple term let's not complicate it it's core DNS the same</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=1128" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:48</a> it's on the same manufacturer as we call it today and it's just implementing a first cache layer for DNS on the Node level that's all it's a demon set that will run core DNS and I'm not going to get into configuration you can grab me for a coffee or at lunch and I'm going to chat a little bit more about that but basically think of that the first DNS call doesn't go to the DNS virtual IP or the cluster IP it first goes to locally to a DNS instance and caches the result so if there is a cache hit will simply not even go to not even use the connection tracking table folks it will automatically get that from the local replica and if there is a cache Miss only if there is a cache miss you don't see that unfortunately the background here is but there is an arrow it will actually hit the core DNS service endpoint right and this could be extremely useful in killing connection tracking issues because local DNS calls are not tracked but it has its Robux like everything in architecture you have to balance things it uses host networking I don't like it security wise so your node your your your node local DNS pod will have full access to the network namespace of the node and people like me don't like it right you have to understand the implication of that and moreover this will add extra load on every node right it's another pod that you have to manage and also monitor right so think about</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=1222" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:22</a> that okay postmortem DNS Auto scaler not local DNS dedicated node group and all the things I talked about lesson number one done with animations let's go back to my PDF so you wake up at the night and then something is work with your cluster you don't understand you look at core DNS you look at all your monitoring system and you have all those fancy tools and you still don't understand what's going on right but you see the manifestation the manifestation is really interesting you start to see that worker nodes are getting into not ready state and getting to ready State you're doing Cube cattle exact log and in and and you see in intermittent API errors there that you're not able to complete that you check the network everything in the network looks okay the network guy wakes up and says hey it's your problem you know it's not always the network it goes back to sleep but you were smart enough to understand that the API is a limited capacity in kubernetes to serve requests whether it's read or write and if you had a graph that graph would do something like that and maybe something went wrong during the night and some kind of an operator or that that you've installed because it was super cool you looked at the cncf website you installed that and it's working really great but you didn't understand that this actually lists your clusters objects every two</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=1315" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:55</a> minutes right and there is a machine learning job that needs to understand the completed status of the pods and it happens in 3 AM and this is why you woke up uh I can't sorry oh sorry yeah so here is a representation of this cool operator that you installed but if you look at the code of the operator or you really need to read me or you take a look at even the API server logs you will understand that this operator installs as a demon set on your 1000 nodes and every few minutes it's actually doing a list of all the pods to get status of the pods yeah that's pretty cool but when you do a list on objects in kubernetes API right you get all the information that you don't need you may need a single uh status there so the lesson here is try to understand when you install operators and Demon sets what do they actually do and what is the impact on the API if you have operators which are listing as demon says this could be uh quite critical my recommendation try to stick to operators which are uh if they have to do list at least from a single instance and not the demons that maybe a deployment right but that could kill your cluster if you don't understand it and it could be also fluently because if you use slow and D to enrich metadata in your logs of the namespace and the Pod name it will need to contact every log entry and some uh</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=1409" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:29</a> early code base didn't cache that information so you can imagine that if I have one two thousand logs per sec and I have to go 2000 times to get this information and then you say oh I need to buy new servers my apis are choking no you don't need to buy new service just need to cancel that particular metadata or just say I want the metadata only on the pods that are running on that node what can you do else there is another verb called watch and in architecture software architecture you don't want to list things you want to get a state and then get notification when something has changed you shouldn't pull change change change no that's bad architecture a good architecture says okay I get the state I watch and I say oh there is a change what is the change I integrate the change in my cache and in my database and from time to time I'm doing a Reconciliation I do a list because I need to understand that I'm on the correct path kubernetes has the watch API when you're doing Cube cattle minus W or M I don't remember it will actually watch right you start with there and if you scale the deployment you will just see the change that has been changed this is what these are the operators that you should choose to work with and if you're developer as a developerating code that connects to the API have the have a chat with them on watch instead of list because it's very easy for them to get this arbuck Rule and they can list and then you go back and wake up at night and say hey what's wrong here and this is not operator from cncf only it could be a machine learning job that someone wrote in your</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=1501" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:01</a> organization that needs to understand the job status so he says oh let me connect to this API called API server in kubernetes get this whole data oh it's easy yeah but there's other things which are racing uh and competing on the resources of the API server yeah uh for the postmortem so dive deep into the code don't just install those operators and say hey that works understand the impact scope the list and watch right so if you need to list a certain pods why do you need to list all the pods in the cluster maybe it's a specific namespace maybe it's only a specific deployment inside the specific namespace so always try to scope monitor the API servers and metrics and I don't care what you use guys dynatrace honeycomb grafana I don't care a batch make sure that you understand the your number of in-flight requests what is the cap and where do you start to see errors it doesn't really matter how you do it and last but not least kubernetes has added recently something called API priority and fairness you can actually say that particular service account that I've just did for this operator cannot do more than that that's pretty cool take a look at API priority and fairness next slide this is going to be really quick how many of you happen that you have a cluster they bootstrap a new cluster it doesn't matter terraform palumi cloud formation whatever and the cluster was broken everything looked okay you</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=1594" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:34</a> couldn't schedule pods how many of you oh you're good guys you're good you're either good or am I bad yeah so I've seen that quite a lot and I call them silent failures you know those times when you install kubernetes as a control plane in data plane so you bootstrap the control plane and sometimes on certain Cloud providers or or platforms you have to push like this environment variables right for cni plugins right and and and or there's the bootstrap process that starts with cubelet and you have to pass parameters right how many of you understand what happens if you don't pass a parameter so if for example you don't pass a custom networking parameter or it fails in AWS you won't be able to schedule pods if you enabled custom networking and in Azure it could be the same and I've seen a lot of cluster break because you can't really code everything for failure there are certain failures that will simply knock your cluster out and you will not be able to schedule and this could be also things like a taint that you wanted to put on a note group and this operation failed that means that you might see like very weird application running on your super expensive GPU instances you probably don't want to do that so how do you mitigate that um this is the next slide I'm just going to go over it really fast just decouple the control plane and the data plane bootstrap process if you're doing an automation I don't care which tool I presented here terraform</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=1685" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">28:05</a> but bootstrap only the control plane past all the parameters and all the configurations that you need before you start to deploy the data plane have some kind of a function as a code or an external process or a local exec terraform resource that will validate that all the configurations that you want to be there are actually there and only after that validation hook go ahead and call the terraform template or a stack that will actually bootstrap the data plane don't waste control plane expensive time if something went wrong now I have customers who go beyond that even they have a CD pipeline when I say CD pipeline you already have a CD pipeline most of you here that is actually testing whether the cluster should go live they schedule a pod and say okay that pod got a network it can do DNS it can do the egress and it can connect this to this third party that we've just configured with the control plane we've got this four tests up and running cluster is good to go so this is just an architecture I've built for my customer together with the brainstorm next slide please so decouple control plane and data plane bootstrap process it's a prevention it's a design insert validation Hooks and don't care what you use guys I'm not here to say use Lambda use whatever you want to use use bash just make sure that you're doing some kind of a validation code connect to the API server it could be a python and node.js that just validates the things that you wanted to validate and do a functional test a continuous deployment again this could be a very simple deployment as like a bot that</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=1779" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">29:39</a> deploys the Pod gets the metadata of the pods to understand if you got a network or if the elastic network interface was connected the second one into the virtual machine right these are secret and break it use secret breaker mechanism to break if it's not working yeah and this is the last lesson that I learned from my customer multi-tenancy and kubernetes I'm not going to go a lot on that but you got to be kidding me kubernetes was never planned to be a multi-tenant orchestrator folks I want to work you from a Dream It's a single tenant orchestrator I'm sorry I know that I work with a lot of SAS providers so still trying to augment kubernetes to be a multi-tenant but it's not so uh what kind of manifestations I see with customers I see customers who didn't understand correct kubernetes and multi-tenancy and got vertical attack vectors with untrusted tenants especially CMS systems oh I have this application that the customer uploads something and can run this script on the pod oh so you have a privileged pod you know that he can connect beneath to the node and kill your other customers oh really yeah yeah it's it's a it's not a Sandbox process you know it's C grouping and trying to unders customers can't really understand it and I understand why it's a completely different thinking that that even if you secure the vertical attack Vector with policy as a code or anything uh your tenants can move laterally and I will show you an example here if you can next slide this is the best example that I explained customers this</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=1872" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">31:12</a> is the slide that I show my customers when they say Kobe we want to go multi-tenancy oh you want to go multi-tenancy oh you're doing namespaces you think that this is the end no it's not the end if you have a customer bound to namespace a his spots can run on node a and node B right unless you're doing an affinity here so on the Pod level you can do at least an affinity and that's the red text That You Don't See beneath there it's easier but what happens when your pods needs to contact the API server the API server is a shared resource in a multi-tenancy cluster yeah you can do Arabic but it has some sharp edges there the only thing I'm saying think before you let your customer do multi-tenancy and there's a big difference between customers in SAS and internal development teams a big difference in the security exposure and whatever it needs next slide and it's probably one of the last slides that talks about postmortem work top to bottom when it comes to multi-tenancy don't offer multi-tenancy without understanding what the application can actually do call the guy in the room and say hey does the application allows the tenant to run an untrusted code that trusted code means that an active code inside report if the answer is yes then this is not a good candidate for multi-tenancy challenge those and tell them okay maybe you should separate that in a different architecture and I've been in a lot of those discussions and they end up with an isolated environment some kind of a bus with the queuing system that connects</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=1964" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">32:44</a> between them that's far better secure and take the onion approach don't let customer go with SAS workloads without policy as a code such as oppa or kiverno and yeah buy some runtime protection it's not the end of the day you can use their open source offering but the runtime protection products out there are another layer of defense that if someone escaped a container an attacker there is still this runtime protection so yeah if you need to do that and use build purpose build operation system as Last Mile Amazon for example has an opera system called battle rocket just Google as well in azure those Opera systems are have we've invested billions in trying to mitigate the attack surface if someone is able to break but again this is not a cure this is just if some mechanism fails a b might save you taking the onion approach and isolate appetizer team for customer it also depends on the appetite of isolation I call it if it's developers and you want to isolate them could be okay as a security policy not to to get yourself knock yourself your head in the door and and have a more relaxed but work with the scissors try to make sure they understand that you don't end up like these folks in this vector and these are this is the last slide for my presentation these are a few insights I collected as an architect in this area for the last two years kubernetes doesn't fit well for application</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/0i-GtIVLkr8?t=2056" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">34:16</a> workloads if you have a request response Model 12 Factor micro Services it's a beauty but if you have data stream applications State application application that needs to write with databases think twice whether you want to do it with kubernetes databases are for administrators pods are for Developers service meshes are still a start it brings the application to the network the networking to the application but they have long implementation times and sometimes they are not well understood if you need to discover Services you don't need service mesh service Discovery is an element within a service mesh not the opposite just just a thought there ebf is a paradigm shift but don't run to ebpf if you have IP tables problem go to ebpf because you can get great observability there a more security approach and I think this is the last slide of my presentation so I want to thank you all for that I hope you enjoyed</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Abstract</h5>
+                <p><p>This session will focus on lesson learnt from architecting and deploying (large) kubernetes clusters at production environments. The lessons are all real world, Ones that me and the customers have experienced. If I can "Save" one soul I have done my part :-)</p></p>
+              </div>
+              
+              
+              
+
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/0i-GtIVLkr8?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/0i-GtIVLkr8/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/0i-GtIVLkr8" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup and tickets</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://unpack.tech" target="_blank"><img src="../sponsors/unpack.webp?v=4956335118" style="--trim:15%" alt="unpack.tech"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$1K-5K"><span>$1K-5K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$5K-10K"><span>$5K-10K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$10K-25K"><span>$10K-25K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$25K+"><span>$25K+</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:mark@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #8a4175; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #e73830; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: underline; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:mark@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer py-5 theme-bg-primary">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://chat.whatsapp.com/KS1ce0jAHmNGAiOAoZG6zo"><i class="fab fa-whatsapp fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href=""><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href=""><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        <div class="py-4 text-center">
+            <video class="lazy-loop" poster="/assets/maupa GIF.poster.webp?v=a31d6d6197" aria-label="SREday Maupa" muted loop playsinline preload="none" style="width:400px;max-width:100%;height:auto;aspect-ratio:1/1;"><source data-src="/assets/maupa GIF.mov?v=1fcff7e491" type='video/quicktime; codecs="hvc1"'><source data-src="/assets/maupa GIF.webm?v=48617e2b00" type="video/webm"></video>
+        </div>
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=66c966f305"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: loops load and play only while on screen */(function(){var vs=document.querySelectorAll('video.lazy-loop');if(!vs.length)return;var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType)))return;function go(v){if(!v.dataset.on){v.dataset.on=1;if(v.dataset.src){v.src=v.dataset.src}else{v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src});v.load()}}var p=v.play();p&&p.catch&&p.catch(function(){})}if(!('IntersectionObserver'in window)){vs.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go(e.target):e.target.pause()})},{rootMargin:'300px'});vs.forEach(function(v){io.observe(v)})})()</script>
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

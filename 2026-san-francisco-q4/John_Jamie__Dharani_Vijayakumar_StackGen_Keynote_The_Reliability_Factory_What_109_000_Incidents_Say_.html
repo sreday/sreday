@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>John Jamie & Dharani Vijayakumar: The Reliability Factory: What 109,000 Incidents Say Comes Next for SRE | SREday San Francisco 2026 Q4</title>
+	<link rel="canonical" href="https://sreday.com/2026-san-francisco-q4/John_Jamie__Dharani_Vijayakumar_StackGen_Keynote_The_Reliability_Factory_What_109_000_Incidents_Say_">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="John Jamie &amp; Dharani Vijayakumar: The Reliability Factory: What 109,000 Incidents Say Comes Next for SRE | SREday San Francisco">
+	<meta property="og:description" content="We analyzed 109,000 incidents from the public status pages of 392 companies, along with hundreds of published post-mortems. We started with resolution times and then went under the hood, classifying...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2026-san-francisco-q4/John_Jamie__Dharani_Vijayakumar_StackGen_Keynote_The_Reliability_Factory_What_109_000_Incidents_Say_">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/be24041914d5a6b7.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/be24041914d5a6b7.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="John Jamie &amp; Dharani Vijayakumar: The Reliability Factory: What 109,000 Incidents Say Comes Next for SRE | SREday San Francisco">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="John Jamie &amp; Dharani Vijayakumar: The Reliability Factory: What 109,000 Incidents Say Comes Next for SRE | SREday San Francisco">
+	<meta name="twitter:description" content="We analyzed 109,000 incidents from the public status pages of 392 companies, along with hundreds of published post-mortems. We started with resolution times and then went under the hood, classifying...">
+	<meta name="twitter:image" content="https://sreday.com/og/be24041914d5a6b7.jpg">
+	<meta name="twitter:image:alt" content="John Jamie &amp; Dharani Vijayakumar: The Reliability Factory: What 109,000 Incidents Say Comes Next for SRE | SREday San Francisco">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="We analyzed 109,000 incidents from the public status pages of 392 companies, along with hundreds of published post-mortems. We started with resolution times and then went under the hood, classifying...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Twitter conversion tracking base code -->
+<script>
+	!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+	},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+	a=t.getElementsByTagName(n)[0],_later(function(){a.parentNode.insertBefore(u,a)}))}(window,document,'script');
+	twq('config','ofo1h');
+	</script>
+	<!-- End Twitter conversion tracking base code -->
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "The Reliability Factory: What 109,000 Incidents Say Comes Next for SRE",
+ "description": "We analyzed 109,000 incidents from the public status pages of 392 companies, along with hundreds of published post-mortems. We started with resolution times and then went under the hood, classifying each incident by failure mode, root cause and the remediation the team applied. The result is one of the most detailed public pictures of how production systems fail and how teams recover them. It also shows that a team's own response practice explains three times more of its resolution time than its industry does. The data also shows how AI is changing incidents. AI-related incidents grew from under 2% of the total in 2023 to more than 10% in 2026. Incidents caused by AI agents acting on production systems are rising sharply this year. With AI coding pushing change volume higher every quarter, SRE teams will face much more change than current practice was designed to handle. In the second half of the talk, we describe where we believe SRE goes next. Faster incident response on its own won't keep pace. The focus has to shift from mitigation to prevention, and the mitigation that remains has to become autonomous. Reliability becomes part of an operations factory, in which agentic systems check each change against known failure modes before it ships and mitigate what still breaks within the team's SLOs. Agents can only do that with a world model of the systems they run and a safe place to test a fix before applying it. Today's service and context graphs map what is deployed and how it connects. A world model also needs intended state, change history, SLOs, upstream providers and the failure patterns from our research. The SRE becomes a reliability architect, who designs this system and decides what agents are allowed to act on. We'll also propose an autonomy index to track how much operational work agents carry and how well they do it. Attendees will leave with insights from the incident research and a roadmap toward autonomous SRE.",
+ "thumbnailUrl": [
+  "https://sreday.com/2026-san-francisco-q4/teasers/John%20Jamie%20%26%20Dharani%20Vijayakumar.png",
+  "https://i.ytimg.com/vi/EsjLJSOHhZE/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/EsjLJSOHhZE",
+ "url": "https://sreday.com/2026-san-francisco-q4/John_Jamie__Dharani_Vijayakumar_StackGen_Keynote_The_Reliability_Factory_What_109_000_Incidents_Say_.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2026-11-06T09:00:00-07:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2026-san-francisco-q4/#event",
+  "name": "SREday San Francisco 2026 Q4",
+  "url": "https://sreday.com/2026-san-francisco-q4/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Harness.io HQ",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "San Francisco",
+    "streetAddress": "Harness, 55 Stockton St, San Francisco, CA 94108, USA",
+    "addressCountry": "United States"
+   }
+  },
+  "startDate": "2026-10-02T09:00:00-07:00",
+  "endDate": "2026-10-02T18:00:00-07:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "John Jamie",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "StackGen"
+   },
+   "sameAs": "https://www.linkedin.com/in/johnjamie"
+  },
+  {
+   "@type": "Person",
+   "name": "Dharani Vijayakumar",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "StackGen"
+   }
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday San Francisco 2026 Q4"
+ ],
+ "transcript": "Very excited to speak with you today. We're going to be speaking with you about the some thinking that we've been doing at at StackGen about where where the the SRE field is going given the growth of AI. And just to give you a heads up of where we're going to hit, we're going to we're going to look at some of the patterns and incidents that I mentioned this morning. And then we're going to then we're going to look and my colleague Dorani will talk about the implications. And our our sort of thought was summarized up here is that we need to start thinking of something that we're calling the the reliability factory. So that's where it's so we're going to head for us as we get through the talk here. Just to give you a quick sense of who we are. We both work at StackGen as I mentioned earlier. We focused on building building a product for for SREs. It's called Aiden for SRE. And I work on the marketing team and have headed up basically the research that's been done over the last the last the last several months into the incident patterns here. And I'm also joined by my colleague Dorani. Dorani, just want to introduce yourself to the team. >> Can you hear me? Yeah, myself Dorani. I'm a lead product marketing at StackGen and prior to StackGen I've been a product manager at AWS for Lambda networking and HashiCorp at HashiCorp as a product lead for HashiCorp Cloud Flow platform across Terraform, Vault and Consul. And briefly at JP Morgan Chase leading the SRE platform product initiatives. Yeah. Back to you. >> Thanks, Ronnie. >> Yep. >> So I I gave a quick a quick heads up what we're going to hit through on on the agenda here. So let's goodbye here. So where did we get these incidents from? So we looked at public status pages at Atlassian has a status of a product, many others. And basically we basically looked across hundreds of companies and basically pulled the history here to see over multiple years to see what what we could see. And what we found was some we were able to figure out. We're calling it kind of MTTR in this report. It's more it's but not exactly the correct definition perhaps because we look at the start and end time when it was publicly disclosed, which might be different from internal. But that 's how we did it. And then companies vary in according to how much information is disclosed about the incident. So for some of the incidents, we're deep dive in, try to understand the the nature of the failure some more. From what we understand, this is a biggest analysis that's been done of this style for this type of type of information. This is about 390 companies altogether. I think a couple of the companies here, I looked at the organizers told me who had registered. I think a couple of the companies here are actually in this data set. You can come and ask us later if you have a public status page, we can take a look for you if we're in and we're also happy to run the same analysis on yours if it's not on ours if you'd like to see how your numbers actually come out. So, we focused We ended up grouping the the the the companies into different sectors. I'll show later how the kind of the MTTR kind of breaks out there. We focused most in the last few years, but we did go back in time as well. We thought how this is different than other types of studies and so on that you might see is that this is based on the actual actual information that's disclosed to the public rather than people's opinions or estimates they might put into a survey. So, we felt it's a bit different from what was out there already. One of the thing that was very striking to us was that we saw it didn't appear that the time to resolve incidents seemed to be coming down dramatically in the last few years. This is a chart showing three broad groupings of types of companies here. We call them the the infrastructure tier, which is companies providing like fundamental cloud services, payments, various kind of utility type services, application tiers, so maybe like a salesforce.com, someone who's like a SaaS company or a consumer internet. And then also AI providers. So, we broke these out as we did see some interesting patterns they did seem to be making sort of year-on-year progress here. Yeah, quite quite what we when where we're going this we're a little concerned about this pattern. As you heard from the earlier talks, everyone raised their hands around the volume of PRs going up and so on over time. So, if you're going to have this pattern where the PRs are up, but it's still taking about the same time to resolve the incidents, that's going to make a that's a challenge for everyone in this room and the SRE profession as we see it. So, that's a a concern that we had picking picking up on the patterns here. One thing also we interpret in terms of why is the why these infrastructure companies taking longer. Our take is there's often more complex complex systems involved and also a higher penalty for being wrong, so you might take more time to check something out before you decide to implement your implement your solution. We also then double clicked into each of those three sectors here looking at different different sort of subsectors within those within those broad groupings to find out what the pattern was. And the AI model providers kind of mentioned had the best overall stats, shortest resolutions overall. It was interesting I think to look and see what are they doing. Perhaps they benefit maybe the nature of their product is such that fixes are maybe easier to easier to implement in some way, but but it is interesting they are at the top of the pack here. And then at the top I mentioned some of the more complex sort of high risk spaces at the higher end here. One thing that we also did and so below this we actually have data down to a company level. So for any folks who are in one of these sectors, maybe you have a status page or not, please let us know and we can give you sort of a company specific information here for folks that are interested to see what are what are the peer companies are doing in their in their field. We also found that these patterns are very stable sort of year to year. So we looked at each of the each of the types of companies and map them map each of these over time here. Not a lot of movement between them, which was quite quite interesting to us how stable these patterns were. And then the next thing that we did, so we thought that's interesting at the top level, how long does it take to resolve incidents, but what what's going on under the hood? And as kind of mentioned here, we're able to go in data varies about how much people give out, but what we're able to do was to we tried to characterize the incidents in three ways. The first was the failure modes, how did it appear, nature of the failure, what was the root cause, so was it a disclosure, what's the underlying thing that actually happened? And then lastly, what was the fix that was implemented? And so there's a lot it's it gets quite complex as we drill down into it, so all these crazy lines going on here. But but example one of the one of the top patterns was there's a dependency on a third party. I'm looking at the very bottom of the chart here that like AWS goes down for example or OpenAI goes down. Root cause yeah okay it's a it's an external third party. Third party being the cause, the most common solution was wait for the server to come back online. Very and then other ones see here next one was you've deployed something, something's gone wrong or maybe the configuration, there's an error there. So typical solution was find that error and do like a rollback, for example. So we characterized this and there's a sort of a long tail of the different different elements here. We thought that for for SREs at at a company, that you may or may not, depending on your volume of incidents, that may not may or may not make sense, but having the taxonomy of like what's going on within your company, what are the patterns year to year over time, could be an interesting tool particularly to report to leadership perhaps what's going on. I'll come just jump ahead slightly. One thing that we have done here to package for SRE teams who are interested, we have just characterized all these all these incident patterns into some taxonomies. If you would like to get a copy of that, we can share that with you here. So you can use the QR code here or or you can come and see us up the back as well. We also put some put some effort, which I'll come back to in a minute, into into the AI some AI specific patterns as well. I think many of the standard patterns will be very familiar to everybody, but maybe interesting to look at some emerging patterns that we're seeing on the AI side. And just to just to double click for example on the the failure patterns, here are the here's some of the drill down of how long it takes to resolve some of these individual types. So we did call out this kind of third parties again, often what has one of the longest resolution times. So as the growth and as everyone is using SaaS, PaaS, services and so on and their tools increasingly reliance on all our architectures today. So if you do have certain key dependencies, what one of the implications of our survey is should you consider having alternatives? What do you do when a key provider kind of goes down? What's the pattern that could make sense for that? Just an example of one of the patterns that we did see, there was a major a major AWS outage and we could actually see 140 different status pages that get alerts happen over the next the next couple of days here. So you you guys probably experienced some of these some of these kind of major outages as well, but this is a very notable one within the report here. So that's some of the macro patterns which is what's happening overall, what's happening in industry level, and then the other question is okay, if I'm working if I'm in SRE in a given company, how does this matter to me? How important are these factors versus other things? And does do these various stability patterns, does that mean there's not much I can do? Can we not move our own numbers? What we found though was that when we drill down to the level of an individual incident that basically there's plenty of latitude to basically for individual teams to kind of perform better at an individual incident level. There's very wide variability down at individual incident level in terms of what the patterns are here. And basically about 65% of the variability basically was related to how individual incidents are handled. The other three factors the team now realized one is not labeled, but first one was the industry regime which was about 8% the specific type of failure and then the company's pattern kind of overall. It did suggest there's a lot of a lot of variability in teams, a lot of potential to to to how each incident gets handled. Now the I mentioned earlier how was AI changing incidents? A couple of patterns that we saw. The first is that we saw AI related incidents have basically grown sixfold in the last three years. So suddenly if if you're not if you're not seeing it then you may. And we also characterized three types of AI failures. They're on the right here. The first was the AI is the upstream service, so this is say OpenAI or Anthropic goes down. The second is there's an issue with the model quality itself. So the service still running but it's not not cheering back the correct answers. And the last one which is the scary scariest one is sort of AI agents doing something that they shouldn't be doing in their own systems. I think you there's a lot of coverage right in the last few months. I mean it is the map's more security related than pure than directly SRE necessarily, but but we are seeing this as a concerning pattern for the future. The so the where the the incident is related to there's a problem with the model provider. So hey my so I'm a coding agent service, I rely on OpenAI and OpenAI is down or certain models are down from AI would be one example. Yep, yep. There is a a wider effect that's this probably under calls the number which is a wider effect which we have not tried to capture here which is AI coding causing causing a bug. So that's a more of an indirect type of incidents, but but that's that's not what we hit here. On the incident on the agent AI agents causing problems, we started to track these in the last few months. We've noticed that they're they're growing, it looks like kind of an exponential rate. So definitely something to to be to be wary of. The other factor in terms of and this is a chart that was shared by shared by the folks, I thought it was really good so I pulled into our presentation. I just saw in the last few days is thinking of where is the bottleneck in the software life cycle. And I think it seems like every few months it's moving one step closer to production. Originally the bottleneck was like just the product manager or someone's going to define, okay, what are we going to build? What's the constraint? And we're progressively seen it as AI is coming progressively moving closer and closer to production. So I think there was a show of hands earlier about the volume of PRs and so on. This is we're seeing the same same potential respect are coming coming in here now and now as we see the market. So that's a quick run through of the some of the data that we saw, some of the patterns. And now I'm going to hand it over to talk about what we see as some of the implications for SRE. >> Yeah. So I'll quickly walk through the implications for SRE. SRE as such humans and the agents assisting the the SRE teams and also operating autonomously. Yeah. So we use a lot of data at to inform our product decisions and like John said, a lot of AI cost incidents are on the rise, which is training SRE teams pretty much globally, right? Across verticals as well as across the kind of workloads that actually you care about. Yeah. On one hand, put on the next slide here. So, the view that we have taken, based on the data and the systems architectural first principles, is: as SREs, we'll have to quickly pivot into two building blocks where we need to apply our expertise and architectural skills, which is more on the preventive side as well as on the reactive side, which is more like the incident management stuff. Yeah. So on the preventive side on the left, code is delivered from an IDE, you check with your tests or evals and then you ship it. Yeah. There needs to be an SRE layer there as well as on the incident side. You got to mitigate it like super quick and the expectations are higher as the velocity increases. So this kind of model, I'm going to quickly skim through. We call it the factory model, wherein you're not slowing down your developers as well as SREs are actually scaling fast in terms of what they can do to reduce the mean time to resolution. So, just the basics of SRE. I'm not going to spend too much time here with this illustration. Midnight, get an alert, bunch of tool calls, manually scrape through it like copy over the credentials and whatnot. You finally figure out what's the issue and coordinate and all of lot of time spent in those, right? The the the future or the future picture, we want all of us to quickly pivot into a a cogent data model, we call the world model, wherein all the data from your observability systems or infrastructure systems or even your CICD systems are normalized into a data model so that yourself as humans, SREs as well as the agents have a clean, dependable data set to make decisions on, yeah? So, what does it take to build these data models? It's nothing new or rocket science here. Imagine the mental model of a librarian who's been like curating books forever and they they, what do you call? They go through the control vocabulary English, whatever, right? Your language, create sections for it and make strict standards around it and then put metadata standards on top, right? What's who's the owner, who's the author and whatnot and then carry that forward into the taxonomy, which is all about the hierarchy and then eventually creating a sort of a thesaurus, right? Who's what and who's related to what and whatnot, right? So, you actually apply that to your data set from many systems that you use and build a end-to-end knowledge graph, right? That we believe is the foundation. I'm just throwing an example here. A monitor rule is synonymous between Datadog monitor or Grafana. I don't care. It's pretty much the same, right? And how about observability if it comes from a knowledge or a run book like where observability is mentioned, you got to somehow map it to a Datadog monitor. So, these are all the the classic data techniques that you'll have to apply and normalize your data. So, what's happening, right? On on the left, we are today able to build we think of it as silos, not in a negative way, it's a building block to where we have to be. We keep building data sets which are more focused on narrow tools. What's happening is the expectations from leadership as as well as ourselves as an agent needs to solve everything across the board across my multi cloud, whereas the data is actually not clean and the expectations are only causing more and more grief and outages, right? As as pointed out in some of John's data set as well, yeah. So, gradually as we move to what we call as world model, which is world meaning world of your organization, right? Like how your company works and what are taxonomy within your SREs and the the developers and the platform end supporting them, right? As we move into those a world model system, our thesis is that these graphs will make your agents super damn powerful, right? I think that's where a lot of values what we derive and we want you all to embrace it, right? Whether you build it or buy from a vendor or do a hybrid, this is very important, yeah. So, what are some of the properties as you build or buy towards it? We need to have one vocabulary which is cogent across systems. You it needs to have a standardized reference ID. All the history maintained, your auditing logs and is my state file work this I remember seeing one of the the anthropic outages which basically involved state file actually being stale, yeah. So, you maintain history across all the data sets, yeah. And the integrity and proof points across these systems as they access these data. All of this need to be like taken care of. So, just to give you a mental model, you know, it's a jazzy, sexy diagram which in a simple world world, right? All of these are your thesaurus or your vocabulary across services, deployments, alerts, monitoring, and what not. On the right, you have your agents which are predominantly narrow job or task focused. Yeah. It could be an agent for incident management or monitoring. There could be an agent specifically around infrastructure self-service, right? There could be an agent for DevOps CI/CD pipeline, right? So doesn't matter, all these agents have to have a central world model so that they actually have a coordination and they're on are in sync to achieve the business outcome, right? That's our view and the architecture that we believe SREs should standardize into. Okay. So in a double click here, right? In terms of the job that we all can take and we all can upskill ourselves involved into. Predominantly today a lot of time is spent on responding. Myself I've had so many late night calls and outages and pages and pretty much done most of those, right? Like getting paged and what do you call writing postmortems and the mitigation steps and very stressful, right? On the other hand, on the right hand side, we are painting a picture where the SRE as a job or a function evolves into a reliability architect. What does it really mean? Own the world model, right? Because we all know as SRE the systems th"
+}</script>
+	
+<meta name="build" content="ab4391323d92">
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script>_later(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CQ2KV6LK8G';document.head.appendChild(s)})</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CQ2KV6LK8G');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17496979257');
+</script>
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	.theme-bg-primary {
+		background: #713660;
+	}
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+	}
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.9); color: var(--brand); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html">
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	<div id="home" class="hero-block">
+		<div id="hero-carousel" class="hero-carousel carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+			<div class="carousel-inner">
+				
+				<div class="carousel-item tinted active" style="background:url('../photos/sreday-san-francisco-2024-0.webp?v=472c83668f') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/sreday-san-francisco-2024-1.webp?v=734d2032e0') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/sreday-san-francisco-2024-2.webp?v=8138d4ffb8') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/sreday-san-francisco-2024-3.webp?v=30edb5da27') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/sreday-san-francisco-2024-4.webp?v=6641d24993') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/sreday-san-francisco-2024-5.webp?v=e5d92ae6f2') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-0.webp?v=6f56e3ec71') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-1.webp?v=39516b3bea') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-2.webp?v=2ec69187b6') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-3.webp?v=16d497ef3f') no-repeat center; background-size: cover;"></div>
+				
+			</div>
+
+		</div>
+		<div class="container">
+			<div class="hero-text-block text-center" style="max-width: 100%;">
+				<h1 class="logo retro mb-4"><img src="/assets/images/sreday_sticker.webp?v=d9588af3ae" alt="SREday" style="height: 200px;"></h1>
+				
+				<h2 class="text-white mb-3">Site Reliability, DevOps and Cloud</h2>
+				<h3 class="text-white"><i class="far fa-calendar-alt me-2"></i>October 2, 2026 <i class="fas fa-map-marker-alt mx-2"></i>San Francisco, CA, USA</h3>
+				<div class="hero-cta hero-cta-row">
+					
+					<ul class="social-list list-inline" style="margin:0;">
+						<li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+						<li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+					</ul>
+					
+					<a class="btn btn-secondary btn-lg cta-right" href="https://www.youtube.com/playlist?list=PLWwGLGZ-8f-U" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="white" style="vertical-align:middle;margin-right:6px"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>Playlist</a>
+					
+			    </div>
+				
+			</div><!--//hero-text-block-->
+		</div><!--//container-->
+
+	</div><!--//hero-block-->
+	
+
+	<div class="stats-block theme-bg-primary text-white py-4 text-center">
+		<div class="container">
+			<div class="row">
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">1</div>
+						<div class="unit">Day</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						
+						
+						<div class="number">29</div>
+						<div class="unit">Speakers</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">2</div>
+						<div class="unit">Tracks</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">140</div>
+						<div class="unit">Attendees</div>
+					</div><!--//item-->
+				</div><!--//col-->
+			</div>
+		</div><!--//container-->
+	</div><!--//stats-block-->
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+<section id="speakers-section" class="speakers-section section spk-glass">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <h1 class="section-heading talk-title is-mid text-center mb-4"><span class="kn-pill">Keynote</span>The Reliability Factory: What 109,000 Incidents Say Comes Next for SRE</h1>
+    <p class="talk-line aeo-hidden">Talk by John Jamie & Dharani Vijayakumar (StackGen) at SREday San Francisco 2026 Q4, October 2, 2026, San Francisco.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/John Jamie & Dharani Vijayakumar.webp?v=dfe0549cf1" class="card-img-top rounded-0" alt="John Jamie & Dharani Vijayakumar"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/johnjamie" aria-label="John Jamie & Dharani Vijayakumar on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">John Jamie & Dharani Vijayakumar</h5>
+            <div class="card-text mb-3">
+              <div class="meta">StackGen</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> Very excited to speak with you today. We're going to be speaking with you about the some thinking that we've been doing at at StackGen about where where the the SRE field is going given the growth of AI. And just to give you a heads up of where we're going to hit, we're going to we're going to look at some of the patterns and incidents that I mentioned this morning. And then we're going to then we're going to look and my colleague Dorani will talk about the implications. And our our sort of thought was summarized up here is that we need to start thinking of something that we're calling the the reliability factory. So that's where it's so we're going to head for us as we get through the talk here. Just to give you a quick sense of who we are. We both work at StackGen as I mentioned earlier. We focused on building building a product for for SREs. It's called Aiden for SRE. And I work on the marketing team and have headed up basically the research that's been done over the last the last the last several months into the incident patterns here.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=52" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:52</a> And I'm also joined by my colleague Dorani. Dorani, just want to introduce yourself to the team. &gt;&gt; Can you hear me? Yeah, myself Dorani. I'm a lead product marketing at StackGen and prior to StackGen I've been a product manager at AWS for Lambda networking and HashiCorp at HashiCorp as a product lead for HashiCorp Cloud Flow platform across Terraform, Vault and Consul. And briefly at JP Morgan Chase leading the SRE platform product initiatives. Yeah. Back to you. &gt;&gt; Thanks, Ronnie. &gt;&gt; Yep. &gt;&gt; So I I gave a quick a quick heads up what we're going to hit through on on the agenda here. So let's goodbye here. So where did we get these incidents from? So we looked at public status pages at Atlassian has a status of a product, many others. And basically we basically looked across hundreds of companies and basically pulled the history here to see over multiple years to see what what we could see. And what we found was some we were able to figure out. We're calling it kind of MTTR in this report. It's more it's but not exactly the correct definition perhaps because we look at the start and end time when it was publicly disclosed, which might be different from internal. But that 's how we did it. And then companies vary in according to how much information is disclosed about the incident. So for some of the incidents, we're deep dive in, try to understand the the nature of the failure some more. From what we understand, this is a biggest analysis that's been done of this style for this type of type of information. This is about 390 companies altogether. I think a couple of the companies here, I looked at the organizers told me who had registered. I think a couple of the companies here are actually in this data set. You can come and ask us later if you have a public status page, we can take a look for you if we're in and we're also happy to run the same</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=143" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:23</a> analysis on yours if it's not on ours if you'd like to see how your numbers actually come out. So, we focused We ended up grouping the the the the companies into different sectors. I'll show later how the kind of the MTTR kind of breaks out there. We focused most in the last few years, but we did go back in time as well. We thought how this is different than other types of studies and so on that you might see is that this is based on the actual actual information that's disclosed to the public rather than people's opinions or estimates they might put into a survey. So, we felt it's a bit different from what was out there already. One of the thing that was very striking to us was that we saw it didn't appear that the time to resolve incidents seemed to be coming down dramatically in the last few years. This is a chart showing three broad groupings of types of companies here. We call them the the infrastructure tier, which is companies providing like fundamental cloud services, payments, various kind of utility type services, application tiers, so maybe like a salesforce.com, someone who's like a SaaS company or a consumer internet.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=198" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:18</a> And then also AI providers. So, we broke these out as we did see some interesting patterns they did seem to be making sort of year-on-year progress here. Yeah, quite quite what we when where we're going this we're a little concerned about this pattern. As you heard from the earlier talks, everyone raised their hands around the volume of PRs going up and so on over time. So, if you're going to have this pattern where the PRs are up, but it's still taking about the same time to resolve the incidents, that's going to make a that's a challenge for everyone in this room and the SRE profession as we see it. So, that's a a concern that we had picking picking up on the patterns here. One thing also we interpret in terms of why is the why these infrastructure companies taking longer. Our take is there's often more complex complex systems involved and also a higher penalty for being wrong, so you might take more time to check something out before you decide to implement your implement your solution.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=247" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:07</a> We also then double clicked into each of those three sectors here looking at different different sort of subsectors within those within those broad groupings to find out what the pattern was. And the AI model providers kind of mentioned had the best overall stats, shortest resolutions overall. It was interesting I think to look and see what are they doing. Perhaps they benefit maybe the nature of their product is such that fixes are maybe easier to easier to implement in some way, but but it is interesting they are at the top of the pack here. And then at the top I mentioned some of the more complex sort of high risk spaces at the higher end here. One thing that we also did and so below this we actually have data down to a company level. So for any folks who are in one of these sectors, maybe you have a status page or not, please let us know and we can give you sort of a company specific information here for folks that are interested to see what are what are the peer companies are doing in their in their field.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=295" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:55</a> We also found that these patterns are very stable sort of year to year. So we looked at each of the each of the types of companies and map them map each of these over time here. Not a lot of movement between them, which was quite quite interesting to us how stable these patterns were. And then the next thing that we did, so we thought that's interesting at the top level, how long does it take to resolve incidents, but what what's going on under the hood? And as kind of mentioned here, we're able to go in data varies about how much people give out, but what we're able to do was to we tried to characterize the incidents in three ways. The first was the failure modes, how did it appear, nature of the failure, what was the root cause, so was it a disclosure, what's the underlying thing that actually happened? And then lastly, what was the fix that was implemented? And so there's a lot it's it gets quite complex as we drill down into it, so all these crazy lines going on here. But but example one of the one of the top patterns was there's a dependency on a third party. I'm looking at the very bottom of the chart here that like AWS goes down for example or OpenAI goes down.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=351" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:51</a> Root cause yeah okay it's a it's an external third party. Third party being the cause, the most common solution was wait for the server to come back online. Very and then other ones see here next one was you've deployed something, something's gone wrong or maybe the configuration, there's an error there. So typical solution was find that error and do like a rollback, for example. So we characterized this and there's a sort of a long tail of the different different elements here. We thought that for for SREs at at a company, that you may or may not, depending on your volume of incidents, that may not may or may not make sense, but having the taxonomy of like what's going on within your company, what are the patterns year to year over time, could be an interesting tool particularly to report to leadership perhaps what's going on. I'll come just jump ahead slightly. One thing that we have done here to package for SRE teams who are interested, we have just characterized all these all these incident patterns into some taxonomies. If you would like to get a copy of that, we can share that with you here. So you can use the QR code here or or you can come and see us up the back as well.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=411" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:51</a> We also put some put some effort, which I'll come back to in a minute, into into the AI some AI specific patterns as well. I think many of the standard patterns will be very familiar to everybody, but maybe interesting to look at some emerging patterns that we're seeing on the AI side. And just to just to double click for example on the the failure patterns, here are the here's some of the drill down of how long it takes to resolve some of these individual types. So we did call out this kind of third parties again, often what has one of the longest resolution times. So as the growth and as everyone is using SaaS, PaaS, services and so on and their tools increasingly reliance on all our architectures today. So if you do have certain key dependencies, what one of the implications of our survey is should you consider having alternatives? What do you do when a key provider kind of goes down? What's the pattern that could make sense for that?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=456" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:36</a> Just an example of one of the patterns that we did see, there was a major a major AWS outage and we could actually see 140 different status pages that get alerts happen over the next the next couple of days here. So you you guys probably experienced some of these some of these kind of major outages as well, but this is a very notable one within the report here. So that's some of the macro patterns which is what's happening overall, what's happening in industry level, and then the other question is okay, if I'm working if I'm in SRE in a given company, how does this matter to me? How important are these factors versus other things? And does do these various stability patterns, does that mean there's not much I can do? Can we not move our own numbers? What we found though was that when we drill down to the level of an individual incident that basically there's plenty of latitude to basically for individual teams to kind of perform better at an individual incident level. There's very wide variability down at individual incident level in terms of what the patterns are here.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=507" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:27</a> And basically about 65% of the variability basically was related to how individual incidents are handled. The other three factors the team now realized one is not labeled, but first one was the industry regime which was about 8% the specific type of failure and then the company's pattern kind of overall. It did suggest there's a lot of a lot of variability in teams, a lot of potential to to to how each incident gets handled. Now the I mentioned earlier how was AI changing incidents? A couple of patterns that we saw. The first is that we saw AI related incidents have basically grown sixfold in the last three years. So suddenly if if you're not if you're not seeing it then you may. And we also characterized three types of AI failures. They're on the right here. The first was the AI is the upstream service, so this is say OpenAI or Anthropic goes down.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=553" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:13</a> The second is there's an issue with the model quality itself. So the service still running but it's not not cheering back the correct answers. And the last one which is the scary scariest one is sort of AI agents doing something that they shouldn't be doing in their own systems. I think you there's a lot of coverage right in the last few months. I mean it is the map's more security related than pure than directly SRE necessarily, but but we are seeing this as a concerning pattern for the future. The so the where the the incident is related to there's a problem with the model provider. So hey my so I'm a coding agent service, I rely on OpenAI and OpenAI is down or certain models are down from AI would be one example. Yep, yep. There is a a wider effect that's this probably under calls the number which is a wider effect which we have not tried to capture here which is AI coding causing causing a bug. So that's a more of an indirect type of incidents, but but that's that's not what we hit here.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=606" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:06</a> On the incident on the agent AI agents causing problems, we started to track these in the last few months. We've noticed that they're they're growing, it looks like kind of an exponential rate. So definitely something to to be to be wary of. The other factor in terms of and this is a chart that was shared by shared by the folks, I thought it was really good so I pulled into our presentation. I just saw in the last few days is thinking of where is the bottleneck in the software life cycle. And I think it seems like every few months it's moving one step closer to production. Originally the bottleneck was like just the product manager or someone's going to define, okay, what are we going to build? What's the constraint? And we're progressively seen it as AI is coming progressively moving closer and closer to production. So I think there was a show of hands earlier about the volume of PRs and so on. This is we're seeing the same same potential respect are coming coming in here now and now as we see the market.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=655" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:55</a> So that's a quick run through of the some of the data that we saw, some of the patterns. And now I'm going to hand it over to talk about what we see as some of the implications for SRE. &gt;&gt; Yeah. So I'll quickly walk through the implications for SRE. SRE as such humans and the agents assisting the the SRE teams and also operating autonomously. Yeah. So we use a lot of data at to inform our product decisions and like John said, a lot of AI cost incidents are on the rise, which is training SRE teams pretty much globally, right? Across verticals as well as across the kind of workloads that actually you care about. Yeah. On one hand, put on the next slide here. So, the view that we have taken, based on the data and the systems architectural first principles, is: as SREs, we'll have to quickly pivot into two building blocks where we need to apply our expertise and architectural skills, which is more on the preventive side as well as on the reactive side, which is more like the incident management stuff. Yeah.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=714" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:54</a> So on the preventive side on the left, code is delivered from an IDE, you check with your tests or evals and then you ship it. Yeah. There needs to be an SRE layer there as well as on the incident side. You got to mitigate it like super quick and the expectations are higher as the velocity increases. So this kind of model, I'm going to quickly skim through. We call it the factory model, wherein you're not slowing down your developers as well as SREs are actually scaling fast in terms of what they can do to reduce the mean time to resolution. So, just the basics of SRE. I'm not going to spend too much time here with this illustration. Midnight, get an alert, bunch of tool calls, manually scrape through it like copy over the credentials and whatnot.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=758" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:38</a> You finally figure out what's the issue and coordinate and all of lot of time spent in those, right? The the the future or the future picture, we want all of us to quickly pivot into a a cogent data model, we call the world model, wherein all the data from your observability systems or infrastructure systems or even your CICD systems are normalized into a data model so that yourself as humans, SREs as well as the agents have a clean, dependable data set to make decisions on, yeah? So, what does it take to build these data models? It's nothing new or rocket science here. Imagine the mental model of a librarian who's been like curating books forever and they they, what do you call? They go through the control vocabulary English, whatever, right? Your language, create sections for it and make strict standards around it and then put metadata standards on top, right? What's who's the owner, who's the author and whatnot and then carry that forward into the taxonomy, which is all about the hierarchy and then eventually creating a sort of a thesaurus, right? Who's what and who's related to what and whatnot, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=827" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:47</a> So, you actually apply that to your data set from many systems that you use and build a end-to-end knowledge graph, right? That we believe is the foundation. I'm just throwing an example here. A monitor rule is synonymous between Datadog monitor or Grafana. I don't care. It's pretty much the same, right? And how about observability if it comes from a knowledge or a run book like where observability is mentioned, you got to somehow map it to a Datadog monitor. So, these are all the the classic data techniques that you'll have to apply and normalize your data. So, what's happening, right? On on the left, we are today able to build we think of it as silos, not in a negative way, it's a building block to where we have to be.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=872" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:32</a> We keep building data sets which are more focused on narrow tools. What's happening is the expectations from leadership as as well as ourselves as an agent needs to solve everything across the board across my multi cloud, whereas the data is actually not clean and the expectations are only causing more and more grief and outages, right? As as pointed out in some of John's data set as well, yeah. So, gradually as we move to what we call as world model, which is world meaning world of your organization, right? Like how your company works and what are taxonomy within your SREs and the the developers and the platform end supporting them, right? As we move into those a world model system, our thesis is that these graphs will make your agents super damn powerful, right? I think that's where a lot of values what we derive and we want you all to embrace it, right? Whether you build it or buy from a vendor or do a hybrid, this is very important, yeah.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=933" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:33</a> So, what are some of the properties as you build or buy towards it? We need to have one vocabulary which is cogent across systems. You it needs to have a standardized reference ID. All the history maintained, your auditing logs and is my state file work this I remember seeing one of the the anthropic outages which basically involved state file actually being stale, yeah. So, you maintain history across all the data sets, yeah. And the integrity and proof points across these systems as they access these data. All of this need to be like taken care of. So, just to give you a mental model, you know, it's a jazzy, sexy diagram which in a simple world world, right? All of these are your thesaurus or your vocabulary across services, deployments, alerts, monitoring, and what not. On the right, you have your agents which are predominantly narrow job or task focused. Yeah. It could be an agent for incident management or monitoring.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=991" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:31</a> There could be an agent specifically around infrastructure self-service, right? There could be an agent for DevOps CI/CD pipeline, right? So doesn't matter, all these agents have to have a central world model so that they actually have a coordination and they're on are in sync to achieve the business outcome, right? That's our view and the architecture that we believe SREs should standardize into. Okay. So in a double click here, right? In terms of the job that we all can take and we all can upskill ourselves involved into. Predominantly today a lot of time is spent on responding. Myself I've had so many late night calls and outages and pages and pretty much done most of those, right? Like getting paged and what do you call writing postmortems and the mitigation steps and very stressful, right? On the other hand, on the right hand side, we are painting a picture where the SRE as a job or a function evolves into a reliability architect.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=1047" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:27</a> What does it really mean? Own the world model, right? Because we all know as SRE the systems that power the health, maintenance of our company or organization. So own the world model, be buy or build doesn't matter. And then decide the the agents actions like what it can act and what it cannot act. And then continuously monitor it, right? Like during an incident or proactive mitigation, right? Keep a review on the actions that the agents are taking. You need a system for all of this, right? And then finally postmortem is something it's very important so that you keep the learning going on for yourself as SRE teams and for the systems, yeah. So that's what we claim or call us a reliability architect. And we do see some proof points when we speak with SREs and customers who want to get there, yeah.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=1096" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:16</a> And in order to get there, you You continuously monitor and measure it. This is more somebody in the leadership, right? Like how do you metrics around it? Everything is an OKR end of the day for leadership, right? If you put an OKR for agents, it's going to fumble, yeah? But how do you put an OKR on ourselves or measurement, right? Start simple, right? We put a put a couple here, aim for a negative MTTD, which is be super preventive and proactive about your failures that are going to happen. It's not impossible with a lot of sandboxing environments and the checks and balances that you can put more towards the left. Think it's not shift left, I'm going to shift everywhere pretty much, right? So you got to be more proactive with so many PRs going on.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=1138" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:58</a> That's the significance of having a negative MTTD. And then the autonomy index, right? Agents are going to keep doing their jobs only as good as the data that you give them, right? And how do you keep a tab as leaders on them by having an index in terms of how well they perform and the quality of their work, right? And if they fumble, that's fine. It's an ongoing exercise. We got to keep a handle on. Those are the metrics there. And again, this might sound like super futuristic and super fancy to say an autonomous SRE, but there are ways and means to get there. Start simple, take a couple of workloads and a few observability tooling, start doing the data model size, and then keep picking the agents that you really need so that you can free up some of your SRE time. That's how we do that.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EsjLJSOHhZE?t=1188" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:48</a> Again, John and I are going to be here, happy to chat more on our research and the solutions place we are exploring for products. &gt;&gt; Yeah, thanks so much everybody. Cheers.</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Abstract</h5>
+                <p><p>We analyzed 109,000 incidents from the public status pages of 392 companies, along with hundreds of published post-mortems. We started with resolution times and then went under the hood, classifying each incident by failure mode, root cause and the remediation the team applied. The result is one of the most detailed public pictures of how production systems fail and how teams recover them. It also shows that a team's own response practice explains three times more of its resolution time than its industry does.
+The data also shows how AI is changing incidents. AI-related incidents grew from under 2% of the total in 2023 to more than 10% in 2026. Incidents caused by AI agents acting on production systems are rising sharply this year. With AI coding pushing change volume higher every quarter, SRE teams will face much more change than current practice was designed to handle.
+In the second half of the talk, we describe where we believe SRE goes next. Faster incident response on its own won't keep pace. The focus has to shift from mitigation to prevention, and the mitigation that remains has to become autonomous. Reliability becomes part of an operations factory, in which agentic systems check each change against known failure modes before it ships and mitigate what still breaks within the team's SLOs.
+Agents can only do that with a world model of the systems they run and a safe place to test a fix before applying it. Today's service and context graphs map what is deployed and how it connects. A world model also needs intended state, change history, SLOs, upstream providers and the failure patterns from our research. The SRE becomes a reliability architect, who designs this system and decides what agents are allowed to act on. We'll also propose an autonomy index to track how much operational work agents carry and how well they do it.
+Attendees will leave with insights from the incident research and a roadmap toward autonomous SRE.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Bio</h5>
+                <p><p>John Jamie is VP of Marketing at StackGen, where he leads the State of Reliability research program and the launch of StackGen's autonomous SRE capabilities. He has spent about a decade in cloud infrastructure and operations, including roles at Platform9 and at Sedai. StackGen is his second company working on autonomous operations. He presented the State of Reliability findings on LinkedIn Live in August, has spoken on SRE topics at SREday, and is a multi-time SREcon attendee.</p>
+<p>Dharani Vijayakumar is Director of Product, Technical GTM at StackGen, where he leads product marketing and technical go-to-market for the Aiden agentic platform. Before rejoining StackGen this year, he worked on AI agents as Executive Director of Product Management for the Data and AI/ML platform at JPMorganChase. In an earlier role at StackGen, he launched a developer self-service AI agent for infrastructure. He has also held product management and engineering roles at HashiCorp, AWS and Cisco, including product work on HashiCorp Cloud Platform and AWS Lambda. He holds an MS in Computer Science and Engineering from Penn State and an MBA from Santa Clara University.</p></p>
+              </div>
+              
+
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/EsjLJSOHhZE?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/EsjLJSOHhZE/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/EsjLJSOHhZE" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup and tickets</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.signadot.com/" target="_blank"><img src="../sponsors/signadot.png?v=a7086e9551" style="--trim:33%" alt="Signadot"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.stackgen.com/" target="_blank"><img src="../sponsors/stackgen.png?v=add6ba5fb6" style="--trim:37%" alt="StackGen"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://truffleroot.ai/" target="_blank"><img src="../sponsors/Truffleroot.webp?v=b9232030a3" style="--trim:39%" alt="truffleroot"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://reliaburger.com/" target="_blank"><img src="../sponsors/reliaburger.webp?v=6b7d053a1c" style="--trim:7%" alt="Reliaburger"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show/" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US" checked><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK"><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$1K-5K"><span>$1K-5K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$5K-10K"><span>$5K-10K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$10K-25K"><span>$10K-25K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$25K+"><span>$25K+</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #8a4175; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #e73830; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: underline; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer py-5 theme-bg-primary">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        <div class="py-4 text-center">
+            <video class="lazy-loop" poster="/assets/maupa GIF.poster.webp?v=a31d6d6197" aria-label="SREday Maupa" muted loop playsinline preload="none" style="width:400px;max-width:100%;height:auto;aspect-ratio:1/1;"><source data-src="/assets/maupa GIF.mov?v=1fcff7e491" type='video/quicktime; codecs="hvc1"'><source data-src="/assets/maupa GIF.webm?v=48617e2b00" type="video/webm"></video>
+        </div>
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=66c966f305"></script>
+<script defer src="/assets/js/community.js?v=225c4aa3b8" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: loops load and play only while on screen */(function(){var vs=document.querySelectorAll('video.lazy-loop');if(!vs.length)return;var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType)))return;function go(v){if(!v.dataset.on){v.dataset.on=1;if(v.dataset.src){v.src=v.dataset.src}else{v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src});v.load()}}var p=v.play();p&&p.catch&&p.catch(function(){})}if(!('IntersectionObserver'in window)){vs.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go(e.target):e.target.pause()})},{rootMargin:'300px'});vs.forEach(function(v){io.observe(v)})})()</script>
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

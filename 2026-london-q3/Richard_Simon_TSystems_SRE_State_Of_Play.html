@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Richard Simon: SRE State Of Play | SREday London 2026 Q3</title>
+	<link rel="canonical" href="https://sreday.com/2026-london-q3/Richard_Simon_TSystems_SRE_State_Of_Play">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Richard Simon: SRE State Of Play | SREday London">
+	<meta property="og:description" content="This talk will focus on the latest developments affecting the SRE space, including the proliferation of AI tools and how both Platform Engineering and Observability influence SRE. There will be...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2026-london-q3/Richard_Simon_TSystems_SRE_State_Of_Play">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/761ef751e3f05ee6.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/761ef751e3f05ee6.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Richard Simon: SRE State Of Play | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Richard Simon: SRE State Of Play | SREday London">
+	<meta name="twitter:description" content="This talk will focus on the latest developments affecting the SRE space, including the proliferation of AI tools and how both Platform Engineering and Observability influence SRE. There will be...">
+	<meta name="twitter:image" content="https://sreday.com/og/761ef751e3f05ee6.jpg">
+	<meta name="twitter:image:alt" content="Richard Simon: SRE State Of Play | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="This talk will focus on the latest developments affecting the SRE space, including the proliferation of AI tools and how both Platform Engineering and Observability influence SRE. There will be...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Twitter conversion tracking base code -->
+<script>
+	!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+	},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+	a=t.getElementsByTagName(n)[0],_later(function(){a.parentNode.insertBefore(u,a)}))}(window,document,'script');
+	twq('config','ofo1h');
+	</script>
+	<!-- End Twitter conversion tracking base code -->
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "SRE State Of Play",
+ "description": "This talk will focus on the latest developments affecting the SRE space, including the proliferation of AI tools and how both Platform Engineering and Observability influence SRE. There will be information from the latest events, enterprises and the SRE Report 2026. Key takeaways are, learning about the latest developments influencing the SRE space, the technologies in demand and upcoming that help SRE practitioners and strategic tips on how to navigate the high seas of supporting business services by crafting an SRE Operating Model.",
+ "thumbnailUrl": [
+  "https://sreday.com/2026-london-q3/teasers/Richard%20Simon.png",
+  "https://i.ytimg.com/vi/5wZok6WS5Eg/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/5wZok6WS5Eg",
+ "url": "https://sreday.com/2026-london-q3/Richard_Simon_TSystems_SRE_State_Of_Play.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2026-10-29T09:00:00+01:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2026-london-q3/#event",
+  "name": "SREday London 2026 Q3",
+  "url": "https://sreday.com/2026-london-q3/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Everyman Canary Wharf, Level -2, Upper Bank St, Crossrail Pl, Canary Wharf Estate, London E14 5AR, UK",
+    "addressCountry": "United Kingdom"
+   }
+  },
+  "startDate": "2026-09-24T09:30:00+01:00",
+  "endDate": "2026-09-24T17:00:00+01:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Richard Simon",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "T-Systems"
+   },
+   "sameAs": "https://www.linkedin.com/in/richard-simon-0272768a/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday London 2026 Q3"
+ ],
+ "transcript": "All right. So, good afternoon, everybody. thanks all for, coming. my name is Richard Simon. I work as a Chief Technology Officer for T-Systems. T-Systems is part of, Deutsche Telekom. so if you kind of think of British Telecom, Deutsche Telekom is the German version, of that. All right. So, my presentation really, I thought it will kind of bring in a little bit around, and discuss around sort of the, the state of this area, where things are. There's lots of disruption going on, lots of changes happening. so I thought maybe we kind of take stock, of where we are. Okay. So, as I said, I work as a CTO for T-Systems. I've been in, in the industry for, a very long time. I've worked for different types of vendors. I've done different types of roles in the past. I'm one of those kind of people who enjoys doing different things. I don't like to stick to just one type of role. And obviously now as a, a CTO, I'm very much in the sort of cloud native space, open source space, AI of course, as an advocate as well. I do lots of presentations, hence today. also have, YouTube channels. I'll give you a little bit more detail in regards to that later on, as well. All right. So, what are we gonna do? So, yeah, we're gonna talk a little bit about SRE, where SRE is really and has kind of growing up. we'll talk a little bit about the challenges, the complexities that are sort of happening. Those are all sort of affecting SRE and indeed all the other sort of surrounding, disciplines as well. we'll look at, how AI is really affecting that and kind of changing the rules. look at observability as something that's actually changing. I did a, separate presentation, recently on observability. We kind of looked at observability and AI and how AI is influencing observability. So we'll, look a little, little bit more in regards… And how that can kind of be a control plane, if you like, and kind of play its, role in the, the overall sort of, technology, around S-SRE. And then, we'll look at the sort of the future of SRE. Where's kind of SRE, going to go next? What's gonna actually happen? and what's gonna happen to the SRE role? So stay tuned for that. Okay. And then we'll draw some conclusions. I will try and give you some time, towards the end, hopefully, if I have enough time to do that, for Q&A. But, let's crack along. Let's move on from the, agenda there. Okay. So, SRE has definitely grown up. we've kind of moved from that sort of passive, way of doing, sort of support and that kind of reactive way to, to incidents, to a lot more sort of proactive reliability and kind of having, distributed ownership, and obviously making use of things like, you know, observability, and automation as well. The reality kind of right now, where we are right now, is really sort of around AI-assisted investigation. So we've seen AI agents, for example, in the SRE space, so kind of SRE AI agents if you like. A number of vendors have kind of been announcing those and, introducing those into their platforms. platform integration, of course, that's still sort of continuing. but we're kind of, you know, looking around governance for that sort of AI there. and also, kind of getting into this sort of continuous loop, as well in terms of how we actually do things. Okay. so q-question really is no longer around, should we do SRE? I think we've pretty much answered that. and lots of things have happened, around, the sort of areas that I looked at. Lots of, research and reports have come out from various vendors that all kind of point towards really SRE being, you know, another established discipline, including, or included with things like, you know, platform engineering, observability, and so on. So a lot of that kind of, content is, you know, is all happening right now, and we're seeing a lot of that kind of come through from platform engineering influencing it and also observability influencing it as well. So, I've got lots of content on these slides. I'm only gonna sort of hit through everything just to kind of make sure that we, stick on time. but one of the things that actually came out in some of the reports that I looked at, so this is, from, LogicMonitor or Catchpoint, which is part of LogicMonitor. they put out an SRE report recently. and this is actually kind of looking around, slow being the new down, sort of, you know, perspective. So this is quite interesting because we're now kind of, you know, sh- again, shifting the, the goalpost in terms of how SRE is perceived and what SRE is actually, doing as well going forward. okay, so complexity. So, why are some of the kind of old ways of working and the old patterns of working not really, sort of coming under pressure now? so there's a lot of complexity obviously. So we've seen things like, you know, the, the cloud native sort of stack, you know, I guess can get quite complicated. Lots of different, layers to look at, lots of different areas of disciplines like security and, things like cost management and so on. So there's a whole bunch of things that you kind of need to look at really. so all of that could translate into kind of failure modes. You know, it just kind of makes things very complicated for, our SRE folks to be able to actually, you know, keep things or keep the lights on. so yeah, more dependencies, more velocity in terms of the releases, especially now with AI generating lots of code as well. and that kind of can cause more uncertainty in terms of, you know, what the root causes could be. and because things are, you know, with AI, for example, it's not so-- it's a non-deterministic system, so we don't really know what's happening there. So we need to kind of, keep an eye on, you know, how this, sort of environment's really getting more complicated. And obviously adding more tools to, you know, to our sort of arsenal. Yes, it can help, I think, in certain cases, but also obviously adds complexity as well. Okay. So, yeah, re-reliability is kind of a, you know… That stack has a sort of an integration tax. So this is kind of, you know, the, the report is-- shows you that how much integration is actually being, you know, how much time is being put into kind of integrating things and actually making things work for SREs as well. So a lot of the time folks have spent a lot of time, you know, five percent of their time, you know, just connecting tools and making things work, as well. So that's kind of all part of this, complexity that's being added to, to SRE. and obviously resilience, again, you know, controlled sort of failure, is the sort of, you know, is a sort of a rehearsal. and we're moving sort of away from that sort of chaos engineering. If you've heard me sort of presenting to normies all the time, and when I say chaos engineering to them, they kind of freak out, with the word, chaos. So, this kind of, you know, new way of, adding terminology to, again, essentially really make or bring SRE into, into the mainstream Okay. So as we said, AI is kind of changing the rules. yeah, so it's both a workload 'cause obviously we now have an AI stack to look after, a software stack to look after, and those are not easy to look after. I think I'm not sure if you kind of understand the, the point, but there's a, you know, the… AI is, is essentially an HPC workload, right? If you look at the, the stack of the software, the tooling and so on, so never mind sort of Kubernetes and the CNCF trying to containerize everything and put it on, you know, Kubernetes. But actually if you just put it on bare metal, it's really an HPC workload, right? So you've got all the tooling, you've got all the stuff that, you know, comes with that. Now, so that really makes it, quite complicated to, to look after. So it's both a workload that we need to look after, but it can also be a tool as well that we can actually make use of as we're sort of doing our, you know, SRE roles. so that kind of duality maybe asks, you know, puts out a couple of questions. So can we trust AI workloads? and then can we trust AI helping us to operate, the workloads as well? So that's maybe the, the dilemma there. Okay. obviously, I mean, it can help. So AI is, you know, is very useful. As I said, in, you know, the observability space, we can now do kind of autonomous remediation. We can launch agents that can go after and look after our, you know, business services, for example, and then we can talk to them. We can ask, you know, \"Give me the top three reasons why this problem is happening. Give me the top three reasons how I can fix it,\" and things like that. So that's all part of, you know, observability platforms. so obviously, you know, we've, we've kind of got that, sort of aspect of it. but again, because it's something that can generate, you know, things very quickly and very, easily, it can kind of add to that sort of AI slop, bubble, as well, if you like. So we have to kind of, you know, make use of AI, in the appropriate way, not just kind of make use of it because it's on a platform that we can, you know, that we have access to. Okay. And then, yeah, trust kind of becomes an engineering control really. So, you know, again, although those tools, as I said, are there, there's a struggle really to make, make use of them. So only about thirteen percent, according to the, Catchpoint, report, only about thirteen percent, actually feel very, you know, confident, in actually AI assisting, in terms of reliability. And then seventy-two percent report, at least some comfort with AI-generated, content or incident responses actually being, you know, accurate and, and sort of being trusted as well. So clearly we've still got a long way. The tools are there. We've still got a long way to kind of, you know, get into, actually relying on AI and whatever AI puts out, we can, you know, we can trust that or not. Okay. So observability becomes the, the control plane. So as I said, observability is kind of, you know, gained AI. if you kind of look at all the SaaS platforms, pretty much everybody's doing both autonomous, you know, remediation, and also agentic AI ops as well. So I think those are the two things that I found that, you know, most vendors are kind of heading towards. So pretty much the same thing. They don't all call it the same thing, but those are the two things that they're essentially doing. So it's a gen AI in the sort of AI ops space, to, you know, recognize your patterns. As I said, you can actually now converse with it and things like that, but also, in terms of actually taking, actions as well to, you know, remediate, problems. so certainly SREs, yeah, I'm think-- I don't know what the three percent are using, but the ninety-seven percent, of SREs are actually using, observability, so that's good. So at least kind of that's become, you know, fairly, fairly normal. yeah, and this kind of, you know, control plane concept, as I said, this kind of separates really some of those operations and tools that you use in, in ops, and it kind of puts it in a, in a separate sort of, control plane that you can actually add more, functionality to. So things like FinOps and DevOps and various other sort of platforms can all be added into, into that control plane. Oops. Wrong button. Okay, so, yeah, so this kind of operational loop that we're sort of getting into there, it's kind of the, the signal, we get context on it, make a decision, and take an action. And that's kind of essentially where we're sort of, you know, heading towards with, observability. and, you know, it's kind of, like I said, moved away from just the place that we look at or it kind of gives us an alert and we can, you know, deal on, you know, deal, deal with it manually and kind of just becomes part of the, the, the system that actually allows us or helps us to, to make decisions. And then as we said, autonomous operations, kind of being, you know, trustworthy context. Yeah, so that kind of again leads to, you know, us looking at how we can really, make use of observability and having AI, as part of that observability, platform. and actually as I said, trusting the, the, the actual output as well. So, you know, humans are kind of still in that, in that loop definitely. you know, we have sort of a, a way to actually automate a lot of these activities now by launching these AI agents, as I said. and then agentic operations, as I said, with things like AIOps kind of becoming more agentic, we can certainly, add more, you know, capability there for how we recognize the telemetry, how we pick up the telemetry, but also how we actually deal with the, patterns that we're recognizing from that telemetry as well. And as we said, autonomous operations really is kind of part of that. So, you know, as we said, observability sort of AI, you know, continue to mature. S- SRE will kind of move into a kind of more human-assisted operations, and then making that a lot more, you know, autonomous, but certainly more, governed, and by doing, you know, by doing the, the remediation, automatically as well. So that's all kind of really parts of where we see, observability coming in. Okay, so what is the, future of SRE? how does the, what's the sort of operating model look like? So you'll be very happy to maybe read that the human still remains in the, in the loop, so that's good. but the loop kind of gets bigger. I think these tools are allowing us to be able to, you know, handle a lot more, technology and be able to, deal with more data, as well, and also be able to, really kind of expand the way that we monitor systems, the way that we actually look after business services as well. So I think, you know, overall it's, it's positive. It's just kind of how we implement things and how we take that forward. So, you know, SRE kind of does the, you know, reliability engineering as always and all, all the usual stuff, you know, included with that, you know, automation, SLOs and so on. Platform, you know, at least, you know, creates that golden path for our developers, provides, or enables self-service and so on. Observability gives us more context in terms of the problems that we're, seeing in our, production environments. And obviously AI, gives us that sort of, pattern recognition, if you like, and obviously more business context as well. I think that's not really come in yet. We'll maybe see kind of AI reflecting that as we, as we go forward, and certainly when it kind of learns more about your sort of environment it will do that. And then AI agents, as we said, be able to actually launch an SRE AI agent. I was at, KubeCon Amsterdam, earlier this year, and there was at least two vendors that I spoke to and interviewed, that actually had, AI, SRE agents that they were launching as part of their platform. Okay, so the operating model. So we kind of go from the sort of the infrastructure, all the way to the top there. I think that's fairly sort of self-explanatory. We have automation and AI agents, as we said. We're bringing in observability. You know, adds more intelligence to what we're doing. the platforms and the products that we produce, part of the platform engineering, and then obviously the kind of the business services or the business outcome that generates. So I think that's fairly standard. I don't think that's kind of, you know, dramatically changed. but you know, SRE sits across all of this, right? The SRE is really there, especially if you're in kind of cloud and not having to deal with, you know, actual physical, God forbid, ins-- infrastructure. that's actually, you know, a really good way to look at how we, you know, operate and how we use, all of these things and how really SRE is involved, you know, in, in the entire stack. Okay, so what happens to the SRE? well, the job just kind of moves up the stack really. We've got a lot more tools to play with. we've got a lot more capabilities to be able to, handle those, you know, s- critical situations, be able to increase our… improve our uptime for our services. treat services, as we said, you know, treat slowdown as kind of being a, a down scenario rather than kind of being just a issue that we need to resolve, and so on. So that's actually, I think, really important to, to look at. So we've gone from kind of a, a reactive, sort of approach to, really, you know, and, and obviously from kind of, you know, owning reliability and so on to, making, that a lot more, you know, open in terms of how we, actually do SRE. and that's all, I think, enabled by things like platform engineering, by things like AI and so on that's actually coming in. So yeah, that's kind of really where, where things are in regards to that. And hopefully we'll see that, you know, this, this is a, you know, a, a changing sort of environment or it's not a, you know, something that's actually kind of been established and settled. So we'll see a lot more changes coming through as well. but, you know, we've gone, as I said, from that sort of reactive to, you know, engineering systems that kind of give us more, prevention capability and contain problems, and kind of learn from obviously the failures using AI. as we said, you know, earning the reliability, or kind of enable, you know, move, moving from that to actually enabling, reliability ownership, you know, across the sort of product and platform and, and operations and so on. So that kind of gives you that sort of, as I said, that sort of spread, and that sort of expansion of the SRE role. and then, yeah, the operating tools, as we said, that kind of, you know, designing the, sort of the policy around that, the automation around that and so on. and gone from that sort of, as we said, that manual approach to, you know, making, decisions, that are supported by and amplified by, I guess, AI. That's kind of really the, the idea with that. Okay. So, let's do some conclusions very quickly. so SRE, as we said, has grown up. we've kind of, you know, adoption is not really, the main challenge. It's kind of more around scaling, integrating, and dealing with the complexity. reliability, is a lot broader, as we said. So we've got more tools, we've got more connections, more involvement with things like platform engineering and observability, and so on, and DevOps as well. AI changes the kind of both sides of that, I guess. As we said, this is a friend and foe at the moment, so we'll see how that goes. and then observability, is the bridge. That's kind of the really the control plane, as we said, that gives us all this information. And then as platform engineers and SREs and DevOps engineers, we can go off and kind of, make use of, that content that's being generated for us, through obs- through the observability platform. yeah. And then, you know, the SRE role, as we said, you know, evolves. it's, less, less of a… hopefully less of the firefighting, and more kind of, you know, tool wiring, and being able to… Or less, less, I should say, less tool wiring as well, but kind of more reliability architecture, looking at automating a lot of the, work that, you know, we were actually doing manually in the past, adding more resilience and obviously having the, you know, with the use of AI, having the ability to, make some good judgments as well. so the future is, you know, future's, not really kind of, you know, re-replaced by automation. The SRE just kind of becomes the, the engineer, of that sort of operational feedback loop, if you like. I don't think there's a specific term for it, but essentially, you know, this gives us a lot more flexibility in terms of actually doing, the SRE role. Still as essential as ever, and certainly kind of elevates our capability in terms of what we can do going forward as well. Okay. So, just a couple of reminders towards the end, then I'll give you, a few minutes for a Q&A as well. so yeah, as I said, I have a YouTube channel, so, it's called The Cloud Therapist, so feel free to, go and have a look at that. feel free to su"
+}</script>
+	
+<meta name="build" content="cff103b0cd41">
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script>_later(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CQ2KV6LK8G';document.head.appendChild(s)})</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CQ2KV6LK8G');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17496979257');
+</script>
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	.theme-bg-primary {
+		background: #713660;
+	}
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+	}
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.9); color: var(--brand); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html">
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	<div id="home" class="hero-block">
+		<div id="hero-carousel" class="hero-carousel carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+			<div class="carousel-inner">
+				
+				<div class="carousel-item tinted active" style="background:url('../photos/london-2023-0.webp?v=6f56e3ec71') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-1.webp?v=39516b3bea') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-2.webp?v=2ec69187b6') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-3.webp?v=16d497ef3f') no-repeat center; background-size: cover;"></div>
+				
+			</div>
+
+		</div>
+		<div class="container">
+			<div class="hero-text-block text-center" style="max-width: 100%;">
+				<h1 class="logo retro mb-4"><img src="/assets/images/sreday_sticker.webp?v=d9588af3ae" alt="SREday" style="height: 200px;"></h1>
+				
+				<h2 class="text-white mb-3">Site Reliability, DevOps and Cloud</h2>
+				<h3 class="text-white"><i class="far fa-calendar-alt me-2"></i>September 24, 2026 <i class="fas fa-map-marker-alt mx-2"></i>Everyman Canary Wharf, London, UK</h3>
+				<div class="hero-cta hero-cta-row">
+					
+					<ul class="social-list list-inline" style="margin:0;">
+						<li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+						<li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+					</ul>
+					
+					<a class="btn btn-secondary btn-lg cta-right" href="https://www.youtube.com/playlist?list=PLLqIwpl2bIio" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="white" style="vertical-align:middle;margin-right:6px"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>Playlist</a>
+					
+			    </div>
+				
+			</div><!--//hero-text-block-->
+		</div><!--//container-->
+
+	</div><!--//hero-block-->
+	
+
+	<div class="stats-block theme-bg-primary text-white py-4 text-center">
+		<div class="container">
+			<div class="row">
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">1</div>
+						<div class="unit">Day</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						
+						
+						<div class="number">31</div>
+						<div class="unit">Speakers</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">3</div>
+						<div class="unit">Tracks</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">220</div>
+						<div class="unit">Attendees</div>
+					</div><!--//item-->
+				</div><!--//col-->
+			</div>
+		</div><!--//container-->
+	</div><!--//stats-block-->
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+<section id="speakers-section" class="speakers-section section spk-glass">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <h1 class="section-heading talk-title text-center mb-4">SRE State Of Play</h1>
+    <p class="talk-line aeo-hidden">Talk by Richard Simon (T-Systems) at SREday London 2026 Q3, September 24, 2026, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Richard Simon.webp?v=0f7118ad2d" class="card-img-top rounded-0" alt="Richard Simon"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/richard-simon-0272768a/" aria-label="Richard Simon on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Richard Simon</h5>
+            <div class="card-text mb-3">
+              <div class="meta">T-Systems</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> All right. So, good afternoon, everybody. thanks all for, coming. my name is Richard Simon. I work as a Chief Technology Officer for T-Systems. T-Systems is part of, Deutsche Telekom. so if you kind of think of British Telecom, Deutsche Telekom is the German version, of that. All right. So, my presentation really, I thought it will kind of bring in a little bit around, and discuss around sort of the, the state of this area, where things are. There's lots of disruption going on, lots of changes happening. so I thought maybe we kind of take stock, of where we are. Okay. So, as I said, I work as a CTO for T-Systems. I've been in, in the industry for, a very long time. I've worked for different types of vendors. I've done different types of roles in the past.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=43" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:43</a> I'm one of those kind of people who enjoys doing different things. I don't like to stick to just one type of role. And obviously now as a, a CTO, I'm very much in the sort of cloud native space, open source space, AI of course, as an advocate as well. I do lots of presentations, hence today. also have, YouTube channels. I'll give you a little bit more detail in regards to that later on, as well. All right. So, what are we gonna do? So, yeah, we're gonna talk a little bit about SRE, where SRE is really and has kind of growing up. we'll talk a little bit about the challenges, the complexities that are sort of happening. Those are all sort of affecting SRE and indeed all the other sort of surrounding, disciplines as well. we'll look at, how AI is really affecting that and kind of changing the rules. look at observability as something that's actually changing.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=89" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:29</a> I did a, separate presentation, recently on observability. We kind of looked at observability and AI and how AI is influencing observability. So we'll, look a little, little bit more in regards… And how that can kind of be a control plane, if you like, and kind of play its, role in the, the overall sort of, technology, around S-SRE. And then, we'll look at the sort of the future of SRE. Where's kind of SRE, going to go next? What's gonna actually happen? and what's gonna happen to the SRE role? So stay tuned for that. Okay. And then we'll draw some conclusions. I will try and give you some time, towards the end, hopefully, if I have enough time to do that, for Q&amp;A. But, let's crack along. Let's move on from the, agenda there. Okay. So, SRE has definitely grown up. we've kind of moved from that sort of passive, way of doing, sort of support and that kind of reactive way to, to incidents, to a lot more sort of proactive reliability and kind of having, distributed ownership, and obviously making use of things like, you know, observability, and automation as well.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=146" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:26</a> The reality kind of right now, where we are right now, is really sort of around AI-assisted investigation. So we've seen AI agents, for example, in the SRE space, so kind of SRE AI agents if you like. A number of vendors have kind of been announcing those and, introducing those into their platforms. platform integration, of course, that's still sort of continuing. but we're kind of, you know, looking around governance for that sort of AI there. and also, kind of getting into this sort of continuous loop, as well in terms of how we actually do things. Okay. so q-question really is no longer around, should we do SRE? I think we've pretty much answered that. and lots of things have happened, around, the sort of areas that I looked at. Lots of, research and reports have come out from various vendors that all kind of point towards really SRE being, you know, another established discipline, including, or included with things like, you know, platform engineering, observability, and so on.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=201" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:21</a> So a lot of that kind of, content is, you know, is all happening right now, and we're seeing a lot of that kind of come through from platform engineering influencing it and also observability influencing it as well. So, I've got lots of content on these slides. I'm only gonna sort of hit through everything just to kind of make sure that we, stick on time. but one of the things that actually came out in some of the reports that I looked at, so this is, from, LogicMonitor or Catchpoint, which is part of LogicMonitor. they put out an SRE report recently. and this is actually kind of looking around, slow being the new down, sort of, you know, perspective. So this is quite interesting because we're now kind of, you know, sh- again, shifting the, the goalpost in terms of how SRE is perceived and what SRE is actually, doing as well going forward.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=246" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:06</a> okay, so complexity. So, why are some of the kind of old ways of working and the old patterns of working not really, sort of coming under pressure now? so there's a lot of complexity obviously. So we've seen things like, you know, the, the cloud native sort of stack, you know, I guess can get quite complicated. Lots of different, layers to look at, lots of different areas of disciplines like security and, things like cost management and so on. So there's a whole bunch of things that you kind of need to look at really. so all of that could translate into kind of failure modes. You know, it just kind of makes things very complicated for, our SRE folks to be able to actually, you know, keep things or keep the lights on. so yeah, more dependencies, more velocity in terms of the releases, especially now with AI generating lots of code as well.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=289" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:49</a> and that kind of can cause more uncertainty in terms of, you know, what the root causes could be. and because things are, you know, with AI, for example, it's not so-- it's a non-deterministic system, so we don't really know what's happening there. So we need to kind of, keep an eye on, you know, how this, sort of environment's really getting more complicated. And obviously adding more tools to, you know, to our sort of arsenal. Yes, it can help, I think, in certain cases, but also obviously adds complexity as well. Okay. So, yeah, re-reliability is kind of a, you know… That stack has a sort of an integration tax. So this is kind of, you know, the, the report is-- shows you that how much integration is actually being, you know, how much time is being put into kind of integrating things and actually making things work for SREs as well.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=335" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:35</a> So a lot of the time folks have spent a lot of time, you know, five percent of their time, you know, just connecting tools and making things work, as well. So that's kind of all part of this, complexity that's being added to, to SRE. and obviously resilience, again, you know, controlled sort of failure, is the sort of, you know, is a sort of a rehearsal. and we're moving sort of away from that sort of chaos engineering. If you've heard me sort of presenting to normies all the time, and when I say chaos engineering to them, they kind of freak out, with the word, chaos. So, this kind of, you know, new way of, adding terminology to, again, essentially really make or bring SRE into, into the mainstream Okay. So as we said, AI is kind of changing the rules.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=381" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:21</a> yeah, so it's both a workload 'cause obviously we now have an AI stack to look after, a software stack to look after, and those are not easy to look after. I think I'm not sure if you kind of understand the, the point, but there's a, you know, the… AI is, is essentially an HPC workload, right? If you look at the, the stack of the software, the tooling and so on, so never mind sort of Kubernetes and the CNCF trying to containerize everything and put it on, you know, Kubernetes. But actually if you just put it on bare metal, it's really an HPC workload, right? So you've got all the tooling, you've got all the stuff that, you know, comes with that. Now, so that really makes it, quite complicated to, to look after. So it's both a workload that we need to look after, but it can also be a tool as well that we can actually make use of as we're sort of doing our, you know, SRE roles.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=427" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:07</a> so that kind of duality maybe asks, you know, puts out a couple of questions. So can we trust AI workloads? and then can we trust AI helping us to operate, the workloads as well? So that's maybe the, the dilemma there. Okay. obviously, I mean, it can help. So AI is, you know, is very useful. As I said, in, you know, the observability space, we can now do kind of autonomous remediation. We can launch agents that can go after and look after our, you know, business services, for example, and then we can talk to them. We can ask, you know, "Give me the top three reasons why this problem is happening. Give me the top three reasons how I can fix it," and things like that. So that's all part of, you know, observability platforms. so obviously, you know, we've, we've kind of got that, sort of aspect of it. but again, because it's something that can generate, you know, things very quickly and very, easily, it can kind of add to that sort of AI slop, bubble, as well, if you like.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=482" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:02</a> So we have to kind of, you know, make use of AI, in the appropriate way, not just kind of make use of it because it's on a platform that we can, you know, that we have access to. Okay. And then, yeah, trust kind of becomes an engineering control really. So, you know, again, although those tools, as I said, are there, there's a struggle really to make, make use of them. So only about thirteen percent, according to the, Catchpoint, report, only about thirteen percent, actually feel very, you know, confident, in actually AI assisting, in terms of reliability. And then seventy-two percent report, at least some comfort with AI-generated, content or incident responses actually being, you know, accurate and, and sort of being trusted as well.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=525" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:45</a> So clearly we've still got a long way. The tools are there. We've still got a long way to kind of, you know, get into, actually relying on AI and whatever AI puts out, we can, you know, we can trust that or not. Okay. So observability becomes the, the control plane. So as I said, observability is kind of, you know, gained AI. if you kind of look at all the SaaS platforms, pretty much everybody's doing both autonomous, you know, remediation, and also agentic AI ops as well. So I think those are the two things that I found that, you know, most vendors are kind of heading towards. So pretty much the same thing. They don't all call it the same thing, but those are the two things that they're essentially doing. So it's a gen AI in the sort of AI ops space, to, you know, recognize your patterns.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=570" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:30</a> As I said, you can actually now converse with it and things like that, but also, in terms of actually taking, actions as well to, you know, remediate, problems. so certainly SREs, yeah, I'm think-- I don't know what the three percent are using, but the ninety-seven percent, of SREs are actually using, observability, so that's good. So at least kind of that's become, you know, fairly, fairly normal. yeah, and this kind of, you know, control plane concept, as I said, this kind of separates really some of those operations and tools that you use in, in ops, and it kind of puts it in a, in a separate sort of, control plane that you can actually add more, functionality to. So things like FinOps and DevOps and various other sort of platforms can all be added into, into that control plane. Oops.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=615" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:15</a> Wrong button. Okay, so, yeah, so this kind of operational loop that we're sort of getting into there, it's kind of the, the signal, we get context on it, make a decision, and take an action. And that's kind of essentially where we're sort of, you know, heading towards with, observability. and, you know, it's kind of, like I said, moved away from just the place that we look at or it kind of gives us an alert and we can, you know, deal on, you know, deal, deal with it manually and kind of just becomes part of the, the, the system that actually allows us or helps us to, to make decisions. And then as we said, autonomous operations, kind of being, you know, trustworthy context. Yeah, so that kind of again leads to, you know, us looking at how we can really, make use of observability and having AI, as part of that observability, platform.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=661" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:01</a> and actually as I said, trusting the, the, the actual output as well. So, you know, humans are kind of still in that, in that loop definitely. you know, we have sort of a, a way to actually automate a lot of these activities now by launching these AI agents, as I said. and then agentic operations, as I said, with things like AIOps kind of becoming more agentic, we can certainly, add more, you know, capability there for how we recognize the telemetry, how we pick up the telemetry, but also how we actually deal with the, patterns that we're recognizing from that telemetry as well. And as we said, autonomous operations really is kind of part of that. So, you know, as we said, observability sort of AI, you know, continue to mature. S- SRE will kind of move into a kind of more human-assisted operations, and then making that a lot more, you know, autonomous, but certainly more, governed, and by doing, you know, by doing the, the remediation, automatically as well.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=714" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:54</a> So that's all kind of really parts of where we see, observability coming in. Okay, so what is the, future of SRE? how does the, what's the sort of operating model look like? So you'll be very happy to maybe read that the human still remains in the, in the loop, so that's good. but the loop kind of gets bigger. I think these tools are allowing us to be able to, you know, handle a lot more, technology and be able to, deal with more data, as well, and also be able to, really kind of expand the way that we monitor systems, the way that we actually look after business services as well. So I think, you know, overall it's, it's positive. It's just kind of how we implement things and how we take that forward.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=758" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:38</a> So, you know, SRE kind of does the, you know, reliability engineering as always and all, all the usual stuff, you know, included with that, you know, automation, SLOs and so on. Platform, you know, at least, you know, creates that golden path for our developers, provides, or enables self-service and so on. Observability gives us more context in terms of the problems that we're, seeing in our, production environments. And obviously AI, gives us that sort of, pattern recognition, if you like, and obviously more business context as well. I think that's not really come in yet. We'll maybe see kind of AI reflecting that as we, as we go forward, and certainly when it kind of learns more about your sort of environment it will do that. And then AI agents, as we said, be able to actually launch an SRE AI agent.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=804" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:24</a> I was at, KubeCon Amsterdam, earlier this year, and there was at least two vendors that I spoke to and interviewed, that actually had, AI, SRE agents that they were launching as part of their platform. Okay, so the operating model. So we kind of go from the sort of the infrastructure, all the way to the top there. I think that's fairly sort of self-explanatory. We have automation and AI agents, as we said. We're bringing in observability. You know, adds more intelligence to what we're doing. the platforms and the products that we produce, part of the platform engineering, and then obviously the kind of the business services or the business outcome that generates. So I think that's fairly standard. I don't think that's kind of, you know, dramatically changed. but you know, SRE sits across all of this, right? The SRE is really there, especially if you're in kind of cloud and not having to deal with, you know, actual physical, God forbid, ins-- infrastructure.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=855" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:15</a> that's actually, you know, a really good way to look at how we, you know, operate and how we use, all of these things and how really SRE is involved, you know, in, in the entire stack. Okay, so what happens to the SRE? well, the job just kind of moves up the stack really. We've got a lot more tools to play with. we've got a lot more capabilities to be able to, handle those, you know, s- critical situations, be able to increase our… improve our uptime for our services. treat services, as we said, you know, treat slowdown as kind of being a, a down scenario rather than kind of being just a issue that we need to resolve, and so on. So that's actually, I think, really important to, to look at. So we've gone from kind of a, a reactive, sort of approach to, really, you know, and, and obviously from kind of, you know, owning reliability and so on to, making, that a lot more, you know, open in terms of how we, actually do SRE.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=909" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:09</a> and that's all, I think, enabled by things like platform engineering, by things like AI and so on that's actually coming in. So yeah, that's kind of really where, where things are in regards to that. And hopefully we'll see that, you know, this, this is a, you know, a, a changing sort of environment or it's not a, you know, something that's actually kind of been established and settled. So we'll see a lot more changes coming through as well. but, you know, we've gone, as I said, from that sort of reactive to, you know, engineering systems that kind of give us more, prevention capability and contain problems, and kind of learn from obviously the failures using AI. as we said, you know, earning the reliability, or kind of enable, you know, move, moving from that to actually enabling, reliability ownership, you know, across the sort of product and platform and, and operations and so on.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=957" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:57</a> So that kind of gives you that sort of, as I said, that sort of spread, and that sort of expansion of the SRE role. and then, yeah, the operating tools, as we said, that kind of, you know, designing the, sort of the policy around that, the automation around that and so on. and gone from that sort of, as we said, that manual approach to, you know, making, decisions, that are supported by and amplified by, I guess, AI. That's kind of really the, the idea with that. Okay. So, let's do some conclusions very quickly. so SRE, as we said, has grown up. we've kind of, you know, adoption is not really, the main challenge. It's kind of more around scaling, integrating, and dealing with the complexity. reliability, is a lot broader, as we said.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=1000" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:40</a> So we've got more tools, we've got more connections, more involvement with things like platform engineering and observability, and so on, and DevOps as well. AI changes the kind of both sides of that, I guess. As we said, this is a friend and foe at the moment, so we'll see how that goes. and then observability, is the bridge. That's kind of the really the control plane, as we said, that gives us all this information. And then as platform engineers and SREs and DevOps engineers, we can go off and kind of, make use of, that content that's being generated for us, through obs- through the observability platform. yeah. And then, you know, the SRE role, as we said, you know, evolves. it's, less, less of a… hopefully less of the firefighting, and more kind of, you know, tool wiring, and being able to… Or less, less, I should say, less tool wiring as well, but kind of more reliability architecture, looking at automating a lot of the, work that, you know, we were actually doing manually in the past, adding more resilience and obviously having the, you know, with the use of AI, having the ability to, make some good judgments as well.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=1061" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:41</a> so the future is, you know, future's, not really kind of, you know, re-replaced by automation. The SRE just kind of becomes the, the engineer, of that sort of operational feedback loop, if you like. I don't think there's a specific term for it, but essentially, you know, this gives us a lot more flexibility in terms of actually doing, the SRE role. Still as essential as ever, and certainly kind of elevates our capability in terms of what we can do going forward as well. Okay. So, just a couple of reminders towards the end, then I'll give you, a few minutes for a Q&amp;A as well. so yeah, as I said, I have a YouTube channel, so, it's called The Cloud Therapist, so feel free to, go and have a look at that. feel free to subscribe if you like.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=1104" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:24</a> and I do lots of articles for T-Systems as well, so that's on the T-Systems website. I'm sure you can find those, but there's links there, so if you actually want to have a look at that later, I'm more than happy to share, the slides with you, and you can certainly, you know, feel free to connect with me on LinkedIn. yeah, so this-- a lot of the stuff I've done, today in, in the presentation, I've actually covered before, both on the channel and just kind of in some of the articles that I've done as well. so the, the Catchpoint SRE report was actually quite interesting. That came out recently. so I've covered that on, on my YouTube channel. so yeah, feel free to, to have a look at the, actual video for, Well, that's part of my sort of monthly, video that I do. and then actually prior to that, I focused on observability, sort of in the age of AI.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/5wZok6WS5Eg?t=1146" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:06</a> I did a presentation, at another event, where I actually focused on observability and kind of how AI's really, sort of influencing that. but yeah, the, the, the Catchpoint report was very good. I think Dynatrace did one, so I've taken some elements of that in the presentation as well, and there's a number of other, articles that folks have written, around SRE and how the, you know, the role's actually evolving as well. Okay. So that's it for me.</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Abstract</h5>
+                <p><p>This talk will focus on the latest developments affecting the SRE space, including the proliferation of AI tools and how both Platform Engineering and Observability influence SRE. There will be information from the latest events, enterprises and the SRE Report 2026. Key takeaways are, learning about the latest developments influencing the SRE space, the technologies in demand and upcoming that help SRE practitioners and strategic tips on how to navigate the high seas of supporting business services by crafting an SRE Operating Model.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Bio</h5>
+                <p><p>Richard Simon is a CTO and a Cloud Native, Open Source and GenAI advocate with 36 years of IT industry experience, focusing on Cloud Computing, in the last 15 years.
+He is a highly structured, pragmatic and opinionated IT leader who's accumulated a vast set of varied experiences, working at prestigious IT vendors, Cloud Consultancies and Global Systems Integrators, such as IBM, Lenovo, SUSE, Mirantis, Heptio, World Wide Technology (WWT), Contino and T-Systems.
+Richard is the host of the YouTube channel, Cloud Therapist, and enjoys sharing his insights and challenging his audience with thought-provoking content, as well as during his public speaking engagements through conference keynotes and as host to various events.</p></p>
+              </div>
+              
+
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/5wZok6WS5Eg?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/5wZok6WS5Eg/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/5wZok6WS5Eg" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup and tickets</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.cockroachlabs.com/" target="_blank"><img src="../sponsors/cockroachlabs.png?v=83595ff1d8" style="--trim:31%" alt="Cockroach Labs"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://imply.io/" target="_blank"><img src="../sponsors/imply.webp?v=32ce340e5b" style="--trim:33%" alt="Imply"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://goteleport.com/" target="_blank"><img src="../sponsors/teleport.png?v=9393778bfc" style="--trim:36%" alt="Teleport"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.xurrent.com/" target="_blank"><img src="../sponsors/xurrent.webp?v=090d39f196" style="--trim:38%" alt="Xurrent"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://reliaburger.com/" target="_blank"><img src="../sponsors/reliaburger.webp?v=6b7d053a1c" style="--trim:7%" alt="Reliaburger"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$1K-5K"><span>$1K-5K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$5K-10K"><span>$5K-10K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$10K-25K"><span>$10K-25K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$25K+"><span>$25K+</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #8a4175; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #e73830; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: underline; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer py-5 theme-bg-primary">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        <div class="py-4 text-center">
+            <video class="lazy-loop" poster="/assets/maupa GIF.poster.webp?v=a31d6d6197" aria-label="SREday Maupa" muted loop playsinline preload="none" style="width:400px;max-width:100%;height:auto;aspect-ratio:1/1;"><source data-src="/assets/maupa GIF.mov?v=1fcff7e491" type='video/quicktime; codecs="hvc1"'><source data-src="/assets/maupa GIF.webm?v=48617e2b00" type="video/webm"></video>
+        </div>
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=66c966f305"></script>
+<script defer src="/assets/js/community.js?v=225c4aa3b8" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: loops load and play only while on screen */(function(){var vs=document.querySelectorAll('video.lazy-loop');if(!vs.length)return;var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType)))return;function go(v){if(!v.dataset.on){v.dataset.on=1;if(v.dataset.src){v.src=v.dataset.src}else{v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src});v.load()}}var p=v.play();p&&p.catch&&p.catch(function(){})}if(!('IntersectionObserver'in window)){vs.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go(e.target):e.target.pause()})},{rootMargin:'300px'});vs.forEach(function(v){io.observe(v)})})()</script>
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

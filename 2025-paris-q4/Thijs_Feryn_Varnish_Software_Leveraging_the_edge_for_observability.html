@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Thijs Feryn: Leveraging the edge for observability | SREday Paris 2025 Q4</title>
+	<link rel="canonical" href="https://sreday.com/2025-paris-q4/Thijs_Feryn_Varnish_Software_Leveraging_the_edge_for_observability">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Thijs Feryn: Leveraging the edge for observability | SREday Paris">
+	<meta property="og:description" content="Most organizations adopt CDNs or HTTP caching proxies to boost the performance and scalability of their web platforms. But there’s another powerful advantage that often goes underused: centralized...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2025-paris-q4/Thijs_Feryn_Varnish_Software_Leveraging_the_edge_for_observability">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/07dac350e147e361.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/07dac350e147e361.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Thijs Feryn: Leveraging the edge for observability | SREday Paris">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Thijs Feryn: Leveraging the edge for observability | SREday Paris">
+	<meta name="twitter:description" content="Most organizations adopt CDNs or HTTP caching proxies to boost the performance and scalability of their web platforms. But there’s another powerful advantage that often goes underused: centralized...">
+	<meta name="twitter:image" content="https://sreday.com/og/07dac350e147e361.jpg">
+	<meta name="twitter:image:alt" content="Thijs Feryn: Leveraging the edge for observability | SREday Paris">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Most organizations adopt CDNs or HTTP caching proxies to boost the performance and scalability of their web platforms. But there’s another powerful advantage that often goes underused: centralized...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Twitter conversion tracking base code -->
+<script>
+	!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+	},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+	a=t.getElementsByTagName(n)[0],_later(function(){a.parentNode.insertBefore(u,a)}))}(window,document,'script');
+	twq('config','ofo1h');
+	</script>
+	<!-- End Twitter conversion tracking base code -->
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Leveraging the edge for observability",
+ "description": "Most organizations adopt CDNs or HTTP caching proxies to boost the performance and scalability of their web platforms. But there’s another powerful advantage that often goes underused: centralized observability. This presentation will demonstrate how to go beyond the traditional performance benefits of a caching proxy like Varnish and turn it into a rich observability layer. You’ll learn how to unlock and extend the valuable metrics and logs already flowing through your proxy, and how to integrate them with tools like Prometheus, Loki, and Grafana. We’ll also cover how to bring consistency to your observability stack by standardizing metrics, logs, and traces with OpenTelemetry. Since caching proxies and CDNs are designed to shield your origin servers from most requests, they become the most complete and reliable source of traffic insights. This session will show you how to take full advantage of that unique position—turning your proxy into both a performance accelerator and an essential source of observability insights.",
+ "thumbnailUrl": [
+  "https://sreday.com/2025-paris-q4/teasers/Thijs%20Feryn.png",
+  "https://i.ytimg.com/vi/sfN5GZE5jyI/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/sfN5GZE5jyI",
+ "url": "https://sreday.com/2025-paris-q4/Thijs_Feryn_Varnish_Software_Leveraging_the_edge_for_observability.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2025-12-24T09:00:00+01:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2025-paris-q4/#event",
+  "name": "SREday Paris 2025 Q4",
+  "url": "https://sreday.com/2025-paris-q4/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Criteo",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Paris",
+    "streetAddress": "Criteo, 32 Rue Blanche, 75009 Paris, France",
+    "addressCountry": "France"
+   }
+  },
+  "startDate": "2025-11-19T10:00:00+01:00",
+  "endDate": "2025-11-20T17:00:00+01:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Thijs Feryn",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Varnish Software"
+   },
+   "sameAs": "https://www.linkedin.com/in/thijsferyn/"
+  }
+ ],
+ "keywords": [
+  "day2",
+  "SREday",
+  "SREday Paris 2025 Q4"
+ ],
+ "transcript": "Hey, it's an absolute pleasure to be here. It's good to be back in Paris. It's good to be back at SR Day. I remember speaking at the event in London last year. Enjoyed it. Happy to be back. Who is a French speaker in this room? I want to see some hands. Who speaks fajority, right? I'm not French speakaking. I speak a little bit of French and I owe you a formal welcome here. And that is the extent of French we're going to speak today. We're going to talk about telemetry, but I have a feeling a I'm speaking to the converted and b a lot of it has already been covered. So I'll try to do a little different twist on it and talk about the edge which is like a very loaded term a very big buzzword but I'll explain it. So what has been happening to me for the last decade maybe decade and a half is first of all we need to get the clicker working right let's see if that goes anywhere. There we go. I've been traveling the world with this as my first slides going around places and asking people if they agree that slow websites suck. Is that something we can relate to here? Do slow websites suck? They do. And it's this big spiel I do to talk about not scaling your infrastructure but scaling your performance. I talk about caches. And I position what we do as a sort of a reverse caching proxy pattern in between the server and the user. And the thought behind it is that there's two patterns occurring here. On the one hand, it's quality of service. Meaning by caching the output of the server and the application, we can alleviate a ton of pressure from that server, which is great, right? The other side of the spectrum is quality of experience. If you position those caches maybe a bit closer to the end user, you close the gap, you close the distance, you reduce network latency. And that's how that works. And caching plays a big part in this and a big part in my day-to-day role. And these caches tend to be on the edge. So now it's time to define what the edge is because a lot of people like to throw around the term, but it's in essence the outer tier of your web platform. It's where the users connect to and there CDNs that perform that. There's caching software like we offer that does that. And these edge devices represented here by this symbol have certain amount of capabilities. Caching being the primary one, right? By positioning those edge caches close to users, you have a copy of the data ready to roll. you offload your pressure from the servers and you make it faster for users. But because of this abstraction, they have other capabilities such as routing or potentially security like taking away those malicious users and malicious requests way before they reach the application. But the one I'm going to talk about obviously is observability. I know I'm preaching to the converted, but yes, I will define what observability is. I feel like I have to, right? It is understanding what's hap what's happening in the system like truly understanding it by exposing some telemetry data and like the speaker before me use the term telemetry and observability what is that it's just collecting a bunch of signals that are probably automatically collected and machine generated and that allows you to get a sense of what's going on and those type of signals they go way beyond that but those are the ones I'll cover today it's logs it metrics and its traces right I'm pretty sure that 95% of you knows all of is but hey doesn't hurt repeating it right so that's the scope of it I'll talk about all these things but from a edge and caching capability now that being said hi welcome everyoneus and my name is T Dutch speaking Belgium tech evangelist at a company called varnish software by show hands who's heard of that before a couple good more than I was expecting you can't really enter a room and expect that everyone knows you it's a bit of an arrogant move so what I like about this is potential Right. For those who haven't heard about us, we're a company that builds softwaredefined web acceleration and content delivery solution with a very strong emphasis on software defined. And because it is software, you can host it wherever you want. Be it on an on-prem bare metal server or with a hosting company on a VM or in the cloud on a container or in a cloudnative framework like Kubernetes. And we've been in this game for a while. And we've noticed that we can accelerate anything that speaks HTTP. And those use cases keep changing funny enough. So I started with web and API just websites making them faster APIs making them faster. Then all of a sudden I think that really came to fruition between mostly at peak between 2018 and 2024. The majority of our business was accelerating video streaming platforms. After Netflix, every media company, every telco had to have some sort of streaming and was looking for acceleration. And the latest wave that we've noticed that started last year is the acceleration of software and just objects in general. We see that a lot of organizations no longer have a problem or mostly have a problem with the outward traffic but they discovered a new set of problems which is accelerating stuff within the organization which is primarily revolving around artifacts like throwing around Docker images, Hell charts, npm packages, Go modules, you name it, it is there. So as a conclusion before we dive into it, we accelerate all the things like if it speaks HTTP, we'll make it faster. But I do know that most people associate us with varnish cache which is the open- source project that started it all. And that is still the case. I am representative of varnish software, but I also represent the varnish cache community and will continue to do so in the future. But there is also a disclaimer associated with that because not everyone I don't expect everyone to use that type of technology. I know there's other players in the game. There's CDNs that offer a lot of what I'm showing as a service probably. So, I wanted to mention that they have similar capabilities. So, what I would like you to do if you're not keen on what I'm telling you from our perspective is use your creativity, your imagination, and extrapolate that to the vendor or the service you are keen to use. So, let's kick it off and let's start with logs. It's the most approachable way of doing observability. Right here, ladies and gentlemen, this is a log. Can anyone guess the name of that format? It has a name. It is an access log. That's true. But it's a specific type of access log. It is formatted in the NCSA common log format. You've seen it. You've seen it a million times, I'm sure. Hosts, identifier, authorization, log line, data in the future. Anyone spotted that? Data in the future. first line of the HTTP request, status code, and byes transferred. Useful information, conventional information, if you will. Anyone have an idea what NCSA means? As a quick side note, cricket dead silence. It is the National Center for Super Computing Applications. Don't I don't expect you to remember any of that, but just know that it is a conventional format. That was the common one. This one, ladies and gentlemen, has a little bit more information and is the combined format. What does it have on top of whatever we had? It has a referer and it has the user agent. Wow, great. And where does that live? It typically lives in your application stack. Either your application will emit these logs themselves or your framework or your web server or whatever you're running on is going to produce that. But here's where it gets interesting. As soon as caching comes into play, these logs are no longer reliable because that application itself will hardly be ever contacted for static pages because this bad boy is going to capture. That means you have to move that logic to the edge. Meaning you need to find another place to capture it and it is the place on the edge where the users connect to. In my case that's varnish could be other technology, could be another service. The way we approach this is we have this binary called varnish NCS8 that does exactly what you expect it to do. It emits log lines. It does it like that. But the problem with these logs is although they're useful and conventional, they only tell a part of the story. There's a lot more information we dig into. As a matter of fact, we store logging information, quite expensive log information in memory because if you're processing like millions of requests per second, you do not want to rely on a disk to do that for you. In fact, we have a binary called varnish log. And if you run it, this is all the information for a single request and we can generate a lot more and it's useful information. Now, the trick I was about to pull on you is say, \"Oh, the font size is too small. There's no way you can read that. The screens are pretty decent.\" So, let's I have it a bit bigger. But what what's happening here? You get a request in if as you can see and it's identified by transaction ID 2 which it inherits from transaction ID 1 which you can see at the begin line transaction ID 1 represents the TCP session and this is just the first request of a TCP session. What else do we know? We see a lot of time stamps here trying to measure when things happen. This is the delta for the unit of work and this is the total accumulated time which is still at zero microsconds and then you receive a request. This is who I received it from. By all means, you probably understand this written in the Docker container on my laptop. So, this is not actual information. You can see the full request with the method, the URL, the protocol, all the headers, the internal flow of we receive a request. Apparently, I put in place an access control check that it matched and we did a cache lookup and it turned out to be a miss. And because it was a miss, we need to connect to something else. We need to link to a third transaction ID tree that does a fetch with your application. and it responds within 23 as you can see at the top here 23 milliseconds and it's an okay 200 it's 532 bytes yada yada yada all of that data this is a single transaction ladies and gentlemen and then you can do some accounting by saying that 532 that you saw that is the content length that's the payload but there's also 267 bytes of headers combined 799 bytes of output over the wire and if you're really interesting that carries on and this is the back and request that triggered it all. You can see that we're connecting to IP 1721902 on port 80 to get that information and all of it comes back yada yada yada. The only useful information maybe here is we decided to cache that for 120 seconds and this is caching. Wow, we're drinking from the fire hose here, folks. Not only is it a lot of information for a single transaction, but imagine having to process that an average of 10,000 requests a second. Good luck. So, what do we do? Obviously, reduce the output. We're trying to get a grip on it and tighten it as much as possible. And there's three ways of doing that. Rate limiting being one, like maybe we're start sampling and we only care about one request or one transaction every 5 seconds. Maybe that's a way of doing it. Or you could also opt to say maybe we should filter out those tags and just get the stuff we need and just drop all the rest. Maybe that's not that useful. So you could say that backend requests when the cache miss took place. We're not really interested in that. We're only going to get the client side one. And I don't care about all the tags and all the log lines. I'm going to get all the ones that start request and then this glo pattern and I'm going to include all the time stamps and the internal handling. And that four pages of information that I gave you is now a single page with just that. I don't need to waste time on explaining it. You get the gist right. You can do a lot more. You can chain them with commas. Have glob patterns. Use regular expressions to match and you say, I want to have the request header, but only if it's the accept language header. Maybe you're interested in the browser language. Or I want to exclude specific tags. Or I want to exclude specific tags by value. So I want to get all the response headers but not the custom ones that start with X point in case there's flexibility on showing what you want. But that's just one side of the story. We are reducing the number of log lines or information on a single transaction. But using queries we can also reduce the amount of transactions that we're filtering. Maybe ladies and gentlemen we only care about the homepage. If the request URL equals slash that's what we want. And I'm not going to bore you with all the information. Let's just highlight the fact that we're interested in all the slow responses, the ones that took more than two seconds. We're interested in all the images. What's an image? It's something where the content type matches image slash and then something else. And we only care about the ones that are larger than or equal than 2 megabytes. So the point I'm trying to prove here is that you have a lot of flexibility. Even if you're not interested in using this for caching, you have a pretty nice engine to figure out exactly what you need. But that is still drinking from the fire hose. It's a lot of information and there's a more structured way of doing this. We realize that like maybe you should because all the systems speak JSON. Why don't we present this as JSON? And then we've grouped it much more nicely. This is easier to centralize. You have the headers for the requests. You have the headers for the response. You have all the timeline information if you and that's also something you can do. You can actually log custom things. So in we have our own programming language called VCL varnish configuration language allowing you to say maybe I there's this sort of situation happening I want to log that as a custom log that will be appended to these logs that's the logs part so you're sitting on a ton of information and you want to do something with it the bare mit with going to crack it up a notch second one metrics right we all like our metrics whereas logs is a deep dive on a specific situation maybe a specific problem. Metrics is more the bird's eye view trying to figure out what's happening from a 10,000 miles above perspective. And yes, we also have a binary for that. It's called varnish stat and it's a continuously updated list of non-zero metrics. You can fiddle about also the zero counters. We're not going to go over them. This is not the point. What my point is that we're sitting on a lot of information. If we dump them and count the amount of lines, even a standard Docker setup that I have with no production traffic counts 511 different metrics that you're sitting on and you could filter them. Maybe you're interested on how many cache hits, cache bypasses, all of that. You can use the glo patterns, you can use the counters. 343 requests and 331 cash hits. Not bad. All right. So, we have all this information coming out of these systems and we need to take a moment of reflection. How do we manage this? Because obviously you're not going to log into a single machine every time something happens. If you have 10 of those or you work with a CDN that maybe has hundreds or thousands of nodes worldwide, how do you deal with that? There needs to be some sort of centralization. And what I'm about to show you, let me show you. Makes a lot of sense, right? Where are we going to store metrics? Probably in Prometheus. Who uses something else than Prometheus to store metrics? Just out of interest, I'm gonna scan the full room and I don't Oh, a couple of people. What What type of tools do you use for metrics to capture them? >> Just imposs on the question. >> Okay, >> I don't want to show that. >> Okay, that's fair. That's fair. You don't need to share that. Just the fact that the majority uses Prometheus. Loki also seems to be very popular. In the past, we saw a lot of lock stash. Loki is the name of the game now. And we can admit that this is a little bit of VCL code. This is how we allow you to tune the behavior of the cache to your exact needs. But what I'm trying to show you is that we have a module that exposes internal statistics as a native endpoint. So you could choose, hey, I'm interested in all the cache related metrics and everything that is a gauge that exposes itself as bytes. That's what we're interested in. And then when you would go to that edge node on /metrics, you'll get these nice Prometheus counters. Or if you don't put in a pattern, you get them all. a lot of data and then in your Prometheus configuration you can mention the actual end points of your edge nodes and assuming that over plain HTTP a /metrics endpoint is available great pretty straightforward for logs it's the same deal you can actually pipe with promptail varnish NCSA output to a prompt config you can do that with varnish log as well or with varnish JSON you can do those things and you can then configure a Loki endpoint perhaps that ingests these type of logs Nothing too special, right? Most of you have already done this. And then enjoy the fruits of your labor in a graphana dashboard. So far so good. And yes, you can see the logs themselves as well. But here's where we need to turn it around because all the things I've shown you are a bit at hog, are non-standardized, and very implementation specific. You sir said we're not using Prometheus. Okay, then if I show you this is utterly useless. How do we go about our business? Anyone want to take a guess? a wild guess. I see a gentleman with a shirt with a jersey. Let's put the logo on the screen. And let's add the disclaimer. I am not an open telemetry expert at all. The first time I actually played with open telemetry was two weeks ago and I liked it. I liked it a lot. And I would like to use my perspective on this and combine it with the topic at hand. Edge. Yes, I'm going to do that annoying thing is defining it. What is it? It is a collection and I experienced that firsthand as a novice user of APIs, SDKs and tools to standardize the way you do telemetry and to instrument, generate, collect and export those metrics, logs, traces, right to a place where you want them in a format that is non-implementation specific. Very nice. And my message and what I'm trying to do here for the remainder of the presentation and I need to check how far we're at in this. We're 18 minutes in. So I have about 12 minutes left. I want to show you how we would connect the edge to the actual application. I'm throwing this slide in this next slide in Wait, this slide. Yes, font size is small, but what I just wanted to show you is that there is a registry on the open telemetry website that just shows you all the integrations that there are. So the point I'm trying to drive home is regardless of the programming language you use, the platform you use, the plugins you use, the framework you use, there is probably some sort of open telemetry information that can help you and despite it being a standard one would think that it would come with its own components that you need to use and that's not the case which is nice. So I could still use my Prometheus and my graphana Loki and my graphana and for traces I could use tempo to collect all of that together but do it in a very standardized way that makes sense across applications. So now we reached a point where we can say hey our etch services needs open telemetry information as well and one of my colleagues who happens to be French his name is Guom very French name right he he developed that for our software and it I think people who have worked with open telemetry you've se you're you have a maintainer on your back right so you've seen this right these are very standardized environment variables and it's nice because we can just implement them and people who've worked with it know"
+}</script>
+	
+<meta name="build" content="820f246e4f6e">
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script>_later(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CQ2KV6LK8G';document.head.appendChild(s)})</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CQ2KV6LK8G');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17496979257');
+</script>
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	.theme-bg-primary {
+		background: #713660;
+	}
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+	}
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.9); color: var(--brand); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html">
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	<div id="home" class="hero-block">
+		<div id="hero-carousel" class="hero-carousel carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+			<div class="carousel-inner">
+				
+				<div class="carousel-item tinted active" style="background:url('../photos/london-2023-0.webp?v=6f56e3ec71') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-1.webp?v=39516b3bea') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-2.webp?v=2ec69187b6') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-3.webp?v=16d497ef3f') no-repeat center; background-size: cover;"></div>
+				
+			</div>
+
+		</div>
+		<div class="container">
+			<div class="hero-text-block text-center" style="max-width: 100%;">
+				<h1 class="logo retro mb-4"><img src="/assets/images/sreday_sticker.webp?v=d9588af3ae" alt="SREday" style="height: 200px;"></h1>
+				
+				<h2 class="text-white mb-3">Site Reliability, DevOps and Cloud</h2>
+				<h3 class="text-white"><i class="far fa-calendar-alt me-2"></i>November 19-20, 2025 <i class="fas fa-map-marker-alt mx-2"></i>Criteo, Paris, France</h3>
+				<div class="hero-cta hero-cta-row">
+					
+					<ul class="social-list list-inline" style="margin:0;">
+						<li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+						<li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+					</ul>
+					
+					<a class="btn btn-secondary btn-lg cta-right" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK4CRsY-jbgb9SgEUJ_nVAF-" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="white" style="vertical-align:middle;margin-right:6px"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>Playlist</a>
+					
+			    </div>
+				
+			</div><!--//hero-text-block-->
+		</div><!--//container-->
+
+	</div><!--//hero-block-->
+	
+
+	<div class="stats-block theme-bg-primary text-white py-4 text-center">
+		<div class="container">
+			<div class="row">
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">2</div>
+						<div class="unit">Days</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						
+						
+						<div class="number">21</div>
+						<div class="unit">Speakers</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">2</div>
+						<div class="unit">Tracks</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">100</div>
+						<div class="unit">Attendees</div>
+					</div><!--//item-->
+				</div><!--//col-->
+			</div>
+		</div><!--//container-->
+	</div><!--//stats-block-->
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+<section id="speakers-section" class="speakers-section section spk-glass">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <h1 class="section-heading talk-title text-center mb-4">Leveraging the edge for observability</h1>
+    <p class="talk-line aeo-hidden">Talk by Thijs Feryn (Varnish Software) at SREday Paris 2025 Q4, November 19-20, 2025, Paris.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Thijs Feryn.webp?v=d2d95d7a83" class="card-img-top rounded-0" alt="Thijs Feryn"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/thijsferyn/" aria-label="Thijs Feryn on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Thijs Feryn</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Varnish Software</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> Hey, it's an absolute pleasure to be here. It's good to be back in Paris. It's good to be back at SR Day. I remember speaking at the event in London last year. Enjoyed it. Happy to be back. Who is a French speaker in this room? I want to see some hands. Who speaks fajority, right? I'm not French speakaking. I speak a little bit of French and I owe you a formal welcome here. And that is the extent of French we're going to speak today. We're going to talk about telemetry, but I have a feeling a I'm speaking to the converted and b a lot of it has already been covered. So I'll try to do a little different twist on it and talk about the edge which is like a very loaded term a very big buzzword but I'll explain it. So what has been happening to me for the last decade maybe decade and a half is first of all we need to get the clicker working right let's see if that goes anywhere. There we go. I've been traveling the world with this as my first slides going around places and asking people if they agree that slow websites suck. Is that something we can relate to here? Do slow websites suck?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=62" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:02</a> They do. And it's this big spiel I do to talk about not scaling your infrastructure but scaling your performance. I talk about caches. And I position what we do as a sort of a reverse caching proxy pattern in between the server and the user. And the thought behind it is that there's two patterns occurring here. On the one hand, it's quality of service. Meaning by caching the output of the server and the application, we can alleviate a ton of pressure from that server, which is great, right? The other side of the spectrum is quality of experience. If you position those caches maybe a bit closer to the end user, you close the gap, you close the distance, you reduce network latency. And that's how that works. And caching plays a big part in this and a big part in my day-to-day role. And these caches tend to be on the edge. So now it's time to define what the edge is because a lot of people like to throw around the term, but it's in essence the outer tier of your web platform. It's where the users connect to and there CDNs that perform that.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=122" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:02</a> There's caching software like we offer that does that. And these edge devices represented here by this symbol have certain amount of capabilities. Caching being the primary one, right? By positioning those edge caches close to users, you have a copy of the data ready to roll. you offload your pressure from the servers and you make it faster for users. But because of this abstraction, they have other capabilities such as routing or potentially security like taking away those malicious users and malicious requests way before they reach the application. But the one I'm going to talk about obviously is observability. I know I'm preaching to the converted, but yes, I will define what observability is. I feel like I have to, right? It is understanding what's hap what's happening in the system like truly understanding it by exposing some telemetry data and like the speaker before me use the term telemetry and observability what is that it's just collecting a bunch of signals that are probably automatically collected and machine generated and that allows you to get a sense of what's going on and those type of signals they go way beyond that but those are the ones I'll cover today it's logs it metrics and its traces right I'm pretty sure that 95% of you knows all of is but hey doesn't hurt repeating it right so that's the scope of it I'll talk about all these things but from a edge and caching capability now that being said hi welcome everyoneus and my name is T Dutch speaking Belgium tech evangelist at a company called varnish software by show hands who's heard of that before a couple good more than I was expecting you can't really</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=215" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:35</a> enter a room and expect that everyone knows you it's a bit of an arrogant move so what I like about this is potential Right. For those who haven't heard about us, we're a company that builds softwaredefined web acceleration and content delivery solution with a very strong emphasis on software defined. And because it is software, you can host it wherever you want. Be it on an on-prem bare metal server or with a hosting company on a VM or in the cloud on a container or in a cloudnative framework like Kubernetes. And we've been in this game for a while. And we've noticed that we can accelerate anything that speaks HTTP. And those use cases keep changing funny enough. So I started with web and API just websites making them faster APIs making them faster. Then all of a sudden I think that really came to fruition between mostly at peak between 2018 and 2024.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=266" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:26</a> The majority of our business was accelerating video streaming platforms. After Netflix, every media company, every telco had to have some sort of streaming and was looking for acceleration. And the latest wave that we've noticed that started last year is the acceleration of software and just objects in general. We see that a lot of organizations no longer have a problem or mostly have a problem with the outward traffic but they discovered a new set of problems which is accelerating stuff within the organization which is primarily revolving around artifacts like throwing around Docker images, Hell charts, npm packages, Go modules, you name it, it is there. So as a conclusion before we dive into it, we accelerate all the things like if it speaks HTTP, we'll make it faster. But I do know that most people associate us with varnish cache which is the open- source project that started it all. And that is still the case. I am representative of varnish software, but I also represent the varnish cache community and will continue to do so in the future. But there is also a disclaimer associated with that because not everyone I don't expect everyone to use that type of technology. I know there's other players in the game.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=333" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:33</a> There's CDNs that offer a lot of what I'm showing as a service probably. So, I wanted to mention that they have similar capabilities. So, what I would like you to do if you're not keen on what I'm telling you from our perspective is use your creativity, your imagination, and extrapolate that to the vendor or the service you are keen to use. So, let's kick it off and let's start with logs. It's the most approachable way of doing observability. Right here, ladies and gentlemen, this is a log. Can anyone guess the name of that format? It has a name. It is an access log. That's true. But it's a specific type of access log. It is formatted in the NCSA common log format. You've seen it. You've seen it a million times, I'm sure. Hosts, identifier, authorization, log line, data in the future. Anyone spotted that?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=383" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:23</a> Data in the future. first line of the HTTP request, status code, and byes transferred. Useful information, conventional information, if you will. Anyone have an idea what NCSA means? As a quick side note, cricket dead silence. It is the National Center for Super Computing Applications. Don't I don't expect you to remember any of that, but just know that it is a conventional format. That was the common one. This one, ladies and gentlemen, has a little bit more information and is the combined format. What does it have on top of whatever we had? It has a referer and it has the user agent. Wow, great. And where does that live? It typically lives in your application stack. Either your application will emit these logs themselves or your framework or your web server or whatever you're running on is going to produce that. But here's where it gets interesting. As soon as caching comes into play, these logs are no longer reliable because that application itself will hardly be ever contacted for static pages because this bad boy is going to capture. That means you have to move that logic to the edge. Meaning you need to find another place to capture it and it is the place on the edge where the users connect to. In my case that's varnish could be other technology, could be another service. The way we approach this is we have this binary called varnish NCS8 that does exactly what you expect it to do. It emits log lines. It does it like that. But the problem with these logs is although they're useful and conventional, they only tell a part of the story. There's a lot more information we dig into. As a matter of</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=475" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:55</a> fact, we store logging information, quite expensive log information in memory because if you're processing like millions of requests per second, you do not want to rely on a disk to do that for you. In fact, we have a binary called varnish log. And if you run it, this is all the information for a single request and we can generate a lot more and it's useful information. Now, the trick I was about to pull on you is say, "Oh, the font size is too small. There's no way you can read that. The screens are pretty decent." So, let's I have it a bit bigger. But what what's happening here? You get a request in if as you can see and it's identified by transaction ID 2 which it inherits from transaction ID 1 which you can see at the begin line transaction ID 1 represents the TCP session and this is just the first request of a TCP session. What else do we know? We see a lot of time stamps here trying to measure when things happen. This is the delta for the unit of work and this is the total accumulated time which is still at zero microsconds and then you receive a request. This is who I received it from.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=536" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:56</a> By all means, you probably understand this written in the Docker container on my laptop. So, this is not actual information. You can see the full request with the method, the URL, the protocol, all the headers, the internal flow of we receive a request. Apparently, I put in place an access control check that it matched and we did a cache lookup and it turned out to be a miss. And because it was a miss, we need to connect to something else. We need to link to a third transaction ID tree that does a fetch with your application. and it responds within 23 as you can see at the top here 23 milliseconds and it's an okay 200 it's 532 bytes yada yada yada all of that data this is a single transaction ladies and gentlemen and then you can do some accounting by saying that 532 that you saw that is the content length that's the payload but there's also 267 bytes of headers combined 799 bytes of output over the wire and if you're really interesting that carries on and this is the back and request that triggered it all. You can see that we're connecting to IP 1721902 on port 80 to get that information and all of it comes back yada yada yada. The only useful information maybe here is we decided to cache that for 120 seconds and this is caching. Wow, we're drinking from the fire hose here, folks. Not only is it a lot of information for a single transaction, but imagine having to process that an average of 10,000 requests a second. Good luck. So, what do we do? Obviously, reduce the output.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=628" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:28</a> We're trying to get a grip on it and tighten it as much as possible. And there's three ways of doing that. Rate limiting being one, like maybe we're start sampling and we only care about one request or one transaction every 5 seconds. Maybe that's a way of doing it. Or you could also opt to say maybe we should filter out those tags and just get the stuff we need and just drop all the rest. Maybe that's not that useful. So you could say that backend requests when the cache miss took place. We're not really interested in that. We're only going to get the client side one. And I don't care about all the tags and all the log lines. I'm going to get all the ones that start request and then this glo pattern and I'm going to include all the time stamps and the internal handling. And that four pages of information that I gave you is now a single page with just that. I don't need to waste time on explaining it. You get the gist right. You can do a lot more.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=679" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:19</a> You can chain them with commas. Have glob patterns. Use regular expressions to match and you say, I want to have the request header, but only if it's the accept language header. Maybe you're interested in the browser language. Or I want to exclude specific tags. Or I want to exclude specific tags by value. So I want to get all the response headers but not the custom ones that start with X point in case there's flexibility on showing what you want. But that's just one side of the story. We are reducing the number of log lines or information on a single transaction. But using queries we can also reduce the amount of transactions that we're filtering. Maybe ladies and gentlemen we only care about the homepage. If the request URL equals slash that's what we want. And I'm not going to bore you with all the information. Let's just highlight the fact that we're interested in all the slow responses, the ones that took more than two seconds. We're interested in all the images. What's an image? It's something where the content type matches image slash and then something else. And we only care about the ones that are larger than or equal than 2 megabytes.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=743" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:23</a> So the point I'm trying to prove here is that you have a lot of flexibility. Even if you're not interested in using this for caching, you have a pretty nice engine to figure out exactly what you need. But that is still drinking from the fire hose. It's a lot of information and there's a more structured way of doing this. We realize that like maybe you should because all the systems speak JSON. Why don't we present this as JSON? And then we've grouped it much more nicely. This is easier to centralize. You have the headers for the requests. You have the headers for the response. You have all the timeline information if you and that's also something you can do. You can actually log custom things. So in we have our own programming language called VCL varnish configuration language allowing you to say maybe I there's this sort of situation happening I want to log that as a custom log that will be appended to these logs that's the logs part so you're sitting on a ton of information and you want to do something with it the bare mit with going to crack it up a notch second one metrics right we all like our metrics whereas logs is a deep dive on a specific situation maybe a specific problem. Metrics is more the bird's eye view trying to figure out what's happening from a 10,000 miles above perspective. And yes, we also have a binary for that. It's called varnish stat and it's a continuously updated list of non-zero metrics. You can fiddle about also the zero counters. We're not going to go over them. This is not the point. What my point is that we're sitting on a lot of information. If we dump them and count the amount of lines,</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=835" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:55</a> even a standard Docker setup that I have with no production traffic counts 511 different metrics that you're sitting on and you could filter them. Maybe you're interested on how many cache hits, cache bypasses, all of that. You can use the glo patterns, you can use the counters. 343 requests and 331 cash hits. Not bad. All right. So, we have all this information coming out of these systems and we need to take a moment of reflection. How do we manage this? Because obviously you're not going to log into a single machine every time something happens. If you have 10 of those or you work with a CDN that maybe has hundreds or thousands of nodes worldwide, how do you deal with that? There needs to be some sort of centralization. And what I'm about to show you, let me show you. Makes a lot of sense, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=880" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:40</a> Where are we going to store metrics? Probably in Prometheus. Who uses something else than Prometheus to store metrics? Just out of interest, I'm gonna scan the full room and I don't Oh, a couple of people. What What type of tools do you use for metrics to capture them? &gt;&gt; Just imposs on the question. &gt;&gt; Okay, &gt;&gt; I don't want to show that. &gt;&gt; Okay, that's fair. That's fair. You don't need to share that. Just the fact that the majority uses Prometheus. Loki also seems to be very popular. In the past, we saw a lot of lock stash. Loki is the name of the game now. And we can admit that this is a little bit of VCL code. This is how we allow you to tune the behavior of the cache to your exact needs. But what I'm trying to show you is that we have a module that exposes internal statistics as a native endpoint. So you could choose, hey, I'm interested in all the cache related metrics and everything that is a gauge that exposes itself as bytes. That's what we're interested in. And then when you would go to that edge node on /metrics, you'll get these nice Prometheus counters. Or if you don't put in a pattern, you get them all. a lot of data and then in your Prometheus configuration you can mention the actual end points of your edge nodes and assuming that over plain HTTP a /metrics endpoint is available great pretty straightforward for logs it's the same deal you can actually pipe with promptail varnish NCSA output to a prompt config you can do that with varnish log as well or with varnish JSON you can do those things and you can then configure a Loki endpoint perhaps that</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=973" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:13</a> ingests these type of logs Nothing too special, right? Most of you have already done this. And then enjoy the fruits of your labor in a graphana dashboard. So far so good. And yes, you can see the logs themselves as well. But here's where we need to turn it around because all the things I've shown you are a bit at hog, are non-standardized, and very implementation specific. You sir said we're not using Prometheus. Okay, then if I show you this is utterly useless. How do we go about our business? Anyone want to take a guess? a wild guess. I see a gentleman with a shirt with a jersey. Let's put the logo on the screen. And let's add the disclaimer. I am not an open telemetry expert at all. The first time I actually played with open telemetry was two weeks ago and I liked it. I liked it a lot. And I would like to use my perspective on this and combine it with the topic at hand. Edge.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=1026" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:06</a> Yes, I'm going to do that annoying thing is defining it. What is it? It is a collection and I experienced that firsthand as a novice user of APIs, SDKs and tools to standardize the way you do telemetry and to instrument, generate, collect and export those metrics, logs, traces, right to a place where you want them in a format that is non-implementation specific. Very nice. And my message and what I'm trying to do here for the remainder of the presentation and I need to check how far we're at in this. We're 18 minutes in. So I have about 12 minutes left. I want to show you how we would connect the edge to the actual application. I'm throwing this slide in this next slide in Wait, this slide. Yes, font size is small, but what I just wanted to show you is that there is a registry on the open telemetry website that just shows you all the integrations that there are.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=1078" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:58</a> So the point I'm trying to drive home is regardless of the programming language you use, the platform you use, the plugins you use, the framework you use, there is probably some sort of open telemetry information that can help you and despite it being a standard one would think that it would come with its own components that you need to use and that's not the case which is nice. So I could still use my Prometheus and my graphana Loki and my graphana and for traces I could use tempo to collect all of that together but do it in a very standardized way that makes sense across applications. So now we reached a point where we can say hey our etch services needs open telemetry information as well and one of my colleagues who happens to be French his name is Guom very French name right he he developed that for our software and it I think people who have worked with open telemetry you've se you're you have a maintainer on your back right so you've seen this right these are very standardized environment variables and it's nice because we can just implement them and people who've worked with it know how it works So we expose this type of information out of varnish. And when playing with it, I could set traces to none or I could set locks to console. So we could play around with it, but ultimately I'm going to use OTLP and send this is happening within a Docker setup of course to Loki and to Tempo and to Prometheus. And the fun part is look at the switch at the transition here.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=1160" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:20</a> Boom. Same environment variables. There's a logo you might not like. It's PHP. I come from the PHP worlds and there's no shame. Is it the hippest programming language? Probably not. But people haven't succeeded in killing it. So still around, right? And I'm still proud about that. So what I did is I wanted to try it out. How can I correlate that application that I've built in PHP, a dummy application to the edge and have this continuous stream of information. And it's pretty much the same type of environment variables with a couple of exceptions. And when running that, especially for logs, all of a sudden you have varnish emitting logs. I was afraid the font size would be too small, but sir, at the back wearing the glasses. Good. All right, we're good.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=1204" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:04</a> Good. So, varnish collects a client side transaction. And if you paid attention, if it's a cash miss, which it is, there's going to be a fetch happening. And that fetch directly correlates to that block. And you can see the two applications. We have this very mysterious dice roll application. If you use your imagination, you know what it's going to do. It's going to return a number from 1 to six. Great. And looking at these varnish logs, they're very structured. And we leverage varnish log JSON to produce them. And all the fields are nicely parsed. And you can filter on them. Here are our metrics, 319 in total that have been collected and standardized and they're all there. Awesome. And if you want, you can filter on varnish main cache to get that same information. I showed you earlier, but now in a centralized spot, you can see him. But the one thing I've been holding back from you for the last 21 minutes is what about these traces? We've talked about logs, we talked about metrics. We haven't talked about traces yet. Here's me defining things again in open telemetry. A trace is a complete record of either transactions or requests that happen. And here's the key bay. You really want to capture how this travels through a distributed system. That's the key here, especially in this world of no longer monoliths but microservices.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=1282" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:22</a> There's probably a lot of points of communication. And of course, this is the topic I'm talking about. There is this edge service in front of it. So, we want to make sure they play nice. And as a novice user, I could say it was really easy to make him play nice. This is my demo application. What do we learn from this trace? This is a span as we call it. Obviously, everything starts in our little varnish server because that's where the requests come in. And varnish took about 415 milliseconds, which is slow because I go around the world preaching that we're we can do submillisecond responses. We can do them, but hey, have we learned here that it's a cache bypass? Why? Because random numbers need to stay random. You can't cach it. So, we deliberately bypass the cache. That's something you can learn. We went to the /roll dice endpoint and it went to my roll dice application. This is a separate application living in a separate container. yet they play nice together. the framework that I'm using which is the slim framework. I'm not particularly opinionated towards slim but when you go to the open telemetry website and look for PHP examples they do slim ones and slim has builtin instrumentation making this very easy these two lines very easy to present and the last log or the last line in the trace and in the span is something I generated myself which is custom instrumentation we'll show that in a bit and then when you go further and look at the varnish information there are attributes of course more conventional attributes some of these things are more custom like pass and the varnish ID but all the rest tries to stay in line with the standards more or less and you get a</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=1376" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:56</a> good picture of what went on but the more interesting bit is that a trace and open telemetry also has events tied to it and that's where we can then connect our internal state to a more interesting way of connecting it. So what do we learn? But we learn that it took us zero microsconds to get the first bite and start receiving headers. And then we receive the request. We look it up in the cache and we notice that someone wants to bypass this obviously because it's random numbers. So we have to do that fetch I was talking about and that took 392 milliseconds and then you need to receive that and need to send that to the client and after sending all those bytes over the wire took 415 millconds which is slow, right? And then you can also get the information like in one single trace about what happened at the deepest of deepest levels. Whereas the edge servers at the top is very abstract. But here you can get into the weeds of things. So for some idiotic reason I decided instead of doing the random int function in PHP I'm going to connect to an endpoint an API that generates random numbers for me. I did that on purpose of course to show you how deep you can go with the instrumentation. And that took about 335 milliseconds returned the digit four and this end point resulted in a 200. Okay, so all of it is there. Now what does the application look like? This is not the full application. This is just the callback or the closure that captures the dice rolling. And you can see that I conveniently commented out the actual</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=1469" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:29</a> random in function that I should have used alto together. But I wanted to show you that I'm doing a request to this API endpoint and returning the response. But in order to make that make sense, you need instrumentation. You need to make sure that logs, metrics, traces really end up there. Now, as I mentioned before, we do it on the edge. PHP and probably all the other languages have builtin ways of instrumentation. Even my framework has instrumentation. The thing I wanted to add here is that I can add these yellow highlighted lines of code to do instrumentation for that API call. So we get a tracer as a dependency which is a resource that I get from open telemetry which makes it quite abstract and easy. I don't have to worry about how that's built and I create a span and the name of the span or the value in it is the request method which is a get and then that URL which you can spot in the trace. I made sure this is an client request kind of span and I associate the request methods and the full URL and when the response comes in I attach the status code and the actual result. So all that instrumentation then results in me being able to generate that which is fine. associated logging middleware to ensure that the logs can come in and then you can actually see the logs in graphana kind of nice and there is a link so for that log you can see the associated trace but ladies and gentlemen despite going deep into the weeds into the application we still have to reach the edge first and there's a thing called cache hits for some endpoints there might be a hit and you</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=1563" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:03</a> could end up only with this which is absolutely fine for non-personaliz things. This is the preferred way to go. So, please think about this telemetry bit for things that end up being cached either by software like ourselves or competing products or even CDNs. Think about it because then you could actually look at those details and the reason why you're not seeing anything else is because it was a cash hit. And if you want to really then use varnish log, you can filter on the transaction ID which is number eight. So, that information is still there. And from an events perspective that there's no fetch to the back end. This is all stored in cache and processed in 3.96 milliseconds. And the logs are clear about this. This is the input of the logs that is associated with that. In closing, because I know in 2 minutes I'm out of time is it's important for all of you to create correlations between those edge services and the app. And as you can see, open telemetry plays nice and allows you to create a single trace of systems that aren't necessarily directly connected.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfN5GZE5jyI?t=1625" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">27:05</a> And even that service map could show you what we're connecting to. Nice for cash misses and for cash hits. And that is all I have to say. Thank you.</p></div></details>
+</div><!--//card-->
+          <div class="card-footer text-muted">
+            <ul class="social-list list-inline mb-0">
+              <li class="list-inline-item"><a  href="https://twitter.com/ThijsFeryn"><i class="fab fa-twitter fa-fw"></i></a></li>
+              
+            </ul><!--//social-list-->
+          </div>
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Abstract</h5>
+                <p><p>Most organizations adopt CDNs or HTTP caching proxies to boost the performance and scalability of their web platforms. But there’s another powerful advantage that often goes underused: centralized observability.</p>
+<p>This presentation will demonstrate how to go beyond the traditional performance benefits of a caching proxy like Varnish and turn it into a rich observability layer. You’ll learn how to unlock and extend the valuable metrics and logs already flowing through your proxy, and how to integrate them with tools like Prometheus, Loki, and Grafana. We’ll also cover how to bring consistency to your observability stack by standardizing metrics, logs, and traces with OpenTelemetry.</p>
+<p>Since caching proxies and CDNs are designed to shield your origin servers from most requests, they become the most complete and reliable source of traffic insights. This session will show you how to take full advantage of that unique position—turning your proxy into both a performance accelerator and an essential source of observability insights.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Bio</h5>
+                <p><p>As the Technical Evangelist at Varnish Software, Thijs Feryn focuses on web performance, software scalability, and content delivery. He demonstrates content-driven and technical messaging through presentations, videos, books, blog posts, social media posts, podcasts, and other media.</p>
+<p>Thijs is a published author and wrote Getting Started with Varnish Cache and Varnish 6 by Example. As a public speaker, he has a track record of over 300 presentations in 22 countries, where he is often praised for his energetic and engaging presentation style.</p>
+<p>As an evangelist, Thijs is also active in many open-source communities, most notably the Varnish and PHP community. He has contributed to various communities for over 15 years both technically and as an organizer and facilitator.</p>
+<p>Prior to joining Varnish Software, Thijs Feryn spent 15 years in the web hosting industry, tackling web performance and scalability issues on a daily basis and evangelizing these topics.</p></p>
+              </div>
+              
+
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/sfN5GZE5jyI?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/sfN5GZE5jyI/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/sfN5GZE5jyI" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup and tickets</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://criteo.com/" target="_blank"><img src="../sponsors/criteo.webp?v=93fa06b9ed" style="--trim:42%" alt="Criteo"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://ewake.ai/" target="_blank"><img src="../sponsors/ewake.png?v=871c54327e" style="--trim:35%" alt="ewake"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://imply.io/" target="_blank"><img src="../sponsors/imply.webp?v=32ce340e5b" style="--trim:33%" alt="Imply"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK"><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU" checked><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$1K-5K"><span>$1K-5K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$5K-10K"><span>$5K-10K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$10K-25K"><span>$10K-25K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$25K+"><span>$25K+</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #8a4175; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #e73830; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: underline; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer py-5 theme-bg-primary">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        <div class="py-4 text-center">
+            <video class="lazy-loop" poster="/assets/maupa GIF.poster.webp?v=a31d6d6197" aria-label="SREday Maupa" muted loop playsinline preload="none" style="width:400px;max-width:100%;height:auto;aspect-ratio:1/1;"><source data-src="/assets/maupa GIF.mov?v=1fcff7e491" type='video/quicktime; codecs="hvc1"'><source data-src="/assets/maupa GIF.webm?v=48617e2b00" type="video/webm"></video>
+        </div>
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=66c966f305"></script>
+<script defer src="/assets/js/community.js?v=225c4aa3b8" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: loops load and play only while on screen */(function(){var vs=document.querySelectorAll('video.lazy-loop');if(!vs.length)return;var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType)))return;function go(v){if(!v.dataset.on){v.dataset.on=1;if(v.dataset.src){v.src=v.dataset.src}else{v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src});v.load()}}var p=v.play();p&&p.catch&&p.catch(function(){})}if(!('IntersectionObserver'in window)){vs.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go(e.target):e.target.pause()})},{rootMargin:'300px'});vs.forEach(function(v){io.observe(v)})})()</script>
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

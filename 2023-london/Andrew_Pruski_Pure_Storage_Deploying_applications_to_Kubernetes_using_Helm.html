@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Andrew Pruski: Deploying applications to Kubernetes using Helm | SREday London 2023</title>
+	<link rel="canonical" href="https://sreday.com/2023-london/Andrew_Pruski_Pure_Storage_Deploying_applications_to_Kubernetes_using_Helm">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Andrew Pruski: Deploying applications to Kubernetes using Helm | SREday London">
+	<meta property="og:description" content="Helm is a package manager for Kubernetes which simplifies deployments to Kubernetes. In this session we&#x27;ll go over exactly what Helm is, the benefits it brings, and how to deploy applications to...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2023-london/Andrew_Pruski_Pure_Storage_Deploying_applications_to_Kubernetes_using_Helm">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/7768134375997891.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/7768134375997891.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Andrew Pruski: Deploying applications to Kubernetes using Helm | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Andrew Pruski: Deploying applications to Kubernetes using Helm | SREday London">
+	<meta name="twitter:description" content="Helm is a package manager for Kubernetes which simplifies deployments to Kubernetes. In this session we&#x27;ll go over exactly what Helm is, the benefits it brings, and how to deploy applications to...">
+	<meta name="twitter:image" content="https://sreday.com/og/7768134375997891.jpg">
+	<meta name="twitter:image:alt" content="Andrew Pruski: Deploying applications to Kubernetes using Helm | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Helm is a package manager for Kubernetes which simplifies deployments to Kubernetes. In this session we'll go over exactly what Helm is, the benefits it brings, and how to deploy applications to...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Twitter conversion tracking base code -->
+<script>
+	!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+	},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+	a=t.getElementsByTagName(n)[0],_later(function(){a.parentNode.insertBefore(u,a)}))}(window,document,'script');
+	twq('config','ofo1h');
+	</script>
+	<!-- End Twitter conversion tracking base code -->
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Deploying applications to Kubernetes using Helm",
+ "description": "Helm is a package manager for Kubernetes which simplifies deployments to Kubernetes. In this session we'll go over exactly what Helm is, the benefits it brings, and how to deploy applications to Kubernetes.",
+ "thumbnailUrl": [
+  "https://sreday.com/2023-london/teasers/Andrew%20Pruski.png",
+  "https://i.ytimg.com/vi/DERwC0eAQ-Q/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/DERwC0eAQ-Q",
+ "url": "https://sreday.com/2023-london/Andrew_Pruski_Pure_Storage_Deploying_applications_to_Kubernetes_using_Helm.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2023-10-19T09:00:00+01:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2023-london/#event",
+  "name": "SREday London 2023",
+  "url": "https://sreday.com/2023-london/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Crossrail Place, Canary Wharf, E14 5AR, London, UK, Level -2",
+    "addressCountry": "UK"
+   }
+  },
+  "startDate": "2023-09-14T09:00:00+01:00",
+  "endDate": "2023-09-15"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Andrew Pruski",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Pure Storage"
+   },
+   "sameAs": "https://www.linkedin.com/in/andrewpruski/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday London 2023"
+ ],
+ "transcript": "welcome good afternoon and this session is deploying applications to kubernetes using help my name is Andrew prosky I am a field Solutions architect at a company called Pure Storage and before that I was a SQL Server DBA for around 15 years um I'm a Microsoft data platform MVP I was a certified Community kubernetes administrator but it's only valid for three years and I just I'm getting married in three weeks and I just don't have time to study for an exam um my that's also why I'm disappearing off pretty much immediately after this session because I was told if I don't get back to Dublin by tomorrow I will be dead my contact details on the slide there at the ddb from the cold at gmail.com so if you have any questions after today please feel free to reach out I'm always willing to talk about this stuff my blog's there as well DBA from thecall.com posted multiple articles about running mainly SQL server and containers kubernetes but there's a load of basically anything I find interesting technology goes on my blog you're more than welcome to check that out and then finally my GitHub account all the slides and the code for the demos that we'll be doing today are on my game account I will post a QR code and a link to that at the end so you can grab all this stuff yourself go and play around with it see how it works but what's the same today we're going to be talking about Helms I'm going to give you an overview of what Helm is why we use it a little bit of history about it and then we're going to get into the meat of it so we're going to do things like deploying an application fairly simple upgrading your application and then as inevitably when things do go wrong we need to roll our application back and then we're gonna have a look at something called chart repositories where we can build our own kubernetes packages using help and then publish them in say a semi-private public region so other people can access them all the demos I'll be doing today are based using SQL server and how God I'm a SQL Server DBA for my Sims I'm going to be using SQL Server um one of the real advantages I found with SQL server in kubernetes and basically containers is so many of your works with SQL Server yay they ever try to roll a CU install a seat of who of uh SQL Server back what a pain that is kubernetes containers Blown Away spin up the old version nice and simple love it okay so on to what helmet Helm is a package manager for kubernetes although we don't call them packages in Helm we call them charts keeping like the nautical theme of kubernetes we Define our application in charts now again coming back to the SQL Server reference this is going to happen a lot if you're going to deploy SQL Server to kubernetes you need a deployment or a staple set a service PVS PVCs stuff like that's quite a lot that's a lot of yaml files to be deploying any deploying them in order making sure everything's okay and then you've got SQL Server up and running but how we don't need to do that we can bundle all our yaml files up in one easy to manage package which we can then version and share very easily so that is pretty much held in a nutshell it basically makes our life easier deploying complex applications to Google it a little bit of history about it it was created in 2015 at a company called Deus version one did not get much update it was then merged with Google's deployment manager and in 2016 version 2 came out version two had two components a client-side component and a server-side component client-side component Helm server side component teller killer had some issues mainly around Security in the kubernetes cluster could do a little bit more than people wanted it to do so when version three came out in 2019 they blew tiller away completely and now Helm is a client-side application owner it's open source it's written go it's on um GitHub you can go check it out more than two million downloads a month and it has graduated status of the cloud native Computing Foundation as of April 2020. it's been around a while it's used quite a lot graduated stairs so it's recognized anyway one of the real cool features with Helm it's like Docker Hub this is It's called The Art it was the helm Hub it's now the artifact Hub this is basically the docker Hub to help you can go and search for charts that you can install into your kubernetes cluster now how a word of warning don't go and just find any random chart they are verified but um don't go and just deploy whatever you find on here into your production cluster you will more than likely end up mining crypto go and verify your packages pull them down you can pull the packages to Pieces inspect them completely and then have a look at them typically though I would use this as a guide for what is out there when you're going into a production environment even a staging environment you're going to be building your own packages and that's what we're going to have a look at shortly speaking of which there's enough of me talking inside let's have a look at the difference so I'm here on my local machine and I'm going to I'm using I'm a SQL Server Windows guy although WSL is really cool so I'm in that using Docker desktop and then the kubernetes component of that so I've got one new cluster just running on my local machine here one thing that's taught me about speaking at conferences never ever ever trust the conference Wi-Fi which I'm going to break when we look at doing chart repositories later so fingers crossed again I have a whole bunch of interesting um charts I have a SQL Server chart and then yeah it's really simple just the deployments the SQL server and a service that's all they are really simple packages so what we're going to do is just deploy our application and then we'll deploy a service so we can connect into it keeping it nice and simple okay so let's navigate let's navigate to work directory I'm going to create a couple oh yeah there we go am I in the right place yes all good we're connected now Helm needs repositories locally with a reference to the remote location before you can install anything if you go in the artifact Hub it will give you the exact way of adding that repository to your local install one thing I should mention as well completely client side the way Helm points to a kubernetes cluster is basically off the cube config file whatever Cube control is pointing out hell is pointing out so we can add a repository and this is my uh this is the care repository for this session so I'm using this big long URL I'm gonna add that in Helm repo ad give him the RICO a name DBA from The Cult and then URL and now if I left I have my repo though so what I can do now is search for repose with help or use the right version of my script there we go so I'm going to say Helm search my repo DB from the cold for something called SQL Server oh there we go we get a name a chart version the app version and that's uh is SQL Server 2022 cu5 and then we've got a description as well the search will always give you the latest version of a chart so if you want to see in all the versions in the repo for all the charts use the dash dash version flag there we go we have two versions We have chart version one chart version two it's app version and the description so that's cu4 2022 and cu5 okay so we've got a repo we've searched for our chart we can now go and have a look at installing we can have a look we can pull out some information about our chart just give it some metadata the API version app version the description a name type version all that cool jazz run this deployment best not to just deploy whatever we find in some random repo we can do a test run we can do dry run and then dash dash fever hit execute and this will give us absolutely everything that is happening in that chart so we've got some metadata at the top and then we've got our manifest files we've got our service um Port Target Port 1433 the default Port SQL Server lessons on title load balancer we're going to access this externally from the cluster and then we have our deployment and this is a really standard SQL Server deployment just um Security Group context because SQL doesn't run as roots within a container so we have to add that in the image itself and then a couple of environment variables I've spoken with Microsoft about this it drives me bonkers but every time you run SQL server in a container or in kubernetes you have to except the end of utilization it's a legal thing apparently hmm and then we have to set an essay path right is what you get when you're lawyer you talk to people instead of Engineers anyway okay we've done our dry run let's actually hit and install so nice and simple how in the school when we install into a cluster it is then called a release so we're going to give this release a name we're going to call it and I'm great at naming things we're going to call this SQL Server Helm install a release called SQL Server DBA from the gold SQL Server right and we get some metadata about it and we get some notes at the end there that typically are how to use and connect and things like that but this is just this is a demo chart for my deploying application to SQL Server to employ an application kubernetes okay so we deployed how unless we can have a look at all our deployments default namespace updated data deployed all looking good we also use Helm status of the release and that typically just gives us the exact same thing we saw when we deployed okay so it's the same thing just in a different Fork and then if we jump in and we use like Q control we can have a look at all our objects we've got our pod one pod service load balancer it's the external IP is localhost because that's what you get if you deploy a load band service to Dr desktop kubernetes got deployment and then the replica set underneath that deployment we are all good everything's up and running we're looking pretty good so instead of having to I mean you can get really complex in SQL server in it you can do a secret deployment service PVC PVS all that stuff instead of having to run through that and having to worry about mismanagement I've just got one nice simple package that I can just Chuck into my kubernetes cluster and boom we're up and running I grab the image yep 2022 C5 and then let's connect in to this horrible line of code that I can 100 type from memory and then drop in to say just the tool to connect with the SQL Server the msql CLI and then there we go Microsoft SQL Server 2022 cu5 you want to look at our release histories Helm history SQL Server one of the real nice things to find about helmet is this nice simple commands I want to find out the history I want to find out the state that I want to install it's just that one line there's not these long things it's just Helm give me that that's fine if you want to uninstall again nice and simple if I want to keep the history keep get rid of it we can now see we're uninstalled helmet is gone if you want to confirm that we can use the all flag and then all our kubernetes objects gone uninstall complete nice simple spun it up have a look at it connected into it didn't like any more and then if I finally want to get rid of the history as well nice and simple Helm delete my release name got okay excellent stuff okay so we deployed in we've got Helm search our repo for something called SQL server and that'll give us the latest version use the dash dash version flag we get both versions of the charts so they'll give you all the versions of the charts in this case we have two so let's try and install a specific version of that chart now if we use the dash dash version flag but notice we use the chart version not the application version and if we check it out yep we've got C4 which I know is the version SQL server in that version of the channel so let's go ahead and install use the dashboard and get rid of the dry bug and a driver debug and dry run everything's looking good now this sound status I don't know if we'll look at kubernetes obviously there we go right hot service deployment practices all looking good you've got a service localhost confirming the yep see you four and then let's connect in and there we go okay so we've installed SQL Server 2022 cu4 2R kubernetes cluster now Microsoft changed the release games for SQL Server a couple of years ago now they used to do service packs and to use they don't do service packs anymore it's basically monthly ECU so if you want to stay on the latest and greatest of SQL Server you're going to be upgrading every month I would love to meet someone who actually does that I've never met anyone who does that mainly because there are issues with cu's with SQL Server there I remember one in 24 SQL Server 2014 that broke the SQL Server region which is a job scheduler so people tend to stay a few cu's back but anyway we've got cu4 running nope let's try that again we've got our release let's look great again nice and simple Helm upgrade our release name with our repo and the chart version we want to upgrade to boom we got the same information we did when we deployed but we also get a happy little message at the top there saying happy makes us if it feels nice warm and fuzzy that everything has gone well we've already so we can see now we've got a revision of two stages deployed a chart and our app version upgrade our stickers pretty much the same thing just different format there we go in our history we can see revision one is now superseded we're safely deployed on revision two if you have a look at the kubernetes objects we can see we've got our pod up and running for 0.3 seconds yeah service again actually that's not up and then we've got our two replica sets the old replica set holding the old image the Pod running the whole there the Pod running the old image and then the stage of zero and we got our new window confirm the image and then finally we'll connect in and we're upgraded nice and simple I started talking about SQL Server containers back in 2017. mainly because this upgrading SQL server on Windows can be a real kerfuffle it's not too bad you can script it out you can shove it in you copy the package up there you go but be able to just go from Bang it up in a very short period of time it's very very appealing to people like me who spent directors think you're looking after a server state of 500 servers spending time upgrading patch Tuesdays very very appealing to me it's even more appealing though is when things inevitably in I.T world go wrong and we need to roll back something that we've just pushed out so we got to u5 running up and see some unexpected thing has happened and we need to roll back to cu4 let's have a look at our release again okay we've got a state of deployed we're all good and we've got our history we have one religion good got our kubernetes objects with our rapid cassette down the bottom and our replica set now to roll back a release in hell again really really simple pound roll back Hour release to the revision number that we want to do and we hit execute and we get a nice happy little message again saying rollback was that the health history SQL Server we've now got three we've got two states are superseded we can see we installed we upgraded and now we've rolled back to one but is everything all right let's have a look okay we're gonna have parties in 28 seconds service fine deployment there and yes we're all back we are back on our old replica set nice and simple here we are we roll back I'm just confirm we can pull out the container image and let's just Connect into SQL itself yep back on it's nice and simple we installed upgraded they've run something was wrong not a problem Helm roll back there's one thank you from going out back on C4 okay one thing I would recommend people don't talk about this is Hell enough is we roll back using the old replica setback if you go and delete that old replica there say someone comes along to your kubernetes cluster is like I'm going to do some tidying up why not and get rid of that replica set cool Control won't be able to roll back because that replica set is no longer there Helm will be able to roll that release back because Helm stores I do yeah good Helm stores release information as secret Within kubernetes if you want to have a look at my blog you can decode these secrets and get what the information is out of them uh it's not it's kind of an involved process using multiple decodes and truncapes and things like that so you can do it and you can pull out the information in there basically in those secrets decoded a base64 encoded sorry is are the Manifest files that we deployed when we installed our release you go and check that out um it's in the notes of my GitHub repo just a quick Vlog saying this is how you go in this is how you can inspect it and check it out I did put it in here but a bit of time cool okay so let's jump back quickly the slides so I mentioned that yeah we can go ahead and just install charts from the artifact hub but similar to like when you're working with Docker you can pull down default container images I'm doing it here with the Microsoft container registry just pulling down the default images but typically we want to build our own stuff we want to build our own images we want to build our own packages uh the reason I'm using cu5 2022 instead of cu6 or cu7 has this been recorded hey anyway um gosh Microsoft build DMC Builder SQL Server images kind of weirdly they copy all the files in Via a zip file and then extract it out instead of like installing it like most normal people would they in the last two images actually forgot to delete that.zip file so the SQL Server container images were double the size that they usually are so and they're big anyway they're usually about 1.5 gig but these things were 2.3 gigs so one reason why don't rely on images from public repos build your own stuff cool okay so we're going to build our own chart what we're going to do is we're gonna say Helm create and the chart and that's going to build a spot directory structure for us your chart name and then we have a chart.yaml file and in here we have some metadata about our chart so some descriptions app versions chart versions very generic stuff then we have a values.yaml file value is where we can put some default values for our chart so we can put like a default container image in there some like default essay password for SQL Server probably a bad idea but you can do it this is where we put some default values then we have a charts folder where we can put charts that our chart depends on you can build up a stack of dependencies I would recommend not doing that because you're increasing complexity but yes you can do it and then finally we have a templates folder this is where we put our yaml files now these are called templates not manifests because we can put code into our yaml files that when we deploy to kubernetes combined with either values supplied at runtime or our default yaml files and that builds the full-blown manifest so they're templates not full-blown Manifesto you can put full blue ones in there but that's called templates anyway then we have a helpers.tpl file this does exactly what you think it does it's where we can put some code to help us build our manifest files so you can put things in there and we'll see in the demo in a second where we can put code in that generate default labels for some of our kubernetes objects so when we run when we sorry when we install a package to Google templates get combined with anything at helpers.gpl default values or anything supplied by us command line at runtime and that builds our full-blown kubernetes manifest and then the final thing there notes.txt again exactly what it says on the tin this is where we can put some notes in on how to use our chart how it operates what ports to connect on things like that okay let's go ahead and let'"
+}</script>
+	
+<meta name="build" content="b31f186289df">
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script>_later(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CQ2KV6LK8G';document.head.appendChild(s)})</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CQ2KV6LK8G');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17496979257');
+</script>
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	.theme-bg-primary {
+		background: #713660;
+	}
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+	}
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.9); color: var(--brand); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html">
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	<div id="home" class="hero-block">
+		<div id="hero-carousel" class="hero-carousel carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+			<div class="carousel-inner">
+				
+				<div class="carousel-item tinted active" style="background:url('../photos/london-2023-0.webp?v=6f56e3ec71') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-1.webp?v=39516b3bea') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-2.webp?v=2ec69187b6') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-3.webp?v=16d497ef3f') no-repeat center; background-size: cover;"></div>
+				
+			</div>
+
+		</div>
+		<div class="container">
+			<div class="hero-text-block text-center" style="max-width: 100%;">
+				<h1 class="logo retro mb-4"><img src="/assets/images/sreday_sticker.webp?v=d9588af3ae" alt="SREday" style="height: 200px;"></h1>
+				
+				<h2 class="text-white mb-3">Site Reliability, DevOps and Cloud</h2>
+				<h3 class="text-white"><i class="far fa-calendar-alt me-2"></i>Sep 14-15, 2023 <i class="fas fa-map-marker-alt mx-2"></i>London, UK</h3>
+				<div class="hero-cta hero-cta-row">
+					
+					<ul class="social-list list-inline" style="margin:0;">
+						<li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href="https://chat.whatsapp.com/KS1ce0jAHmNGAiOAoZG6zo"><i class="fab fa-whatsapp fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href=""><i class="fab fa-linkedin fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+						<li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+					</ul>
+					
+					<a class="btn btn-secondary btn-lg cta-right" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK5LRi_slmoU6K8qwo-OubrW" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="white" style="vertical-align:middle;margin-right:6px"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>Playlist</a>
+					
+			    </div>
+				
+			</div><!--//hero-text-block-->
+		</div><!--//container-->
+
+	</div><!--//hero-block-->
+	
+
+	<div class="stats-block theme-bg-primary text-white py-4 text-center">
+		<div class="container">
+			<div class="row">
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">2</div>
+						<div class="unit">Days</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						
+						
+						<div class="number">52</div>
+						<div class="unit">Speakers</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">6</div>
+						<div class="unit">Tracks</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">250+</div>
+						<div class="unit">Attendees</div>
+					</div><!--//item-->
+				</div><!--//col-->
+			</div>
+		</div><!--//container-->
+	</div><!--//stats-block-->
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+<section id="speakers-section" class="speakers-section section spk-glass">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <h1 class="section-heading talk-title text-center mb-4">Deploying applications to Kubernetes using Helm</h1>
+    <p class="talk-line aeo-hidden">Talk by Andrew Pruski (Pure Storage) at SREday London 2023, Sep 14-15, 2023, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Andrew Pruski.webp?v=7b9e55200d" class="card-img-top rounded-0" alt="Andrew Pruski"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/andrewpruski/" aria-label="Andrew Pruski on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Andrew Pruski</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Pure Storage</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> welcome good afternoon and this session is deploying applications to kubernetes using help my name is Andrew prosky I am a field Solutions architect at a company called Pure Storage and before that I was a SQL Server DBA for around 15 years um I'm a Microsoft data platform MVP I was a certified Community kubernetes administrator but it's only valid for three years and I just I'm getting married in three weeks and I just don't have time to study for an exam um my that's also why I'm disappearing off pretty much immediately after this session because I was told if I don't get back to Dublin by tomorrow I will be dead my contact details on the slide there at the ddb from the cold at gmail.com so if you have any questions after today please feel free to reach out I'm always willing to talk about this stuff my blog's there as well DBA from thecall.com posted multiple articles about running mainly SQL server and containers kubernetes but there's a load of basically anything I find interesting technology goes on my blog you're more than welcome to check that out and then finally my GitHub account all the slides and the code for the demos that we'll be doing today are on my game account I will post a QR code and a link to that at the end so you can grab all this stuff yourself go and play around with it see how it works but what's the same today we're going to be talking about Helms I'm going to give you an overview of what Helm is why we use it a little</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=92" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:32</a> bit of history about it and then we're going to get into the meat of it so we're going to do things like deploying an application fairly simple upgrading your application and then as inevitably when things do go wrong we need to roll our application back and then we're gonna have a look at something called chart repositories where we can build our own kubernetes packages using help and then publish them in say a semi-private public region so other people can access them all the demos I'll be doing today are based using SQL server and how God I'm a SQL Server DBA for my Sims I'm going to be using SQL Server um one of the real advantages I found with SQL server in kubernetes and basically containers is so many of your works with SQL Server yay they ever try to roll a CU install a seat of who of uh SQL Server back what a pain that is kubernetes containers Blown Away spin up the old version nice and simple love it okay so on to what helmet Helm is a package manager for kubernetes although we don't call them packages in Helm we call them charts keeping like the nautical theme of kubernetes we Define our application in charts now again coming back to the SQL Server reference this is going to happen a lot if you're going to deploy SQL Server to kubernetes you need a deployment or a staple set a service PVS PVCs stuff like that's quite a lot that's a lot of yaml files to be deploying any deploying them in order making sure everything's okay and then</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=186" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:06</a> you've got SQL Server up and running but how we don't need to do that we can bundle all our yaml files up in one easy to manage package which we can then version and share very easily so that is pretty much held in a nutshell it basically makes our life easier deploying complex applications to Google it a little bit of history about it it was created in 2015 at a company called Deus version one did not get much update it was then merged with Google's deployment manager and in 2016 version 2 came out version two had two components a client-side component and a server-side component client-side component Helm server side component teller killer had some issues mainly around Security in the kubernetes cluster could do a little bit more than people wanted it to do so when version three came out in 2019 they blew tiller away completely and now Helm is a client-side application owner it's open source it's written go it's on um GitHub you can go check it out more than two million downloads a month and it has graduated status of the cloud native Computing Foundation as of April 2020. it's been around a while it's used quite a lot graduated stairs so it's recognized anyway one of the real cool features with Helm it's like Docker Hub this is It's called The Art it was the helm Hub it's now the artifact Hub this is basically the docker Hub to help you can go and search</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=280" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:40</a> for charts that you can install into your kubernetes cluster now how a word of warning don't go and just find any random chart they are verified but um don't go and just deploy whatever you find on here into your production cluster you will more than likely end up mining crypto go and verify your packages pull them down you can pull the packages to Pieces inspect them completely and then have a look at them typically though I would use this as a guide for what is out there when you're going into a production environment even a staging environment you're going to be building your own packages and that's what we're going to have a look at shortly speaking of which there's enough of me talking inside let's have a look at the difference so I'm here on my local machine and I'm going to I'm using I'm a SQL Server Windows guy although WSL is really cool so I'm in that using Docker desktop and then the kubernetes component of that so I've got one new cluster just running on my local machine here one thing that's taught me about speaking at conferences never ever ever trust the conference Wi-Fi which I'm going to break when we look at doing chart repositories later so fingers crossed again I have a whole bunch of interesting um charts I have a SQL Server chart and then yeah it's really simple just the deployments the SQL server and a service that's all they are really simple packages so what</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=375" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:15</a> we're going to do is just deploy our application and then we'll deploy a service so we can connect into it keeping it nice and simple okay so let's navigate let's navigate to work directory I'm going to create a couple oh yeah there we go am I in the right place yes all good we're connected now Helm needs repositories locally with a reference to the remote location before you can install anything if you go in the artifact Hub it will give you the exact way of adding that repository to your local install one thing I should mention as well completely client side the way Helm points to a kubernetes cluster is basically off the cube config file whatever Cube control is pointing out hell is pointing out so we can add a repository and this is my uh this is the care repository for this session so I'm using this big long URL I'm gonna add that in Helm repo ad give him the RICO a name DBA from The Cult and then URL and now if I left I have my repo though so what I can do now is search for repose with help or use the right version of my script there we go</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=467" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:47</a> so I'm going to say Helm search my repo DB from the cold for something called SQL Server oh there we go we get a name a chart version the app version and that's uh is SQL Server 2022 cu5 and then we've got a description as well the search will always give you the latest version of a chart so if you want to see in all the versions in the repo for all the charts use the dash dash version flag there we go we have two versions We have chart version one chart version two it's app version and the description so that's cu4 2022 and cu5 okay so we've got a repo we've searched for our chart we can now go and have a look at installing we can have a look we can pull out some information about our chart just give it some metadata the API version app version the description a name type version all that cool jazz run this deployment best not to just deploy whatever we find in some random repo we can do a test run we can do dry run and then dash dash fever hit execute and this will give us absolutely everything that is happening in that chart so we've got some metadata at the top and then we've got our manifest files we've got our service um Port Target Port 1433 the default Port SQL Server lessons on title load balancer we're going to access this</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=559" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:19</a> externally from the cluster and then we have our deployment and this is a really standard SQL Server deployment just um Security Group context because SQL doesn't run as roots within a container so we have to add that in the image itself and then a couple of environment variables I've spoken with Microsoft about this it drives me bonkers but every time you run SQL server in a container or in kubernetes you have to except the end of utilization it's a legal thing apparently hmm and then we have to set an essay path right is what you get when you're lawyer you talk to people instead of Engineers anyway okay we've done our dry run let's actually hit and install so nice and simple how in the school when we install into a cluster it is then called a release so we're going to give this release a name we're going to call it and I'm great at naming things we're going to call this SQL Server Helm install a release called SQL Server DBA from the gold SQL Server right and we get some metadata about it and we get some notes at the end there that typically are how to use and connect and things like that but this is just this is a demo chart for my deploying application to SQL Server to employ an application kubernetes okay so we deployed how unless we can have a look at all our deployments default namespace updated data deployed</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=654" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:54</a> all looking good we also use Helm status of the release and that typically just gives us the exact same thing we saw when we deployed okay so it's the same thing just in a different Fork and then if we jump in and we use like Q control we can have a look at all our objects we've got our pod one pod service load balancer it's the external IP is localhost because that's what you get if you deploy a load band service to Dr desktop kubernetes got deployment and then the replica set underneath that deployment we are all good everything's up and running we're looking pretty good so instead of having to I mean you can get really complex in SQL server in it you can do a secret deployment service PVC PVS all that stuff instead of having to run through that and having to worry about mismanagement I've just got one nice simple package that I can just Chuck into my kubernetes cluster and boom we're up and running I grab the image yep 2022 C5 and then let's connect in to this horrible line of code that I can 100 type from memory and then drop in to say just the tool to connect with the SQL Server the msql CLI and then there we go Microsoft SQL Server 2022 cu5 you want to look at our release histories Helm history SQL Server one of the real nice things to find about helmet is this nice simple commands I want to find out the history I want to</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=747" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:27</a> find out the state that I want to install it's just that one line there's not these long things it's just Helm give me that that's fine if you want to uninstall again nice and simple if I want to keep the history keep get rid of it we can now see we're uninstalled helmet is gone if you want to confirm that we can use the all flag and then all our kubernetes objects gone uninstall complete nice simple spun it up have a look at it connected into it didn't like any more and then if I finally want to get rid of the history as well nice and simple Helm delete my release name got okay excellent stuff okay so we deployed in we've got Helm search our repo for something called SQL server and that'll give us the latest version use the dash dash version flag we get both versions of the charts so they'll give you all the versions of the charts in this case we have two so let's try and install a specific version of that chart now if we use the dash dash version flag but notice we use the chart version not the application version</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=841" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:01</a> and if we check it out yep we've got C4 which I know is the version SQL server in that version of the channel so let's go ahead and install use the dashboard and get rid of the dry bug and a driver debug and dry run everything's looking good now this sound status I don't know if we'll look at kubernetes obviously there we go right hot service deployment practices all looking good you've got a service localhost confirming the yep see you four and then let's connect in and there we go okay so we've installed SQL Server 2022 cu4 2R kubernetes cluster now Microsoft changed the release games for SQL Server a couple of years ago now they used to do service packs and to use they don't do service packs anymore it's basically monthly ECU so if you want to stay on the latest and greatest of SQL Server you're going to be upgrading every month I would love to meet someone who actually does that I've never met anyone who does that mainly because there are issues with cu's with SQL Server there I remember one in 24 SQL Server 2014 that broke the SQL Server region which is a job scheduler so people tend to stay a few cu's back</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=933" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:33</a> but anyway we've got cu4 running nope let's try that again we've got our release let's look great again nice and simple Helm upgrade our release name with our repo and the chart version we want to upgrade to boom we got the same information we did when we deployed but we also get a happy little message at the top there saying happy makes us if it feels nice warm and fuzzy that everything has gone well we've already so we can see now we've got a revision of two stages deployed a chart and our app version upgrade our stickers pretty much the same thing just different format there we go in our history we can see revision one is now superseded we're safely deployed on revision two if you have a look at the kubernetes objects we can see we've got our pod up and running for 0.3 seconds yeah service again actually that's not up and then we've got our two replica sets the old replica set holding the old image the Pod running the whole there the Pod running the old image and then the stage of zero and we got our new window confirm the image and then finally</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=1028" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:08</a> we'll connect in and we're upgraded nice and simple I started talking about SQL Server containers back in 2017. mainly because this upgrading SQL server on Windows can be a real kerfuffle it's not too bad you can script it out you can shove it in you copy the package up there you go but be able to just go from Bang it up in a very short period of time it's very very appealing to people like me who spent directors think you're looking after a server state of 500 servers spending time upgrading patch Tuesdays very very appealing to me it's even more appealing though is when things inevitably in I.T world go wrong and we need to roll back something that we've just pushed out so we got to u5 running up and see some unexpected thing has happened and we need to roll back to cu4 let's have a look at our release again okay we've got a state of deployed we're all good and we've got our history we have one religion good got our kubernetes objects with our rapid cassette down the bottom and our replica set now to roll back a release in hell again</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=1122" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:42</a> really really simple pound roll back Hour release to the revision number that we want to do and we hit execute and we get a nice happy little message again saying rollback was that the health history SQL Server we've now got three we've got two states are superseded we can see we installed we upgraded and now we've rolled back to one but is everything all right let's have a look okay we're gonna have parties in 28 seconds service fine deployment there and yes we're all back we are back on our old replica set nice and simple here we are we roll back I'm just confirm we can pull out the container image and let's just Connect into SQL itself yep back on it's nice and simple we installed upgraded they've run something was wrong not a problem Helm roll back there's one thank you from going out back on C4 okay one thing I would recommend people don't talk about this is Hell enough is we roll back using the old replica</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=1214" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:14</a> setback if you go and delete that old replica there say someone comes along to your kubernetes cluster is like I'm going to do some tidying up why not and get rid of that replica set cool Control won't be able to roll back because that replica set is no longer there Helm will be able to roll that release back because Helm stores I do yeah good Helm stores release information as secret Within kubernetes if you want to have a look at my blog you can decode these secrets and get what the information is out of them uh it's not it's kind of an involved process using multiple decodes and truncapes and things like that so you can do it and you can pull out the information in there basically in those secrets decoded a base64 encoded sorry is are the Manifest files that we deployed when we installed our release you go and check that out um it's in the notes of my GitHub repo just a quick Vlog saying this is how you go in this is how you can inspect it and check it out I did put it in here but a bit of time cool okay so let's jump back quickly the slides so I mentioned that yeah we can go ahead and just install charts from the artifact hub</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=1308" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:48</a> but similar to like when you're working with Docker you can pull down default container images I'm doing it here with the Microsoft container registry just pulling down the default images but typically we want to build our own stuff we want to build our own images we want to build our own packages uh the reason I'm using cu5 2022 instead of cu6 or cu7 has this been recorded hey anyway um gosh Microsoft build DMC Builder SQL Server images kind of weirdly they copy all the files in Via a zip file and then extract it out instead of like installing it like most normal people would they in the last two images actually forgot to delete that.zip file so the SQL Server container images were double the size that they usually are so and they're big anyway they're usually about 1.5 gig but these things were 2.3 gigs so one reason why don't rely on images from public repos build your own stuff cool okay so we're going to build our own chart what we're going to do is we're gonna say Helm create and the chart and that's going to build a spot directory structure for us your chart name and then we have a chart.yaml file and in here we have some metadata about our chart so some descriptions app versions chart versions very generic stuff</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=1402" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:22</a> then we have a values.yaml file value is where we can put some default values for our chart so we can put like a default container image in there some like default essay password for SQL Server probably a bad idea but you can do it this is where we put some default values then we have a charts folder where we can put charts that our chart depends on you can build up a stack of dependencies I would recommend not doing that because you're increasing complexity but yes you can do it and then finally we have a templates folder this is where we put our yaml files now these are called templates not manifests because we can put code into our yaml files that when we deploy to kubernetes combined with either values supplied at runtime or our default yaml files and that builds the full-blown manifest so they're templates not full-blown Manifesto you can put full blue ones in there but that's called templates anyway then we have a helpers.tpl file this does exactly what you think it does it's where we can put some code to help us build our manifest files so you can put things in there and we'll see in the demo in a second where we can put code in that generate default labels for some of our kubernetes objects so when we run when we sorry when we install a package to Google templates get combined with anything at helpers.gpl default values or anything supplied by us command line at runtime</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=1496" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:56</a> and that builds our full-blown kubernetes manifest and then the final thing there notes.txt again exactly what it says on the tin this is where we can put some notes in on how to use our chart how it operates what ports to connect on things like that okay let's go ahead and let's build our chart yes I've got three minutes right okay let's build a chart I'm gonna say Helm create test chart I know it's going to go in off and build a load of stuff for us we can view in the templates directory a whole bunch of stuff here and we've got a horizontal polyester um or just Gala English service lava bar I'm going to get rid of all of that and I'm going to get rid of the default value file as well I'm going to copy some default templates into my chart and this is what we saw beforehand with our deployment service and a helpers.tpl file I'm going to get rid of the charts folder this chart doesn't have any chart dependencies you could leave the folder there if you want to but I like to clean things up so now we have a chart sure</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=1591" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:31</a> in a chart this is what we get when you deploy where you create this is just the default stuff a whole bunch of stuff with a version and app version kind of what you want to pay attention to give I want to show you this and this is like chart dots this is the helper.ppl file this is where we can put code to help us build our manifest files and this is a nice simple one it just says to find some labels so we have a generation held usage demos Auto DBA from The Cult if you look at the deployment type file up here under our metadata we have template chart.labels so by using this little bit of code we can add in default labels from our help TPL file just helps us build some build up our manifest files to put information in instead of having to have repeat repeat repeat repeat repeat you can call it out from your helper.com so let's go ahead and I'm very conscious of time install our shop and what have I done wrong oh [Music] no have a look at it how long have I got but if you have a look at our deployment</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=1689" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">28:09</a> on the office there management also generator helm by using that little bit of code helper.tpl came in got combined and there's a whole bunch that's a really simple example we can put some really cool stuff in there to help you build labels your kubernetes objects and a whole bunch of other stuff but I'm not going to go into that because I'm very very conscious of time I'm going to get rid of that chart there are some load of um default stuff you can put in as well the one of the examples here is you can put release.name into your deployment file and that's a default one that when you install Helm as a release when you pick that name it will also put that as your deployment name in your sqls in your kubernetes deployment another one is using something like values and this is references the default values file that you can put the value in this thing called container image and that will take a default container image for your deployment and you can push that into your kubernetes deployment now what I'm going to do very quickly is Charlie package myself let me say Helm package test stop destination and now we have it good ready to go cool</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=1794" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">29:54</a> so final thing we have package shot what I have here is a GitHub repo empty girl refurbing all the flux stuff flux is really cool it's it's a function where you can push stuff to a GitHub repo and it'll grab it down all three you've seen it before it will shove it into a cube and it's kind of cool but for intents and purposes is the blank repo what I want to do is grab a URL wherever it is that's on the main branch no I don't need code I need the Roy ah I'm doing this one my bad I will grab that in a second what I'm going to do is clone that repo down jump into it and I'm going to copy my package into that repo I'm then going to index the repo and that generates the index.yaml file and all that is is a metadata file that holds information about the charts and the reader I will then push that up Comfort Wi-Fi and now I can go to my GitHub repo hit Raw and what I need is the URL drop it off</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/DERwC0eAQ-Q?t=1891" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">31:31</a> for the index.yaml grab that and add that as my repo URL here now there are a whole bunch of programs out there that you can use for Helm Reapers um GitHub is just one example the reason I'm using this GitHub is give you one guess it's free yeah okay so just finalize we have our repo there I can List It I can search and I can install and if I just confirm Twitter so that was a very quick way of installing upgrading rolling back building a chart and pushing to a chart repository if you have any questions please come and talk to me here is a link to the GitHub repurp if you scan the new QR code it will take you there thank you very much</p></div></details>
+</div><!--//card-->
+          <div class="card-footer text-muted">
+            <ul class="social-list list-inline mb-0">
+              <li class="list-inline-item"><a  href="https://twitter.com/dbafromthecold"><i class="fab fa-twitter fa-fw"></i></a></li>
+              
+            </ul><!--//social-list-->
+          </div>
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Abstract</h5>
+                <p><p>Helm is a package manager for Kubernetes which simplifies deployments to Kubernetes.
+In this session we'll go over exactly what Helm is, the benefits it brings, and how to deploy applications to Kubernetes.</p></p>
+              </div>
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <p><p>Helm is a package manager for Kubernetes which simplifies deployments to Kubernetes.
+With Helm, applications are bundled into Charts which makes it easy to build, install, upgrade, and share complex Kubernetes applications.
+In this session we'll go over exactly what Helm is, the benefits it brings, and how to deploy applications to Kubernetes.
+Then we'll look at upgrading applications (with SQL Server as an example) using Helm and then rolling back to a previous version.
+Once that's covered, we'll look at creating our own Helm Charts and storing them in a Chart Repository.
+This session is for anyone who has worked with Kubernetes and want to learn about Helm. Each topic covered in this session will be accompanied with live demos.</p></p>
+              </div>
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Bio</h5>
+                <p><p>Andrew Pruski is a SQL Server DBA, Microsoft Data Platform MVP, and Certified Kubernetes Administrator. Originally from Swansea, Wales but now exploring Dublin, Ireland.
+You can find him on twitter @dbafromthecold and blogging at dbafromthecold.com</p></p>
+              </div>
+              
+
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/DERwC0eAQ-Q?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/DERwC0eAQ-Q/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/DERwC0eAQ-Q" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup and tickets</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://oxfordknight.co.uk/" target="_blank"><img src="../sponsors/oxfordknight.png?v=6230aed1c6" style="--trim:19%" alt="Oxford Knight"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://rootly.com" target="_blank"><img src="../sponsors/rootly.webp?v=4c5515f2d9" style="--trim:33%" alt="Rootly"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.stormforge.io/?utm_medium=website&utm_source=conference-website&utm_campaign=2023-09_sreday" target="_blank"><img src="../sponsors/stormforge.webp?v=0dee792db5" style="--trim:24%" alt="StormForge"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://devitjobs.uk" target="_blank"><img src="../sponsors/devitjobs.webp?v=ba47fa7e9e" style="--trim:23%" alt="DevITjobs"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://qubit-labs.com/" target="_blank"><img src="../sponsors/qubit.webp?v=bbc777ff2c" style="--trim:30%" alt="Qubit Labs"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://unpack.tech" target="_blank"><img src="../sponsors/unpack.webp?v=4956335118" style="--trim:15%" alt="unpack.tech"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$1K-5K"><span>$1K-5K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$5K-10K"><span>$5K-10K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$10K-25K"><span>$10K-25K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$25K+"><span>$25K+</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:mark@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #8a4175; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #e73830; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: underline; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:mark@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer py-5 theme-bg-primary">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://chat.whatsapp.com/KS1ce0jAHmNGAiOAoZG6zo"><i class="fab fa-whatsapp fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href=""><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        <div class="py-4 text-center">
+            <video class="lazy-loop" poster="/assets/maupa GIF.poster.webp?v=a31d6d6197" aria-label="SREday Maupa" muted loop playsinline preload="none" style="width:400px;max-width:100%;height:auto;aspect-ratio:1/1;"><source data-src="/assets/maupa GIF.mov?v=1fcff7e491" type='video/quicktime; codecs="hvc1"'><source data-src="/assets/maupa GIF.webm?v=48617e2b00" type="video/webm"></video>
+        </div>
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=66c966f305"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: loops load and play only while on screen */(function(){var vs=document.querySelectorAll('video.lazy-loop');if(!vs.length)return;var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType)))return;function go(v){if(!v.dataset.on){v.dataset.on=1;if(v.dataset.src){v.src=v.dataset.src}else{v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src});v.load()}}var p=v.play();p&&p.catch&&p.catch(function(){})}if(!('IntersectionObserver'in window)){vs.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go(e.target):e.target.pause()})},{rootMargin:'300px'});vs.forEach(function(v){io.observe(v)})})()</script>
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

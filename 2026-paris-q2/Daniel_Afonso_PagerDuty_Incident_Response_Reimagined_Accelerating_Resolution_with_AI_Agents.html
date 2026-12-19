@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Daniel Afonso: Incident Response Reimagined: Accelerating Resolution with AI Agents | SREday Paris 2026 Q2</title>
+	<link rel="canonical" href="https://sreday.com/2026-paris-q2/Daniel_Afonso_PagerDuty_Incident_Response_Reimagined_Accelerating_Resolution_with_AI_Agents">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Daniel Afonso: Incident Response Reimagined: Accelerating Resolution with AI Agents | SREday Paris">
+	<meta property="og:description" content="It’s 3:45 AM, and you get paged. Still half asleep, you reach for your laptop. Turns out something is wrong, so you acknowledge the incident and embark on a journey to figure out what is happening...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2026-paris-q2/Daniel_Afonso_PagerDuty_Incident_Response_Reimagined_Accelerating_Resolution_with_AI_Agents">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/d8f4d8f59105789b.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/d8f4d8f59105789b.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Daniel Afonso: Incident Response Reimagined: Accelerating Resolution with AI Agents | SREday Paris">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Daniel Afonso: Incident Response Reimagined: Accelerating Resolution with AI Agents | SREday Paris">
+	<meta name="twitter:description" content="It’s 3:45 AM, and you get paged. Still half asleep, you reach for your laptop. Turns out something is wrong, so you acknowledge the incident and embark on a journey to figure out what is happening...">
+	<meta name="twitter:image" content="https://sreday.com/og/d8f4d8f59105789b.jpg">
+	<meta name="twitter:image:alt" content="Daniel Afonso: Incident Response Reimagined: Accelerating Resolution with AI Agents | SREday Paris">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="It’s 3:45 AM, and you get paged. Still half asleep, you reach for your laptop. Turns out something is wrong, so you acknowledge the incident and embark on a journey to figure out what is happening...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Twitter conversion tracking base code -->
+<script>
+	!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+	},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+	a=t.getElementsByTagName(n)[0],_later(function(){a.parentNode.insertBefore(u,a)}))}(window,document,'script');
+	twq('config','ofo1h');
+	</script>
+	<!-- End Twitter conversion tracking base code -->
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Incident Response Reimagined: Accelerating Resolution with AI Agents",
+ "description": "It’s 3:45 AM, and you get paged. Still half asleep, you reach for your laptop. Turns out something is wrong, so you acknowledge the incident and embark on a journey to figure out what is happening, mobilize the right people, and eventually fix the issue. But what if we could make it easier? In this talk, I’ll show how AI agents can help you fast-track triage, coordinate responses, debug problems, and run fixes. To wrap up, I will show how we can go even further and move from merely reacting to incidents to proactively preventing them. In the spirit of shifting left, let’s understand how we can track future incidents our code may cause, right before we commit it!",
+ "thumbnailUrl": [
+  "https://sreday.com/2026-paris-q2/teasers/Daniel%20Afonso.png",
+  "https://i.ytimg.com/vi/vLysLSC445o/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/vLysLSC445o",
+ "url": "https://sreday.com/2026-paris-q2/Daniel_Afonso_PagerDuty_Incident_Response_Reimagined_Accelerating_Resolution_with_AI_Agents.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2026-07-21T09:00:00+02:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2026-paris-q2/#event",
+  "name": "SREday Paris 2026 Q2",
+  "url": "https://sreday.com/2026-paris-q2/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Criteo",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Paris",
+    "streetAddress": "Criteo, 32 Rue Blanche, 75009 Paris, France",
+    "addressCountry": "France"
+   }
+  },
+  "startDate": "2026-06-16T09:00:00+02:00",
+  "endDate": "2026-06-16T18:00:00+02:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Daniel Afonso",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "PagerDuty"
+   },
+   "sameAs": "https://www.linkedin.com/in/danieljcafonso"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday Paris 2026 Q2"
+ ],
+ "transcript": "get relaxed. Some of you might fall asleep. I'm going to try to keep this a bit more exciting, engaging, and hopefully let's have fun, shall we? So, I want to talk about incidents for surprise. If you see my t-shirt, I want you to raise your hand if you have incidents. Okay, I'm seeing some hands raised. So if poor people didn't raise your hand, I'm going to find you and I'm going to ask you what you did to have the most resilient systems because everyone has incident. There's only two reasons to say no to this to not raise your hand here. You might not feel like it. You just have some pizza. You relax like okay, I don't want to raise my hand. Let let him be. Second, you might be lying. And the third one is as I learned recently as I was doing a version of this question in another talk. If you are unemployed you might not have incidents. There was a person who corrected me after a talk on stage. So that's the third reason for not raising your hands. If you're unemployed you're you can say you have no incidents and even then you might be shipping side projects and we can cause incidents. So either way aside from this point when we talk about incidents it's not a question of if it's a question of when. And we've seen this all over the news. People are expecting them more and more and more. And if we talk from an AI perspective, they have been increasing. People have been more stressed. I like to I'm a huge comic book nerd. So I like to make this comparison. So like Tanos, incidents are inevitable. We cannot escape them. They're going to be showing up one day or the other. We might have pretty good SLAs, but even then we are still counting on them. That's why we have error budget. that we have with these things because we cannot escape incidents. What we can do is prepare how to deal with them and how we respond to incidents. So this talk is called incident response reimagined and we got talking a bit about accelerating resolution with AI agents. So first I'm Daniel Fos. I came from Portugal. I'm a developer advocate at pedag duty. I like to talk about things I'm talking about right now. I'm also a big fan of JavaScript and the web development. So you might also see me in one of those things. Out of curiosity, who was here on the last SR day Paris? Okay, the organizer. Okay, so there are two people there. So if you were here there and you watched any of the Tik Tok talks I did last time, you might remember at least two or three slides that I might show eventually. Don't worry, the content is different, but there's going to be some parallels there. And if you'd like to connect with me, I'm Daniel JCO. Pretty much any other social media that you can find. If you search for that, that's probably me. So, let's talk about data. So, at Pedro Duty, we run a survey where we got some data. That's the point of surveys to get data. Woo. So, there are a couple of things that we got out of the out of this survey. First part, 59% of people are actively incorporating AI into their operations because surprise, everyone wants to incorporate AI everywhere at this point. They'll add AI into stuff that shouldn't be AI, but that's a whole lot of discussion. The point why people are trying to do this is to make sure that there's not too many people involved. That's one thing that people acknowledge about incidents. At a certain point, there are too many people in that incident discussion. There are too many people in the conference bridge. Why is the CEO there asking me what's the status of this? There are people that shouldn't be involved in these bits that end up there. So these companies are trying to incorporate AI to make sure that they fix these type of problems. The second one, incidents still take too long to resolve. 63% of companies was around 300k per hour during major incidents. Think about that. That's a lot of money. I wish I had that money. But either way, that's a lot of money that you use for every hour that you're going down. And this is because root cause it's still elusive. Either way, there's a whole this other discussion on how root cause analysis says it's its own oaks. But for that, I'll leave it to another SR day talk that was done in New York from my coworker Mandy Walls that I recommend you to check where she talks about this. But fun fact, most of the times the incidents happen because of a change and this is 70% of the use cases because of a deploy. Something went wrong and caused an incident. Now 95% of the people agree that being resilient drives competitive advantage. And this one still surprises me because okay, if only 95% people think about this, what about the other 5%? What's their mind take? I should have asked but I was not the one running the survey. I only got access to the data. Either way, these are points that we're seeing and these are all here to tell us something. We are in a world where people are being reactive when dealing with incidents. So now I want to tell you a story. I want to start with the traditional incident life cycle process. We start with the detect, moving, triaging, mobilizing, diagnosing, resolving and learning. That's the traditional incident life cycle process. Okay, everyone's following so far. No one fell asleep. No. Cool. So, we have this problem and I just noticed that this is not a very good screenshot for this screen, but no worry. We have a problem. We just did a deployment on our on our web front end. And this caused our payment gateway to fail. Basically, our P99 latency was over 2,00 2,000 milliseconds and this started generating a bunch of errors in graphana. Basically, we should be seeing mostly all transactions green here transfers and we're not seeing that anymore. So, this will trigger an incident. Now, for the story and for the purpose of what we're going to be talking about, I think it's important that we're all in the same alignment. Who here has heard about the incident commander system? Okay, so at least two of the people that were in here last time, so maybe they heard this on my talk. If not, good and someone else. So in commander system, this was created in the 70s when a bunch of firefighters responded to an incident. They figured out that they didn't know how to work together to fix to handle that incident. So they created this framework which is called the ICS incident commander system where at the top we have the incident commander who is responsible for shot calling basically is a person responsible for the incident then we have the scribe which is responsible for taking notes the liaison responsible for doing leaison between leazisoning why I don't know the translation service for me is not working right now being liaison for internally and with customers and we have the subject matter experts which are the people who are fixing in the incident and this is important for the story that I'm going to tell you now. So for that problem, let's see how we would fix it in a reactive world, shall we? So this is what I call the operational wideness and alert fatigue phase. So it all starts with multiple alert words being triggered. So we saw that we saw that graph on a dashboard that started triggering errors. Those errors would turn into alerts. multiple orders were triggered and each one will start a different incident. What happens is that the subject matter expert is paged for each incident and they try to figure out are all the alerts related to the same issue. What's happening here? And this is basically the principles for leading into word fatigue. You have a bunch of alerts coming up out of nowhere, a bunch of incidents showing up and you have to figure out, okay, what's happening here? Is this all the same incident? I have no idea. There's so and people might start ignoring it. People might start getting stressed. That's the first bit. And just because of that, the first 10 minutes of triaging went gone already because they spent the first 10 minutes just figuring out through a words and trying to figure out, okay, what's happening here? Anyone been through a similar situation? Okay, thank you for raising your hands. I appreciate that because I've been through this in the past. I've been here. Don't feel ashamed. We learn from doing these things. We learn from having misconfigured the words. We learn from suffering from a word fatigue. We learn from burning out on day. Well, let's not talk about burning out, but we learn from all of those things. So, don't worry about that. We been there. So, the next part is the triaging nightmare. So, basically, this is where your meantime to resolution goes to die because once we figured out, okay, all these alerts that we had are related with the same incidents and we've grouped them manually, we need to start figuring out, hey, has this happened before? So we go through Confluence, we go to our previous post reviews, we start looking at our Slack, maybe our channels. That way we have information. Try to figure out if we seen something similar. Okay, first part. Second, we try to figure out what do we actually have to do because surprise, we have run books for this service, but they're outdated. The last time they were updated were three years ago. Anyone been through this as well? Thank you. As I've been there run books, they get updated very fast too. So that was the second point. Third one, how do I query this tool? Remembering how to query Kibana, how to query graphana, how to query any of those tools at 3:00 a.m. It's a huge pain. Probably you go through a notebook, you try to figure out where all those queries, you go to Stack Overflow. Now you ask AI, but that's a whole other discussion. Let's not talk about AI in this phase. we have to figure out how to query the tools that we're using and then we are interacting. So we're moving from graphana, we're moving into cloud watch, we might be moving into another environment where now we're in our IDE now we're moving through a bunch of other tools and sudden we have like 500 different things open in our laptop just to try to figure out what the heck is happening. And finally we asked the question is this incident impacting other services as we might have as we might seen from the problem we know that this was a web deployment web a web page deployment and affected the payments gateway. So we might have a scenario and if you go look into our incidents we might figure out oh interesting the payments folk are payments folks are also having an incident. So when we have in an incident that goes over one or two services, we trigger a major incident. So now it's what I call the major incident coordination chaos. So we start the major incident protocol. We page the relevant people. We bring in our incident commander. We bring in the scribe if we have one and we make sure they all join the conference bridge. So we create an incident room which is this conference bridge and we share with everyone via public channel either on Slack either via email however it works for our organization. Now this is where the pain begins because if you've been through this scenario you might guess what happens after people start showing up bit by bit and every time someone joins they ask okay what happened can you give me a status update? Hey, you give me a status update. Hey, what's happening? Can I get a status update two minutes after? Hey, what about a status update? So, every time this is happening, you are doing the triaging, you have to stop to give them status update. Ideally, the incident commander should be doing that, but for some reason, it still hasn't shown up. I don't know. This is a dysfunctional environment at this point. And then there's the other bit. How do we communicate with our stakeholders? How do we communicate with our customers? How do we tell people that might depend on our services that something is wrong? Now we have to stop and figuring out how to draft this communications and now we have to go in and write a very beautiful email and send it to the relevant people. There's all these pieces that we talk about in an incident and we are stressed. But finally after this we go into the incident resolved and post incident review amnesia. So, we figured out that something was happening. After all, everyone asking stopped asking about status updates. I had 10 minutes to actually figure out what was happening. And I got I'm like, \"Okay, cool. I know what to do. I'm going to run this this fix. Oh, wait. I don't have permission to do it. So, I need to page someone who has permissions to do this so they can wake up, come in and give and either give me access or run that fix themselves.\" That has happened. It's very specific because it has happened. And then the eighth point, everything seems to look okay. Let's let everyone know on the call and all the stakeholders that the incident is fixed. If for some reason anyone took notes, so if we add our scribe, this should be shared. And then we should schedule a sync for a post incident review when everyone has time. And eventually we'll learn or will we? Because this process seems to be rather chaotic. we are just reacting to a bunch of problems after the other and just winging it as we go through. So this is why the traditional white incident life cycle process I was expecting this animation to look better than it did. Either way this traditional instant life cycle process is full of fear, anxiety, stress, cognitive overload, psychological harm, frustration under appreciation and burnout. This is what this process leads to because we are just constantly reacting. We are burning ourselves out. We are getting frustrated. We are stressing between all of these things. And this is why a lot of people hate doing on call. Why a lot of people don't want to be doing these things. Why they don't want to respond to incidents. Why a lot of people don't even want to consider that because we are in a world where we're just reacting to incidents when we should be more proactive and we should actually figure out how to handle that. So, time for history real quick. And I'm looking at my time. Oh wow. I've been talking for way longer than I should. So I'm going to try not to go over time. So history time. We started with manual instant response. This was back in long time. When we got computers and we got technology, we started applying some rules to help help handle the incidents. But then when cloud native and observability showed up, we we start also applying some early machine learning techniques to make this work for us. Then in 2016, there was this thing that Gartner called AI ops. For those of you who don't know AI ops, this is the definition. Basically, what I can tell you is it was not very successful. You'll still see AI ops as a name that shows up in instant response world because it's still relevant. But Gartner actually now renamed this to event intelligent intelligent event solution something like that. My brain just forgot the word. But this has been renamed. Why? You don't have to read all of these things as well. But when AI ops was created was supposed to fix all of these five things. But there cames a tale of hype inflated expectations and failure to deliver. There were a couple of things that ended this process. The first one Gardner expected solutions that would build AI ops into them to be mostly domain agnostic solutions. And what I mean by domain agnostic solutions are solutions who who don't have walk-in that can get data from anywhere that can get integrations and can pull data from any sources. However, people already had their domain centric solutions and when I'm talking about domaincentric I'm talking about ITSM tools. I'm talking about observability. People already had those things that worked for them. So the cost of for some of them thinking oh I have to move other solutions. This one is working fine for us. tailored and hindered the success of AI ops because not every solution could pull data out of these points. So all of these together with a lack of skills in machine learning that we had 11 12 years ago led us to the point where only one thing was successful in AI ops and that was noise reduction. This was the one that was fully successful and the one that a lot of people actually enjoy. The ones in yellow they were partially delivered and they partially worked but there was some gaps with what we see here in black in bold these points are features that page was able to implement out of AI ops when we start talking about it these are the things that we saw that were successful and that we could actually implement because we're still a domain agnostic solution so we were able to make some of these things work for us but there was still some pain points now going back to the history that we had for there's something that changes when we have AI ops. The first step changes a lot because now when multiple words are triggered, the system will pick up that they're all related and will group them together in a single incident. So we have alert grouping. That was a pretty good one. So this means that theme is only paged once and it also means that they know that this is a new incident or that it might have happened before because there's historical data. Now we can track it up. We can figure out with all the other points that we had. So triaging is a bit easier. And there's also something that changes here. I mentioned runbook automation. This saves some time when we're trying to fix an incident. Remember on the reactive in the first step, they had to pay someone to actually fix the incident to actually run the script because that person didn't have permissions. In the AI ops world, what this person did, they created a script and this script was connected and had the right permissions was connected to the incident management platform and the subject matter expert just went there and run it and they didn't have to page this person. So these were the things that changed with in this world. The rest was still in the pretty much the same. So we're still in a reactive era. Now with Genai and Agentic, we are changing and we are evolving from reactive and we're moving more into proactive. This was the end goal when AI ops was showed up was actually moving to fully proactive. Now we're doing that. So how? By using agents. And I like to say this is the way. Agents are the way. And this is just here because the the movie is recent. I went to see it. I was disappointed. But either way, that's just me being nerdy. The point is integrating agents in our instant response workflow. It's the thing that's going to speed us up. It's the thing that's going to put us from reactive from proactive. And we've seen some talks here today that have alluded to this and they have even mentioned this scenario. So you might see something similar. Yeah. What we're doing and what we're trying to see as a new process as a new way of working and as a new way of responding into incidents is to have agents that span all over that life cycle and have a top agent that orchestrates between all of these ones which usually called the S agent and after each incident we learn theirs is continuously learning and it's not just that because we integrate with other tools we try to make that these learnings and that this agent also learns from our developer tools, our production systems and other stuff. But we'll talk about this part at the end. So how does this actually work? This was that deployment that I told you in the beginning. This deployment happened Oh, and I just know that yellow is not good for this screen. So I'm going to try to figure out what happened here. So we know that after this deploy 14 minutes after that was an incident that was created but we also know that this deploy is associated to some code changes. So what we do after is this incident we try to observe any metrics walk patterns traces similar incidents to pull this data so t"
+}</script>
+	
+<meta name="build" content="158a78e90f4c">
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script>_later(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CQ2KV6LK8G';document.head.appendChild(s)})</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CQ2KV6LK8G');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17496979257');
+</script>
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	.theme-bg-primary {
+		background: #713660;
+	}
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+	}
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.9); color: var(--brand); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html">
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	<div id="home" class="hero-block">
+		<div id="hero-carousel" class="hero-carousel carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+			<div class="carousel-inner">
+				
+				<div class="carousel-item tinted active" style="background:url('../photos/london-2023-0.webp?v=6f56e3ec71') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-1.webp?v=39516b3bea') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-2.webp?v=2ec69187b6') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-3.webp?v=16d497ef3f') no-repeat center; background-size: cover;"></div>
+				
+			</div>
+
+		</div>
+		<div class="container">
+			<div class="hero-text-block text-center" style="max-width: 100%;">
+				<h1 class="logo retro mb-4"><img src="/assets/images/sreday_sticker.webp?v=d9588af3ae" alt="SREday" style="height: 200px;"></h1>
+				
+				<h2 class="text-white mb-3">Site Reliability, DevOps and Cloud</h2>
+				<h3 class="text-white"><i class="far fa-calendar-alt me-2"></i>June 16, 2026 <i class="fas fa-map-marker-alt mx-2"></i>Criteo, Paris, France</h3>
+				<div class="hero-cta hero-cta-row">
+					
+					<ul class="social-list list-inline" style="margin:0;">
+						<li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+						<li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+					</ul>
+					
+					<a class="btn btn-secondary btn-lg cta-right" href="https://www.youtube.com/playlist?list=PLW3pCC84gZUk" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="white" style="vertical-align:middle;margin-right:6px"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>Playlist</a>
+					
+			    </div>
+				
+			</div><!--//hero-text-block-->
+		</div><!--//container-->
+
+	</div><!--//hero-block-->
+	
+
+	<div class="stats-block theme-bg-primary text-white py-4 text-center">
+		<div class="container">
+			<div class="row">
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">1</div>
+						<div class="unit">Day</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						
+						
+						<div class="number">16</div>
+						<div class="unit">Speakers</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">1</div>
+						<div class="unit">Track</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">140</div>
+						<div class="unit">Attendees</div>
+					</div><!--//item-->
+				</div><!--//col-->
+			</div>
+		</div><!--//container-->
+	</div><!--//stats-block-->
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+<section id="speakers-section" class="speakers-section section spk-glass">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <h1 class="section-heading talk-title is-mid text-center mb-4">Incident Response Reimagined: Accelerating Resolution with AI Agents</h1>
+    <p class="talk-line aeo-hidden">Talk by Daniel Afonso (PagerDuty) at SREday Paris 2026 Q2, June 16, 2026, Paris.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Daniel Afonso.webp?v=14af8c5ca2" class="card-img-top rounded-0" alt="Daniel Afonso"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/danieljcafonso" aria-label="Daniel Afonso on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Daniel Afonso</h5>
+            <div class="card-text mb-3">
+              <div class="meta">PagerDuty</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> get relaxed. Some of you might fall asleep. I'm going to try to keep this a bit more exciting, engaging, and hopefully let's have fun, shall we? So, I want to talk about incidents for surprise. If you see my t-shirt, I want you to raise your hand if you have incidents. Okay, I'm seeing some hands raised. So if poor people didn't raise your hand, I'm going to find you and I'm going to ask you what you did to have the most resilient systems because everyone has incident. There's only two reasons to say no to this to not raise your hand here. You might not feel like it. You just have some pizza. You relax like okay, I don't want to raise my hand. Let let him be. Second, you might be lying.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=46" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:46</a> And the third one is as I learned recently as I was doing a version of this question in another talk. If you are unemployed you might not have incidents. There was a person who corrected me after a talk on stage. So that's the third reason for not raising your hands. If you're unemployed you're you can say you have no incidents and even then you might be shipping side projects and we can cause incidents. So either way aside from this point when we talk about incidents it's not a question of if it's a question of when. And we've seen this all over the news. People are expecting them more and more and more. And if we talk from an AI perspective, they have been increasing. People have been more stressed. I like to I'm a huge comic book nerd. So I like to make this comparison. So like Tanos, incidents are inevitable. We cannot escape them.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=96" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:36</a> They're going to be showing up one day or the other. We might have pretty good SLAs, but even then we are still counting on them. That's why we have error budget. that we have with these things because we cannot escape incidents. What we can do is prepare how to deal with them and how we respond to incidents. So this talk is called incident response reimagined and we got talking a bit about accelerating resolution with AI agents. So first I'm Daniel Fos. I came from Portugal. I'm a developer advocate at pedag duty. I like to talk about things I'm talking about right now. I'm also a big fan of JavaScript and the web development. So you might also see me in one of those things. Out of curiosity, who was here on the last SR day Paris?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=144" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:24</a> Okay, the organizer. Okay, so there are two people there. So if you were here there and you watched any of the Tik Tok talks I did last time, you might remember at least two or three slides that I might show eventually. Don't worry, the content is different, but there's going to be some parallels there. And if you'd like to connect with me, I'm Daniel JCO. Pretty much any other social media that you can find. If you search for that, that's probably me. So, let's talk about data. So, at Pedro Duty, we run a survey where we got some data. That's the point of surveys to get data. Woo. So, there are a couple of things that we got out of the out of this survey. First part, 59% of people are actively incorporating AI into their operations because surprise, everyone wants to incorporate AI everywhere at this point. They'll add AI into stuff that shouldn't be AI, but that's a whole lot of discussion. The point why people are trying to do this is to make sure that there's not too many people involved. That's one thing that people acknowledge about incidents. At a certain point, there are too many people in that incident discussion. There are too many people in the conference bridge. Why is the CEO there asking me what's the status of this? There are people that shouldn't be involved in these bits that end up there. So these companies are trying to incorporate AI to make sure that they fix these type of problems. The second one, incidents still take too long to resolve. 63% of companies was around 300k per hour during major incidents. Think about</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=237" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:57</a> that. That's a lot of money. I wish I had that money. But either way, that's a lot of money that you use for every hour that you're going down. And this is because root cause it's still elusive. Either way, there's a whole this other discussion on how root cause analysis says it's its own oaks. But for that, I'll leave it to another SR day talk that was done in New York from my coworker Mandy Walls that I recommend you to check where she talks about this. But fun fact, most of the times the incidents happen because of a change and this is 70% of the use cases because of a deploy. Something went wrong and caused an incident. Now 95% of the people agree that being resilient drives competitive advantage.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=286" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:46</a> And this one still surprises me because okay, if only 95% people think about this, what about the other 5%? What's their mind take? I should have asked but I was not the one running the survey. I only got access to the data. Either way, these are points that we're seeing and these are all here to tell us something. We are in a world where people are being reactive when dealing with incidents. So now I want to tell you a story. I want to start with the traditional incident life cycle process. We start with the detect, moving, triaging, mobilizing, diagnosing, resolving and learning. That's the traditional incident life cycle process. Okay, everyone's following so far. No one fell asleep. No. Cool. So, we have this problem and I just noticed that this is not a very good screenshot for this screen, but no worry. We have a problem. We just did a deployment on our on our web front end.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=342" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:42</a> And this caused our payment gateway to fail. Basically, our P99 latency was over 2,00 2,000 milliseconds and this started generating a bunch of errors in graphana. Basically, we should be seeing mostly all transactions green here transfers and we're not seeing that anymore. So, this will trigger an incident. Now, for the story and for the purpose of what we're going to be talking about, I think it's important that we're all in the same alignment. Who here has heard about the incident commander system? Okay, so at least two of the people that were in here last time, so maybe they heard this on my talk. If not, good and someone else. So in commander system, this was created in the 70s when a bunch of firefighters responded to an incident. They figured out that they didn't know how to work together to fix to handle that incident.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=390" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:30</a> So they created this framework which is called the ICS incident commander system where at the top we have the incident commander who is responsible for shot calling basically is a person responsible for the incident then we have the scribe which is responsible for taking notes the liaison responsible for doing leaison between leazisoning why I don't know the translation service for me is not working right now being liaison for internally and with customers and we have the subject matter experts which are the people who are fixing in the incident and this is important for the story that I'm going to tell you now. So for that problem, let's see how we would fix it in a reactive world, shall we? So this is what I call the operational wideness and alert fatigue phase. So it all starts with multiple alert words being triggered. So we saw that we saw that graph on a dashboard that started triggering errors. Those errors would turn into alerts. multiple orders were triggered and each one will start a different incident. What happens is that the subject matter expert is paged for each incident and they try to figure out are all the alerts related to the same issue. What's happening here? And this is basically the principles for leading into word fatigue. You have a bunch of alerts coming up out of nowhere, a bunch of incidents showing up and you have to figure out, okay, what's happening here?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=473" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:53</a> Is this all the same incident? I have no idea. There's so and people might start ignoring it. People might start getting stressed. That's the first bit. And just because of that, the first 10 minutes of triaging went gone already because they spent the first 10 minutes just figuring out through a words and trying to figure out, okay, what's happening here? Anyone been through a similar situation? Okay, thank you for raising your hands. I appreciate that because I've been through this in the past. I've been here. Don't feel ashamed. We learn from doing these things. We learn from having misconfigured the words. We learn from suffering from a word fatigue. We learn from burning out on day. Well, let's not talk about burning out, but we learn from all of those things. So, don't worry about that. We been there. So, the next part is the triaging nightmare.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=519" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:39</a> So, basically, this is where your meantime to resolution goes to die because once we figured out, okay, all these alerts that we had are related with the same incidents and we've grouped them manually, we need to start figuring out, hey, has this happened before? So we go through Confluence, we go to our previous post reviews, we start looking at our Slack, maybe our channels. That way we have information. Try to figure out if we seen something similar. Okay, first part. Second, we try to figure out what do we actually have to do because surprise, we have run books for this service, but they're outdated. The last time they were updated were three years ago. Anyone been through this as well? Thank you. As I've been there run books, they get updated very fast too. So that was the second point. Third one, how do I query this tool? Remembering how to query Kibana, how to query graphana, how to query any of those tools at 3:00 a.m.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=581" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:41</a> It's a huge pain. Probably you go through a notebook, you try to figure out where all those queries, you go to Stack Overflow. Now you ask AI, but that's a whole other discussion. Let's not talk about AI in this phase. we have to figure out how to query the tools that we're using and then we are interacting. So we're moving from graphana, we're moving into cloud watch, we might be moving into another environment where now we're in our IDE now we're moving through a bunch of other tools and sudden we have like 500 different things open in our laptop just to try to figure out what the heck is happening. And finally we asked the question is this incident impacting other services as we might have as we might seen from the problem we know that this was a web deployment web a web page deployment and affected the payments gateway. So we might have a scenario and if you go look into our incidents we might figure out oh interesting the payments folk are payments folks are also having an incident. So when we have in an incident that goes over one or two services, we trigger a major incident.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=642" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:42</a> So now it's what I call the major incident coordination chaos. So we start the major incident protocol. We page the relevant people. We bring in our incident commander. We bring in the scribe if we have one and we make sure they all join the conference bridge. So we create an incident room which is this conference bridge and we share with everyone via public channel either on Slack either via email however it works for our organization. Now this is where the pain begins because if you've been through this scenario you might guess what happens after people start showing up bit by bit and every time someone joins they ask okay what happened can you give me a status update? Hey, you give me a status update. Hey, what's happening? Can I get a status update two minutes after? Hey, what about a status update? So, every time this is happening, you are doing the triaging, you have to stop to give them status update. Ideally, the incident commander should be doing that, but for some reason, it still hasn't shown up. I don't know. This is a dysfunctional environment at this point. And then there's the other bit. How do we communicate with our stakeholders? How do we communicate with our customers?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=714" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:54</a> How do we tell people that might depend on our services that something is wrong? Now we have to stop and figuring out how to draft this communications and now we have to go in and write a very beautiful email and send it to the relevant people. There's all these pieces that we talk about in an incident and we are stressed. But finally after this we go into the incident resolved and post incident review amnesia. So, we figured out that something was happening. After all, everyone asking stopped asking about status updates. I had 10 minutes to actually figure out what was happening. And I got I'm like, "Okay, cool. I know what to do. I'm going to run this this fix. Oh, wait. I don't have permission to do it. So, I need to page someone who has permissions to do this so they can wake up, come in and give and either give me access or run that fix themselves." That has happened. It's very specific because it has happened.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=768" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:48</a> And then the eighth point, everything seems to look okay. Let's let everyone know on the call and all the stakeholders that the incident is fixed. If for some reason anyone took notes, so if we add our scribe, this should be shared. And then we should schedule a sync for a post incident review when everyone has time. And eventually we'll learn or will we? Because this process seems to be rather chaotic. we are just reacting to a bunch of problems after the other and just winging it as we go through. So this is why the traditional white incident life cycle process I was expecting this animation to look better than it did. Either way this traditional instant life cycle process is full of fear, anxiety, stress, cognitive overload, psychological harm, frustration under appreciation and burnout.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=819" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:39</a> This is what this process leads to because we are just constantly reacting. We are burning ourselves out. We are getting frustrated. We are stressing between all of these things. And this is why a lot of people hate doing on call. Why a lot of people don't want to be doing these things. Why they don't want to respond to incidents. Why a lot of people don't even want to consider that because we are in a world where we're just reacting to incidents when we should be more proactive and we should actually figure out how to handle that. So, time for history real quick. And I'm looking at my time. Oh wow. I've been talking for way longer than I should. So I'm going to try not to go over time. So history time. We started with manual instant response. This was back in long time. When we got computers and we got technology, we started applying some rules to help help handle the incidents.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=870" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:30</a> But then when cloud native and observability showed up, we we start also applying some early machine learning techniques to make this work for us. Then in 2016, there was this thing that Gartner called AI ops. For those of you who don't know AI ops, this is the definition. Basically, what I can tell you is it was not very successful. You'll still see AI ops as a name that shows up in instant response world because it's still relevant. But Gartner actually now renamed this to event intelligent intelligent event solution something like that. My brain just forgot the word. But this has been renamed. Why? You don't have to read all of these things as well. But when AI ops was created was supposed to fix all of these five things. But there cames a tale of hype inflated expectations and failure to deliver. There were a couple of things that ended this process. The first one Gardner expected solutions that would build AI ops into them to be mostly domain agnostic solutions. And what I mean by domain agnostic solutions are solutions who who don't have walk-in that can get data from anywhere that can get integrations and can pull data from any sources.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=946" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:46</a> However, people already had their domain centric solutions and when I'm talking about domaincentric I'm talking about ITSM tools. I'm talking about observability. People already had those things that worked for them. So the cost of for some of them thinking oh I have to move other solutions. This one is working fine for us. tailored and hindered the success of AI ops because not every solution could pull data out of these points. So all of these together with a lack of skills in machine learning that we had 11 12 years ago led us to the point where only one thing was successful in AI ops and that was noise reduction. This was the one that was fully successful and the one that a lot of people actually enjoy. The ones in yellow they were partially delivered and they partially worked but there was some gaps with what we see here in black in bold these points are features that page was able to implement out of AI ops when we start talking about it these are the things that we saw that were successful and that we could actually implement because we're still a domain agnostic solution so we were able to make some of these things work for us but there was still some pain points now going back to the history that we had for there's something that changes when we have AI ops. The first step changes a lot because now when multiple words are triggered, the system will pick up that they're all related and will group them together in a single incident. So we have alert grouping. That was a pretty</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=1040" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:20</a> good one. So this means that theme is only paged once and it also means that they know that this is a new incident or that it might have happened before because there's historical data. Now we can track it up. We can figure out with all the other points that we had. So triaging is a bit easier. And there's also something that changes here. I mentioned runbook automation. This saves some time when we're trying to fix an incident. Remember on the reactive in the first step, they had to pay someone to actually fix the incident to actually run the script because that person didn't have permissions. In the AI ops world, what this person did, they created a script and this script was connected and had the right permissions was connected to the incident management platform and the subject matter expert just went there and run it and they didn't have to page this person. So these were the things that changed with in this world. The rest was still in the pretty much the same. So we're still in a reactive era. Now with Genai and Agentic, we are changing and we are evolving from reactive and we're moving more into proactive. This was the end goal when AI ops was showed up was actually moving to fully proactive. Now we're doing that. So how? By using agents. And I like to say this is the way. Agents are the way. And this is just here because the the movie is recent. I went to see it. I was disappointed. But either way, that's just me being nerdy. The point is integrating agents in our instant response workflow. It's the thing that's going to speed us up. It's the thing</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=1131" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:51</a> that's going to put us from reactive from proactive. And we've seen some talks here today that have alluded to this and they have even mentioned this scenario. So you might see something similar. Yeah. What we're doing and what we're trying to see as a new process as a new way of working and as a new way of responding into incidents is to have agents that span all over that life cycle and have a top agent that orchestrates between all of these ones which usually called the S agent and after each incident we learn theirs is continuously learning and it's not just that because we integrate with other tools we try to make that these learnings and that this agent also learns from our developer tools, our production systems and other stuff. But we'll talk about this part at the end.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=1183" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:43</a> So how does this actually work? This was that deployment that I told you in the beginning. This deployment happened Oh, and I just know that yellow is not good for this screen. So I'm going to try to figure out what happened here. So we know that after this deploy 14 minutes after that was an incident that was created but we also know that this deploy is associated to some code changes. So what we do after is this incident we try to observe any metrics walk patterns traces similar incidents to pull this data so that when when the person is paged when the incident shows up there might already be some suggestions of what went wrong. So after there might be some remediation steps that we ask the agent to run by using human in the loop and then afterwards we validate the system validates itself.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=1234" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:34</a> Did something fixed? Is it fixed? Cool it's resolved. So this is the process. Let's review it now into the same exercise we did in the beginning. So the first phase we start with the automated detection and autonomous triage. So this we already got out of AI ops. Multiple alerts are triggered, grouped together in a single incident. The theme is paged once, but something changes. Now the theme opens Slack and the SR agent has drafted an initial analysis. Basically that process that we saw here, I get into Slack. I have already a bunch of that a bunch of details, some key findings. So we talk about orbit grouping, we talk about deployment, we give you some suggestions. We acknowledge the incident via Slack. And the reason why we're doing this and probably people who have been attending these events and have attending these conferences are tired of about SR agents and seeing the same old Slack screen. But there's some there's some validity into this. The reason why we want to centralize everything and why we believe that going into Slack Teams, the tool that you use to run and fix incidents, it's to get rid of tools pro.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=1309" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:49</a> It's to make sure that the context is preserved when we are in Slack and when we are in our IDE when we are in teams the context is there and we don't have to be running from one point to the other. So that's the first win that we get out of here but we'll talk a bit more about there. So this is the first step. Okay, next part. We acknowledge there's an incident and because the the agent told us, hey, this is affecting other services, we trigger a major incident workflow that will automatically create the incident room, page the incident commander that we have here and bring them in into the call plus any any other relevant people. Now, we join this conference bridge and when we get there, there's already someone there and that someone is a scribe agent. So we don't ne need to have a dedicated person to do the scribe part anymore. We bring the agent and what the scribe agent is doing is listening actively to what people are discussing, analyzing is this relevant to the incident and transcribing it in real time on a thread that anyone can check in on that channel and see why is this good? I don't need to join the call to know what's happening. There have been too many incident meetings where people that shouldn't be there were there. And just because that person was there, it causes some pressure to the people are trying to fix it. Whether you like it or not, if your CEO is in your incident room when an incident is happening, you're going to feel a bit pressured.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=1397" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:17</a> But if they're watching the this bit, they can follow along. They don't have to worry. So that's already a win. The second point is when anyone joins the dedicated Slack channel, they will automatically get a notification of, hey, here's what you missed. But at any time, they can just say, catch me up. And the agent will basically look at the scribe. We look at the data that we got and give you a catchup summary. And what does this get rid of? Gets rid of people joining the call and asking asking, can you give me a status date? because now they just gasket to slack and the people that are on the call can stay focused. So sec the six the sixth point here our subject matter expert can ask our agent hey run some diagnostics and you know the cool thing here is because it did that the agent knows how to query Kibana the agent knows how to query graphana they know all those bits so I don't have to worry about that those notebooks that I had that crap that I always had to figure out at the middle of the night they can run it for me and get me the data that it's it's a huge help. And once again, I still haven't left Slack.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=1472" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:32</a> The only thing I've done was join Zoom, but I'm still here. Seven point. If I need to communicate with stakeholders, we we talked about that. What we can do is let's generate a status update. And well based on context based on describe the agent will be able to generate you automatically a summary that you can tailor to professional technical non-technical that you can review because you should review what AI is still generating for you. Don't trust these things blindly but that you can review and send update and it's shared automatically with any stakeholder that's subscribing to those services in that way. No mo no longer updating status pages, no longer having to worry about going on Slack. No worry, no longer having to worry about other bits and I'm out of time. So what happens then is the agent when we run diagnostics, the agent also suggests a fix and he tells them, hey, my immediate remediation step here is just roll back the payments API gateway because that was the thing that you deployed that caused the incident. So, do you want to run this recommended workflow?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=1542" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:42</a> And we review this. We like, okay, this sounds reasonable. It makes sense to me. So, as the human in the loop, we approve the fix. The agent runs it, rolls back the gateway, and then after a while, the system recovers and the agent will pick up on it because the alerts will stop. We'll query it. We'll figure out, okay, everything seems to be normal. So, incident fixed. We're okay. Let's share a meeting summary for everyone to see. And this can come from notes that came from the scribe. What were the key points? What are some next steps that we should be doing? And we can even prompt the agent to say, "Hey, let's write a resolution note as well and send it to the stakeholders so that we don't have to worry once again about emails, about getting beautiful things and everything for us." And finally, and this is one that I like, but it's very important that you also pay attention to this one. We can ask the agent, hey, based on the summary, let's create post instant review. And this is all as an example. Obviously, I'm using my platform with the things that we have for exemplifying. But we create a post instant review. This basically is populating jelly, which is a tool that we have based on the scribe notes, based on the meeting summary, and the postent review is automatically created. Now this doesn't mean you should ignore it and there was a talk that mentioned this earlier. We still have to catch we still have to learn. We still need to do the post instant reviews. But this is great because now we don't have to depend on contextual memory. We don't have to depend on what was the timeline on point</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=1637" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">27:17</a> A or point B. We don't have to depend on all those things because we got that from the scribe and this is all pre-populated. So now we only have to focus on one thing, learning and actually figuring out that this doesn't happen. And it's not just us that will learn from that. The agent will learn from it too. So I'm way out of time. So I'm going to try to brush past the next couple slides very quickly. So I'm just going to show you the end bit here. But this is how briefly the agent works in a nutshell. So there's the alerts. The instant is created. Orchestrator dispatches. The agents will basically coordinate between a bunch of other agents. So the text collection, the melt and kubernetes events, the topology mapping and at the end we'll get an hypothesis, an automation action, evaluate the outcome and if it's resolved it will persist the learnings into shared memory so that we can continue. So this closed the loop in a way. So how did we actually involve and how did we actually evolve in during this process? First, no more alert fatigue, no more cognitive overload and tools sprawl. We don't have to worry about all these alerts getting hard, but that that's thanks to AI ops. So, we had that for nine years. Nine years. Oh, wow. 2016 nine years ago. We had that for nine years. Then no more cognitive overload and tools sprawl. No more having to worry about, okay, where is tool X?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=1723" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">28:43</a> Where's tool B? Where's this data? How do I query that? We don't have to worry about all these things because the agent has this data and the agent can figure this out to take these things for us. So this will also make sure that we have a faster triage because the investigation is already done even before we acknowledge the incident when we get there. We already have some symptoms already have some data we already have something that will tell us this is what we think that you should look into. So the other bit seamless dependency dependencies tracking and correlation. So once again, multiple incidents happening. We know exactly that they are together so we can figure out where a major incident is happening. There's the automated incident coordination and no friction stakeholder updates, which I'm very fond of cuz I swear I'm tired of people joining calls and asking for status updates, but that's a personal drama. So these are bits, realtime transcripts of what's happening and avoids the all ends on deck joining the conference bridge. the human in the loop resolution and the summary on incidention and finally automatic post incident review and continuous learning. This is how we shift the process. This is how we move from reactive to actually proactive. We handle these scenarios and we evolve together. But talking about proactive, there's a step after proactive which is preventative. What if you wanted to shift left on incidents? What if you wanted to make sure that we prevent them before they happened and that's also something that we are trying to work on</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=1817" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">30:17</a> and we already have a start point there. So we built a clot quad plugin for clot but also works for codeex. Basically what this does is analyzes it's a pre-commit hook that basically analyzes your changes and from those changes and based on the context on your active incidents your incident story your incident history your change analysis any potential risk factors gives you a recommendation and tells you hey this is has a score of three or three out of five. So it might eventually lead into an incident and this is the next step is figuring how to move into the preventative state because with agents we can get into proactive. We can fix incidents before our customers notice. We can get into seamlessly coordinated incident management without all that stress all that pressure that we had in the past. And with preventative that's maybe into the future. We already starting and there's new things going on there that I'm already excited to see but I cannot talk yet. So maybe next SR day Paris I have some new stuff to show.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/vLysLSC445o?t=1881" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">31:21</a> But either way this was my time which was overtime. Thank you so much for listening to me and yeah, thank you everyone.</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Abstract</h5>
+                <p><p>It’s 3:45 AM, and you get paged. Still half asleep, you reach for your laptop. Turns out something is wrong, so you acknowledge the incident and embark on a journey to figure out what is happening, mobilize the right people, and eventually fix the issue. But what if we could make it easier? In this talk, I’ll show how AI agents can help you fast-track triage, coordinate responses, debug problems, and run fixes. To wrap up, I will show how we can go even further and move from merely reacting to incidents to proactively preventing them. In the spirit of shifting left, let’s understand how we can track future incidents our code may cause, right before we commit it!</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Bio</h5>
+                <p><p>Daniel Afonso is a Senior Developer Advocate at PagerDuty, SolidJS DX team member, Instructor at Egghead.io, and Author of State Management with React Query. Daniel has a full-stack background, having worked with different languages and frameworks on various projects from IoT to Fraud Detection. He is passionate about learning and teaching and has spoken at multiple conferences around the world about topics he loves. In his free time, when he's not learning new technologies or writing about them, he's probably reading comics or watching superhero movies and shows.</p></p>
+              </div>
+              
+
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/vLysLSC445o?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/vLysLSC445o/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/vLysLSC445o" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup and tickets</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://criteo.com/" target="_blank"><img src="../sponsors/criteo.webp?v=93fa06b9ed" style="--trim:42%" alt="Criteo"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://imply.io/" target="_blank"><img src="../sponsors/imply.webp?v=32ce340e5b" style="--trim:33%" alt="Imply"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK"><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU" checked><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$1K-5K"><span>$1K-5K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$5K-10K"><span>$5K-10K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$10K-25K"><span>$10K-25K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$25K+"><span>$25K+</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #8a4175; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #e73830; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: underline; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer py-5 theme-bg-primary">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        <div class="py-4 text-center">
+            <video class="lazy-loop" poster="/assets/maupa GIF.poster.webp?v=a31d6d6197" aria-label="SREday Maupa" muted loop playsinline preload="none" style="width:400px;max-width:100%;height:auto;aspect-ratio:1/1;"><source data-src="/assets/maupa GIF.mov?v=1fcff7e491" type='video/quicktime; codecs="hvc1"'><source data-src="/assets/maupa GIF.webm?v=48617e2b00" type="video/webm"></video>
+        </div>
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=66c966f305"></script>
+<script defer src="/assets/js/community.js?v=225c4aa3b8" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: loops load and play only while on screen */(function(){var vs=document.querySelectorAll('video.lazy-loop');if(!vs.length)return;var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType)))return;function go(v){if(!v.dataset.on){v.dataset.on=1;if(v.dataset.src){v.src=v.dataset.src}else{v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src});v.load()}}var p=v.play();p&&p.catch&&p.catch(function(){})}if(!('IntersectionObserver'in window)){vs.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go(e.target):e.target.pause()})},{rootMargin:'300px'});vs.forEach(function(v){io.observe(v)})})()</script>
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

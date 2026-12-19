@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>David Argent: A Tale of Two Outages | SREday San Francisco 2025 Q2</title>
+	<link rel="canonical" href="https://sreday.com/2025-san-francisco-q2/David_Argent_Salesforce_A_Tale_of_Two_Outages">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="David Argent: A Tale of Two Outages | SREday San Francisco">
+	<meta property="og:description" content="Having been at ground zero for two outages that you can still look up on Google, this talk is designed to give an oral history of the causes, reactions, solutions, and aftermath to the Danger...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2025-san-francisco-q2/David_Argent_Salesforce_A_Tale_of_Two_Outages">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/7177177749536c45.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/7177177749536c45.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="David Argent: A Tale of Two Outages | SREday San Francisco">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="David Argent: A Tale of Two Outages | SREday San Francisco">
+	<meta name="twitter:description" content="Having been at ground zero for two outages that you can still look up on Google, this talk is designed to give an oral history of the causes, reactions, solutions, and aftermath to the Danger...">
+	<meta name="twitter:image" content="https://sreday.com/og/7177177749536c45.jpg">
+	<meta name="twitter:image:alt" content="David Argent: A Tale of Two Outages | SREday San Francisco">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Having been at ground zero for two outages that you can still look up on Google, this talk is designed to give an oral history of the causes, reactions, solutions, and aftermath to the Danger...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Twitter conversion tracking base code -->
+<script>
+	!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+	},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+	a=t.getElementsByTagName(n)[0],_later(function(){a.parentNode.insertBefore(u,a)}))}(window,document,'script');
+	twq('config','ofo1h');
+	</script>
+	<!-- End Twitter conversion tracking base code -->
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "A Tale of Two Outages",
+ "description": "Having been at ground zero for two outages that you can still look up on Google, this talk is designed to give an oral history of the causes, reactions, solutions, and aftermath to the Danger Sidekick outage and another major outage whose company I cannot mention by name. The first is a story about how a single individual decision cascaded into a massive failure that took six weeks to clean up and was deemed an impossible recovery by both Oracle and the SAN Vendor. It was arguably one of the largest cases of putting Humpty Dumpty back together again, as a 15TB Oracle DB was reassembled, one 4K page at a time, to provide 99.9% data recovery on what was deemed “impossible”. We called it the Lazarus Project for a reason. We had PC desktop tower units littering the aisles of our otherwise Unix datacenter, as they were the recovery fleet. The third-party data recovery team that helped achieve the impossible built their recovery tools on Windows. The second is a story about how several choices and design flaws can all come together in a perfect storm. We had poor designs involving infinite retries on a non-caching interface. We had no testing of content posted minutes after the start of a major sale which led to back-end loads from one internal service hitting the main NoSQL DB being larger than the entire service was designed to handle. There were design constraints in the NoSQL platform making it unable to shed “dead” transactions in queue, lengthening the time to recover. We had an overall rendering engine requiring hundreds to thousands of calls to all succeed in order to render a single retail page, and a need to retry all calls in the event of a single failure. The human decision to start the major sale globally at the same time, rather than staggering it according to time zones was the capstone in a Taj Mahal of an outage. While you couldn’t see it from the outside, over 98% of all transactions were successful against the NoSQL DB even at the worst part of the outa",
+ "thumbnailUrl": [
+  "https://sreday.com/2025-san-francisco-q2/teasers/David%20Argent.png",
+  "https://i.ytimg.com/vi/6aQZ8SShKOw/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/6aQZ8SShKOw",
+ "url": "https://sreday.com/2025-san-francisco-q2/David_Argent_Salesforce_A_Tale_of_Two_Outages.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2025-05-16T09:00:00-08:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2025-san-francisco-q2/#event",
+  "name": "SREday San Francisco 2025 Q2",
+  "url": "https://sreday.com/2025-san-francisco-q2/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Harness.io HQ",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "San Francisco",
+    "streetAddress": "Harness, 55 Stockton St, San Francisco, CA 94108, USA",
+    "addressCountry": "United States"
+   }
+  },
+  "startDate": "2025-04-11T10:00:00-08:00",
+  "endDate": "2025-04-11T16:00:00-08:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "David Argent",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Salesforce"
+   },
+   "sameAs": "https://www.linkedin.com/in/davidargent"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday San Francisco 2025 Q2"
+ ],
+ "transcript": "So, my name is Dave Argent. I work for Salesforce. I've been around the block a few times. I'm currently a senior SR and I flip-flop between being a way too technical TPM or an S sur who doesn't like Python as much as everyone else does. So, that's by way of introduction. I will be talking about the danger psychic outage, which if you go on Google, you can still find evidence of it. It was in fact worse than you think it was. And usually I charge people beer for the privilege of hearing this story. So consider yourself lucky in this particular instance. On the other one, in order to get it past legal and PR at Salesforce, I am not allowed to mention the company associated with it. You'll probably understand why as I get deeper into the talk. So I was at ground zero for two truly major outages in a long career of online services. And really this is some part storytelling and some parts lessons learned so that you can hopefully avoid some of the extensive pain and suffering that I have experienced in a long career of making online services function despite their best efforts not to. I have worked on some of the largest online services in the world and like I said as a condition of giving this talk one of them I cannot mention by name. So I will start with a dangerous sidekick outage. It was set in the dark days of October 2009 in scenic PaloAlto California not too far away from here long long ago in a job far away from my current job at Salesforce. They also wanted to make sure that everyone understood that what I'm talking about did not happen while I was at Salesforce. It turns out that legal and PR folks can be finicky about what I'm what they're willing to let me talk about. It's almost like they know me. So, I'm going to start with the Danger Sidekick and its architecture. Danger was a wholly owned subsidiary of Microsoft. They purchased them in 2007. And the Sidekick itself was a proto smartphone. It had an integration with email clients and social networking sites and your texts, but there was no real app store. It was very much walled garden. So, I'd call it a proto smartphone in terms of you can see where you had old flip phones and this was in the middle and you could see where things were going towards the smartphones we have today. It had limited storage on device with most of the data generally held in the cloud. The architecture aka the dirty laundry is the fact that it was running on Unix rather than on Windows Server despite the fact that this was a wholly unsubsidiary of Microsoft. It was not running in one of Microsoft's standard data centers. This was running in a legacy data center that was the one that Danger had at the time of the acquisition. And all the customer emails, texts, photos, billing information, and everything else was stored in a relational database leveraging blob storage using a single sand as its storage back end. And if you're paying attention, you can see the storm brewing on the horizon now. So, we're now setting the scene. We had a single point of failure waiting to happen. And if you guessed that it was the sand, you were absolutely correct. But it was worse than that because there was no valid backup. A second SAN or an NAS large enough to hold a complete backup was not funded and there were enough disc shelves available on the large sand to hold a full backup in theory, but the firmware version running didn't support that volume of storage. But the bottom line here is this is already an unsafe configuration. No matter how many redundant power supplies, networking interfaces, or anything else that you attach to a SAN, it's a single piece of equipment. It's a single point of failure and it's going to be subject to a variety of failures. And since I'm here talking about a tale of two outages, the dark clouds are gathering and they're looming overhead now, folks. And now we have successfully, if you want to call it success, turned risk into disaster. So, the head of ops, I'm changing his name to protect the guilty party, but for purposes of this talk, I'm going to call him Dick, uh, decides that we need to take the sand firmware upgrade to get to a safer configuration with the objective of having a full backup on the same sand as the primary despite the lack and he makes this decision despite the lack of a valid built a valid backup anywhere else. and senior DBA refuses to do the upgrade because he declares excessive risk to the enterprise. And boy, sure words were never spoken. The head of ops, Dick, overrules the senior DBA and a junior DBA is assigned to do the upgrade. And the upgrade, since I'm talking here, went pear-shaped. But it went pear-shaped in a really interesting way. The metadata partition of every L in the sand is overwritten with random trash. And yes, that is as bad as it sounds because this means that de facto every single piece of customer data is unavailable and the database is doing its best impression of a paper weight. It's a very heavy, very expensive paper weight, but a paper weight nonetheless. And less than 24 hours into this outage, which is before I was called, just for the record, the DB and the sand vendors declared the data unreoverable. And the storm is here, the waters are rising, and there is no ark. So it is time to drown. So what do we do instead of what do we do instead of drowning? We try to keep calm and we try to see the big picture and the big picture is that we have a 15 terabyte database with all the customer data acting like the aforementioned paper weight with the database and the sand vendors both declaring this unreoverable. This isn't a good start. It gets better eventually, but this isn't a good start. But what you really learn in these situations is that leadership during a major incident is not just about remediation. It's about everything that surrounds the remediation. For example, I get called about 48 hours into this and I re and I get asked, Dave, what would you do if you needed to stand up another danger database in a hurry? And I'm like, this doesn't sound like a hypothetical question. What actually just happened here? And unlike everyone else I was talking to, I could see the class action lawsuit on the way. And I was like, \"Okay, so you haven't put legal on any of the email threads yet. The first thing we're going to do is we're going to get legal is we're going to get LCA in every single one of these threads. Otherwise, we are all going to be subpoena bait, and that's not going to be fun for anybody.\" The other thing, the next thing I did was I'm like, \"Okay, we're going to need a third party data recovery team on the next flight into San Francisco. If nothing else, it'll be due diligence for the upcoming lawsuit.\" And again, these were things that were like, \"Oh, yeah, that's a good idea. We should do that.\" But it demonstrates that a lot of people were getting like completely lost in the trees and not seeing everything else that's necessary in a situation of this type and magnitude. So, I established a regular cadence of communication with executive leadership. I was one of the people who helped build out the recovery fre the recovery fleet for project Lazarus, which is what we called it. We almost had t-shirts. I had the artwork for it, but they wouldn't fund the t-shirts because they were feeling cheap. But I had on the insignia, we had a beautiful picture of a hand coming up through the coming up through a grave in front of a gravestone that said Lazarus. The thing in its hand looked suspiciously like the dangerous sidekick. And the caption for the t-shirt was going to be Project Lazarus, the second most impressive resurrection in history. But somehow that didn't go over well with the powers that be. So it never happened and instead you just get a story. I led the program management team that was directly report coordinating the recovery. It was staffed 24 by7 and now we're going to put Humpty Dumpty back together again. So the secret sauce of the recovery is that every 4K page in the database in question has a GOID. And one of the few things that we had was we had something that vaguely res resembled a file system map. So picture like 30 or more tower PCs in the aisles of a Unix data center littering the aisle littering the aisles as the custom recovery tools that were used by Croll, which was the third party company that I had brought in. their tools only ran on Windows. So we had to build the Lazarus fleet because we had it was a Unix data center. So we stole desktops from literally everywhere possible. So about six weeks later with the third party data recovery team adding the tools on the fly as they had edge cases, we had three nines worth of the data back. We had performed miracles. Humpty Dumpty has been put back together again 4K at a time relying on these page goods and the file system map. Take that unbelievers. And about at that point in time, I think by now we've probably found a dinghy and there may be a rainbow over there. I will note for the record that because I worked in the incorrect building, i.e. the building in which some of this stuff happened, despite everything I've told you here, I got a bad review that year. So, what did we learn? There is no such thing as a safe change. Yes, it's in all caps. And I know it's boring, and I know everyone's heard it before, and people keep screwing it up. And I'm going to keep on putting it in caps until people stop screwing it up. Data integrity and redundancy, it matters. The cost of another sand compared to the value of your enterprise is usually negligible. The time to build a disaster recovery plan is before the disaster, not during the disaster. We all frequently get this one backwards, too. You should probably trust your sign senior technical staff. You did hire them for a reason. If you don't trust their judgment, either you shouldn't be there or your senior staff has been badly chosen. But one of these things will be true. You shouldn't compound earlier mistakes. We were in an unsafe configuration. It literally doesn't matter how we got to that point. Taking a high-risisk path to get to the safer configuration introduced even more risk than doing nothing. There are a lot more moving pieces than a phone bridge or a war room when the outage gets big enough. Plan ahead for what you need for a major incident response. And cabs exist for a reason. Use them. A cab is a change advisory board. So don't overrule your people and don't make bad decisions. So, this was purely a human-driven outage. And we'll compare this one to a generic global e-commerce giants outage that was set more recently in 2018. Again, this was before my time at Salesforce. And this was one of those days that pager batteries were put to the test. Yeah, they were cell phone batteries, but give me a little bit of creative license here. So, a bit about the architecture. Hundreds of internal services are involved in this site. Nearly all of them are relying on the same backend, which is arguably the largest NoSQL instance in the world. If you know who I'm talking about, you know who I'm talking about. I can't say the words, but I can say that it can take hundreds to thousands of individual calls to this database to render a single page on the site. And these are batched by many upstream services. Not all upstream services, but many of them did. And that's usually a good thing. There's a routing and caching layer in front of that database, which to give you an idea of the sort of scale we're talking about, that was over a thousand physical servers for North America. The routing and caching layer, we're not talking about a small number of nodes on the database. And the target response time for most requests is 10 milliseconds or less. So, we're not talking about a database that is particularly or a bunch of services that are particularly tolerant of long latency on your database calls. Any major failure to render or a 404 results in a dog page picturing a random employees dog. And just noting for the record, there's a trade-off between fleet size and money sense. So, it's understandable that the goal is to run close to the max load without impacting your availability and performance. So, that's a bit of a dirty laundry about an architecture for a company whose name I can't offer you. But here's how it all goes south. A nameless sale started worldwide at noon Pacific Daylight Time rather than being staggered by time zones, resulting in a major load spike. The database in question handles the first five minutes of load without issue. We're all looking it's good. Everything's working fine. Another group changes from dynamic to evergreen content a few minutes into the sale in response to the initial load spike against their web front end which their web front end could not handle. This evergreen content unfortunately was never properly load tested. Some very popular items were left out of the manu manually populated cache layer including the instapot and Nintendo Switch being two of the heavy hitters. And what was more what was worse was we knew those were heavy hitters. We knew those were heavy hitters because they beaned us for a previous unnamed sale. Um some services have large number of retries with no back off set resulting in hot entities. Calls are beginning to fail on the nodes hosting these entities. With the calls failing you end up retries getting cued. Your clients are timing out on calls and this becomes a vicious cycle which is made worse by user initiated reloads of pages and the situation gets even worse because some of the services that are submitting batch calls require all of the calls in the batch to succeed or they rerun the entire batch. There's been no allowance made by some by a large by a significant number of these services for partial success on batched queries. So the long and the short of it is even after clients have timed out on calls, these calls remain in the database queue for processing, wasting already strained resources on useless work that the client's already timed at. So now we get to the actual congestion collapse or in my words getting up from the mat is harder than it looks. The database is in distress. We have hot nodes hosting hight traffic items that aren't in the cache and we're caught in retry storms that are still storming. We've got about 98% of all DB requests are still successful within the 10 millisecond time period. I.e. anything that wasn't going to a node that was hosting one of the hot entities. However, despite 98% of all the queries hitting the database returning successfully, observed availability was way below that number because hundreds of the queries hitting the database to render a single page with no allowances for partial success or partial rendering. There was no concept of for example I have a shirt in many colors. If I can't query what that looks like in blue, I can still probably render the page. But in this but for reasons on the architecture, it would treat that as a full render failure despite the fact that you have 99% of the content available for a page. So the retry storms are continuing to are continuing cause transactions to continue to queue. There are no runbooks or tooling. available to purge the database Q of all its transactions other than the restart of the impacted nodes. And forcing that restart is going to nuke the local cache and the database Q, forcing slow discreetss to repopulate the entire cache. While you can conceivably try to nuke the queue that way, there are drawbacks to nuking the queue that way. And is the cure worse than the disease? It's hard to tell, especially when you're in the middle of it and you don't have a runbook to help you out. In addition, something that was not known until afterward was the TCP or the TCP receive window on the database had a 1 megabyte limit per TCP connection leading to another thousand or so transactions visibly cued from each connection from the routing layer to each one of these hosts is that is dealing with this. So we have effectively thousands to millions of extra transactions sitting in a queue that we can't even see because it's a TCP queue and not even a database queue. So restarting the database nodes isn't even enough to get us back on our feet because we've got that queue sitting over in the weeds threatening us menacingly like the hammer behind its back except we don't even know to go look at it. So the long recovery which caller was pushing more get key prefix calls than the entire cluster was designed to support and we had no good telemetry to make this instantly obvious. Eventually we did track it down and the call was throttled to effectively zero reducing functionality on the retail site while vastly reducing the incoming load to stable. Numerous methods were tried to get the pending transactions out of the DVQ, but during the incident, we weren't available of the TCP receive buffer. The number of services that were hotfixed to drop retries to zero was larger than both of my hands and probably both of my sheet as well if I was counting that way. And if it wasn't hotfixed to be a number of retries of zero, it was hotfixed to max out at one. Three hours later, the hot nodes are useful again after load has been sufficiently reduced that the cues return to manageable levels. So what do you do about this? How do you prevent this sort of thing going for going forward? In this case, the retry logic was changed to to understand the reliability of downstream systems. It is more beneficial to the enterprise to retry against reliable systems than unreliable systems. So, if you're already down below 98% availability or 99% ability or what arbitrary number you happen to want, the retries are more useful as trying to catch oneoffs for high availability services. Otherwise, you're just going to add retries to the queue and add retries to the queue and add retries to the queue. And the numbers for most of these services, the second retry is functionally useless in almost all cases. You may have a different case. And if you're talking specifically about financial stuff, I can understand that you might that the number of retries is far that the number of retries in fidelity is much more important than the load that those retry storms can provide. But most applications that doesn't hold true. So now the retry storm is about 1% additional load as opposed to a factor of two three four or what have you. The max Q sizes are now set to reasonable values for all known cues. You have no more infinite cues everywhere and thought is given to right size the cues and their impact on congestion collapse. You want to load test your services past max load. You want to test them absolutely to destruction so that you can look for unbounded latency increases. These usually indicate either an unidentified or a nonoptimally configured queue somewhere that you want to get rid of or configure more properly. And the other thing is after you have completely overloaded the system and tested it basically to destruction, how quickly can you recover? In this case, it took several hours to recover even after we had removed the major offending sources of load. That's not what you're looking for. What you're looking for is a system which is capable of coming back up to its feet once the offending conditions have been removed and you want it to come up in less than a minute. This is not practical for everyone, but this is the sort of thing that's worth thinking about in terms of if I get brought completely to my knees, how fast can I get back to my feet? And it's something that most people don't actually think about in the design process. the routing layer to the database now organically caches frequently seen entities. You may ask why that didn't happen before and I can't comment. Across across the company there were 11 separate postmortems that I am aware of each of which had several "
+}</script>
+	
+<meta name="build" content="de60b69fff91">
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script>_later(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CQ2KV6LK8G';document.head.appendChild(s)})</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CQ2KV6LK8G');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17496979257');
+</script>
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	.theme-bg-primary {
+		background: #713660;
+	}
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+	}
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.9); color: var(--brand); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html">
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	<div id="home" class="hero-block">
+		<div id="hero-carousel" class="hero-carousel carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+			<div class="carousel-inner">
+				
+				<div class="carousel-item tinted active" style="background:url('../photos/sreday-san-francisco-2024-0.webp?v=472c83668f') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/sreday-san-francisco-2024-1.webp?v=734d2032e0') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/sreday-san-francisco-2024-2.webp?v=8138d4ffb8') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/sreday-san-francisco-2024-3.webp?v=30edb5da27') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/sreday-san-francisco-2024-4.webp?v=6641d24993') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/sreday-san-francisco-2024-5.webp?v=e5d92ae6f2') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-0.webp?v=6f56e3ec71') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-1.webp?v=39516b3bea') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-2.webp?v=2ec69187b6') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-3.webp?v=16d497ef3f') no-repeat center; background-size: cover;"></div>
+				
+			</div>
+
+		</div>
+		<div class="container">
+			<div class="hero-text-block text-center" style="max-width: 100%;">
+				<h1 class="logo retro mb-4"><img src="/assets/images/sreday_sticker.webp?v=d9588af3ae" alt="SREday" style="height: 200px;"></h1>
+				
+				<h2 class="text-white mb-3">Site Reliability, DevOps and Cloud</h2>
+				<h3 class="text-white"><i class="far fa-calendar-alt me-2"></i>April 11, 2025 <i class="fas fa-map-marker-alt mx-2"></i>San Francisco, CA, USA</h3>
+				<div class="hero-cta hero-cta-row">
+					
+					<ul class="social-list list-inline" style="margin:0;">
+						<li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+						<li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+					</ul>
+					
+					<a class="btn btn-secondary btn-lg cta-right" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK6GZWMpf6gw9DOBDFUF8UHA" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="white" style="vertical-align:middle;margin-right:6px"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>Playlist</a>
+					
+			    </div>
+				
+			</div><!--//hero-text-block-->
+		</div><!--//container-->
+
+	</div><!--//hero-block-->
+	
+
+	<div class="stats-block theme-bg-primary text-white py-4 text-center">
+		<div class="container">
+			<div class="row">
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">1</div>
+						<div class="unit">Day</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						
+						
+						<div class="number">22</div>
+						<div class="unit">Speakers</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">2</div>
+						<div class="unit">Tracks</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">80</div>
+						<div class="unit">Attendees</div>
+					</div><!--//item-->
+				</div><!--//col-->
+			</div>
+		</div><!--//container-->
+	</div><!--//stats-block-->
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+<section id="speakers-section" class="speakers-section section spk-glass">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <h1 class="section-heading talk-title text-center mb-4">A Tale of Two Outages</h1>
+    <p class="talk-line aeo-hidden">Talk by David Argent (Salesforce) at SREday San Francisco 2025 Q2, April 11, 2025, San Francisco.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/David Argent.webp?v=8e7f15831d" class="card-img-top rounded-0" alt="David Argent"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/davidargent" aria-label="David Argent on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">David Argent</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Salesforce</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> So, my name is Dave Argent. I work for Salesforce. I've been around the block a few times. I'm currently a senior SR and I flip-flop between being a way too technical TPM or an S sur who doesn't like Python as much as everyone else does. So, that's by way of introduction. I will be talking about the danger psychic outage, which if you go on Google, you can still find evidence of it. It was in fact worse than you think it was. And usually I charge people beer for the privilege of hearing this story. So consider yourself lucky in this particular instance. On the other one, in order to get it past legal and PR at Salesforce, I am not allowed to mention the company associated with it. You'll probably understand why as I get deeper into the talk.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=55" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:55</a> So I was at ground zero for two truly major outages in a long career of online services. And really this is some part storytelling and some parts lessons learned so that you can hopefully avoid some of the extensive pain and suffering that I have experienced in a long career of making online services function despite their best efforts not to. I have worked on some of the largest online services in the world and like I said as a condition of giving this talk one of them I cannot mention by name. So I will start with a dangerous sidekick outage. It was set in the dark days of October 2009 in scenic PaloAlto California not too far away from here long long ago in a job far away from my current job at Salesforce. They also wanted to make sure that everyone understood that what I'm talking about did not happen while I was at Salesforce. It turns out that legal and PR folks can be finicky about what I'm what they're willing to let me talk about. It's almost like they know me.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=120" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:00</a> So, I'm going to start with the Danger Sidekick and its architecture. Danger was a wholly owned subsidiary of Microsoft. They purchased them in 2007. And the Sidekick itself was a proto smartphone. It had an integration with email clients and social networking sites and your texts, but there was no real app store. It was very much walled garden. So, I'd call it a proto smartphone in terms of you can see where you had old flip phones and this was in the middle and you could see where things were going towards the smartphones we have today. It had limited storage on device with most of the data generally held in the cloud. The architecture aka the dirty laundry is the fact that it was running on Unix rather than on Windows Server despite the fact that this was a wholly unsubsidiary of Microsoft. It was not running in one of Microsoft's standard data centers. This was running in a legacy data center that was the one that Danger had at the time of the acquisition.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=176" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:56</a> And all the customer emails, texts, photos, billing information, and everything else was stored in a relational database leveraging blob storage using a single sand as its storage back end. And if you're paying attention, you can see the storm brewing on the horizon now. So, we're now setting the scene. We had a single point of failure waiting to happen. And if you guessed that it was the sand, you were absolutely correct. But it was worse than that because there was no valid backup. A second SAN or an NAS large enough to hold a complete backup was not funded and there were enough disc shelves available on the large sand to hold a full backup in theory, but the firmware version running didn't support that volume of storage. But the bottom line here is this is already an unsafe configuration. No matter how many redundant power supplies, networking interfaces, or anything else that you attach to a SAN, it's a single piece of equipment. It's a single point of failure and it's going to be subject to a variety of failures. And since I'm here talking about a tale of two outages, the dark clouds are gathering and they're looming overhead now, folks.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=253" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:13</a> And now we have successfully, if you want to call it success, turned risk into disaster. So, the head of ops, I'm changing his name to protect the guilty party, but for purposes of this talk, I'm going to call him Dick, uh, decides that we need to take the sand firmware upgrade to get to a safer configuration with the objective of having a full backup on the same sand as the primary despite the lack and he makes this decision despite the lack of a valid built a valid backup anywhere else. and senior DBA refuses to do the upgrade because he declares excessive risk to the enterprise. And boy, sure words were never spoken. The head of ops, Dick, overrules the senior DBA and a junior DBA is assigned to do the upgrade. And the upgrade, since I'm talking here, went pear-shaped. But it went pear-shaped in a really interesting way. The metadata partition of every L in the sand is overwritten with random trash.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=320" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:20</a> And yes, that is as bad as it sounds because this means that de facto every single piece of customer data is unavailable and the database is doing its best impression of a paper weight. It's a very heavy, very expensive paper weight, but a paper weight nonetheless. And less than 24 hours into this outage, which is before I was called, just for the record, the DB and the sand vendors declared the data unreoverable. And the storm is here, the waters are rising, and there is no ark. So it is time to drown. So what do we do instead of what do we do instead of drowning? We try to keep calm and we try to see the big picture and the big picture is that we have a 15 terabyte database with all the customer data acting like the aforementioned paper weight with the database and the sand vendors both declaring this unreoverable. This isn't a good start. It gets better eventually, but this isn't a good start. But what you really learn in these situations is that leadership during a major incident is not just about remediation. It's about everything that surrounds the remediation. For example, I get called about 48 hours into this and I re and I get asked, Dave, what would you do if you needed to stand up another danger database in a hurry? And I'm like, this doesn't sound like a hypothetical question. What actually just happened here? And unlike everyone else I was</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=414" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:54</a> talking to, I could see the class action lawsuit on the way. And I was like, "Okay, so you haven't put legal on any of the email threads yet. The first thing we're going to do is we're going to get legal is we're going to get LCA in every single one of these threads. Otherwise, we are all going to be subpoena bait, and that's not going to be fun for anybody." The other thing, the next thing I did was I'm like, "Okay, we're going to need a third party data recovery team on the next flight into San Francisco. If nothing else, it'll be due diligence for the upcoming lawsuit." And again, these were things that were like, "Oh, yeah, that's a good idea. We should do that." But it demonstrates that a lot of people were getting like completely lost in the trees and not seeing everything else that's necessary in a situation of this type and magnitude. So, I established a regular cadence of communication with executive leadership. I was one of the people who helped build out the recovery fre the recovery fleet for project Lazarus, which is what we called it. We almost had t-shirts. I had the artwork for it, but they wouldn't fund the t-shirts because they were feeling cheap. But I had on the insignia, we had a beautiful picture of a hand coming up through the coming up through a grave in front of a gravestone that said Lazarus. The thing in its hand looked suspiciously like the dangerous sidekick. And the caption for the t-shirt was going to be Project Lazarus, the second most impressive resurrection in history.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=503" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:23</a> But somehow that didn't go over well with the powers that be. So it never happened and instead you just get a story. I led the program management team that was directly report coordinating the recovery. It was staffed 24 by7 and now we're going to put Humpty Dumpty back together again. So the secret sauce of the recovery is that every 4K page in the database in question has a GOID. And one of the few things that we had was we had something that vaguely res resembled a file system map. So picture like 30 or more tower PCs in the aisles of a Unix data center littering the aisle littering the aisles as the custom recovery tools that were used by Croll, which was the third party company that I had brought in. their tools only ran on Windows. So we had to build the Lazarus fleet because we had it was a Unix data center. So we stole desktops from literally everywhere possible. So about six weeks later with the third party data recovery team adding the tools on the fly as they had edge cases, we had three nines worth of the data back. We had performed miracles. Humpty Dumpty has been put back together again 4K at a time relying on these page goods and the file system map. Take that unbelievers. And about at that point in time, I think by now we've probably found a dinghy and there may be a rainbow over there. I will note for the record that because I worked in the incorrect building, i.e. the building in</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=596" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:56</a> which some of this stuff happened, despite everything I've told you here, I got a bad review that year. So, what did we learn? There is no such thing as a safe change. Yes, it's in all caps. And I know it's boring, and I know everyone's heard it before, and people keep screwing it up. And I'm going to keep on putting it in caps until people stop screwing it up. Data integrity and redundancy, it matters. The cost of another sand compared to the value of your enterprise is usually negligible. The time to build a disaster recovery plan is before the disaster, not during the disaster. We all frequently get this one backwards, too. You should probably trust your sign senior technical staff.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=639" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:39</a> You did hire them for a reason. If you don't trust their judgment, either you shouldn't be there or your senior staff has been badly chosen. But one of these things will be true. You shouldn't compound earlier mistakes. We were in an unsafe configuration. It literally doesn't matter how we got to that point. Taking a high-risisk path to get to the safer configuration introduced even more risk than doing nothing. There are a lot more moving pieces than a phone bridge or a war room when the outage gets big enough. Plan ahead for what you need for a major incident response. And cabs exist for a reason. Use them. A cab is a change advisory board. So don't overrule your people and don't make bad decisions. So, this was purely a human-driven outage. And we'll compare this one to a generic global e-commerce giants outage that was set more recently in 2018.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=693" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:33</a> Again, this was before my time at Salesforce. And this was one of those days that pager batteries were put to the test. Yeah, they were cell phone batteries, but give me a little bit of creative license here. So, a bit about the architecture. Hundreds of internal services are involved in this site. Nearly all of them are relying on the same backend, which is arguably the largest NoSQL instance in the world. If you know who I'm talking about, you know who I'm talking about. I can't say the words, but I can say that it can take hundreds to thousands of individual calls to this database to render a single page on the site. And these are batched by many upstream services. Not all upstream services, but many of them did. And that's usually a good thing.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=739" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:19</a> There's a routing and caching layer in front of that database, which to give you an idea of the sort of scale we're talking about, that was over a thousand physical servers for North America. The routing and caching layer, we're not talking about a small number of nodes on the database. And the target response time for most requests is 10 milliseconds or less. So, we're not talking about a database that is particularly or a bunch of services that are particularly tolerant of long latency on your database calls. Any major failure to render or a 404 results in a dog page picturing a random employees dog. And just noting for the record, there's a trade-off between fleet size and money sense. So, it's understandable that the goal is to run close to the max load without impacting your availability and performance. So, that's a bit of a dirty laundry about an architecture for a company whose name I can't offer you.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=795" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:15</a> But here's how it all goes south. A nameless sale started worldwide at noon Pacific Daylight Time rather than being staggered by time zones, resulting in a major load spike. The database in question handles the first five minutes of load without issue. We're all looking it's good. Everything's working fine. Another group changes from dynamic to evergreen content a few minutes into the sale in response to the initial load spike against their web front end which their web front end could not handle. This evergreen content unfortunately was never properly load tested. Some very popular items were left out of the manu manually populated cache layer including the instapot and Nintendo Switch being two of the heavy hitters. And what was more what was worse was we knew those were heavy hitters. We knew those were heavy hitters because they beaned us for a previous unnamed sale. Um some services have large number of retries with no back off set resulting in hot entities. Calls are beginning to fail on the nodes hosting these entities. With the calls failing you end up retries getting cued. Your clients are timing out on calls and this becomes a vicious cycle which is made worse by user initiated reloads of pages and the situation gets even worse because some of the services that are submitting batch calls require all of the calls in the batch to succeed or they rerun the entire batch. There's been no allowance made by some by a</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=887" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:47</a> large by a significant number of these services for partial success on batched queries. So the long and the short of it is even after clients have timed out on calls, these calls remain in the database queue for processing, wasting already strained resources on useless work that the client's already timed at. So now we get to the actual congestion collapse or in my words getting up from the mat is harder than it looks. The database is in distress. We have hot nodes hosting hight traffic items that aren't in the cache and we're caught in retry storms that are still storming. We've got about 98% of all DB requests are still successful within the 10 millisecond time period. I.e. anything that wasn't going to a node that was hosting one of the hot entities. However, despite 98% of all the queries hitting the database returning successfully, observed availability was way below that number because hundreds of the queries hitting the database to render a single page with no allowances for partial success or partial rendering. There was no concept of for example I have a shirt in many colors. If I can't query what that looks like in blue, I can still probably render the page. But in this but for reasons on the architecture, it would treat that as a full render failure despite the fact that you have 99% of the content available for a page. So the retry storms are continuing to are continuing cause transactions to continue to queue. There are no runbooks or tooling. available to purge the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=980" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:20</a> database Q of all its transactions other than the restart of the impacted nodes. And forcing that restart is going to nuke the local cache and the database Q, forcing slow discreetss to repopulate the entire cache. While you can conceivably try to nuke the queue that way, there are drawbacks to nuking the queue that way. And is the cure worse than the disease? It's hard to tell, especially when you're in the middle of it and you don't have a runbook to help you out. In addition, something that was not known until afterward was the TCP or the TCP receive window on the database had a 1 megabyte limit per TCP connection leading to another thousand or so transactions visibly cued from each connection from the routing layer to each one of these hosts is that is dealing with this. So we have effectively thousands to millions of extra transactions sitting in a queue that we can't even see because it's a TCP queue and not even a database queue. So restarting the database nodes isn't even enough to get us back on our feet because we've got that queue sitting over in the weeds threatening us menacingly like the hammer behind its back except we don't even know to go look at it. So the long recovery which caller was pushing more get key prefix calls than the entire cluster was designed to support and we had no good telemetry to make this instantly obvious. Eventually we did track it down and the call was throttled to effectively zero reducing functionality</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=1072" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:52</a> on the retail site while vastly reducing the incoming load to stable. Numerous methods were tried to get the pending transactions out of the DVQ, but during the incident, we weren't available of the TCP receive buffer. The number of services that were hotfixed to drop retries to zero was larger than both of my hands and probably both of my sheet as well if I was counting that way. And if it wasn't hotfixed to be a number of retries of zero, it was hotfixed to max out at one. Three hours later, the hot nodes are useful again after load has been sufficiently reduced that the cues return to manageable levels. So what do you do about this?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=1114" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:34</a> How do you prevent this sort of thing going for going forward? In this case, the retry logic was changed to to understand the reliability of downstream systems. It is more beneficial to the enterprise to retry against reliable systems than unreliable systems. So, if you're already down below 98% availability or 99% ability or what arbitrary number you happen to want, the retries are more useful as trying to catch oneoffs for high availability services. Otherwise, you're just going to add retries to the queue and add retries to the queue and add retries to the queue. And the numbers for most of these services, the second retry is functionally useless in almost all cases. You may have a different case.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=1167" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:27</a> And if you're talking specifically about financial stuff, I can understand that you might that the number of retries is far that the number of retries in fidelity is much more important than the load that those retry storms can provide. But most applications that doesn't hold true. So now the retry storm is about 1% additional load as opposed to a factor of two three four or what have you. The max Q sizes are now set to reasonable values for all known cues. You have no more infinite cues everywhere and thought is given to right size the cues and their impact on congestion collapse. You want to load test your services past max load. You want to test them absolutely to destruction so that you can look for unbounded latency increases. These usually indicate either an unidentified or a nonoptimally configured queue somewhere that you want to get rid of or configure more properly. And the other thing is after you have completely overloaded the system and tested it basically to destruction, how quickly can you recover? In this case, it took several hours to recover even after we had removed the major offending sources of load. That's not what you're looking for. What you're looking for is a system which is capable of coming back up to its feet once the offending conditions have been removed and you want it to come up in less than a minute. This is not practical for everyone, but this is the sort of thing that's worth thinking about in terms of if I get brought completely to my knees, how fast can I get back to my feet? And it's something</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=1259" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:59</a> that most people don't actually think about in the design process. the routing layer to the database now organically caches frequently seen entities. You may ask why that didn't happen before and I can't comment. Across across the company there were 11 separate postmortems that I am aware of each of which had several action items to avoid a recurrence. So, like any good quality outage, it's almost always more than one thing that caused it or there's at least four or five different places where if Woody had gone right to the police, this would never have happened. And if you get that reference, good for you. It means you're probably my age. So, what else did we learn? Random traffic variations are going to happen and they are going to overload your service. You cannot prevent it. The only thing that you can do is plan for it.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=1314" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:54</a> There's no way you can prevent this. So you want to invest in graceful degradation as a response to these overload conditions. You will have to fail some requests. Fail fast and fail using as little resource as you can because if you're failing, you don't want to waste your resources telling people you failed any more than you have to. And just remember, it's almost always better to serve some users than none. Don't kick a service while it's ailing. Avoid retries to distress services. Send explicit overload signals back to calling services so that you can say, "Hey, back off. I'm dying here." You want to have a max retries of one or preferably less because the second tri the second one almost never helps your availability.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=1366" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:46</a> And you do want to and you do want to make it so that you are aware of hey the service I'm calling is relatively healthy. It is safe for me to give a retry to this and it may provide me some benefit and ensure that you and ensure that you understand are all of your callers failing not just the calls on this particular host. There needs to be some sort of central clearing house worth of data to say yeah according to across the board we think this is 98% available. So, let's stop hitting it. Whereas one server may have 100%. You still want them paying attention to the please don't poke the dead thing. And you want to be more efficient under high load and you want to batch requests when possible. Choose the work done carefully. Don't do useless work.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=1411" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:31</a> I.e. when you have stuff in your queue that's been in your queue longer than your client timeouts. Discard it from your queue. It's useless work. Avoid it. Don't do it. and account for partial success to avoid having to retry the entire batch. So, I have some take-home lessons and I've got 30 seconds. So, if you remember nothing else about this talk, remember this bit. This is the fun bit. There's no such thing as a safe change. You will have overloads. Plan accordingly. Don't kick a service while it's down. Avoid retries and selectively drop traffic to avoid a full congestive collapse. Send back explicit signals of overload. It also helps an awful lot if you understand what is your highv value traffic versus your non- highvalue traffic stuff. If you know it's rob if you have a high probability on search applications that it's a robot. Drop it.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=1461" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:21</a> Who cares? Robots's not going to yell at you. People yell at you. Unbounded cues are going to come back to bite you. So find them, configure them. Assess risk versus cost intelligently. A performance dip is annoying, but loss data may be the end of your service and the end of your business. These are not the same thing. One is survivable, the other is not. Plan for disasters ahead of time, not during. Game days are invaluable and they're even better when they actually let you break production. Um, and invest in telemetry. If you can't see the misbehavior, you can't proactively respond optimally. If you can't identify who's misbehaving, mitigating impact is made very much harder. So, I've probably overrun the Q&amp;A. I have some contact information sitting at the end of the deck. Does anyone have questions for as long as he lets me stay up here? All right. What questions do I have for Davis?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=1516" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:16</a> Yeah, you said it send signals back to clients that you're overloaded. How do you do that? Practically practically 503 codes are really good depending on it depends entirely on the application. There's service unavailable. There's also a service too busy HTTP return code. As long as your caller and the service agree on what an overload signal is, it can be literally anything. For HTTP, they're predefined. For a lot of other things, not so much. I may have missed this in your talk about the second the e-commerce site. You said it was a a sale that was globally launched all at once. Could they have just turned off the sale or was it too late? If you have guessed successfully who the underlying company is, you would understand that no, you can't turn that sale off. Okay. We were guessing back here, but I don't know. Uh the amount of advertising that comes in front of that sale starts weeks to months ahead of time. And like I said, we're talking about an e-commerce giant.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/6aQZ8SShKOw?t=1580" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:20</a> We're not talking about a company. We're not talking about like Nintendo selling the Switch 2.</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Abstract</h5>
+                <p><p>Having been at ground zero for two outages that you can still look up on Google, this talk is designed to give an oral history of the causes, reactions, solutions, and aftermath to the Danger Sidekick outage and another major outage whose company I cannot mention by name.</p>
+<p>The first is a story about how a single individual decision cascaded into a massive failure that took six weeks to clean up and was deemed an impossible recovery by both Oracle and the SAN Vendor. It was arguably one of the largest cases of putting Humpty Dumpty back together again, as a 15TB Oracle DB was reassembled, one 4K page at a time, to provide 99.9% data recovery on what was deemed “impossible”. We called it the Lazarus Project for a reason. We had PC desktop tower units littering the aisles of our otherwise Unix datacenter, as they were the recovery fleet. The third-party data recovery team that helped achieve the impossible built their recovery tools on Windows.</p>
+<p>The second is a story about how several choices and design flaws can all come together in a perfect storm. We had poor designs involving infinite retries on a non-caching interface. We had no testing of content posted minutes after the start of a major sale which led to back-end loads from one internal service hitting the main NoSQL DB being larger than the entire service was designed to handle. There were design constraints in the NoSQL platform making it unable to shed “dead” transactions in queue, lengthening the time to recover. We had an overall rendering engine requiring hundreds to thousands of calls to all succeed in order to render a single retail page, and a need to retry all calls in the event of a single failure. The human decision to start the major sale globally at the same time, rather than staggering it according to time zones was the capstone in a Taj Mahal of an outage. While you couldn’t see it from the outside, over 98% of all transactions were successful against the NoSQL DB even at the worst part of the outage, though the design decisions elsewhere led to a much lower observed availability than that.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Bio</h5>
+                <p><p>I'm a former chemist who wandered away from his science degree and found a home in the tech industry where I've spent better than the last two decades working to design, implement, deploy, and support highly scalable, reliable online services in a wide variety of roles. I grew up in New Jersey, where they teach sarcasm as your first language, and I've never been able to do the accent no matter how many times I watch The Sopranos. During my free time I used to be a competitive bridge player (competed in the World Junior Pairs and the Reisinger), but now I occupy myself more with bowling (still haven't thrown a perfect game), and playing tabletop RPGs with my friends, both in person and online.</p></p>
+              </div>
+              
+
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/6aQZ8SShKOw?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/6aQZ8SShKOw/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/6aQZ8SShKOw" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup and tickets</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://cast.ai/" target="_blank"><img src="../sponsors/cast_ai.png?v=6e5e2f419c" style="--trim:37%" alt="CAST AI"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.kerno.io/" target="_blank"><img src="../sponsors/kerno.webp?v=4b0f9e3a55" style="--trim:37%" alt="Kerno"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://komodor.com/" target="_blank"><img src="../sponsors/komodor.webp?v=09f3074d57" style="--trim:29%" alt="Komodor"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.mezmo.com/" target="_blank"><img src="../sponsors/mezmo.png?v=67282e07ab" style="--trim:40%" alt="Mezmo"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.pomerium.com/" target="_blank"><img src="../sponsors/pomerium.webp?v=9bac83154b" style="--trim:40%" alt="Pomerium"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://neubird.ai/" target="_blank"><img src="../sponsors/neubird.webp?v=8d893e08e0" style="--trim:38%" alt="NeuBird"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show/" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US" checked><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK"><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$1K-5K"><span>$1K-5K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$5K-10K"><span>$5K-10K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$10K-25K"><span>$10K-25K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$25K+"><span>$25K+</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #8a4175; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #e73830; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: underline; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer py-5 theme-bg-primary">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        <div class="py-4 text-center">
+            <video class="lazy-loop" poster="/assets/maupa GIF.poster.webp?v=a31d6d6197" aria-label="SREday Maupa" muted loop playsinline preload="none" style="width:400px;max-width:100%;height:auto;aspect-ratio:1/1;"><source data-src="/assets/maupa GIF.mov?v=1fcff7e491" type='video/quicktime; codecs="hvc1"'><source data-src="/assets/maupa GIF.webm?v=48617e2b00" type="video/webm"></video>
+        </div>
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=66c966f305"></script>
+<script defer src="/assets/js/community.js?v=225c4aa3b8" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: loops load and play only while on screen */(function(){var vs=document.querySelectorAll('video.lazy-loop');if(!vs.length)return;var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType)))return;function go(v){if(!v.dataset.on){v.dataset.on=1;if(v.dataset.src){v.src=v.dataset.src}else{v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src});v.load()}}var p=v.play();p&&p.catch&&p.catch(function(){})}if(!('IntersectionObserver'in window)){vs.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go(e.target):e.target.pause()})},{rootMargin:'300px'});vs.forEach(function(v){io.observe(v)})})()</script>
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

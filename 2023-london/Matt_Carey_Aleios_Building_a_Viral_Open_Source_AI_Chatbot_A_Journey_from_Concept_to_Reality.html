@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Matt Carey: Building a Viral Open Source AI Chatbot: A Journey from Concept to Reality | SREday London 2023</title>
+	<link rel="canonical" href="https://sreday.com/2023-london/Matt_Carey_Aleios_Building_a_Viral_Open_Source_AI_Chatbot_A_Journey_from_Concept_to_Reality">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Matt Carey: Building a Viral Open Source AI Chatbot: A Journey from Concept to Reality | SREday London">
+	<meta property="og:description" content="This talk is about how we built Quivr- the open-source virtual brain. In just over 2 months we are at 14k stars and 6.5k active users. This is a story of the crazy highs, some broken production and...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2023-london/Matt_Carey_Aleios_Building_a_Viral_Open_Source_AI_Chatbot_A_Journey_from_Concept_to_Reality">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/52276d6d68c04a50.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/52276d6d68c04a50.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Matt Carey: Building a Viral Open Source AI Chatbot: A Journey from Concept to Reality | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Matt Carey: Building a Viral Open Source AI Chatbot: A Journey from Concept to Reality | SREday London">
+	<meta name="twitter:description" content="This talk is about how we built Quivr- the open-source virtual brain. In just over 2 months we are at 14k stars and 6.5k active users. This is a story of the crazy highs, some broken production and...">
+	<meta name="twitter:image" content="https://sreday.com/og/52276d6d68c04a50.jpg">
+	<meta name="twitter:image:alt" content="Matt Carey: Building a Viral Open Source AI Chatbot: A Journey from Concept to Reality | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="This talk is about how we built Quivr- the open-source virtual brain. In just over 2 months we are at 14k stars and 6.5k active users. This is a story of the crazy highs, some broken production and...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Twitter conversion tracking base code -->
+<script>
+	!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+	},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+	a=t.getElementsByTagName(n)[0],_later(function(){a.parentNode.insertBefore(u,a)}))}(window,document,'script');
+	twq('config','ofo1h');
+	</script>
+	<!-- End Twitter conversion tracking base code -->
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Building a Viral Open Source AI Chatbot: A Journey from Concept to Reality",
+ "description": "This talk is about how we built Quivr- the open-source virtual brain. In just over 2 months we are at 14k stars and 6.5k active users. This is a story of the crazy highs, some broken production and how we created a community behind this project. I would love to be able to share the journey with you.",
+ "thumbnailUrl": [
+  "https://sreday.com/2023-london/teasers/Matt%20Carey.png",
+  "https://i.ytimg.com/vi/7xEeC0VCx8w/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/7xEeC0VCx8w",
+ "url": "https://sreday.com/2023-london/Matt_Carey_Aleios_Building_a_Viral_Open_Source_AI_Chatbot_A_Journey_from_Concept_to_Reality.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2023-10-19T09:00:00+01:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2023-london/#event",
+  "name": "SREday London 2023",
+  "url": "https://sreday.com/2023-london/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Crossrail Place, Canary Wharf, E14 5AR, London, UK, Level -2",
+    "addressCountry": "UK"
+   }
+  },
+  "startDate": "2023-09-14T09:00:00+01:00",
+  "endDate": "2023-09-15"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Matt Carey",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Aleios"
+   },
+   "sameAs": "https://www.linkedin.com/in/matt-carey-56b958181/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday London 2023"
+ ],
+ "transcript": "welcome to my talk building a viral open source AI chatbot I really hope you enjoy this it's been quite a fun few months so it's nice to share with you guys here um cool so firstly who am I I'm an AWS Community Builder um I work a consultancy called Ali ourselves to a bunch of like open source development stuff with mostly with AWS but with like um yeah loads of other stuff uh we do quiver genos Orion tools there's loads of stuff going on and I run the service London Meetup in London um and jennai days in London Paris and New York which is kind of cool um so just quick show hands on the room uh a lot of chat about Jenny at the moment but who's used in AI like show hands no one like even like uh chai GPT yeah okay yeah cool nice um Google bad yeah fiance um and like GitHub co-pilot mid-journey there's like a bunch of other stuff going on but these are like the first like commercial products um but I'm much more focused on open source I really like open source and what we're going to talk about here is how we built quiver so quiver is your virtual second brain in the cloud this isn't like a product pitch we don't make any money from this um you can go check it out it's on GitHub it's free anyone can use it um it's like imagine chat gbt but you can teach it new things so it's very similar to some of chat gbt's new updates where you can like upload documents but quiver you can upload like a serious amount of documents like pretty much anything you want to upload um commit loading uses a full like Knowledge Graph and this is like out of the box functionality anyone can host it anyone can use it open source all good fun and it went pretty viral on GitHub so we had like we're now to like 22 000 Stars I think when I wrote this talk it was like um it was a 16 yeah like a month ago so we've gone a bit crazy it's been trending for two weeks on GitHub like the number one trending project on GitHub for about two weeks um and yeah we have 18 000 users uh regularly using the demo app which is like free hosted and sort of like 800 daily users whenever I can't do a live demo because we're in the afternoon as soon as the US wakes up like our site crashes so um there will be a little video but the concept's super super simple uh we take basically take your documents um we do like a bunch of stuff with them we'll talk through some of this in a bit um but we answer questions over your documents that's like it's the most basic thing it's like number three of things you want to do when you first start like messing around with AI and embeddings and all this sort of stuff and there's like a real tiny video here hopefully it's running at Double speed um let's just run this at Double speed it's like 20 seconds so essentially we upload some documents um like a readme file I think this is the readme four quiver uh and you can go to quiver.app to try this out um and now we just have like a chatbot very very similar to chat gbt we can ask questions now we have streaming and stuff this was like a few weeks ago when we made this um and essentially just tells you what was in your documents but not like it's like paraphrased it's like much more condensed you can give quiver um like a personality you can tell that he's Shakespeare and he'll write you in Shakespeare prose it's quite interesting um but like I'm not super super excited about that the product is very very very cool um and the product now has become a ux problem but like I like building back-end infrastructure so we're sort of on the back burner now when we're moving forwards into ux so it's a really good time for reflection it's like what did we learn about building this product that went to I don't know about I think all in it was like 50 000 people over the last two months from nothing um and so like we had like some serious challenges and the first one was it was open source um and this is a challenge for more than one things but it's mostly a challenge for us for the technical side of things because anyone member of our community had to be able to build and run the project locally so like we couldn't do what I normally like doing is messing around with Lambda with like serverless functions we couldn't do any of this stuff because we couldn't rely on anyone having an AWS account or like a Google Cloud account we couldn't rely on anything like we were like okay you have to be able to run this with one command so yeah no knowledge or special Hardware like we had local models so you can actually plug quiver into like local local models running on your own machine we had to have some very stringent guide rails about who could and could run local models otherwise we'd stop breaking stuff and so yeah number one here was like no service functions um which was really sad because I'm a big serverless Advocate um and yeah big sat and like we were sort of falling at the first hurdle here because we've taken us out of our out of our Niche servers and we're like oh we're building a we're building a product here that we can't use that sort of stuff so we fall back to like trusty or Docker we're running the demo app on fargate so it is kind of serverless I guess and we have our databases Super Bass is anyone use super bass here it's really really cool um the idea is like you build something in a weekend and you scale to millions or something I don't know they have attack they're a really good tagline they're fully open source um so you can run this stuff locally uh if you really wanted to run the postgres database locally you could pull Super Bass and run it locally um but most people are using the hosted version of Super Bass so but we give them that functionality that like flexibility that you really look for in open source technology and the Second Challenge this was like really the most important challenge for us is you can't please everyone so we spent a long time flitting backwards and forwards between different things um we have lots of people submitting pull requests lots of people submitting issues they're like what what what what do they want for the project and what do we want from the project and those things weren't necessarily aligned all the time and it's hard because they're doing like what's free work for you and you're like oh I really want to merge this stuff but it's going to break some other functionality in the future so this this was a bit of an issue yeah so don't try you're not pizza um the main the main problem we had here was there's so many different llms on the market so large language models there's so many different apis that we could have used and we also had local models running so at the beginning the creator of quiver the first guy that um that touched the reaper he was like okay we're going to support everything and so like we're doomed to failure at this point because there's no way a Dev team of like five people can and like non-paid Dev team with like five people can deal with all of these different apis we were supporting like basically every hugging face model that was up there like all the Llama models we're supporting Google's vertex AI like Azure um open AI was at the start and now we're supporting bedrock and it was like super super difficult to keep track of all this stuff um mainly because everything has different context windows so if you know about context it's the amount of data that a model can take and the amount of data it can give back is like the sum total so we see there's like some big differences so uh Falcon which was like one of the best open source models at the time we were building quiver has 2 000 tokens this is sort of around about like 5 000 English words um but anthropic we're publishing models with thousand K tokens so like it's very different limitations per model and we had to account for that in the in the architecture it made things very very difficult and we actually spun off a completely different project which we uh co-partnered with langchain called genos GPT and this the idea behind this was anyone could replace open AI with one line of code they changed us the endpoint and they can replace open Ai and this was this was super interesting um mostly because it gave people flexibility but we spent so long building this it detracted us from the core product of quiver which was to make a good personal assistant for anyone to use and like make it um Stan who made it it's like I want my grandma to be able to use this it's like currently we started it and we're techies and we started it and built it for techies but actually we want everyone to be able to use it for for it to gain a little bit of traction and popularity so distracting ourselves with this uh yeah we missed the core problem and we're failing on our little Ninja Warrior game so I guess like one like piece that we can give is like listen to user feedback user feedback is really really important but because it's open source you're going to have so much noise you can have so many like uh people submitting issues so many people actually doing free work but and this is a lot of this is just noise you have to be very quick about uh categorizing is this good or is this detracting from my actual product so block out the noise maybe don't stick a box on your head and sort of like the last little thing on this point was um know your product so when we started quiver we had no idea what it is it's a really famous scene in Social Network where he's like we don't know what it is yet but like we were reenacting that it never got that far but it's kind of interesting we had no clue what was going on so I really would recommend one of these like product type workshops Netflix workshop's a big one and they ask you a load of bookie questions like um yeah if you met your product at a cocktail party how would you describe it and it's like that is like it's a really weird question to understand especially as a technical person you're like oh no but like I'm looking at the apis and this and like we don't care we only care about the end functionality that's all the user sees so make them see a nice make them see a nice have them have a nice experience and with open source that really leads you to have strong governance on your product because someone's taking you somebody someone's taking the other place you need to know when to say no and when to push and say Yes strong governance strong road map some projects do this with bug bounties and things like this um and then the last thing we I was waking up in the morning to like 20 people submitting pull requests from China and it's like half of it's in Chinese I don't understand it um I'm like what do I merge this do I not merge this like what do I do with this I didn't have any faith in their pull requests so we built a bunch of other tools one of them was a code review tool which actually we just used quiver to review quiver code and we have this like meta section of like AI going around in circles hallucinating to a Sentry which is like terrifying but also wonderful if you can actually just use the initial output from this and be like it can categorize it very well is this good or bad and then from that you can be like right no what actually does need changing like this can tell you if you're going to break your app but maybe then you need to go in from the product aspect and be like does this move my app forwards so yeah we built this this is actually like a product um it's also open source it's free uh codery GPT it's an npm package um yeah you can pull it uh and that's all like the third challenge was we didn't plan for any growth we started this we started this like it was the back end was 200 lines of code it was built with streamlit if anyone's used streamlit I would really recommend um it's like a UI framework in Python you can write your back end your front end of the same file it was literally 200 lines of code the first iteration of quiver um we built it in an afternoon uh but we and that went to 5 000 stars on GitHub like within a week and so we were like oh wow okay we need to build something proper but then we didn't build something that could go to a hundred thousand users we built something that could maybe go to like 5000 users and and there is a big distinction there because we accumulated so much Tech debt and very early on we tied ourselves to Super Bass Super Bass is awesome we talked about earlier um it's this like back end as a service we're using their database we're using their auth um and it was really really cool but we tied us sell so much to it and we had like no orm on top of Super Bass we had no repository structure there was like a really big issue where we were so tied to this we were oh we don't care we love Super Bass and until we didn't we were also using it as a vector store um if anyone's done any uh AI Dev they'll know about vet stores but we're going to cover them in a very in a very quick moment um so Vector stores we were we were using Super Bass to store vectors from AI um from like the AI models and we have to know what Vex does off the moment but there are lots of different types of one and we were just using PG Vector which is an add-on for postgres which means you can store things in vector format and this is like a Google Trends from I think ages ago um probably should have updated that but it's uh milvious chroma DB and there's like a bunch of other ones there's like everyone's been making a vector store mode you probably see down LinkedIn like every fifth thing is oh we've just made a new Vector store we're going to be the newest one um cool we want to try some others we want to give our users functionality to actually try some more but we were so tied to Super Bass like everything was a direct call to Super Bass and this was a bit of an issue so we wanted to support multiple Vector databases um neon being the big one that we wanted to support and actually the neon developers actually had to help us with this this was like a 5000 line PR it took a week to merge it was a pain um and because all because we just didn't plan for it we like had no idea we were like oh like we're just going to make this and then you make this you make this you make this you never plan for what end result is going to be and so this was an issue so I would change that and but like very quickly we'll just go down a very small Rabbit Hole of LMS um what is a vector store Vector store is a place to store your embeddings what are embeddings why should we care about embeddings well embeddings models like the kind of Dark Horse of Jones AI you don't really get talked about much you mostly talk about completions models which is What Chai gbt is embeddings models allow you to get the semantic similarity of chunks of text what does that mean somatic similarity it's like you can represent your vectors um your like chunks of texts so your sentences here in a like a x Dimension space and then if you take the distance between those vectors you can sort of see how close in like meaning those piece those phrases are it allows you very easily to get context from documents that might be relevant to your query and that's mostly what it's used for in something called This is called rag so this is like an Rog process a user submits a query to an embeddings model that query gets embedded then you also have documents that get embedded and you find the similar pieces so maybe you have a query and you're what you're looking for is the answer in the documents and that's what you look for with those embeddings you supply both of those things to the generator model and generally just goes yes this answer from this question okay right just return the answer in a way that's easy to understand and that's all this is this is Rog um and we have some learning some here so like we build the MVP um but we never plan for this product sensation like it wasn't a sensation but it went quite large so next time we would plan for it and challenge four I promise is the last challenge a huge lack of documentation lack of tooling around genetic AI if you want to like actually start building something you want to like make something you're like oh my God where do I start there's literally nothing and there was even less five months ago when we started this it was absolutely nothing like um Lang chain and like a bunch of other things Pinecone these things had all been around for quite a long time uh databases like they'd all been around but for maybe for different use cases there wasn't actually like docs like oh you can put use this SDK to do this there's like they talked about um the S3 API endpoints last um in the last talk or the yeah like all top four and um they're very well established like there was nothing established like a completion's endpoint wasn't a thing and mostly what wasn't a thing was actually you have all these settings on a lot of these uh a lot of these um retrieval chains in Lang chain and like you don't just don't know what to put for them so and you have no options like of what to put for them you see some things online you're like oh maybe we'll try this thing we'll try this thing but not even in the right Ballpark and one of these things is chunking so chunking is we looked at embeddings previously chunking is actually the how long that sentence is so how big is that chunk of text and this makes a huge difference because uh you've got really got to think about a few things like what is your target knowledge is it like a long legal document or a tiny tweet like how how big is it and what is your query what is the user actually going to do just back to knowing your product like what is the user going to do are they going to search um what is the contact number or are they going to search summarize this 5 000 page document in three words like these are two very different queries and they require very different amounts of context and very different summaries so like some like rules of thumb you have a long document um and you're doing summaries then you have large chunks if you're a short documenting specific questions you have small chunks somewhere in the middle you have somewhere in the middle and this is all about like guesswork and a lot and lots of testing um so like Lang chain if you know who they are they've done quite a bunch of stuff to do with like file type aware chunking and viewers and stuff but we're so far away from the point where this is a good user experience or a Dev experience like there's so many possibilities to actually make some uh content aware chunking um I'm prompt engineering there was like a big craze a few months ago where was our prompt engineering is going to be like the next job that earns like I don't know half a million quid um and maybe it won't be but it really does matter like we broke our app so many times where it was just returning the wrong stuff and then a downstream service broke because of it and because you have no control over what this generative model is returning and this is one of the issues so this big opportunity for tools here to make the your prompts better so there's some tools there's like langsmith you can like rerun a lot of your queries you can change things um it's very cool it's an open Beta I think so anyone can use it um but yeah it came out sort of a few weeks ago uh the Lang chain guys are really really cool they're some of the fastest developers I've ever seen and they have very good ideas of where they want to go and this is their way to monetize their ecosystem that they spent the last like four years building um so this will become a SAS product but currently it's very free and sort of my last ish point is around testing testing generative models is something that is uh not talked about because everyone's terrified if you bring up the testing game they'll be like they'll just have no leg to stand on this is my opinion anyway but generative models are by their like very"
+}</script>
+	
+<meta name="build" content="e2d7f7887b6a">
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script>_later(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CQ2KV6LK8G';document.head.appendChild(s)})</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CQ2KV6LK8G');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17496979257');
+</script>
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	.theme-bg-primary {
+		background: #713660;
+	}
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+	}
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.9); color: var(--brand); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html">
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	<div id="home" class="hero-block">
+		<div id="hero-carousel" class="hero-carousel carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+			<div class="carousel-inner">
+				
+				<div class="carousel-item tinted active" style="background:url('../photos/london-2023-0.webp?v=6f56e3ec71') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-1.webp?v=39516b3bea') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-2.webp?v=2ec69187b6') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-3.webp?v=16d497ef3f') no-repeat center; background-size: cover;"></div>
+				
+			</div>
+
+		</div>
+		<div class="container">
+			<div class="hero-text-block text-center" style="max-width: 100%;">
+				<h1 class="logo retro mb-4"><img src="/assets/images/sreday_sticker.webp?v=d9588af3ae" alt="SREday" style="height: 200px;"></h1>
+				
+				<h2 class="text-white mb-3">Site Reliability, DevOps and Cloud</h2>
+				<h3 class="text-white"><i class="far fa-calendar-alt me-2"></i>Sep 14-15, 2023 <i class="fas fa-map-marker-alt mx-2"></i>London, UK</h3>
+				<div class="hero-cta hero-cta-row">
+					
+					<ul class="social-list list-inline" style="margin:0;">
+						<li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href="https://chat.whatsapp.com/KS1ce0jAHmNGAiOAoZG6zo"><i class="fab fa-whatsapp fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href=""><i class="fab fa-linkedin fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+						<li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+					</ul>
+					
+					<a class="btn btn-secondary btn-lg cta-right" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK5LRi_slmoU6K8qwo-OubrW" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="white" style="vertical-align:middle;margin-right:6px"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>Playlist</a>
+					
+			    </div>
+				
+			</div><!--//hero-text-block-->
+		</div><!--//container-->
+
+	</div><!--//hero-block-->
+	
+
+	<div class="stats-block theme-bg-primary text-white py-4 text-center">
+		<div class="container">
+			<div class="row">
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">2</div>
+						<div class="unit">Days</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						
+						
+						<div class="number">52</div>
+						<div class="unit">Speakers</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">6</div>
+						<div class="unit">Tracks</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">250+</div>
+						<div class="unit">Attendees</div>
+					</div><!--//item-->
+				</div><!--//col-->
+			</div>
+		</div><!--//container-->
+	</div><!--//stats-block-->
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+<section id="speakers-section" class="speakers-section section spk-glass">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <h1 class="section-heading talk-title is-mid text-center mb-4">Building a Viral Open Source AI Chatbot: A Journey from Concept to Reality</h1>
+    <p class="talk-line aeo-hidden">Talk by Matt Carey (Aleios) at SREday London 2023, Sep 14-15, 2023, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Matt Carey.webp?v=addf7a7f24" class="card-img-top rounded-0" alt="Matt Carey"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/matt-carey-56b958181/" aria-label="Matt Carey on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Matt Carey</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Aleios</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/7xEeC0VCx8w?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> welcome to my talk building a viral open source AI chatbot I really hope you enjoy this it's been quite a fun few months so it's nice to share with you guys here um cool so firstly who am I I'm an AWS Community Builder um I work a consultancy called Ali ourselves to a bunch of like open source development stuff with mostly with AWS but with like um yeah loads of other stuff uh we do quiver genos Orion tools there's loads of stuff going on and I run the service London Meetup in London um and jennai days in London Paris and New York which is kind of cool um so just quick show hands on the room uh a lot of chat about Jenny at the moment but who's used in AI like show hands no one like even like uh chai GPT yeah okay yeah cool nice um Google bad yeah fiance um and like GitHub co-pilot mid-journey there's like a bunch of other stuff going on but these are like the first like commercial products um but I'm much more focused on open source I really like open source and what we're going to talk about here is how we built quiver so quiver is your virtual second brain in the cloud this isn't like a product pitch we don't make any money from this um you can go check it out it's on GitHub it's free anyone can use it um it's like imagine chat gbt but you can teach it new things so it's very similar to some of chat gbt's new updates where you can like upload documents but quiver you can upload like a serious amount of documents like pretty much anything you want to upload um commit loading uses a full like Knowledge Graph and this is like out of the box functionality anyone can host it anyone can use it open source all good fun and it went pretty viral on GitHub so we had like we're now to like 22 000</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7xEeC0VCx8w?t=93" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:33</a> Stars I think when I wrote this talk it was like um it was a 16 yeah like a month ago so we've gone a bit crazy it's been trending for two weeks on GitHub like the number one trending project on GitHub for about two weeks um and yeah we have 18 000 users uh regularly using the demo app which is like free hosted and sort of like 800 daily users whenever I can't do a live demo because we're in the afternoon as soon as the US wakes up like our site crashes so um there will be a little video but the concept's super super simple uh we take basically take your documents um we do like a bunch of stuff with them we'll talk through some of this in a bit um but we answer questions over your documents that's like it's the most basic thing it's like number three of things you want to do when you first start like messing around with AI and embeddings and all this sort of stuff and there's like a real tiny video here hopefully it's running at Double speed um let's just run this at Double speed it's like 20 seconds so essentially we upload some documents um like a readme file I think this is the readme four quiver uh and you can go to quiver.app to try this out um and now we just have like a chatbot very very similar to chat gbt we can ask questions now we have streaming and stuff this was like a few weeks ago when we made this um and essentially just tells you what was in your documents but not like it's like paraphrased it's like much more condensed you can give quiver um like a personality you can tell that he's Shakespeare and he'll write you in Shakespeare prose it's quite interesting um but like I'm not super super excited about that the product is very very very</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7xEeC0VCx8w?t=185" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:05</a> cool um and the product now has become a ux problem but like I like building back-end infrastructure so we're sort of on the back burner now when we're moving forwards into ux so it's a really good time for reflection it's like what did we learn about building this product that went to I don't know about I think all in it was like 50 000 people over the last two months from nothing um and so like we had like some serious challenges and the first one was it was open source um and this is a challenge for more than one things but it's mostly a challenge for us for the technical side of things because anyone member of our community had to be able to build and run the project locally so like we couldn't do what I normally like doing is messing around with Lambda with like serverless functions we couldn't do any of this stuff because we couldn't rely on anyone having an AWS account or like a Google Cloud account we couldn't rely on anything like we were like okay you have to be able to run this with one command so yeah no knowledge or special Hardware like we had local models so you can actually plug quiver into like local local models running on your own machine we had to have some very stringent guide rails about who could and could run local models otherwise we'd stop breaking stuff and so yeah number one here was like no service functions um which was really sad because I'm a big serverless Advocate um and yeah big sat and like we were sort of falling at the first hurdle here because we've taken us out of our out of our Niche servers and we're like oh we're building a we're building a product here that we can't use that sort of stuff so we fall back to like trusty or Docker we're running the demo app on fargate so it is kind of serverless I</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7xEeC0VCx8w?t=277" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:37</a> guess and we have our databases Super Bass is anyone use super bass here it's really really cool um the idea is like you build something in a weekend and you scale to millions or something I don't know they have attack they're a really good tagline they're fully open source um so you can run this stuff locally uh if you really wanted to run the postgres database locally you could pull Super Bass and run it locally um but most people are using the hosted version of Super Bass so but we give them that functionality that like flexibility that you really look for in open source technology and the Second Challenge this was like really the most important challenge for us is you can't please everyone so we spent a long time flitting backwards and forwards between different things um we have lots of people submitting pull requests lots of people submitting issues they're like what what what what do they want for the project and what do we want from the project and those things weren't necessarily aligned all the time and it's hard because they're doing like what's free work for you and you're like oh I really want to merge this stuff but it's going to break some other functionality in the future so this this was a bit of an issue yeah so don't try you're not pizza um the main the main problem we had here was there's so many different llms on the market so large language models there's so many different apis that we could have used and we also had local models running so at the beginning the creator of quiver the first guy that um that touched the reaper he was like okay we're going to support everything and so like we're doomed to failure at this point because there's no way a Dev team of like five people can and like non-paid Dev team with like five people can deal with all of these different apis we were supporting like basically every hugging face model that was up</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7xEeC0VCx8w?t=371" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:11</a> there like all the Llama models we're supporting Google's vertex AI like Azure um open AI was at the start and now we're supporting bedrock and it was like super super difficult to keep track of all this stuff um mainly because everything has different context windows so if you know about context it's the amount of data that a model can take and the amount of data it can give back is like the sum total so we see there's like some big differences so uh Falcon which was like one of the best open source models at the time we were building quiver has 2 000 tokens this is sort of around about like 5 000 English words um but anthropic we're publishing models with thousand K tokens so like it's very different limitations per model and we had to account for that in the in the architecture it made things very very difficult and we actually spun off a completely different project which we uh co-partnered with langchain called genos GPT and this the idea behind this was anyone could replace open AI with one line of code they changed us the endpoint and they can replace open Ai and this was this was super interesting um mostly because it gave people flexibility but we spent so long building this it detracted us from the core product of quiver which was to make a good personal assistant for anyone to use and like make it um Stan who made it it's like I want my grandma to be able to use this it's like currently we started it and we're techies and we started it and built it for techies but actually we want everyone to be able to use it for for it to gain a little bit of traction and</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7xEeC0VCx8w?t=464" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:44</a> popularity so distracting ourselves with this uh yeah we missed the core problem and we're failing on our little Ninja Warrior game so I guess like one like piece that we can give is like listen to user feedback user feedback is really really important but because it's open source you're going to have so much noise you can have so many like uh people submitting issues so many people actually doing free work but and this is a lot of this is just noise you have to be very quick about uh categorizing is this good or is this detracting from my actual product so block out the noise maybe don't stick a box on your head and sort of like the last little thing on this point was um know your product so when we started quiver we had no idea what it is it's a really famous scene in Social Network where he's like we don't know what it is yet but like we were reenacting that it never got that far but it's kind of interesting we had no clue what was going on so I really would recommend one of these like product type workshops Netflix workshop's a big one and they ask you a load of bookie questions like um yeah if you met your product at a cocktail party how would you describe it and it's like that is like it's a really weird question to understand especially as a technical person you're like oh no but like I'm looking at the apis and this and like we don't care we only care about the end functionality that's all the user sees so make them see a nice make them see a nice have them have a nice experience and with open source that really leads you to have strong governance on your product because someone's taking you somebody someone's taking the other place you need to know when to say no and when to push and say Yes strong governance strong road map some projects do this with bug bounties and things like this</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7xEeC0VCx8w?t=558" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:18</a> um and then the last thing we I was waking up in the morning to like 20 people submitting pull requests from China and it's like half of it's in Chinese I don't understand it um I'm like what do I merge this do I not merge this like what do I do with this I didn't have any faith in their pull requests so we built a bunch of other tools one of them was a code review tool which actually we just used quiver to review quiver code and we have this like meta section of like AI going around in circles hallucinating to a Sentry which is like terrifying but also wonderful if you can actually just use the initial output from this and be like it can categorize it very well is this good or bad and then from that you can be like right no what actually does need changing like this can tell you if you're going to break your app but maybe then you need to go in from the product aspect and be like does this move my app forwards so yeah we built this this is actually like a product um it's also open source it's free uh codery GPT it's an npm package um yeah you can pull it uh and that's all like the third challenge was we didn't plan for any growth we started this we started this like it was the back end was 200 lines of code it was built with streamlit if anyone's used streamlit I would really recommend um it's like a UI framework in Python you can write your back end your front end of the same file it was literally 200 lines of code the first iteration of quiver um we built it in an afternoon uh but we and that went to 5 000 stars on GitHub like within a week and so we were like oh wow okay we need to build something proper but then we didn't build something that could go to a hundred thousand users we built something that</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7xEeC0VCx8w?t=650" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:50</a> could maybe go to like 5000 users and and there is a big distinction there because we accumulated so much Tech debt and very early on we tied ourselves to Super Bass Super Bass is awesome we talked about earlier um it's this like back end as a service we're using their database we're using their auth um and it was really really cool but we tied us sell so much to it and we had like no orm on top of Super Bass we had no repository structure there was like a really big issue where we were so tied to this we were oh we don't care we love Super Bass and until we didn't we were also using it as a vector store um if anyone's done any uh AI Dev they'll know about vet stores but we're going to cover them in a very in a very quick moment um so Vector stores we were we were using Super Bass to store vectors from AI um from like the AI models and we have to know what Vex does off the moment but there are lots of different types of one and we were just using PG Vector which is an add-on for postgres which means you can store things in vector format and this is like a Google Trends from I think ages ago um probably should have updated that but it's uh milvious chroma DB and there's like a bunch of other ones there's like everyone's been making a vector store mode you probably see down LinkedIn like every fifth thing is oh we've just made a new Vector store we're going to be the newest one um cool we want to try some others we want to give our users functionality to actually try some more but we were so tied to Super Bass like everything was a direct call to Super Bass and this was a bit of an issue so we wanted to support multiple Vector databases um neon being the big one that we wanted to support and actually the neon developers actually had to help us with this this was like a 5000 line PR it</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7xEeC0VCx8w?t=743" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:23</a> took a week to merge it was a pain um and because all because we just didn't plan for it we like had no idea we were like oh like we're just going to make this and then you make this you make this you make this you never plan for what end result is going to be and so this was an issue so I would change that and but like very quickly we'll just go down a very small Rabbit Hole of LMS um what is a vector store Vector store is a place to store your embeddings what are embeddings why should we care about embeddings well embeddings models like the kind of Dark Horse of Jones AI you don't really get talked about much you mostly talk about completions models which is What Chai gbt is embeddings models allow you to get the semantic similarity of chunks of text what does that mean somatic similarity it's like you can represent your vectors um your like chunks of texts so your sentences here in a like a x Dimension space and then if you take the distance between those vectors you can sort of see how close in like meaning those piece those phrases are it allows you very easily to get context from documents that might be relevant to your query and that's mostly what it's used for in something called This is called rag so this is like an Rog process a user submits a query to an embeddings model that query gets embedded then you also have documents that get embedded and you find the similar pieces so maybe you have a query and you're what you're looking for is the answer in the documents and that's what you look for with those embeddings you supply both of those things to the generator model and generally just goes yes this answer from this question okay right just return the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7xEeC0VCx8w?t=837" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:57</a> answer in a way that's easy to understand and that's all this is this is Rog um and we have some learning some here so like we build the MVP um but we never plan for this product sensation like it wasn't a sensation but it went quite large so next time we would plan for it and challenge four I promise is the last challenge a huge lack of documentation lack of tooling around genetic AI if you want to like actually start building something you want to like make something you're like oh my God where do I start there's literally nothing and there was even less five months ago when we started this it was absolutely nothing like um Lang chain and like a bunch of other things Pinecone these things had all been around for quite a long time uh databases like they'd all been around but for maybe for different use cases there wasn't actually like docs like oh you can put use this SDK to do this there's like they talked about um the S3 API endpoints last um in the last talk or the yeah like all top four and um they're very well established like there was nothing established like a completion's endpoint wasn't a thing and mostly what wasn't a thing was actually you have all these settings on a lot of these uh a lot of these um retrieval chains in Lang chain and like you don't just don't know what to put for them so and you have no options like of what to put for them you see some things online you're like oh maybe we'll try this thing we'll try this thing but not even in the right Ballpark and one of these things is chunking so chunking is we looked at embeddings previously chunking is actually the how long that sentence is so how big is that chunk of text and this makes a huge difference</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7xEeC0VCx8w?t=930" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:30</a> because uh you've got really got to think about a few things like what is your target knowledge is it like a long legal document or a tiny tweet like how how big is it and what is your query what is the user actually going to do just back to knowing your product like what is the user going to do are they going to search um what is the contact number or are they going to search summarize this 5 000 page document in three words like these are two very different queries and they require very different amounts of context and very different summaries so like some like rules of thumb you have a long document um and you're doing summaries then you have large chunks if you're a short documenting specific questions you have small chunks somewhere in the middle you have somewhere in the middle and this is all about like guesswork and a lot and lots of testing um so like Lang chain if you know who they are they've done quite a bunch of stuff to do with like file type aware chunking and viewers and stuff but we're so far away from the point where this is a good user experience or a Dev experience like there's so many possibilities to actually make some uh content aware chunking um I'm prompt engineering there was like a big craze a few months ago where was our prompt engineering is going to be like the next job that earns like I don't know half a million quid um and maybe it won't be but it really does matter like we broke our app so many times where it was just returning the wrong stuff and then a downstream service broke because of it and because you have no control over what this generative model is returning and this is one of the issues so this big opportunity for tools here to make the your prompts better so there's some tools there's like langsmith you can like rerun a lot of your queries you can change things</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7xEeC0VCx8w?t=1022" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:02</a> um it's very cool it's an open Beta I think so anyone can use it um but yeah it came out sort of a few weeks ago uh the Lang chain guys are really really cool they're some of the fastest developers I've ever seen and they have very good ideas of where they want to go and this is their way to monetize their ecosystem that they spent the last like four years building um so this will become a SAS product but currently it's very free and sort of my last ish point is around testing testing generative models is something that is uh not talked about because everyone's terrified if you bring up the testing game they'll be like they'll just have no leg to stand on this is my opinion anyway but generative models are by their like very definition non-deterministic you put the same thing into chat GPT twice on two different days or even like two different queries you'll get two different results back and they might not necessarily even look the same like at all they might be completely switched around they might even return different knowledge and so how do you test for that how do you test if one comma in your prompt has happened with us broke your app for three days like just one comma in our internal system prompt broke our app because suddenly the model was like I don't understand what you mean why not that's one comma but it was a big problem um how can you have confidence in your application and so this is one of those other things where we kind of had to reinvent the wheel looking at past processes that things that people have done so um we actually built a whole testing framework this runs an RCI um and this is for testing code vgpt so</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7xEeC0VCx8w?t=1116" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:36</a> another the other products that we also built um and basically we take a lot of the like common test cases we run them through the we run them through well actually I think we'll have the slide yeah we take a lot of the common test cases we run them through like the whole uh the whole flow we calculate similarity between the outcomes of the test cases and uh and like uh some examples and then we work out if they're pretty similar this is again making use of those embeddings models embeddings are like they're like the black sheeps of the uh of the uh of gen AI I think that some of the most underutilized and they're really really useful and this has some sort of human review process in here we're not trying to replace um humans at any point in this process I don't think anything's good enough yet we need way more Tooling in there before we can like 100 rely on these things so we've always put in a place for human review and if you want to uh I saw some people taking photos of that slide if you want to actually have a look at um that article that was a a colleague of mine Fabian he wrote this article for Jenny eye days um so yeah I'll just give you a second but yeah you can find it if you go to the Gen AI days blog um it's all about how you test non-deterministic applications and I heard last week that they're using this internally in one of the biggest observability Platforms in the world you probably it's something not quite like a cat but Maybe um so so what's next uh what What's Next is we actually did</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7xEeC0VCx8w?t=1209" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:09</a> build a product and the product is very very usable now it's actually really kind of cool um like we built a product um it's online it's free anyone can go and like have a go go use it and now it's a ux problem how we refine that product the actual apis for the back end are pretty much done like we will benefit from any continual improvements that some of our like service providers do so it's like for infrastructure it's on AWS and if they like make it faster our app will get faster that'll be great um if Lang chain improves some of their loaders or retrievers or like any of the building blocks we've used to put us together we'll also like benefit from that so it will get better from that point of view but from the front end it's a very much a ux problem now we've solved the actual technical problem and so like how can anyone else get started the really cool thing about looking at this now rather than five months ago is what took us like a month will it take you like an hour because it's all online um and this is like thing that happens all the time but Lang chain published uh some of their cookbooks opening eye published some of their cookbooks um just like scripts that you can start you can go all the way through they're really interesting um there's so many open source projects you can have a look at uh you literally just sort by uh by most viewed or trending on on GitHub you'll find some really quite small projects there's one called private GPT it has 85 lines of code for the back end 85 lines of code and they raised like a silly amount of money that was in the millions from 85 lines of code that's public it's like actually incredible um but you can just go and have a look at it that's the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7xEeC0VCx8w?t=1300" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:40</a> beauty of it um and uh newsletters workshops um there's all that sort of stuff happening and the future this is like right at the end what do we think what do I think is going to be exciting in the next few months and like what am I like looking forward to put more um more emphasis on I think the first one is like Foundation models AWS Bedrock will become out of General availability hopefully quite soon we'll become into General availability out of private beta and this will be really cool because it allow more Enterprises that we work with to actually gain uh confidence that they can run these models more in production but to do this we actually have to make a bunch of Dev tooling um and some of that will be to do with function calling so we can get the model to return Json this is like a big deal not returning broken Json the amount of times that our models have returned broken Json because we can't enforce that now we can with function calling devtools there's like things like we talked about earlier like prompt engineering some sort of feedback mechanism for that where a user can feedback that this was a really bad response and then that does some asynchronous process on the back end to update their prompt in real like in semi-real time that would be really cool um thinking of making something like this and there's loads of things that we can do that could turn into future startups I think we're in a really interesting space and um if you sat through the whole of my like talk and you've never used like even chat GPT you've never had like a Eureka moment where you're like actually this this might save me even just five minutes of my day then I really would encourage you to go and have a look because everyone I've spoken to has has</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7xEeC0VCx8w?t=1394" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:14</a> had that moment even like um one of the co-founders of my company he came up to us in our office like two days ago and was like well I literally just had that moment you were talking about where this just saved me three hours and if you haven't you you probably will um from my anecdotal experience and the last thing is if you're building an application this is actually last time if you're building an application um and uh and you're thinking about shoehorning open AI into your application for Giggles basically just don't because it's going to make your user experience worse you you'll suddenly have gone beyond the Realms of determinism and you're going into like non-deterministic crazy not the crazy land and so really only use it unless you um only use it if you can't do without it and that is like my number one takeaway from this is if you have an application for it go jump in but if you don't don't shoehorn it into everything it will be really painful and um yeah thank you very much thank you for listening</p></div></details>
+</div><!--//card-->
+          <div class="card-footer text-muted">
+            <ul class="social-list list-inline mb-0">
+              <li class="list-inline-item"><a  href="https://twitter.com/mattzcarey"><i class="fab fa-twitter fa-fw"></i></a></li>
+              
+            </ul><!--//social-list-->
+          </div>
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Abstract</h5>
+                <p><p>This talk is about how we built Quivr- the open-source virtual brain. In just over 2 months we are at 14k stars and 6.5k active users. This is a story of the crazy highs, some broken production and how we created a community behind this project. I would love to be able to share the journey with you.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Bio</h5>
+                <p><p>Hey, I'm Matt. AWS Community Builder, developer at Aleios, and organizer for the Serverless London meetup. Outside the day job, I am a core builder of Quivr: the open-source virtual brain. I enjoy building in public and driving for continuous learning to help people make cool stuff. In my former life, I was a professional windsurfer competing on the world tour. Nowadays I just get out on the water on the weekends and occasionally teach some kitesurfing.</p></p>
+              </div>
+              
+
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/7xEeC0VCx8w?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/7xEeC0VCx8w/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/7xEeC0VCx8w" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup and tickets</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://oxfordknight.co.uk/" target="_blank"><img src="../sponsors/oxfordknight.png?v=6230aed1c6" style="--trim:19%" alt="Oxford Knight"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://rootly.com" target="_blank"><img src="../sponsors/rootly.webp?v=4c5515f2d9" style="--trim:33%" alt="Rootly"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.stormforge.io/?utm_medium=website&utm_source=conference-website&utm_campaign=2023-09_sreday" target="_blank"><img src="../sponsors/stormforge.webp?v=0dee792db5" style="--trim:24%" alt="StormForge"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://devitjobs.uk" target="_blank"><img src="../sponsors/devitjobs.webp?v=ba47fa7e9e" style="--trim:23%" alt="DevITjobs"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://qubit-labs.com/" target="_blank"><img src="../sponsors/qubit.webp?v=bbc777ff2c" style="--trim:30%" alt="Qubit Labs"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://unpack.tech" target="_blank"><img src="../sponsors/unpack.webp?v=4956335118" style="--trim:15%" alt="unpack.tech"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$1K-5K"><span>$1K-5K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$5K-10K"><span>$5K-10K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$10K-25K"><span>$10K-25K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$25K+"><span>$25K+</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:mark@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #8a4175; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #e73830; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: underline; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:mark@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer py-5 theme-bg-primary">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://chat.whatsapp.com/KS1ce0jAHmNGAiOAoZG6zo"><i class="fab fa-whatsapp fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href=""><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        <div class="py-4 text-center">
+            <video class="lazy-loop" poster="/assets/maupa GIF.poster.webp?v=a31d6d6197" aria-label="SREday Maupa" muted loop playsinline preload="none" style="width:400px;max-width:100%;height:auto;aspect-ratio:1/1;"><source data-src="/assets/maupa GIF.mov?v=1fcff7e491" type='video/quicktime; codecs="hvc1"'><source data-src="/assets/maupa GIF.webm?v=48617e2b00" type="video/webm"></video>
+        </div>
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=66c966f305"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: loops load and play only while on screen */(function(){var vs=document.querySelectorAll('video.lazy-loop');if(!vs.length)return;var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType)))return;function go(v){if(!v.dataset.on){v.dataset.on=1;if(v.dataset.src){v.src=v.dataset.src}else{v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src});v.load()}}var p=v.play();p&&p.catch&&p.catch(function(){})}if(!('IntersectionObserver'in window)){vs.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go(e.target):e.target.pause()})},{rootMargin:'300px'});vs.forEach(function(v){io.observe(v)})})()</script>
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

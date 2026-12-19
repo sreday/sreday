@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Aman Sardana & Bhargav Nachegari: Resilient Distributed Caching in Highly Available Real-Time Payment Systems | SREday London 2023</title>
+	<link rel="canonical" href="https://sreday.com/2023-london/Aman_Sardana__Bhargav_Nachegari_Discover_Financial_Services_Resilient_Distributed_Caching_in_Highly_">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Aman Sardana &amp; Bhargav Nachegari: Resilient Distributed Caching in Highly Available Real-Time Payment Systems | SREday London">
+	<meta property="og:description" content="Have you ever wondered what it takes to build a highly resilient distributed caching platform for critical real-time payment systems? Join us as we share our journey of building a highly available...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2023-london/Aman_Sardana__Bhargav_Nachegari_Discover_Financial_Services_Resilient_Distributed_Caching_in_Highly_">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/bcf9a4339011ef5f.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/bcf9a4339011ef5f.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Aman Sardana &amp; Bhargav Nachegari: Resilient Distributed Caching in Highly Available Real-Time Payment Systems | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Aman Sardana &amp; Bhargav Nachegari: Resilient Distributed Caching in Highly Available Real-Time Payment Systems | SREday London">
+	<meta name="twitter:description" content="Have you ever wondered what it takes to build a highly resilient distributed caching platform for critical real-time payment systems? Join us as we share our journey of building a highly available...">
+	<meta name="twitter:image" content="https://sreday.com/og/bcf9a4339011ef5f.jpg">
+	<meta name="twitter:image:alt" content="Aman Sardana &amp; Bhargav Nachegari: Resilient Distributed Caching in Highly Available Real-Time Payment Systems | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Have you ever wondered what it takes to build a highly resilient distributed caching platform for critical real-time payment systems? Join us as we share our journey of building a highly available...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Twitter conversion tracking base code -->
+<script>
+	!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+	},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+	a=t.getElementsByTagName(n)[0],_later(function(){a.parentNode.insertBefore(u,a)}))}(window,document,'script');
+	twq('config','ofo1h');
+	</script>
+	<!-- End Twitter conversion tracking base code -->
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Resilient Distributed Caching in Highly Available Real-Time Payment Systems",
+ "description": "Have you ever wondered what it takes to build a highly resilient distributed caching platform for critical real-time payment systems? Join us as we share our journey of building a highly available and fault-tolerant caching solution while leveraging automation to achieve a faster MTTR.",
+ "thumbnailUrl": [
+  "https://sreday.com/2023-london/teasers/Aman%20Sardana%20%26%20Bhargav%20Nachegari.png",
+  "https://i.ytimg.com/vi/MHf6_m_dZt0/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/MHf6_m_dZt0",
+ "url": "https://sreday.com/2023-london/Aman_Sardana__Bhargav_Nachegari_Discover_Financial_Services_Resilient_Distributed_Caching_in_Highly_.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2023-10-19T09:00:00+01:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2023-london/#event",
+  "name": "SREday London 2023",
+  "url": "https://sreday.com/2023-london/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Crossrail Place, Canary Wharf, E14 5AR, London, UK, Level -2",
+    "addressCountry": "UK"
+   }
+  },
+  "startDate": "2023-09-14T09:00:00+01:00",
+  "endDate": "2023-09-15"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Aman Sardana",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Discover Financial Services"
+   },
+   "sameAs": "https://www.linkedin.com/in/amansardana22/"
+  },
+  {
+   "@type": "Person",
+   "name": "Bhargav Nachegari",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Discover Financial Services"
+   },
+   "sameAs": "https://www.linkedin.com/in/bhargav-nachegari-422a1233/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday London 2023"
+ ],
+ "transcript": "Today we are going to talk about our learnings and experiences building resilient distributed caching in a highly available real-time payment systems. I'm Aman Sadhana. I work for Discover Financial Services and I'm expert application architect. Hey all. Uh good afternoon. I'm Bhargav Nachigari. I work as principal application engineer at Discover Financial Services. Okay, so a bit about our company. So, our company's headquartered in Chicago, Illinois in USA and we have few offices in uh UK as well. One of the largest offices being in Farnborough. It's a payments technology development hub. Um in addition to payments, we are also leading uh retail bank and also we have uh we have a card issuing business as well in US. So, Discover is just not a bank, but also um it uh focuses a lot on developing the engineers. We have what is known as Discover Technology Academy, which helps engineers grow in their career. So, before uh we discuss our um experiences building the application, just a quick example of what a business critical application might look like in our payments domain. So, we all shop at stores. We make online payments. So, what happens behind the scenes when we make a payment, right? When you um either tap or swipe your card or you submit an online form with the payment information. So, the merchant basically captures all your payment details, your card data, expiry date, CVV code, like a bunch of like other in elements are captured and those are sent to what we call as uh acquirer. So, the acquirer is the one that has a relationship, it's a bank basically. It has a relationship with the merchant. The transaction data is then sent to Visa, MasterCard, Discover, uh other networks in other parts of the world like JCB in Japan, you China UnionPay. And this data is then finally uh sent to the issuing bank that issued the credit card. The issuing bank makes the decision on the transaction. Finally, it gets routed back to the card network. Card network will then send the transaction back to the acquirer. Acquirer will then route the transaction back to the merchant with the decision whether the card was accepted or declined. And then you walk away with your merchant with your goods, right? So, that's what happens behind the scenes. Like within 1 second, you get the response that either the transaction was approved or declined. So, this is one of the business critical applications. It very rarely happens that you get a response that the system is down. It's always available. It's highly responsive. So, let's take a look at what are some of the characteristics of a business critical application from SRE lens perspective. So, any business critical application which is 5 9s, 6 9s, highly available, it should be able to auto heal. So, that's one of the important characteristics of a business critical application. Reliability, very important. The system has to be highly reliable. The customer should be able to trust your system, right? It's a qualitative measure that how frequently your system goes down. Resiliency, the system should be able to auto heal whenever there is any failure. It should be just absorbed into the system and shouldn't have any visible impact to the customer. Performance, it's a responsiveness of the system. From SRE perspective, it's SLA, SLO, SLIs. I think many of the talks today illustrated that fact. Scalability, the system should be able to scale with the burst in the demand, right? I mean, if there are like more users, spiking traffic, the system should be able to absorb that demand. Security and compliance, very important. So, any system in payments domain, financial services domain, and many other industries, they store the card information, personal information. That should be secured and it should be compliant. Compliance like PCI payment card industry compliances, GDPR in Europe. We have SOX compliances and also like lot of like data sovereignty regulations that has to be dealt. Business continuity and disaster recovery, again very important. How do we ensure that the business stays operational when a disaster and how quickly you can restore the operations back to the normal operating mode to recover your business operations. Lastly, but very important operational excellence. So, it's a continuous improvement mindset in terms of like people, process, technology ensuring that we always look for improving, enhancing our operational processes. That's also one of the important characteristics of a business uh critical application from SRE perspective. Now, just to quickly spend few some time on availability versus reliability. These two terms are very often confused. Like what's availability, what's reliability? Are these the same terms? Is there a difference between these two terms? And I'll illustrate this with an example here. So, assuming credit card transaction system, we are doing 1,000 TPS transactions, right? And assuming that we build the system for five nines, which means that the system cannot go down for more than like 5 minutes 26 seconds in a year. Now, assuming that there is some bug in the system, somebody introduced a code and or maybe there's a network failure and the system becomes unavailable for 2 seconds every hour on that day, right? So, over a period of 5 day, the system will be down for 240 seconds, which may not be noticed by SREs or support engineer. So, the system, though it is highly available because it is the downtime is less than the availability, it is not considered reliable because it eventually we lost like 240,000 transactions over a period of 5 days. So, it's not a reliable system. So, what we can see from here is that it doesn't mean that if a system is highly available, it is always highly reliable. But, the inverse is often true that if when you build a system to be highly reliable, it is usually highly available as well. So, let's change our focus on our story of building business critical applications. So, as we discussed, Discover is a payments company uh and we run like two different network switch, which basically a payment transaction processing switch. Uh the domestic network is Discover network and we acquired Diners Club International back in 2008, which is our international network. Over the period of time, these two systems have been interconnected to what we call as a Discover global network. In terms of like numbers, we process 5 billion card transactions annually. We process a few hundred billion pounds worth of transaction. Uh we are five nines available. That means we cannot go down for more than 5 minutes 26 seconds in a year. And we have a less than 1 second response time. So, in one of our initiatives, we introduced distributed caching and as usual it happens, uh we had a system outage because of some issues that we had in the solution. Now, what happened next is a stressful situation, right? I mean, anytime you have a major outage, you lost some business. The next thing that you do is like you get back to the drawing board to understand what hap- what what happened, right? So, we went back to the drawing board to understand what what were the gaps. We We revisited architecture and design. We understood that we were using a older version of a caching product, which was doing some server-side failover, not doing any client-side failover in circuit breaker pattern for resiliency. And we were using some default product configurations, which we never reviewed. Like we just went with the product, we installed in production without changing some of the default configurations to tune it to our network. We did improper handling of the network partition split-brain scenarios and various other failure modes. And lastly, but very important that we learned the hard way, the team who was developing the business features, they were also responsible for building out the caching platform. That resulted in the increased cognitive load on the team that was building the business features. So, that was one of the learnings that we had from from this outage. Now, after we went through the design architecture, this is what we came up with, a high-level solution for our active-active deployment. As you can see here, our system is deployed across multiple region, east and west in US. And we have multiple availability zones in each region. Uh the client applications in AZ1, they connect to the local caching cluster, and same holds true for the AZ2. And also AZ1 and AZ2 in the other region. So, this is a sort of like a steady state where uh the client apps always connect to the local caching cluster. Now, what happens if you lose one of the caching cluster in the AZ, right? So, the client application will lose the connectivity. Uh it has now to connect to the other caching cluster by doing an automated failover. Now, this client app is connected to the other caching cluster in the same region. Might introduce a little bit of uh latency, but still acceptable because it's in the same region. Now, the problem is uh what happens when we lose both the caching clusters in the same region? It's a problem because you don't have any caching cluster in in the same region. So, you have two choices. Either you stop taking the traffic in this region, move over entirely to the other region or the other option is that uh you do an automated failover to a caching cluster in the other region. Not a very ideal state, but still it is better than losing the transaction as far as you're still within your SLA SLOs, right? So, that's what we decided in our use case, but again, this is very use case dependent uh whether you want to failover to the other region or not. Now, I'll hand it over to Bhargav who will talk about our detailed uh failover failback design. Yeah, thanks, Aman. Um again, as Aman mentioned, right? So, we went through our drawing drawing board and we figured out uh there was some complex server-side failover. Again, um it works really well, but it takes like few seconds for clients to notice that there is an issue within server. And the bigger uh part of the design was servers will hand over the connection from one server to other. So, this introduced some complexity where all your caching clusters have to be aware of all all the other caching clusters. And also, it takes few seconds to resolve a connection. And as Aman mentioned earlier, right? So, we are highly available system and we received some thousands of transactions per second. Um and few seconds of uh connection loss will result in lost lot like lots of revenue loss for us. So, one thing we did was uh we changed from server-side failover to client-side failover. So, for this, as platform team, what we have did is like there are there are a lot of teams who use distributed caching product in our team. So, what we did is we introduced this custom library which would do all the automated failover and failbacks. Uh So, we have abstracted all the complex complexity from developers team. And we also looked in SRE perspective, and we built out uh few features uh within this. And again, uh this is complete solution that we have. Again, these are the four uh factors that we like invested into and looked into um let's like uh dive really deeper into this, but before that I'll show you like high-level design that we have gone through for this caching library. Um again, this is one one-stop for everything. So, caching library will manage all the operations to your cluster. And also, it manages all the connectivity within the cluster. Um And as part of this uh for us to abstract all the complexity from developers, we have provided something called exception handling contract. So, any application uh that uses this library uh will handle all the exceptions through this contract. And this exception handling contract will then manage, and it will identify when to fail over or what to do based on the exceptions that we receive. So, um for the error handling on exception handling uh we looked into all the product exceptions that can happen, and we have categorized them into two. Uh one is system critical, where you can no longer connect with the cluster, and you can no longer perform any operations on it. And tolerable exceptions, again, these are some network timeouts that you can often see uh in any of the networks. And also, there could be some operation timeouts where your cluster is a little bit slower to respond. So, the tolerable exceptions are okay to have. Uh you can tolerate timeouts, and you can retry. Uh but system critical exceptions are the ones which will trigger failovers, because you can no longer communicate with the cluster, and you have to have an active connection to serve the traffic. Um for the tolerance of the exceptions, uh we have implemented uh resiliency F4J or circuit breaker pattern. In our inner case, we have little bit complex failover patterns in our uh library. So, we had to go with the custom circuit breaker pattern solution. So, what we did was uh we implemented sliding window algorithm. Um sliding window window algorithm um have two things. One is um it decides based on the time and count how many exceptions it can tolerate within a given time. Um little bit in illustration of what it does. Uh for example, you have a 30-seconds window. Um and you see three timeouts. And for example, you have set your threshold to be five, right? So, as three is little bit less than your threshold, it's okay to still operate with the same cluster. And within the next time window, um you'll see now the timeout counter resets. Uh and it again it will start fresh within the next 30 seconds. So, in this time, if you see any failovers over the threshold or within the threshold limit, this is going to trigger a failover because now you are seeing more timeouts than you expected. And again, uh these are not system critical, but it's always good to failover and your SREs and support teams look into it and see what's going wrong, why we are taking so long to perform these operations. So, once the failover is done, um again you start fresh within the next 30 seconds window or even within 20 seconds. If you see five timeouts, you start in next window. And that's when you'll count for like next threshold. Uh so, these are the considerations that we have given for automated failover and failbacks. And again, these are the widely used use cases. Anyone can apply if they are looking into certain things as well. So, one of the things is um exceptions that can happen. So, our approach was to um provide an exception handling contract. And also, we have thought about forced failovers. Um it's also important for you to not only failover in an automated way as well, but there would be some planned maintenance on your cluster. Or if your cluster goes down for any reason, if you're not able to recover within certain time, you have to failover. And there are a couple of other scenarios. We will discuss about the forced failover as well and see when this can be applied. Um and the next important factor to consider is uh you have to provide a way for teams to retry after a failover occurs. Or else that particular operation is lost. Um again, um this is a little bit flexible. Some of the business transactions can absolutely need a response back. So, in that case, you have to perform a retry. And if you're okay to fail your transactions, then let the customers retry, um then you can also have that flexibility in that. But in our system, for us, uh we have to respond no matter what. So, we we have to fail over and then perform a retry to get a successful operation. Uh so, failover tries are uh how your clients failover from one connection to other connection. Uh you could do like at at most once um or at least once using round robin. So, in case of like if you're seeing uh system-critical failovers, then it's recommended to do at most once failover. That means that you can always operate on successful caching clusters where you can make a connection and do the operations on. And uh failbacks. Failbacks are the ones once you have your cluster restored. Um you should also always check and make sure that your state of the cluster is good and it's safe to operate and take transactions in. And um automated failbacks can also be again implemented, but uh that needs like a lot of practice and confidence. It doesn't have to be on day one thing that you can do, but you can uh slowly get the confidence and implement over time as well. And the main uh crucial piece is like thread safe. So, again, on the highly available systems, you get thousands of transactions per second. And if there is a failover if there is a critical failover within the cluster, all these thousand transactions are at risk. So, you have to make sure that all these thousand transactions do do not trigger like more than one failover. Uh so, you have to only fail once. And also the failback should be like seamless. Or even the failover process should be seamless. You should not see any disruptions to any of your operations. Yeah, so these are the five factors we considered for automated fail failovers and also failback within our design um client library design. So, this is a little bit deep dive into how it operates. Again, we said uh we implemented failovers, so as you can see, little bit illustration on the environments here. So, we have two regions, east and west, and we have two availability zones where our caching clusters are deployed on. And for example, I just illustrate, we have one application connect connecting to the caching cluster um within the same region. Again, as you can see, um we have defined this as like different connection names. Um all the connections within the local availability zone are considered as local. And anything that's within a nearby region is a secondary connection, and anything outside of the region is a tertiary. Uh we choose to have only one tertiary connection. You can do tertiary one, tertiary two as well. Um the library that we designed uh is all configuration driven. So, we have given the power to teams to do any any kind of failovers. So, you can see all the local clients connects with the local cluster. That's the preference it was given. Um this is for better response even as and lower latency calls. And uh we also maintain secondary connections. Again, these are uh within the same region, but it could have it millisecond response uh latency. And finally, tertiary connection. So, the API detects uh based on the latency and it connects with the clusters automatically based on the configs provided. Um And now this is like production scenario, right? Couple of nodes can go down. So, before going into this scenario, I want to explain a quorum size, or also known as like minimum cluster size. So, this is the size where you can define your cluster to be operational, and uh it can take all the calls, and it can be performant. So, the little math behind this is like uh it's always like recommended to have odd number of nodes in your cluster, so that you can have uh little bit of time to recover certain nodes if something goes down. Uh and the math behind this is uh number of nodes should be more than uh half of your size of the cluster, which is like n minus 1 by 2 plus 1, which is like 5 minus 2 5 minus 1 by 2 is 2 plus 1, 3. So, in this case um we can see that three nodes are still operational and two nodes were down. So, there won't be any issues uh performing and our library was able to detect that and it still connects with the local cluster here um in the AZ in the AZ one if you can see. Um So, for example, three nodes have gone down. So, in this case um we know that this automatically performs a failover. Um so, now with the local clients will not be able to connect and also you can see uh there are other connections to this cluster, which are like passive connections. They don't serve any traffic, but they're still existing"
+}</script>
+	
+<meta name="build" content="7090decdc61e">
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script>_later(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CQ2KV6LK8G';document.head.appendChild(s)})</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CQ2KV6LK8G');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17496979257');
+</script>
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	.theme-bg-primary {
+		background: #713660;
+	}
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+	}
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.9); color: var(--brand); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html">
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	<div id="home" class="hero-block">
+		<div id="hero-carousel" class="hero-carousel carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+			<div class="carousel-inner">
+				
+				<div class="carousel-item tinted active" style="background:url('../photos/london-2023-0.webp?v=6f56e3ec71') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-1.webp?v=39516b3bea') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-2.webp?v=2ec69187b6') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-3.webp?v=16d497ef3f') no-repeat center; background-size: cover;"></div>
+				
+			</div>
+
+		</div>
+		<div class="container">
+			<div class="hero-text-block text-center" style="max-width: 100%;">
+				<h1 class="logo retro mb-4"><img src="/assets/images/sreday_sticker.webp?v=d9588af3ae" alt="SREday" style="height: 200px;"></h1>
+				
+				<h2 class="text-white mb-3">Site Reliability, DevOps and Cloud</h2>
+				<h3 class="text-white"><i class="far fa-calendar-alt me-2"></i>Sep 14-15, 2023 <i class="fas fa-map-marker-alt mx-2"></i>London, UK</h3>
+				<div class="hero-cta hero-cta-row">
+					
+					<ul class="social-list list-inline" style="margin:0;">
+						<li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href="https://chat.whatsapp.com/KS1ce0jAHmNGAiOAoZG6zo"><i class="fab fa-whatsapp fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href=""><i class="fab fa-linkedin fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+						<li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+					</ul>
+					
+					<a class="btn btn-secondary btn-lg cta-right" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK5LRi_slmoU6K8qwo-OubrW" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="white" style="vertical-align:middle;margin-right:6px"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>Playlist</a>
+					
+			    </div>
+				
+			</div><!--//hero-text-block-->
+		</div><!--//container-->
+
+	</div><!--//hero-block-->
+	
+
+	<div class="stats-block theme-bg-primary text-white py-4 text-center">
+		<div class="container">
+			<div class="row">
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">2</div>
+						<div class="unit">Days</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						
+						
+						<div class="number">52</div>
+						<div class="unit">Speakers</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">6</div>
+						<div class="unit">Tracks</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">250+</div>
+						<div class="unit">Attendees</div>
+					</div><!--//item-->
+				</div><!--//col-->
+			</div>
+		</div><!--//container-->
+	</div><!--//stats-block-->
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+<section id="speakers-section" class="speakers-section section spk-glass">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <h1 class="section-heading talk-title is-mid text-center mb-4">Resilient Distributed Caching in Highly Available Real-Time Payment Systems</h1>
+    <p class="talk-line aeo-hidden">Talk by Aman Sardana & Bhargav Nachegari (Discover Financial Services) at SREday London 2023, Sep 14-15, 2023, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Aman Sardana & Bhargav Nachegari.webp?v=a653271268" class="card-img-top rounded-0" alt="Aman Sardana & Bhargav Nachegari"><a class="spk-li spk-li-left" target="_blank" rel="noopener" href="https://www.linkedin.com/in/amansardana22/" aria-label="Aman Sardana & Bhargav Nachegari on LinkedIn"><i class="fab fa-linkedin-in"></i></a><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/bhargav-nachegari-422a1233/" aria-label="Aman Sardana & Bhargav Nachegari on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Aman Sardana & Bhargav Nachegari</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Discover Financial Services</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> Today we are going to talk about our learnings and experiences building resilient distributed caching in a highly available real-time payment systems. I'm Aman Sadhana. I work for Discover Financial Services and I'm expert application architect. Hey all. Uh good afternoon. I'm Bhargav Nachigari. I work as principal application engineer at Discover Financial Services. Okay, so a bit about our company. So, our company's headquartered in Chicago, Illinois in USA and we have few offices in uh UK as well. One of the largest offices being in Farnborough. It's a payments technology development hub. Um in addition to payments, we are also leading uh retail bank and also we have uh we have a card issuing business as well in US.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=48" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:48</a> So, Discover is just not a bank, but also um it uh focuses a lot on developing the engineers. We have what is known as Discover Technology Academy, which helps engineers grow in their career. So, before uh we discuss our um experiences building the application, just a quick example of what a business critical application might look like in our payments domain. So, we all shop at stores. We make online payments. So, what happens behind the scenes when we make a payment, right? When you um either tap or swipe your card or you submit an online form with the payment information. So, the merchant basically captures all your payment details, your card data, expiry date, CVV code, like a bunch of like other in elements are captured and those are sent to what we call as uh acquirer.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=100" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:40</a> So, the acquirer is the one that has a relationship, it's a bank basically. It has a relationship with the merchant. The transaction data is then sent to Visa, MasterCard, Discover, uh other networks in other parts of the world like JCB in Japan, you China UnionPay. And this data is then finally uh sent to the issuing bank that issued the credit card. The issuing bank makes the decision on the transaction. Finally, it gets routed back to the card network. Card network will then send the transaction back to the acquirer. Acquirer will then route the transaction back to the merchant with the decision whether the card was accepted or declined. And then you walk away with your merchant with your goods, right? So, that's what happens behind the scenes. Like within 1 second, you get the response that either the transaction was approved or declined.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=149" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:29</a> So, this is one of the business critical applications. It very rarely happens that you get a response that the system is down. It's always available. It's highly responsive. So, let's take a look at what are some of the characteristics of a business critical application from SRE lens perspective. So, any business critical application which is 5 9s, 6 9s, highly available, it should be able to auto heal. So, that's one of the important characteristics of a business critical application. Reliability, very important. The system has to be highly reliable. The customer should be able to trust your system, right? It's a qualitative measure that how frequently your system goes down.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=193" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:13</a> Resiliency, the system should be able to auto heal whenever there is any failure. It should be just absorbed into the system and shouldn't have any visible impact to the customer. Performance, it's a responsiveness of the system. From SRE perspective, it's SLA, SLO, SLIs. I think many of the talks today illustrated that fact. Scalability, the system should be able to scale with the burst in the demand, right? I mean, if there are like more users, spiking traffic, the system should be able to absorb that demand. Security and compliance, very important. So, any system in payments domain, financial services domain, and many other industries, they store the card information, personal information. That should be secured and it should be compliant.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=239" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:59</a> Compliance like PCI payment card industry compliances, GDPR in Europe. We have SOX compliances and also like lot of like data sovereignty regulations that has to be dealt. Business continuity and disaster recovery, again very important. How do we ensure that the business stays operational when a disaster and how quickly you can restore the operations back to the normal operating mode to recover your business operations. Lastly, but very important operational excellence. So, it's a continuous improvement mindset in terms of like people, process, technology ensuring that we always look for improving, enhancing our operational processes. That's also one of the important characteristics of a business uh critical application from SRE perspective.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=288" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:48</a> Now, just to quickly spend few some time on availability versus reliability. These two terms are very often confused. Like what's availability, what's reliability? Are these the same terms? Is there a difference between these two terms? And I'll illustrate this with an example here. So, assuming credit card transaction system, we are doing 1,000 TPS transactions, right? And assuming that we build the system for five nines, which means that the system cannot go down for more than like 5 minutes 26 seconds in a year. Now, assuming that there is some bug in the system, somebody introduced a code and or maybe there's a network failure and the system becomes unavailable for 2 seconds every hour on that day, right? So, over a period of 5 day, the system will be down for 240 seconds, which may not be noticed by SREs or support engineer. So, the system, though it is highly available because it is the downtime is less than the availability, it is not considered reliable because it eventually we lost like 240,000 transactions over a period of 5 days.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=355" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:55</a> So, it's not a reliable system. So, what we can see from here is that it doesn't mean that if a system is highly available, it is always highly reliable. But, the inverse is often true that if when you build a system to be highly reliable, it is usually highly available as well. So, let's change our focus on our story of building business critical applications. So, as we discussed, Discover is a payments company uh and we run like two different network switch, which basically a payment transaction processing switch. Uh the domestic network is Discover network and we acquired Diners Club International back in 2008, which is our international network. Over the period of time, these two systems have been interconnected to what we call as a Discover global network.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=405" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:45</a> In terms of like numbers, we process 5 billion card transactions annually. We process a few hundred billion pounds worth of transaction. Uh we are five nines available. That means we cannot go down for more than 5 minutes 26 seconds in a year. And we have a less than 1 second response time. So, in one of our initiatives, we introduced distributed caching and as usual it happens, uh we had a system outage because of some issues that we had in the solution. Now, what happened next is a stressful situation, right? I mean, anytime you have a major outage, you lost some business. The next thing that you do is like you get back to the drawing board to understand what hap- what what happened, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=449" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:29</a> So, we went back to the drawing board to understand what what were the gaps. We We revisited architecture and design. We understood that we were using a older version of a caching product, which was doing some server-side failover, not doing any client-side failover in circuit breaker pattern for resiliency. And we were using some default product configurations, which we never reviewed. Like we just went with the product, we installed in production without changing some of the default configurations to tune it to our network. We did improper handling of the network partition split-brain scenarios and various other failure modes. And lastly, but very important that we learned the hard way, the team who was developing the business features, they were also responsible for building out the caching platform. That resulted in the increased cognitive load on the team that was building the business features.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=500" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:20</a> So, that was one of the learnings that we had from from this outage. Now, after we went through the design architecture, this is what we came up with, a high-level solution for our active-active deployment. As you can see here, our system is deployed across multiple region, east and west in US. And we have multiple availability zones in each region. Uh the client applications in AZ1, they connect to the local caching cluster, and same holds true for the AZ2. And also AZ1 and AZ2 in the other region. So, this is a sort of like a steady state where uh the client apps always connect to the local caching cluster. Now, what happens if you lose one of the caching cluster in the AZ, right? So, the client application will lose the connectivity.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=545" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:05</a> Uh it has now to connect to the other caching cluster by doing an automated failover. Now, this client app is connected to the other caching cluster in the same region. Might introduce a little bit of uh latency, but still acceptable because it's in the same region. Now, the problem is uh what happens when we lose both the caching clusters in the same region? It's a problem because you don't have any caching cluster in in the same region. So, you have two choices. Either you stop taking the traffic in this region, move over entirely to the other region or the other option is that uh you do an automated failover to a caching cluster in the other region. Not a very ideal state, but still it is better than losing the transaction as far as you're still within your SLA SLOs, right? So, that's what we decided in our use case, but again, this is very use case dependent uh whether you want to failover to the other region or not.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=602" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:02</a> Now, I'll hand it over to Bhargav who will talk about our detailed uh failover failback design. Yeah, thanks, Aman. Um again, as Aman mentioned, right? So, we went through our drawing drawing board and we figured out uh there was some complex server-side failover. Again, um it works really well, but it takes like few seconds for clients to notice that there is an issue within server. And the bigger uh part of the design was servers will hand over the connection from one server to other. So, this introduced some complexity where all your caching clusters have to be aware of all all the other caching clusters. And also, it takes few seconds to resolve a connection. And as Aman mentioned earlier, right? So, we are highly available system and we received some thousands of transactions per second. Um and few seconds of uh connection loss will result in lost lot like lots of revenue loss for us. So, one thing we did was uh we changed from server-side failover to client-side failover. So, for this, as platform team, what we have did is like there are there are a lot of teams who use distributed caching product in our team. So, what we did is we introduced this custom library which would do all the automated failover and failbacks. Uh So, we have abstracted all the complex complexity from developers team. And we also looked in SRE perspective, and we built out uh few features uh within this. And again, uh this is complete solution that we have. Again, these are the four uh factors that we like invested into and looked into um let's like uh dive really deeper into this, but before that I'll show you like high-level design that we have gone</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=695" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:35</a> through for this caching library. Um again, this is one one-stop for everything. So, caching library will manage all the operations to your cluster. And also, it manages all the connectivity within the cluster. Um And as part of this uh for us to abstract all the complexity from developers, we have provided something called exception handling contract. So, any application uh that uses this library uh will handle all the exceptions through this contract. And this exception handling contract will then manage, and it will identify when to fail over or what to do based on the exceptions that we receive. So, um for the error handling on exception handling uh we looked into all the product exceptions that can happen, and we have categorized them into two. Uh one is system critical, where you can no longer connect with the cluster, and you can no longer perform any operations on it. And tolerable exceptions, again, these are some network timeouts that you can often see uh in any of the networks. And also, there could be some operation timeouts where your cluster is a little bit slower to respond. So, the tolerable exceptions are okay to have. Uh you can tolerate timeouts, and you can retry. Uh but system critical exceptions are the ones which will trigger failovers, because you can no longer communicate with the cluster, and you have to have an active connection to serve the traffic. Um for the tolerance of the exceptions, uh we have implemented uh resiliency F4J or circuit breaker pattern. In our inner case, we have little bit complex failover patterns in our uh library. So, we had to go with the custom circuit</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=789" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:09</a> breaker pattern solution. So, what we did was uh we implemented sliding window algorithm. Um sliding window window algorithm um have two things. One is um it decides based on the time and count how many exceptions it can tolerate within a given time. Um little bit in illustration of what it does. Uh for example, you have a 30-seconds window. Um and you see three timeouts. And for example, you have set your threshold to be five, right? So, as three is little bit less than your threshold, it's okay to still operate with the same cluster. And within the next time window, um you'll see now the timeout counter resets. Uh and it again it will start fresh within the next 30 seconds. So, in this time, if you see any failovers over the threshold or within the threshold limit, this is going to trigger a failover because now you are seeing more timeouts than you expected. And again, uh these are not system critical, but it's always good to failover and your SREs and support teams look into it and see what's going wrong, why we are taking so long to perform these operations. So, once the failover is done, um again you start fresh within the next 30 seconds window or even within 20 seconds. If you see five timeouts, you start in next window.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=861" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:21</a> And that's when you'll count for like next threshold. Uh so, these are the considerations that we have given for automated failover and failbacks. And again, these are the widely used use cases. Anyone can apply if they are looking into certain things as well. So, one of the things is um exceptions that can happen. So, our approach was to um provide an exception handling contract. And also, we have thought about forced failovers. Um it's also important for you to not only failover in an automated way as well, but there would be some planned maintenance on your cluster. Or if your cluster goes down for any reason, if you're not able to recover within certain time, you have to failover. And there are a couple of other scenarios. We will discuss about the forced failover as well and see when this can be applied. Um and the next important factor to consider is uh you have to provide a way for teams to retry after a failover occurs. Or else that particular operation is lost. Um again, um this is a little bit flexible.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=919" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:19</a> Some of the business transactions can absolutely need a response back. So, in that case, you have to perform a retry. And if you're okay to fail your transactions, then let the customers retry, um then you can also have that flexibility in that. But in our system, for us, uh we have to respond no matter what. So, we we have to fail over and then perform a retry to get a successful operation. Uh so, failover tries are uh how your clients failover from one connection to other connection. Uh you could do like at at most once um or at least once using round robin. So, in case of like if you're seeing uh system-critical failovers, then it's recommended to do at most once failover. That means that you can always operate on successful caching clusters where you can make a connection and do the operations on.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=968" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:08</a> And uh failbacks. Failbacks are the ones once you have your cluster restored. Um you should also always check and make sure that your state of the cluster is good and it's safe to operate and take transactions in. And um automated failbacks can also be again implemented, but uh that needs like a lot of practice and confidence. It doesn't have to be on day one thing that you can do, but you can uh slowly get the confidence and implement over time as well. And the main uh crucial piece is like thread safe. So, again, on the highly available systems, you get thousands of transactions per second. And if there is a failover if there is a critical failover within the cluster, all these thousand transactions are at risk. So, you have to make sure that all these thousand transactions do do not trigger like more than one failover. Uh so, you have to only fail once.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=1019" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:59</a> And also the failback should be like seamless. Or even the failover process should be seamless. You should not see any disruptions to any of your operations. Yeah, so these are the five factors we considered for automated fail failovers and also failback within our design um client library design. So, this is a little bit deep dive into how it operates. Again, we said uh we implemented failovers, so as you can see, little bit illustration on the environments here. So, we have two regions, east and west, and we have two availability zones where our caching clusters are deployed on. And for example, I just illustrate, we have one application connect connecting to the caching cluster um within the same region. Again, as you can see, um we have defined this as like different connection names. Um all the connections within the local availability zone are considered as local.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=1070" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:50</a> And anything that's within a nearby region is a secondary connection, and anything outside of the region is a tertiary. Uh we choose to have only one tertiary connection. You can do tertiary one, tertiary two as well. Um the library that we designed uh is all configuration driven. So, we have given the power to teams to do any any kind of failovers. So, you can see all the local clients connects with the local cluster. That's the preference it was given. Um this is for better response even as and lower latency calls. And uh we also maintain secondary connections. Again, these are uh within the same region, but it could have it millisecond response uh latency. And finally, tertiary connection. So, the API detects uh based on the latency and it connects with the clusters automatically based on the configs provided. Um And now this is like production scenario, right? Couple of nodes can go down. So, before going into this scenario, I want to explain a quorum size, or also known as like minimum cluster size.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=1134" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:54</a> So, this is the size where you can define your cluster to be operational, and uh it can take all the calls, and it can be performant. So, the little math behind this is like uh it's always like recommended to have odd number of nodes in your cluster, so that you can have uh little bit of time to recover certain nodes if something goes down. Uh and the math behind this is uh number of nodes should be more than uh half of your size of the cluster, which is like n minus 1 by 2 plus 1, which is like 5 minus 2 5 minus 1 by 2 is 2 plus 1, 3. So, in this case um we can see that three nodes are still operational and two nodes were down. So, there won't be any issues uh performing and our library was able to detect that and it still connects with the local cluster here um in the AZ in the AZ one if you can see. Um So, for example, three nodes have gone down. So, in this case um we know that this automatically performs a failover. Um so, now with the local clients will not be able to connect and also you can see uh there are other connections to this cluster, which are like passive connections. They don't serve any traffic, but they're still existing. So, all the connections will be lost, but uh all the clients were connected locally, so there is no impact yet.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=1206" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:06</a> So, in this case uh in the AZ one, you can see that local client is disconnected. Now, it will automatically failover to a second client uh secondary client and this will make the connection as active and it will start serving traffic on the secondary cluster. So, for example, this could happen as well, right? So, your entire cluster can go down and again, it's the same scenario again. Your cluster is down, your local client is no longer able to connect with this and all the connections to this cluster are lost. But, uh your secondary client will still failover to the secondary next available cluster uh for the low latency operations. So, what happens if the two clusters are down? So, as you can see um now the secondary client in AZ one is no longer able to connect. So, it will automatically trigger a failover using a tertiary client to the next available cluster.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=1258" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:58</a> And now observe the AZ two here. Um so, now we earlier like local client was able to connect with caching cluster, right? So, now it no longer have this connection. And the second it will automatically trigger a failover to secondary client and now secondary client is also disconnected. And this API will automatically detect it and it will failover to the tertiary client. And it will use the tertiary connection and it will start serving the traffic. So for example, now you have restored one of your cluster. These These are like failback scenarios how the API understands it. Again, for our conference what we have done is we have some we have done some automation around this. We were not doing automated failovers because we are not confident enough.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=1300" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:40</a> Within our caching cluster, we have lots of data. So even the cluster is restored, we want to make sure that all the data is warm in the cache. And once we are confident enough all the data is there and we are safe to operate on a cluster, that's when we perform a failback. So in this case, um we have an automated library we have an interesting REST endpoint that can be used or leveraged to perform this failover. So once you perform a failover on the caching to cluster two As we can see, as soon as the cluster comes up, again this is within the library what we have implemented. As soon as the cluster comes up, all the connections will be resolved, but it will not serve any traffic until you perform a failback. And uh for that we made sure that we marked those clients as with different status being like active being active connection, fail being failed in the previous step, and passive being no longer connect it's no longer serving traffic, but still have some connections with the cluster.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=1356" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:36</a> So in this case, now we perform failback. So now we can see the secondary client and the local client in the AZ2 will be connecting with the cluster. Um So AZ2 is connecting locally, so that's good. So now all the performance all the transactions will be super performant. And in the AZ1 as we can see, secondary client is connected to AZ2 within the same region, so you'll see a little bit of latency, but it's okay because the cluster one is not not yet available. So, again this is still in straight. Once the cluster is back up, now again the connection gets resolved. You perform a failback and it automatically resets all the client statuses and local client connects with it.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=1399" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:19</a> So, this is the happy path, right? So, you you are like back with operational in the local zones and you're happily serving all the traffic within the SLS that you have. So, as you can see this is like super busy. Meaning there are a lot of connections within the client and applications. There would be not just one instance, multiple instances of application connecting to your cluster. And you can still see that there are like connections established for all the clients, but you will not be able to figure out which of these connections are serving traffic. That's one of the challenges that we have seen while developing. So, what we did was we did some thought process and we did some even streaming of connectivity information and that's when we built out this dashboard. Again, any issues happening production or anyone looking SREs or support teams looking at this, now they have like one holistic view of entire system in here. Um so, as you can see um this shows the status of the zones uh where it's connected. Local being local connection if you see uh a failover happened it would it could be secondary or tertiary based on where you are failed over.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=1466" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:26</a> And we are also displaying all this information that you can see based on the timeouts as well how many timeouts occur within the window and this is the window as well. Um you can reconfigure these. We have set for our system we have set like little bit higher timeouts considering we don't see that often and our threshold is little bit higher considering um it's okay to perform a retry within the SLS and performance that we have. Again, this is purely based on your numbers. Do some performance testing and understand what's going on within your system. So, you can you should be confident enough to set these. And it gives you information on if there were any failures that occurred because all the connections are with the local clients. Um, you don't see any failover. So, the current failover rate is set to zero. Um, and you can see all the zone information as well. Uh, we have built a dashboard in such a way that it gives all this information.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=1517" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:17</a> And, uh, again, as we are streaming, right? So, we it would be better for SREs and support operation people to look into these, uh, all these streaming events, uh, based on the time and based on host as well. Uh, but, um, the next dashboard is the one which shows all the events that we emit. So, as you can see, um, now we have all the client connections. You can see the local client is active. Uh, that's the status and it shows that it's connecting with the local zone, uh, with the cluster name in it. And on the right, you can see whole bunch of metrics, uh, that you already see in the dashboard. And you can also see the passive connections their status that being said, um, they're still established with with a cluster, but you don't serve any traffic. That's how we uh, figure out which of the clients is taking the traffic.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=1568" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:08</a> And it gives you information of both, uh, the name of the client and the cluster it's connecting with. Again, this is an illustration of the another AZ, um, and you can see, uh, with one snapshot, you can see all the statuses of each of the clients that are connected. And, uh, we are also, um, displaying couple of life cycle events. Again, these are crucial for us to understand what's going on within each client, either timeouts or failovers. Um, all those alerts will be displayed on the dashboard and they are like synced with the time window that everyone is looking. So, if you see certain timeouts here, uh, there could be a timeout timeout on one of those clients. And also, we are displaying the failover alerts like whenever the failover occurred Um, um this will show an alert as we don't see any uh failovers that happened during this time we captured it. Uh it's still um not showing anything but yeah, once a failover occurred uh it will show the alert here and as as soon as the failover occurred it's it's going to trigger an email with the change ticket uh or incident number. So, your SREs and supports can support can look into it.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=1638" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">27:18</a> So, uh these are all the things I have. Um again, Aman is going to talk a little bit more about the automation and the other API that we built to perform this automation. Sure, thank you, Bhargav. So, uh So, we looked at the uh the problem statement, uh how did we come up with a solution, uh some of the automated failover feedback that we did. Now, whatever we do, right? I mean, I we we can build a system to auto heal. Uh we can make an assumption that our system is highly available, 5 9s 6 9s, but the fact of the matter is that you will still see some outage. There are There are things that are beyond your control, right? I mean, there might be some hardware failure that you cannot control uh by writing a software, right? So, So, there's always a cost to the IT system uh whenever there is a system outage. So, as per one of the research done by Gartner, the average cost of IT downtime is 4,500 lb per minute, which translates to 75 lb per second. Now, this can vary based on the industry, uh size of the company, but the point to be noted here is that it's very costly for the company to have a downtime. It's not I mean, it it it results in uh it impacts the bottom line. There's a revenue loss, productivity productivity loss. So, all the highly skilled engineers, instead of like spending time in delivering a high value task, they spend time troubleshooting the issues, fixing the bugs in the system, right? Um that's not something that a company wants.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=1728" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">28:48</a> Lastly, but very important, brand reputation loss, right? So, if you have a highly available system surveying millions of customer, it goes down. We have seen that company, I mean, the company name would be in the media next day, right? So, that has happened. We have seen that. So, it's very costly for the company to recover from these brand reputation cost. So, now the question is, how do we reduce the cost of system outage, right? It will happen, but we have to do something about it. And the answer is very simple. Um Reduce the mean time to restore using automation. How quickly we can recover the system outage using automation that that that's make that makes a lot of difference.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=1771" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">29:31</a> So, we looked at the solution that we built. Now, before we went live, we we were thinking hard like how should we reduce the MTTR? And the only answer that we had was like, "Okay, we have to build something extra on top of our solution to automate the recovery of the system." So, we ended up building this solution in addition to our core platform solution. As you can see here, we leveraged ServiceNow Orchestrator, where it provides a form where the SREs or support engineer can submit the request for cluster recovery, forced failover, failback. There is the automation platform. You can pick and choose any automation platform of your choice. We ended up using Ansible, where it interfaces with a cache management API.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=1815" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">30:15</a> So, this is the API that we built in-house to provide a decoupling between our automation platform and the core platform. So, anything that we do on the core platform, it is all being routed through this API. So, we have things like cluster health check, control validation. This is something that we deliberately added to our workflow, where if these are like kind of like guardrails, right? So, somebody might trigger this automation without knowing the current state of the system. So this control validation will stop the workflow if if somebody is doing something on the cluster on the system which is not desirable. We can also look at the client connectivity status, force failover, failback, cluster recovery and bunch of like other capabilities that were provided by this API.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=1864" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">31:04</a> Now let's take an example what happens if there is a network partition. So we looked at some of the previous slides there could be a state in the cluster where the because of a network partition instead of like having one cluster in one AZ we could have two clusters now because of the network connectivity issues. So here as you can see here there are two clusters, one with three nodes, the other one being with two nodes. So the client app which is connecting to the smaller cluster, it will get split brain exception and will immediately fail over based on the the solution So client app will connect to the caching cluster in the other in the other AZ within the same region.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=1908" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">31:48</a> So now what happens? Um As you can see here the client app in AZ one, it is still connected to the three node cluster. So now SRE determines that we have to recover this cluster because the cluster is split into I mean one cluster is split into two clusters. We need to recover this cluster. But the problem here is that the client app in AZ one is still connected to three node cluster. We need to perform a force failover. So the answer is very simple here. How do we do that? We basically submit a request in this form. Um it's a UI where SRE will go in and select force failover. It will trigger a workflow. The automation will kick in. It will connect with this API and it will connect with this client app and it will do a force failover.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=1953" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">32:33</a> Um and and have it connect to the other caching cluster in the same region. Now, as you can see here, there is no client connected to this failed cluster in AZ1. The second step now here is to do a cluster recovery. The process is still the same. Submit a request to do a cluster recovery. Uh the automation kicks in. Uh the workflow gets executed. The API then uh makes a request to the caching cluster. What it simply does is it it stops all the nodes and restarts all the nodes in the caching cluster. That's how it gets recovered. Once this process is completed, now the caching cluster is recovered. Now, we need to do a failback so that the client apps in AZ1, they connect to the local caching cluster. So, that's a step three where again support engineer will trigger a failback uh process.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=2002" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">33:22</a> The same process repeats. Cache management API connects to both the client apps in AZ1. And it triggers a failback. And and this is the desired state where now all the client apps are connected to the local caching cluster in both the AZs. So, as you can see here, we built the automation, but there is still some manual intervention required. There's still a human intelligence factor where SREs would need to see like what actually is going on in production. But as soon as they detect what is the problem, the the solution to fix it is all automated through ServiceNow Orchestrator automation platform. All they have to do is submit a form in the ServiceNow, and it will trigger the automation, and within a minute or two, the system will be recovered. And finally, we send the notification to the SRE group uh that the automation was successful, and we are now in the uh we we have now recovered the system and back to the normal operating mode.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=2061" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">34:21</a> So, just a quick recap. What were our key takeaways from the lessons we learned hard way? Resiliency testing. This is very important. Um anytime we release any critical product in production business critical application, it's very important to perform resiliency testing in in pre-prod. Now, resiliency testing can include chaos testing where you randomly bring down the infrastructure, or it could be also testing your plan maintenance, right? So, what happens when you do a plan maintenance in your system, how it will impact the system performance. So, it broadly covers both chaos as well as plan maintenance testing. So, as we discussed, always review the product configuration. Don't ever assume that the default configurations would work in production. Always go through all the configurations, test those configurations in pre-prod, and make sure that those configurations are tuned for production environment.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=2119" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">35:19</a> This is again very important design critical systems to auto heal. It's a must-have to have a highly available system. Observability and dashboards, so as Bhargav mentioned, we we we learned during the outage that we didn't had a good observability, and we needed this for for a highly available system. So, we spent a lot of time building dashboards, we streamed data, so that's a must-have for any critical system. Operational excellence, making sure that we have optimized processes, lean processes, so that we can reduce the MTTR. That's very important for a critical system. Automation plays a very critical part. Automate any manual activity in production, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=2162" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">36:02</a> If you have any manual activity, that that that will basically increase the mean time to restore. I mean, you you you will basically lose more business, right? So, that's not desirable state. Automate any manual activity. Platform service team ownership. Again, have a dedicated team to own the platform. Running a platform is is a full-time job. It cannot be owned by a team who is also working on business features. It has to be done by a separate dedicated team who runs the platform. Platform service testing and benchmarking. Typically, what happens is like we we create these platforms and then we rely on business teams to run some test and make sure that the platform is able to scale.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=2208" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">36:48</a> Uh in our case, we we ensure that we run the platform testing separately from the business use case testing so that anytime there is a grade in the platform version, we we can test that platform and and ensure that it doesn't deviate from the previous baseline metrics. Lastly, rehearse back out plans in non-prod environment. So, anytime we release any new major feature in production, sometimes we just take for granted that we can back out the release. And if it takes more time to back out the release, it will result in a higher MTTR. Again, that's that's very critical for a for a high availability system to make sure that we rehearse the back out plans in a non-prod environment to make sure that we reduce the MTTR.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=2256" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">37:36</a> So, that's pretty much from our end. Any We are happy to take any questions and please feel free to explore our DTA page. We have few SRE jobs in our open in our in our Discover UK office, so I mean, you can explore that as well. Thank you so much. You all also go to discover.com/careers. That's where you can find all the information. Thanks. Any questions? Okay. Yeah. Yeah, sorry. I can I Um thanks. First of all, great presentation. Thank you. Um I have one question. So, I understand you have active active setup between your clusters between two regions. How do you deal with data replication? Say if one of the clusters goes down and some of the transactions haven't been yet synchronized between the two. So, what do you do?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=2311" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">38:31</a> Yeah, so that's a very good question. So, we do have some use cases where we could live without data synchronization, but we do have other use cases where the data has to be replicated. So, in one of our use cases where we had that dependency where the data had to be synchronized, it has to be synchronously replicated between two clusters. We had to deal with that on the client side itself. Instead of like relying on the platform to replicate the data, we thought like it's best for our use case to for the client to make connections to all the cluster and and make sure that the data is getting synced up in all the clusters before we mark the transaction as successful. So, client side, it worked well for us. We can rely on the platform itself, but again that's not very deterministic because because of some network issues, it can either take 500 milliseconds to replicate the data, it could even take like 2 seconds. So, because of that variation, we thought like it's best for us to handle that on the client side itself to make it more deterministic.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=2373" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">39:33</a> Uh good approach. Thank you very much. Sure. Can I have a follow-up? Follow-up to your question. For the sync synchronizing in the client side, would that introduce like a latency that's too big for your SLOs? Again, it depends on the use case to use case. For some of the use case where we needed synchronous replication, uh we had like a latency of about 1 second or so, which was okay for us. One of the use case where we had to have replication, but it happens that we can respond back to our client that we have received the transaction and the next following like for for instance, we could get the authorization request and then we can get the reversal request, right? So, reversal request has to fetch the data for the original authorization, and that there's some lag by the time we get the reversal request, right? So, we can live with some delay in getting the data replicated. So, it's it's a very fine balance that has to be created. It's it's a well-known problem with all these distributed systems.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=2436" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">40:36</a> Either you have to have a compensating transactions, right? If you If you lose some transactions, you have to compensate the transactions in a distributed world. So, it's a complex problem to solve. It Again, it depends on the use case to use case. Some use cases might be okay to have some delay. Some use cases might not be okay to have the the delay. In our use case, we felt that making ensuring that the data is getting replicated on our client side worked well for us. Yes, thanks. I was thinking capacity-wise, how do you size your cluster? Because I was seeing in case of failover failover, the load like waterfall to the other side. So, do you have like some testing for that or rate limiting?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=2485" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">41:25</a> I don't know. Yeah, again, a very great question. So, capacity planning Yeah, we do that up front to make sure that we order enough infrastructure. We we sort of provision enough infrastructure to to handle all the capacity. As As soon as you start designing system for failover failback, right? So, as you saw, I mean, we can have all the traffic being routed to one of the AZs in the other region. As a design principle for our system, so our system is running in in US, right? So, US has two power grids. So, if you lose one of the power grids, you can bring down the system. So, as a design principle, we ensure that one of the data center running in West region, for instance, can handle the entire load.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=2530" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">42:10</a> So, we over-provision in our case because it's a As you can see, it's a It's a critical system. It cannot go down for more than 5 minutes. Which has to take into account like all the different conditions like in production that can make the system down. For that, if we have to fail over, that means that the entire traffic would now be coming to one of the regions. Or it could be that out of four data centers, uh three are down. That's a again extreme scenario, but we have already covered that uh by making sure that we have enough capacity in one data center to handle all the load. Now, some of this could I mean, we we estimate beforehand. Uh but we run test um in our benchmark environment to make sure that we can handle all the traffic in one of the data centers. So, our performance testing, benchmark testing takes into account that capacity planning.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=2577" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">42:57</a> Okay. Is there no testing like disaster testing production like you shut down cluster manually? We did that, yeah. Yeah, oh yeah. I mean, it was like almost like I would say like 1 and 1/2 months we spent time. Uh I mean, especially after this outage, uh we learned hard way. We didn't focus too much on uh on on disaster recovery testing. And after this outage, when we redesigned a solution, we spent like almost 1 and 1/2 months just to make sure that we do all the residency testing by bringing down the cluster in one of the regions. Also, I mean, what we didn't discuss is like we also had a backing database to this uh cluster. Um even we ensured that what happens when we bring down the backing database, how does it impact the cluster? So, a lot of effort went into doing the residency testing.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=2623" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">43:43</a> Good thanks. We try to automate all as much as testing as possible. So, we don't Yeah, we try to automate as much as testing as possible. We have like different test suits defined for these scenarios and yeah, I think we run we run this for like every production release. Anytime something goes wrong, uh we we raise a pull request and the suit kicks in. It takes about like hour hour or two, and it maintains and I does all the all these scenarios that we just talked about. And yeah, that's how we automated it. So, we don't want to do this over and over again and spend engineers hours on it. Yeah. Yeah, we have regression. We do a functional testing and chaos smoke testing, all those things. Yeah. But we automated the chaos testing itself where we are we bring down the task or any caching product you might be using. So, we bring down those nodes and uh we we see that what's the impact on the system. So, that is now being automated like all throughout our system.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=2679" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">44:39</a> I think that that's a lesson learned that for any critical system, uh we need to spend time and effort on resiliency testing to make sure that the system is robust, reliable for production. Yes, please. Hello. Thanks for the very technical presentation. Um so, one question I have is that so you I think from the dashboard I understand that you you're failing over after 1 minute with the 16 timeouts. Uh that's what I saw there. No, that is just the timeouts scenario. That is for tolerable exceptions. It's not system critical. So, there could be some operation timeouts, right? So, for example, you have uh back pressure building or um you have rate limiter building. Um if your if your request is taking more than certain design millisecond time, you will fail over the transact like fail over that request because it's over your SLA. So, there are some network timeouts that can happen as well. Uh so, in that case, you can you cannot do anything, right? So, those are the level of exceptions or the the SLAs that we defined. So, we were okay with having 16 or like whatever the number is.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=2754" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">45:54</a> Initially, we uh we want to be too aggressive. Um that's where it is. Um so, we are looking for those exceptions to occur and we are re- retrying again. It's not just like that particular request is timed out timed out. But, yeah, that was our tolerance level set. Um, it's not for all traffic. It's moving away. It's only for like few transactions that we see that. And if you are seeing the cluster is like so slow or like it's having too many out- outages, um, then we fail over and then we see what's going on with the cluster. Is there any network activity or CPU usage high on that particular cluster why it's uh taking so long um to respond back. And then we try to do the SRE operations of like fail over all the clients that are connecting. Again, um, as you can see, right? So, if two clients are connecting to cluster in one region, maybe I'll show an example. So.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=2814" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">46:54</a> Yeah, in this case, right? So, timeouts can happen anywhere. It's not just within uh clients connecting from same region to within the same AZ. Uh, in this case, as you can see, the secondary client uh here is connecting with the caching cluster in the different AZ. There could be timeouts because, um, this could there could be a little bit of latency for these transactions. So, in this case, uh we are okay to tolerate them, right? So, we can expect these things often. Um, and again, if you fail over from all the way from one region to other region, now you have like lot larger latency. And you can also see timeouts we in in terms of like network connectivity. Yeah, for the failover, the threshold is like 16 errors per minute, right? So, I just want to know whether uh you receive false alarms for that one.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=2859" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">47:39</a> Yes, we do. Um, that's what the dashboard is for. Um, if you can see, this is the one. And is it common? Like how see the timeout uh alerts are here. And this triggers an automatic email notification uh for SREs and uh support to look into. It creates an incident automatically and um tickets are Yeah, just Yeah, I think you picked up a good point. So, false positive. Yes, we did we do receive false positive and sometimes it does happen that the client fails over to the other cluster even though like I mean there might not be any issue in the cluster, but because of some business transactions timing out maybe for some other reason as well, right? So, it might cause the the client to fail over or we have seen some like behavior from our participant where they send too many transactions at the same time. Sometimes there could be some other issue that might cause the client to immediately fail over to the other data center. Now, we we reduce that that occurrence by making sure that we tune the number of timeouts to to a certain level where we reduce the number of false positive. But even if when that false positive happens, immediately the alert gets triggered as I mentioned. And then we run our automation to have that fail back for the client to the local cluster. So, yeah, after running some test, after observing production, we have to tune the number of timeouts that we can we can handle.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=2947" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">49:07</a> And that's a configuration that we we have in our system. We don't have to redeploy the code. We can just simply go and and change the configuration on a running system. Yeah. Okay, thank you. One more question is um So, what you do in here looks very similar how Kafka handles in the similar cases. Have you considered using that if like why didn't you choose that one? You mean like the Kafka system? So, Kafka I mean it's a even streaming solution and this is a caching. So, it's a way two different products. Um We were not using Kafka because this is not the use case for us. I mean we had a use case for for caching the data in our system. has to be in memory. Yeah, this is our in-memory system caching product, yeah.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=2989" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">49:49</a> Okay. Yeah. Thank you. Yeah, thank you. So, great presentation, by the way. Uh why don't you try, you know, per region cache? Like, it will decrease a whole load of overhead. No no no no need to make there's uh secondary connections. If it is a region-wide cache, plus uh it will again reduce um mm your uh number of failovers. Plus, active uh I think client mean user, right? Yeah, it will reduce uh client timeouts. And uh cross-region, I get it. But, why per AZ? I I get it, low latency, but even though client timeouts will decrease for a particular region cache, so your revenue will actually will increase because of the low timeout, even if it is a if your API is taking maybe more than uh 0.05 second.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=3054" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">50:54</a> So, No, I think that's another great question. So, yeah, I mean, that's a design decision, right? Whether you have like multi-cluster approach in the same region versus having a single cluster in the region, right? So, as you said, like, yeah, we can run with single cluster um in one AZ, and client apps running in multiple AZs. That might Uh region uh cache cluster running in two AZ. Cache cluster running in two AZs. Yes. So, that will region-wise means Okay, so you want you I think what you meant is like uh spreading the cluster across two AZs, the same cluster. Yes. Okay, so uh so there is a reason why we run the cluster in the same AZ. Uh first of all, this is a distributed caching uh technology, right? So, all these nodes uh they are running in memory. Uh they they store the data in memory, and they communicate with each other. As soon as you start spreading these nodes across multiple AZs for the same cluster, uh you'll start seeing that the cluster uh throughput reduces. Uh it doesn't give you the performance level that you'll get by co-locating all these uh nodes uh very close to each other on the same rack or across multiple racks but on the same physical data center.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=3128" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">52:08</a> So, that's the reason I mean uh we cannot spread these. I mean again, you can spread it. I mean as far as you can withstand uh the higher latency that gets introduced because of having these nodes running in different data centers. Also, I I shouldn't say different data center, different AZs within the data center, right? So, there are some design considerations that you have to make based on the performance that you want to get from this uh caching uh product, right? Okay. Uh So, uh if you're running the cache in the same rack, that's disastrous, right? I mean to say like multiple racks in the same same AZ, right? in the same AZ is what I meant, yeah. Again, uh sometimes I mean uh there are benefits of running on the same rack if you if you care about microseconds as well, right? Uh in our case, I mean microsecond was not a concern, but we do we were concerned about even milliseconds in our case. So, we made a conscious decision to spread across uh I mean to have this cluster two clusters running in the same data center across two multiple AZs.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/MHf6_m_dZt0?t=3192" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">53:12</a> Now, another benefit that we see is that uh you might want to do a maintenance on one of the clusters, right? Uh you want to bring down one of the cluster, do some maintenance. You don't want to route the traffic to the other region when you're doing a maintenance on the cluster. But uh That's not desirable state to route the traffic away from the region. Uh Uh we can take offline. It's really Yeah, I'm happy to talk to you about this one in more detail, yeah.</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Abstract</h5>
+                <p><p>Have you ever wondered what it takes to build a highly resilient distributed caching platform for critical real-time payment systems? Join us as we share our journey of building a highly available and fault-tolerant caching solution while leveraging automation to achieve a faster MTTR.</p></p>
+              </div>
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <p><p>Payment systems that support real-time transaction processing are expected to be available and highly responsive 24/7/365. These systems must be fault-tolerant and highly resilient to any failures that might happen during payment transaction processing.
+Building a low-latency payment system that spans multiple geographic locations requires a distributed caching solution for low latency and high-throughput data access. While building a real-time transaction processing system at Discover - one that is continuously available and can process thousands of transactions per second with a sub-second response time - we decided to introduce distributed caching technology into our architecture to minimize the latency and to replicate the data across multiple data centers. This presented numerous challenges:
+•   How to run Active-Active cache clusters in multiple deployment regions with high-availability
+•   How to auto-heal cache cluster failures due to network partitioning or disaster
+•   How to automatically failover client applications in response to failures
+•   How to automatically recover failed clusters to reduce MTTR
+•   How to ensure data consistency after the cluster is recovered
+•   How to implement a real-time monitoring and alerting solution for client and cluster connectivity
+In this talk, we will take you through our journey of how we built a distributed caching solution to solve the challenges we faced.
+•   Configuration-driven and thread-safe smart client solution that can intelligently detect failures
+•   Ability for the client application to failover if the error rate is above a certain threshold
+•   Automation to recover failed cluster and failback client connections after the cluster is recovered
+•   Workflow automation for data consistency after the cluster is recovered
+•   Real-time streaming of client connectivity metrics
+•   Observability solution to simplify operational support</p></p>
+              </div>
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Bio</h5>
+                <p><p>I am a technology professional working in the financial services and payments domain. I’m a hands-on technologist, enabling business capabilities by implementing cutting-edge, modernized technology solutions. I am skilled in designing, developing, and implementing innovative financial technology solutions that drive business results and establish best-in-class operations.
+I did my Masters in Information Technology from Northwestern University which is a unique program that straddles the business and technical side of information technology focusing on data mining, information security, enterprise architecture, statistics, innovation, marketing, and finance to name a few.</p></p>
+              </div>
+              
+
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/MHf6_m_dZt0?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/MHf6_m_dZt0/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/MHf6_m_dZt0" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup and tickets</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://oxfordknight.co.uk/" target="_blank"><img src="../sponsors/oxfordknight.png?v=6230aed1c6" style="--trim:19%" alt="Oxford Knight"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://rootly.com" target="_blank"><img src="../sponsors/rootly.webp?v=4c5515f2d9" style="--trim:33%" alt="Rootly"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.stormforge.io/?utm_medium=website&utm_source=conference-website&utm_campaign=2023-09_sreday" target="_blank"><img src="../sponsors/stormforge.webp?v=0dee792db5" style="--trim:24%" alt="StormForge"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://devitjobs.uk" target="_blank"><img src="../sponsors/devitjobs.webp?v=ba47fa7e9e" style="--trim:23%" alt="DevITjobs"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://qubit-labs.com/" target="_blank"><img src="../sponsors/qubit.webp?v=bbc777ff2c" style="--trim:30%" alt="Qubit Labs"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://unpack.tech" target="_blank"><img src="../sponsors/unpack.webp?v=4956335118" style="--trim:15%" alt="unpack.tech"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$1K-5K"><span>$1K-5K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$5K-10K"><span>$5K-10K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$10K-25K"><span>$10K-25K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$25K+"><span>$25K+</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:mark@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #8a4175; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #e73830; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: underline; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:mark@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer py-5 theme-bg-primary">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://chat.whatsapp.com/KS1ce0jAHmNGAiOAoZG6zo"><i class="fab fa-whatsapp fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href=""><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        <div class="py-4 text-center">
+            <video class="lazy-loop" poster="/assets/maupa GIF.poster.webp?v=a31d6d6197" aria-label="SREday Maupa" muted loop playsinline preload="none" style="width:400px;max-width:100%;height:auto;aspect-ratio:1/1;"><source data-src="/assets/maupa GIF.mov?v=1fcff7e491" type='video/quicktime; codecs="hvc1"'><source data-src="/assets/maupa GIF.webm?v=48617e2b00" type="video/webm"></video>
+        </div>
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=66c966f305"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: loops load and play only while on screen */(function(){var vs=document.querySelectorAll('video.lazy-loop');if(!vs.length)return;var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType)))return;function go(v){if(!v.dataset.on){v.dataset.on=1;if(v.dataset.src){v.src=v.dataset.src}else{v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src});v.load()}}var p=v.play();p&&p.catch&&p.catch(function(){})}if(!('IntersectionObserver'in window)){vs.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go(e.target):e.target.pause()})},{rootMargin:'300px'});vs.forEach(function(v){io.observe(v)})})()</script>
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

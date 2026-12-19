@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Marius Kimmina: From Spot Ocean to Karpenter - Zero Downtime Migration | SREday London 2025 Q1</title>
+	<link rel="canonical" href="https://sreday.com/2025-london-q1/Marius_Kimmina_adjoe_From_Spot_Ocean_to_Karpenter__Zero_Downtime_Migration">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Marius Kimmina: From Spot Ocean to Karpenter - Zero Downtime Migration | SREday London">
+	<meta property="og:description" content="From Spot Ocean to Karpenter: adjoe&#x27;s zero-downtime migration story. Learn how we switched autoscalers in production, the challenges we faced along the way, and why we built a custom controller to...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2025-london-q1/Marius_Kimmina_adjoe_From_Spot_Ocean_to_Karpenter__Zero_Downtime_Migration">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/285efdb1bae32875.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/285efdb1bae32875.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Marius Kimmina: From Spot Ocean to Karpenter - Zero Downtime Migration | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Marius Kimmina: From Spot Ocean to Karpenter - Zero Downtime Migration | SREday London">
+	<meta name="twitter:description" content="From Spot Ocean to Karpenter: adjoe&#x27;s zero-downtime migration story. Learn how we switched autoscalers in production, the challenges we faced along the way, and why we built a custom controller to...">
+	<meta name="twitter:image" content="https://sreday.com/og/285efdb1bae32875.jpg">
+	<meta name="twitter:image:alt" content="Marius Kimmina: From Spot Ocean to Karpenter - Zero Downtime Migration | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="From Spot Ocean to Karpenter: adjoe's zero-downtime migration story. Learn how we switched autoscalers in production, the challenges we faced along the way, and why we built a custom controller to...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Twitter conversion tracking base code -->
+<script>
+	!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+	},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+	a=t.getElementsByTagName(n)[0],_later(function(){a.parentNode.insertBefore(u,a)}))}(window,document,'script');
+	twq('config','ofo1h');
+	</script>
+	<!-- End Twitter conversion tracking base code -->
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "From Spot Ocean to Karpenter - Zero Downtime Migration",
+ "description": "From Spot Ocean to Karpenter: adjoe's zero-downtime migration story. Learn how we switched autoscalers in production, the challenges we faced along the way, and why we built a custom controller to fix broken nodes.",
+ "thumbnailUrl": [
+  "https://sreday.com/2025-london-q1/teasers/Marius%20Kimmina.png",
+  "https://i.ytimg.com/vi/N5nuhUq3kKU/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/N5nuhUq3kKU",
+ "url": "https://sreday.com/2025-london-q1/Marius_Kimmina_adjoe_From_Spot_Ocean_to_Karpenter__Zero_Downtime_Migration.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2025-05-01T09:00:00+00:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2025-london-q1/#event",
+  "name": "SREday London 2025 Q1",
+  "url": "https://sreday.com/2025-london-q1/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Everyman Canary Wharf, Crossrail Pl, London E14 5AR, UK",
+    "addressCountry": "United Kingdom"
+   }
+  },
+  "startDate": "2025-03-27T09:00:00+00:00",
+  "endDate": "2025-03-28T17:00:00+00:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Marius Kimmina",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "adjoe"
+   },
+   "sameAs": "https://www.linkedin.com/in/marius-kimmina/"
+  }
+ ],
+ "keywords": [
+  "platform",
+  "SREday",
+  "SREday London 2025 Q1"
+ ],
+ "transcript": "Hi and welcome everyone. Today I want to talk to you about our journey from spot ocean to carpenter. How we switched autoscalers in production without causing any downtime. Some of the problems we faced and some of the preparations we had to do for all of this. Let's start with a little bit about myself. So I'm Marius. I work as a devops engineer as at edjo. We are fast growing tech company based in Hamburg, Germany. quite a beautiful city. I can highly recommend to visit. Did some open source contributions. I worked in the past. Wrote a plug-in there. I maintain some Nyx packages. And you will also see some smaller contributions we made along this talk. Other than that, when it comes to me, I like to go bouldering. Maybe I go even after this talk. So, if someone wants to join, talk to me later. And when it comes to EDO, we are currently operating in over 115 countries. We have more than 250 EC2 instances running our back end. Sometimes it's more, sometimes it's less. The reason I will talk all about in this talk and with this we handle more than 5 billion API requests daily. Very high level overview of our current back end. I don't want to go into the detail of all of these things. Just one thing you may notice is that we've adopted quite a lot of open source solutions at this point already. We have Kafka, Druid, Open Observe. But things haven't always been this way. We started out relying quite heavily on AWS managed and other proprietary solutions. Only gradually over time we started adopting more open source and doing more things ourselves. And today I want to focus on the compute part of this whole diagram. So most of our services are written in Go, but we also have some Rust thrown in there for good measure. We recently completed our migration from ECS to EKS and in doing so we thought it would also be a good time to re-evaluate our options for cluster autoscalers and we decided to adopt Carpenter. But before I go into the how and why we did this I want to give some background. I know like everyone here is already into SAE but so I will try to keep it short. just talk briefly about what is autoscaling anyway. When you have an application espec es especially a userfacing application then you will have a very different resource needs throughout the day. For example, if most of your users are based in Europe, then during the daytime here, you will probably have a way higher load than you will have at night. Unless you're operating some very special kind of business, but and in either way, you will want your resources to automatically adjust to this incoming load and to scale up and down based on actual traffic numbers. And when it comes to autoscaling specifically in the context of Kubernetes, then there's three things we can do. We can scale ports vertically. So we give a pot more resources, more CPU, more memory. We can scale ports horizontally. So we create more ports running the same workload. And we distribute the traffic between them. And once we've done these things enough, we will eventually need to scale the cluster itself so that we have more nodes to actually run our workloads on. And this last part is what I want to focus on today. The cluster autoscaling. So how does it actually work? When we have a new workload coming in as a pending pot, the first thing that will happen is that you have the scheduler picking it up and trying to place it on any of your existing capacity. And once it cannot, it will be deemed unschedulable. The autoscaler will kick in and will create a new node for you. If you're on any of the cloud providers, this usually happens by talking to their API and creating a new node there. Then in the next step, we can also further optimize the capacity. So that in this case that you see on slides, we go from three small nodes to one big node and one small node. So in a nutshell, we always do three things. We monitor for pending ports. We provision new nodes and we remove underutilized ones. For the next slide, apologai guys are in the crowd. When I did my research, these are the popular solutions for cluster autoscaling that I was aware of. There's cluster autoscaler which is part of the Kubernetes project itself. There's carpenter which has been more recently developed by AWS and there's spot ocean as a proprietary solution by NetApp. So when we made this decision many years ago, it was quite easy for us to go with spot ocean once because they had a lot better tooling for running your back end heavily on spot instances which is what we are trying to do and they also supported multiple platforms in the sense of that you could utilize spond instances across both EKS and ECS. Now since then we've fully adapted EKS. we don't have to worry about the ECS part anymore. So we decided to give Carpenter a serious look as a competitor to spot ocean. When we look at the highle overview of how spot ocean works, you have two components to it. You have the spot instance controller which is the part that is running on your cluster and that monitors the current state. So it look it is the part that actually sees all your pending ports that notifies then the spot ocean server. Hey, there's pending pods. We need more nodes. You then have to give this third party of spot ocean access to your AWS account. So, they are actually able to create new nodes for you. This of course has some benefits in the sense that okay, there's a component that lives outside of your infrastructure that you don't have to manage. But on the other hand, you also have to give them more access. You have to enable them to do things on your AWS account. So it also comes with some concerns when it comes to carpenter on the other hand I want to get some terminology out of the way. So when we have a new workload entering our cluster the first thing that happens is we need to find a node pool for it. So carpenter will go it will look at the resource requests of this pot coming in. It will find a node pool that has a has an instance type that fulfills these resource requests. It will then also check the tolerations of the pot with the tains of the node pool and if you find multiple matching note pools then the one with the highest weight will be chosen. This note pool then has a note class assigned which carpenter uses to know which security group which AMI and which subnets this node should be assigned in. And once we have the actual node created, there will be a note claim that which is in reference to the actual node tells us if it's healthy or not. So you can basically monitor the state of your nodes through Kubernetes custom resources directly. And if we have the same overview as we had before for spot ocean, we see that we got rid of this third party component completely. We have only Carpenter running inside our cluster. We removed the need for any third party. Carpenter monitors again for pending ports and will talk directly to AWS to create any new nodes once they are needed. This of course comes with both ups and downs. So why did we end up choosing Carpenter? For us it was really important that this was open source. I know a lot of companies say this, but in reality, they just care about free software. We try to be a bit better than this and to actually contribute back. But of course, also for us, it was a big point that it's free instead of paying a percentage of the savings that we had to do with Spot Ocean before. I don't want to talk down on them too much though. They do a lot of great things. They give you out of the box observability. They have great dashboards. They support multiple platforms in EKS and ECS. And I believe also GCP and Azure, but don't quote me on this. They have resource recommendations and also the maintenance over it is a lot lower once you have it running. So especially with carpenter, we adopted at version 0.37. Then they upgraded to version one. We had to basically rewrite all our dashboard because most of the metrics changed. That was a lot of fun. But one important thing for us was also that Carpenter is notably faster. So since we are almost exclusively running on spot instances, it matters a great deal to us that no provisioning is happening fast. So the time from a pet a pot is pending to a new node enters the cluster should be as low as possible and carpenter happens to be doing a better job at the distance than spot ocean. So with the decision being made, we decided we want to go to carpenter. a few problems we had to solve and a few decisions we had to make. First of all, it's a little chicken egg problem since Carpenter is like managing all the nodes in our cluster, but we also need a node for Carpenter to run on. What do we do? What came first? The carpenter or the node of jokes aside, of course, the note has to come first. And we had the options between Fargate and the managed node group for this. For a manage node group, it's cheaper. It's just another node. It's essentially a group of EC2 nodes that we spin up ourselves and we don't let Carpenter control these. We just manage them by ourselves. Fargate on the other hand is the serverless option by AWS. So you don't worry about the concept of a node at all. You just run individual pots with their resource requirements and it's more expensive and also requires some special treatment in certain cases. But we still decided that for us the availability of carpenter is so important that we went with Fargate for this. Some problems that we figured out with this that went obvious for us in the beginning is that you have to change your security groups to actually allow traffic to flow between pots running on Fargate and Pots running on your regular EC2 nodes. And also demon sets become a little bit more tricky because Fargate nodes are not technically nodes but they still show up as nodes from the point of view of your cluster. So all your demon sets will still go and will try to schedule on them. So you now need to go through all of the demon sets in your cluster and you add this node affinity to tell them hey if it's the compute type Fargate then please don't even try to schedule there. It's not going to work anyway. Once we were done adding this to all of our demon sets, we even went out of our way to add another pull request to the Prometheus node exporter to also add this by default. We saw that by nowadays a lot of helm clouds already do this. Also the same for other versions of Azure and GCP spot Fargate equivalents. And yeah, now transitioning time. We technically didn't have to do any of this since we didn't bring the cluster up from zero. We could have just used the existing nodes that were managed by spot ocean to run carpenter on them. But there's also cases where we do want to bring our cluster up from nothing. So we want to shut down our test environments at certain times because most of our developers are all based in a certain region. We're all based in Germany. There are certain times when no one is at work and during these times we don't want to pay for our test environments. Spotion made this super easy. You could just get a set a schedule for hey this is when the environment should be up and down and it would even scale to zero without any problem. Since spot ocean has this third party component that is running outside your cluster, they had no issues with talking to AWS in the morning saying, \"Hey, I need a node.\" The spot instance controller will come up and the rest of your cluster comes with it. With spot ocean with carpenter, now things became a little bit more tricky. We now have two chron jobs for scale up and scale down. And we're going to patch all our node pools individually. So the first step is to set the CPU limit to zero. We go we drain all the nodes. We delete all the nodes. But with the setup, we can never really scale to zero. Another downside of adapting Carpenter. We always have Carpenter itself and also cordiness is a dependency running on their Fargate nodes. If you want to scale back up, we just patch the CPU limit back to what it was originally. And these are the exact commands we are using to do this. I will share the slides afterwards. So not too much need to look at it right now. But let's talk about the actual migration process. So what did we do to go in production from one to another? The first step was to add a Fargate profile. Since we didn't have any Fargate nodes in our cluster before, we do the required security group modifications so that the communication between Fargate ports and our regular EC2 ones was actually possible. We then start by restarting cords so that cordiness would first come up on Fargate. We check everything works. We do it one port at a time of course to avoid any disruptions. And we install Carpenter. We were using the Helm charts. You have to set up all the SQSQ so you get actual notifications about spot interruptions. And we set up all the IM permissions necessary so that it can create new nodes and do all the things it needs to do. Now at this point we have both autoscalers running. Carpenter at this point doesn't have any nodes yet. It doesn't see any pending workloads. It has nothing to do basically. Spot ocean on the other side still has all the nodes and has no reason to do anything on its side either. At this point we went on the spot ocean configuration where you reduce the maximum number of nodes that you can set for it by one. We do this until we see the first pots going pending and they would be picked up then again on the carpenter side who now starts creating its first own note. The most important part aspect for this is that you need to have all your pot disruption budgets in place so that spot ocean v scaling down does not go and disrupt any workloads at the same time that shouldn't be disrupted. And we go through this whole process. We do it one by one carefully until eventually all of our nodes are now on the side of Carpenter. At this point, we could delete Sport Ocean from our cluster. We on Carpenter and we are completely happy. Except there are some problems we only found after we've been running Carpenter for a while as it usually goes. The most annoying of which was that we would now have woken nodes showing up into our cluster. So there would be certain nodes that would get stuck in an unreachable state indefinitely until we manually interfered. This can happen for a variety of reasons. So you can just get unlucky and get a instance from the cloud provider that has hardware issues or you can have your cubelet dying on the node for whatever reason. If this happens, the node is still healthy from the view of the cloud provider, but for the point of view of your cluster, it's basically useless and it will get stuck in this unreachable state. The dangerous part of this is that you can also have pots on it stuck in a terminating state which then do not get replaced and can cause actual downtime for your production system. So both cluster autoscaler as well as spot ocean have been handling these cases already by default automatically only carpenter at least up until version 1.1 was not. Again when we made this transition we were on point 0.37. So for us it wasn't doing it at all. So we had to come up with our own solution for this which is we wrote our own little custom controller which would watch for the tainted unreachable pass a certain amount of minutes let it be 10 minutes at this point and then goes terminate the note it's really not that difficult we even offered it as a contribution to carpenter so we you can see the pull request on the end of the slide they never ended up going with it they made know their own implementation which is a little bit more tailored to cloud provider, but they're also still not configurable. If you use their solution now, you would still have to wait 30 minutes for this broken node to go away every time. So, we are still running our own controller, at least for the time being, not integrated into Carpenter, but as a standalone controller. And with this, I want to come to conclusions. So what we are seeing so far is that now provisioning has become about 5 to 10% faster since we went to carpenter which again since we are fully on spot really matters to us since instances coming and going happens basically every minute. We also reduce cluster cost mostly in the sense that we don't pay the percentage to spot ocean anymore. The cost for the cluster itself in terms of the instances has mostly remained the same. So there has not been a big difference in terms of instances this have been provisioned by spot ocean compared to carpenter and any downtime has been avoided in the process. For lessons learned first of all the most important part if you're trying to do this your PDBs are key. Make sure you have all port disruption budgets in place before you attempt this. Of course it should be going without saying that you need to test the migration process before doing it in production. And we found that giving carpenter freedom has been one of the most valuable lessons for us. In the beginning, we were trying to really push it to using the right instances for each note. We had a gazillion node pools and each application had basically a specialized node pool where we were trying to say, hey, you need this instance type to work exactly correctly. But if you just create a default note pool that has as many instance types as possible, Carpenter does a really good job at just picking the best instance at the cheapest price for you and you get a lot better price performance out of it. Yeah, with that here you can see our engineering blog. We recently had a article about cost cloud cost reduction. You can find our previous talks. You can find the pull request that I mentioned for all the talks. Marketing asked me to have the slide for at least a minute. So I guess we can already start with questions. I tried to keep this now shorter since I also started a bit later. All right, questions. And here you can also find me if you want to ask any questions after the fact. Hi. Hey, one question I have like in when we initially started using Carpenter and then I noticed this with someone else who used it too. There was a little bit of choppiness where it scaled up and down a little bit. Did you notice anything like that? And what did you do to mitigate any scenario like that? Choppiness in what way? More than it should. Did you have spot-to-spot consolidation enabled? Because this is one thing that we found that would actually cause a similar case for us. Okay. For now, we have it disabled just because of exact. Okay. That's actually interesting. Okay, so once a node is on a spot, we found that spot instances are generally already cheap enough that we don't really care much about switching from one spot instance to another and we would just stick with it. We only want to have to switch back in case we're currently on an ondemand instance, then we want to go back to spot as fast as possible. But the customer that we used that was talking to us, they were only on demand though and he noticed a bit of choppiness in the sense that it was the last one or two nodes always seemed to change. So he was maybe it's because of the aggressive autoscaling on the workloads. But Carpenter was responding to that and changing and chopping a little bit easier. Surprising to me personally, what you could do is that Carpenter always has this two strategies of provisioning. One is when underutilized, one is when empty. So if you really find that this is an issue for certain workloads, we had one where this is the was the case for us. So we have one workload that always takes 8 minutes to come back up and running. What we did is that we gave it a special note pool which has the policy when empty and then carpenter would stop being aggressive about it at all. It would be okay. It's underutilized, but so be it. One more. Oh, two more. Great presentation by the way"
+}</script>
+	
+<meta name="build" content="11630cc93367">
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script>_later(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CQ2KV6LK8G';document.head.appendChild(s)})</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CQ2KV6LK8G');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17496979257');
+</script>
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	.theme-bg-primary {
+		background: #713660;
+	}
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+	}
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.9); color: var(--brand); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html">
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	<div id="home" class="hero-block">
+		<div id="hero-carousel" class="hero-carousel carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+			<div class="carousel-inner">
+				
+				<div class="carousel-item tinted active" style="background:url('../photos/london-2023-0.webp?v=6f56e3ec71') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-1.webp?v=39516b3bea') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-2.webp?v=2ec69187b6') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-3.webp?v=16d497ef3f') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-0.webp?v=93408224bd') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-1.webp?v=afdace342b') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-2.webp?v=9613b6cc38') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-3.webp?v=e90869425e') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-4.webp?v=e027907d42') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-5.webp?v=d4b542d59f') no-repeat center; background-size: cover;"></div>
+				
+			</div>
+
+		</div>
+		<div class="container">
+			<div class="hero-text-block text-center" style="max-width: 100%;">
+				<h1 class="logo retro mb-4"><img src="/assets/images/sreday_sticker.webp?v=d9588af3ae" alt="SREday" style="height: 200px;"></h1>
+				
+				<h2 class="text-white mb-3">Site Reliability, DevOps and Cloud</h2>
+				<h3 class="text-white"><i class="far fa-calendar-alt me-2"></i>March 27-28, 2025 <i class="fas fa-map-marker-alt mx-2"></i>London, UK</h3>
+				<div class="hero-cta hero-cta-row">
+					
+					<ul class="social-list list-inline" style="margin:0;">
+						<li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+						<li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+					</ul>
+					
+					<a class="btn btn-secondary btn-lg cta-right" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK6Pp2BUGfwKKlBCHRWnsmgk" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="white" style="vertical-align:middle;margin-right:6px"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>Playlist</a>
+					
+			    </div>
+				
+			</div><!--//hero-text-block-->
+		</div><!--//container-->
+
+	</div><!--//hero-block-->
+	
+
+	<div class="stats-block theme-bg-primary text-white py-4 text-center">
+		<div class="container">
+			<div class="row">
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">2</div>
+						<div class="unit">Days</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						
+						
+						<div class="number">58</div>
+						<div class="unit">Speakers</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">6</div>
+						<div class="unit">Tracks</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">150</div>
+						<div class="unit">Attendees</div>
+					</div><!--//item-->
+				</div><!--//col-->
+			</div>
+		</div><!--//container-->
+	</div><!--//stats-block-->
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+<section id="speakers-section" class="speakers-section section spk-glass">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <h1 class="section-heading talk-title is-mid text-center mb-4">From Spot Ocean to Karpenter - Zero Downtime Migration</h1>
+    <p class="talk-line aeo-hidden">Talk by Marius Kimmina (adjoe) at SREday London 2025 Q1, March 27-28, 2025, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Marius Kimmina.webp?v=2e6727c1bb" class="card-img-top rounded-0" alt="Marius Kimmina"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/marius-kimmina/" aria-label="Marius Kimmina on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Marius Kimmina</h5>
+            <div class="card-text mb-3">
+              <div class="meta">adjoe</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> Hi and welcome everyone. Today I want to talk to you about our journey from spot ocean to carpenter. How we switched autoscalers in production without causing any downtime. Some of the problems we faced and some of the preparations we had to do for all of this. Let's start with a little bit about myself. So I'm Marius. I work as a devops engineer as at edjo. We are fast growing tech company based in Hamburg, Germany. quite a beautiful city. I can highly recommend to visit. Did some open source contributions. I worked in the past. Wrote a plug-in there. I maintain some Nyx packages. And you will also see some smaller contributions we made along this talk. Other than that, when it comes to me, I like to go bouldering. Maybe I go even after this talk. So, if someone wants to join, talk to me later. And when it comes to EDO, we are currently operating in over 115 countries.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=58" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:58</a> We have more than 250 EC2 instances running our back end. Sometimes it's more, sometimes it's less. The reason I will talk all about in this talk and with this we handle more than 5 billion API requests daily. Very high level overview of our current back end. I don't want to go into the detail of all of these things. Just one thing you may notice is that we've adopted quite a lot of open source solutions at this point already. We have Kafka, Druid, Open Observe. But things haven't always been this way. We started out relying quite heavily on AWS managed and other proprietary solutions. Only gradually over time we started adopting more open source and doing more things ourselves. And today I want to focus on the compute part of this whole diagram.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=108" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:48</a> So most of our services are written in Go, but we also have some Rust thrown in there for good measure. We recently completed our migration from ECS to EKS and in doing so we thought it would also be a good time to re-evaluate our options for cluster autoscalers and we decided to adopt Carpenter. But before I go into the how and why we did this I want to give some background. I know like everyone here is already into SAE but so I will try to keep it short. just talk briefly about what is autoscaling anyway. When you have an application espec es especially a userfacing application then you will have a very different resource needs throughout the day. For example, if most of your users are based in Europe, then during the daytime here, you will probably have a way higher load than you will have at night. Unless you're operating some very special kind of business, but and in either way, you will want your resources to automatically adjust to this incoming load and to scale up and down based on actual traffic numbers.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=179" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:59</a> And when it comes to autoscaling specifically in the context of Kubernetes, then there's three things we can do. We can scale ports vertically. So we give a pot more resources, more CPU, more memory. We can scale ports horizontally. So we create more ports running the same workload. And we distribute the traffic between them. And once we've done these things enough, we will eventually need to scale the cluster itself so that we have more nodes to actually run our workloads on. And this last part is what I want to focus on today. The cluster autoscaling. So how does it actually work? When we have a new workload coming in as a pending pot, the first thing that will happen is that you have the scheduler picking it up and trying to place it on any of your existing capacity. And once it cannot, it will be deemed unschedulable. The autoscaler will kick in and will create a new node for you. If you're on any of the cloud providers, this usually happens by talking to their API and creating a new node there. Then in the next step, we can also further optimize the capacity. So that in this case that you see on slides, we go from three small nodes to one big node and one small node. So in a nutshell, we always do three things. We monitor for pending ports. We provision new nodes and we remove underutilized ones.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=265" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:25</a> For the next slide, apologai guys are in the crowd. When I did my research, these are the popular solutions for cluster autoscaling that I was aware of. There's cluster autoscaler which is part of the Kubernetes project itself. There's carpenter which has been more recently developed by AWS and there's spot ocean as a proprietary solution by NetApp. So when we made this decision many years ago, it was quite easy for us to go with spot ocean once because they had a lot better tooling for running your back end heavily on spot instances which is what we are trying to do and they also supported multiple platforms in the sense of that you could utilize spond instances across both EKS and ECS. Now since then we've fully adapted EKS. we don't have to worry about the ECS part anymore. So we decided to give Carpenter a serious look as a competitor to spot ocean. When we look at the highle overview of how spot ocean works, you have two components to it. You have the spot instance controller which is the part that is running on your cluster and that monitors the current state. So it look it is the part that actually sees all your pending ports that notifies then the spot ocean server. Hey, there's pending pods. We need more nodes. You then have to give this third party of spot ocean access to your AWS account.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=357" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:57</a> So, they are actually able to create new nodes for you. This of course has some benefits in the sense that okay, there's a component that lives outside of your infrastructure that you don't have to manage. But on the other hand, you also have to give them more access. You have to enable them to do things on your AWS account. So it also comes with some concerns when it comes to carpenter on the other hand I want to get some terminology out of the way. So when we have a new workload entering our cluster the first thing that happens is we need to find a node pool for it. So carpenter will go it will look at the resource requests of this pot coming in. It will find a node pool that has a has an instance type that fulfills these resource requests. It will then also check the tolerations of the pot with the tains of the node pool and if you find multiple matching note pools then the one with the highest weight will be chosen. This note pool then has a note class assigned which carpenter uses to know which security group which AMI and which subnets this node should be assigned in. And once we have the actual node created, there will be a note claim that which is in reference to the actual node tells us if it's healthy or not. So you can basically monitor the state of your nodes through Kubernetes custom resources directly. And if we have the same overview as we had before for spot ocean, we see that we got rid of this third party component completely.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=450" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:30</a> We have only Carpenter running inside our cluster. We removed the need for any third party. Carpenter monitors again for pending ports and will talk directly to AWS to create any new nodes once they are needed. This of course comes with both ups and downs. So why did we end up choosing Carpenter? For us it was really important that this was open source. I know a lot of companies say this, but in reality, they just care about free software. We try to be a bit better than this and to actually contribute back. But of course, also for us, it was a big point that it's free instead of paying a percentage of the savings that we had to do with Spot Ocean before. I don't want to talk down on them too much though.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=496" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:16</a> They do a lot of great things. They give you out of the box observability. They have great dashboards. They support multiple platforms in EKS and ECS. And I believe also GCP and Azure, but don't quote me on this. They have resource recommendations and also the maintenance over it is a lot lower once you have it running. So especially with carpenter, we adopted at version 0.37. Then they upgraded to version one. We had to basically rewrite all our dashboard because most of the metrics changed. That was a lot of fun. But one important thing for us was also that Carpenter is notably faster. So since we are almost exclusively running on spot instances, it matters a great deal to us that no provisioning is happening fast. So the time from a pet a pot is pending to a new node enters the cluster should be as low as possible and carpenter happens to be doing a better job at the distance than spot ocean. So with the decision being made, we decided we want to go to carpenter. a few problems we had to solve and a few decisions we had to make. First of all, it's a little chicken egg problem since Carpenter is like managing all the nodes in our cluster, but we also need a node for Carpenter to run on. What do we do?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=572" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:32</a> What came first? The carpenter or the node of jokes aside, of course, the note has to come first. And we had the options between Fargate and the managed node group for this. For a manage node group, it's cheaper. It's just another node. It's essentially a group of EC2 nodes that we spin up ourselves and we don't let Carpenter control these. We just manage them by ourselves. Fargate on the other hand is the serverless option by AWS. So you don't worry about the concept of a node at all. You just run individual pots with their resource requirements and it's more expensive and also requires some special treatment in certain cases. But we still decided that for us the availability of carpenter is so important that we went with Fargate for this. Some problems that we figured out with this that went obvious for us in the beginning is that you have to change your security groups to actually allow traffic to flow between pots running on Fargate and Pots running on your regular EC2 nodes. And also demon sets become a little bit more tricky because Fargate nodes are not technically nodes but they still show up as nodes from the point of view of your cluster. So all your demon sets will still go and will try to schedule on them. So you now need to go through all of the demon sets in your cluster and you add this node affinity to tell them hey if it's the compute type Fargate then please don't even try to schedule there. It's not going to work anyway. Once we were done adding this to all of our demon sets, we even went out of our way to add another pull</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=665" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:05</a> request to the Prometheus node exporter to also add this by default. We saw that by nowadays a lot of helm clouds already do this. Also the same for other versions of Azure and GCP spot Fargate equivalents. And yeah, now transitioning time. We technically didn't have to do any of this since we didn't bring the cluster up from zero. We could have just used the existing nodes that were managed by spot ocean to run carpenter on them. But there's also cases where we do want to bring our cluster up from nothing. So we want to shut down our test environments at certain times because most of our developers are all based in a certain region. We're all based in Germany. There are certain times when no one is at work and during these times we don't want to pay for our test environments. Spotion made this super easy. You could just get a set a schedule for hey this is when the environment should be up and down and it would even scale to zero without any problem. Since spot ocean has this third party component that is running outside your cluster, they had no issues with talking to AWS in the morning saying, "Hey, I need a node." The spot instance controller will come up and the rest of your cluster comes with it. With spot ocean with carpenter, now things became a little bit more tricky. We now have two chron jobs for scale up and scale down. And we're going to patch all our node pools individually.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=758" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:38</a> So the first step is to set the CPU limit to zero. We go we drain all the nodes. We delete all the nodes. But with the setup, we can never really scale to zero. Another downside of adapting Carpenter. We always have Carpenter itself and also cordiness is a dependency running on their Fargate nodes. If you want to scale back up, we just patch the CPU limit back to what it was originally. And these are the exact commands we are using to do this. I will share the slides afterwards. So not too much need to look at it right now. But let's talk about the actual migration process. So what did we do to go in production from one to another? The first step was to add a Fargate profile. Since we didn't have any Fargate nodes in our cluster before, we do the required security group modifications so that the communication between Fargate ports and our regular EC2 ones was actually possible.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=817" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:37</a> We then start by restarting cords so that cordiness would first come up on Fargate. We check everything works. We do it one port at a time of course to avoid any disruptions. And we install Carpenter. We were using the Helm charts. You have to set up all the SQSQ so you get actual notifications about spot interruptions. And we set up all the IM permissions necessary so that it can create new nodes and do all the things it needs to do. Now at this point we have both autoscalers running. Carpenter at this point doesn't have any nodes yet. It doesn't see any pending workloads. It has nothing to do basically. Spot ocean on the other side still has all the nodes and has no reason to do anything on its side either. At this point we went on the spot ocean configuration where you reduce the maximum number of nodes that you can set for it by one. We do this until we see the first pots going pending and they would be picked up then again on the carpenter side who now starts creating its first own note. The most important part aspect for this is that you need to have all your pot disruption budgets in place so that spot ocean v scaling down does not go and disrupt any workloads at the same time that shouldn't be disrupted. And we go through this whole process. We do it one by one carefully until eventually all of our nodes are now on the side of Carpenter. At this point, we could delete Sport Ocean from our cluster. We on Carpenter and we are completely</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=910" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:10</a> happy. Except there are some problems we only found after we've been running Carpenter for a while as it usually goes. The most annoying of which was that we would now have woken nodes showing up into our cluster. So there would be certain nodes that would get stuck in an unreachable state indefinitely until we manually interfered. This can happen for a variety of reasons. So you can just get unlucky and get a instance from the cloud provider that has hardware issues or you can have your cubelet dying on the node for whatever reason. If this happens, the node is still healthy from the view of the cloud provider, but for the point of view of your cluster, it's basically useless and it will get stuck in this unreachable state. The dangerous part of this is that you can also have pots on it stuck in a terminating state which then do not get replaced and can cause actual downtime for your production system.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=965" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:05</a> So both cluster autoscaler as well as spot ocean have been handling these cases already by default automatically only carpenter at least up until version 1.1 was not. Again when we made this transition we were on point 0.37. So for us it wasn't doing it at all. So we had to come up with our own solution for this which is we wrote our own little custom controller which would watch for the tainted unreachable pass a certain amount of minutes let it be 10 minutes at this point and then goes terminate the note it's really not that difficult we even offered it as a contribution to carpenter so we you can see the pull request on the end of the slide they never ended up going with it they made know their own implementation which is a little bit more tailored to cloud provider, but they're also still not configurable. If you use their solution now, you would still have to wait 30 minutes for this broken node to go away every time. So, we are still running our own controller, at least for the time being, not integrated into Carpenter, but as a standalone controller. And with this, I want to come to conclusions.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=1036" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:16</a> So what we are seeing so far is that now provisioning has become about 5 to 10% faster since we went to carpenter which again since we are fully on spot really matters to us since instances coming and going happens basically every minute. We also reduce cluster cost mostly in the sense that we don't pay the percentage to spot ocean anymore. The cost for the cluster itself in terms of the instances has mostly remained the same. So there has not been a big difference in terms of instances this have been provisioned by spot ocean compared to carpenter and any downtime has been avoided in the process. For lessons learned first of all the most important part if you're trying to do this your PDBs are key.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=1084" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:04</a> Make sure you have all port disruption budgets in place before you attempt this. Of course it should be going without saying that you need to test the migration process before doing it in production. And we found that giving carpenter freedom has been one of the most valuable lessons for us. In the beginning, we were trying to really push it to using the right instances for each note. We had a gazillion node pools and each application had basically a specialized node pool where we were trying to say, hey, you need this instance type to work exactly correctly. But if you just create a default note pool that has as many instance types as possible, Carpenter does a really good job at just picking the best instance at the cheapest price for you and you get a lot better price performance out of it. Yeah, with that here you can see our engineering blog. We recently had a article about cost cloud cost reduction.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=1140" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:00</a> You can find our previous talks. You can find the pull request that I mentioned for all the talks. Marketing asked me to have the slide for at least a minute. So I guess we can already start with questions. I tried to keep this now shorter since I also started a bit later. All right, questions. And here you can also find me if you want to ask any questions after the fact. Hi. Hey, one question I have like in when we initially started using Carpenter and then I noticed this with someone else who used it too. There was a little bit of choppiness where it scaled up and down a little bit. Did you notice anything like that? And what did you do to mitigate any scenario like that? Choppiness in what way? More than it should. Did you have spot-to-spot consolidation enabled?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=1189" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:49</a> Because this is one thing that we found that would actually cause a similar case for us. Okay. For now, we have it disabled just because of exact. Okay. That's actually interesting. Okay, so once a node is on a spot, we found that spot instances are generally already cheap enough that we don't really care much about switching from one spot instance to another and we would just stick with it. We only want to have to switch back in case we're currently on an ondemand instance, then we want to go back to spot as fast as possible. But the customer that we used that was talking to us, they were only on demand though and he noticed a bit of choppiness in the sense that it was the last one or two nodes always seemed to change. So he was maybe it's because of the aggressive autoscaling on the workloads. But Carpenter was responding to that and changing and chopping a little bit easier. Surprising to me personally, what you could do is that Carpenter always has this two strategies of provisioning. One is when underutilized, one is when empty. So if you really find that this is an issue for certain workloads, we had one where this is the was the case for us. So we have one workload that always takes 8 minutes to come back up and running.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=1259" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:59</a> What we did is that we gave it a special note pool which has the policy when empty and then carpenter would stop being aggressive about it at all. It would be okay. It's underutilized, but so be it. One more. Oh, two more. Great presentation by the way. Thank you. I just wanted to ask if you guys have ever looked at EKS auto modes since you're running mainly on EKS. And it came out recently and as far as I understand it, it's basically Carpenter managed by AWS. So Carpenter would go into the control plane and would then be managed on AWS side. We looked at it, but we stopped looking once we saw the pricing for it to be on boot.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=1305" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:45</a> That's sadly all I can tell you. Hey, hello. Great talk. My question would be did you had to do any kind of further fine-tuning for Carpenter to be in line with spot or how much fine-tuning and work went in with actually setting it up other than to just the deployment and migration. As I mentioned in the talk, we found out that okay, Carpenter works a lot better when you actually give it a lot of freedom. In the beginning, we were not doing this properly. We were really trying to restrict it in what it would be doing. So it wasn't straightforward. Definitely we had to do a lot of configuration of figuring out which workloads actually need their exact nodes and which ones can be run on whatever and just let Carpenter decide what is best. Other than that of course you have to build your own dashboards. You have to work with all the metrics. There's a lot of things you lose when you go this when you make the switch.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/N5nuhUq3kKU?t=1362" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:42</a> It's been my experience. All right, last question. One more. Thank you. That was a really interesting talk. I wonder you mentioned about the Kubernetes autoscaler as well as an option. Was there a reason that you perhaps didn't look at that versus the other ones that you did go for? So the main reason at the time when we first made when we first made the choice carpenter was not a thing and it was just spot ocean and cluster autoscaler and at this time we were still running heavily also on ECS. So it was a lot easier for us to have one solution that manages spot instances for both of them which made spot ocean the relatively clear winner of these two. And then when we know later came to just EKS, it already seemed to us that okay, Carpenter was winning so much steam over cluster autoscaler that's more worthy to look at it. And it also seemed more fit to our policy of running everything on spot which is why we gave it a look over cluster autoscaler. Hope that answers it. Thank you. All right. Thank you.</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Abstract</h5>
+                <p><p>From Spot Ocean to Karpenter: adjoe's zero-downtime migration story. Learn how we switched autoscalers in production, the challenges we faced along the way, and why we built a custom controller to fix broken nodes.</p></p>
+              </div>
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <p><p>Is it possible to seamlessly hand over your Kubernetes cluster from one node-autoscaler to another without causing downtime — and, more importantly, should you? In this talk, we’ll dive into how adjoe accomplished this transition, tackling challenges such as scaling test environments outside working hours, navigating the release of Karpenter V1 mid-migration, and even creating a custom controller to manage broken nodes. Join to learn about the obstacles we faced and the valuable benefits we gained along the way.</p></p>
+              </div>
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Bio</h5>
+                <p><p>Marius, a dedicated DevOps Engineer at Hamburg’s fast-growing adtech company, adjoe. Since joining over three years ago, Marius has been on a mission to enhance the reliability and scalability of our backend — an event-driven microservice architecture written in Go and powered by Kubernetes. His passion for coding and Kubernetes doesn’t stop here. Marius also actively contributes to open-source projects, including CoreDNS and Karpenter, constantly pushing his skills and knowledge forward. When he’s not scaling systems or optimizing code, you’ll find him hosting board game nights, tackling bouldering walls, or setting off on adventures across Asia.</p></p>
+              </div>
+              
+
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/N5nuhUq3kKU?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/N5nuhUq3kKU/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/N5nuhUq3kKU" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup and tickets</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://atlasgo.io/" target="_blank"><img src="../sponsors/atlas.webp?v=a4efc6590b" style="--trim:13%" alt="Atlas"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://cast.ai/" target="_blank"><img src="../sponsors/cast_ai.png?v=6e5e2f419c" style="--trim:37%" alt="CAST AI"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.densify.com/" target="_blank"><img src="../sponsors/densify.webp?v=82ab616dc1" style="--trim:36%" alt="Densify"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://newrelic.com/" target="_blank"><img src="../sponsors/new relic.webp?v=2dcfa8dd1d" style="--trim:27%" alt="New Relic"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show/" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://linktr.ee/k8sug" target="_blank"><img src="../sponsors/k8sug.webp?v=f00e763275" style="--trim:24%" alt="K8SUG"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$1K-5K"><span>$1K-5K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$5K-10K"><span>$5K-10K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$10K-25K"><span>$10K-25K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$25K+"><span>$25K+</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #8a4175; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #e73830; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: underline; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer py-5 theme-bg-primary">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        <div class="py-4 text-center">
+            <video class="lazy-loop" poster="/assets/maupa GIF.poster.webp?v=a31d6d6197" aria-label="SREday Maupa" muted loop playsinline preload="none" style="width:400px;max-width:100%;height:auto;aspect-ratio:1/1;"><source data-src="/assets/maupa GIF.mov?v=1fcff7e491" type='video/quicktime; codecs="hvc1"'><source data-src="/assets/maupa GIF.webm?v=48617e2b00" type="video/webm"></video>
+        </div>
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=66c966f305"></script>
+<script defer src="/assets/js/community.js?v=225c4aa3b8" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: loops load and play only while on screen */(function(){var vs=document.querySelectorAll('video.lazy-loop');if(!vs.length)return;var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType)))return;function go(v){if(!v.dataset.on){v.dataset.on=1;if(v.dataset.src){v.src=v.dataset.src}else{v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src});v.load()}}var p=v.play();p&&p.catch&&p.catch(function(){})}if(!('IntersectionObserver'in window)){vs.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go(e.target):e.target.pause()})},{rootMargin:'300px'});vs.forEach(function(v){io.observe(v)})})()</script>
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

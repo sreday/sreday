@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Mukta Aphale: The Hidden Cost of Telemetry at Scale | SREday Chennai 2025 Q4</title>
+	<link rel="canonical" href="https://sreday.com/2025-chennai-q4/Mukta_Aphale_Last9_The_Hidden_Cost_of_Telemetry_at_Scale">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Mukta Aphale: The Hidden Cost of Telemetry at Scale | SREday Chennai">
+	<meta property="og:description" content="OpenTelemetry makes observability simple—add an agent and instantly see every service interaction. But this ease creates a hidden trap: teams instrument everything without considering the cost...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2025-chennai-q4/Mukta_Aphale_Last9_The_Hidden_Cost_of_Telemetry_at_Scale">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/d5b3370d159a0259.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/d5b3370d159a0259.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Mukta Aphale: The Hidden Cost of Telemetry at Scale | SREday Chennai">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Mukta Aphale: The Hidden Cost of Telemetry at Scale | SREday Chennai">
+	<meta name="twitter:description" content="OpenTelemetry makes observability simple—add an agent and instantly see every service interaction. But this ease creates a hidden trap: teams instrument everything without considering the cost...">
+	<meta name="twitter:image" content="https://sreday.com/og/d5b3370d159a0259.jpg">
+	<meta name="twitter:image:alt" content="Mukta Aphale: The Hidden Cost of Telemetry at Scale | SREday Chennai">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="OpenTelemetry makes observability simple—add an agent and instantly see every service interaction. But this ease creates a hidden trap: teams instrument everything without considering the cost...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Twitter conversion tracking base code -->
+<script>
+	!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+	},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+	a=t.getElementsByTagName(n)[0],_later(function(){a.parentNode.insertBefore(u,a)}))}(window,document,'script');
+	twq('config','ofo1h');
+	</script>
+	<!-- End Twitter conversion tracking base code -->
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "The Hidden Cost of Telemetry at Scale",
+ "description": "OpenTelemetry makes observability simple—add an agent and instantly see every service interaction. But this ease creates a hidden trap: teams instrument everything without considering the cost impact, leading to observability bills that consume 10-30% of infrastructure budgets. This talk exposes the real cost crisis behind modern telemetry data. We’ll examine actual cases where companies faced million-dollar annual monitoring bills, break down why high-cardinality metrics create exponential cost growth, and show proven techniques to cut expenses by 60-90% while maintaining full visibility. Through live demonstrations with real production scenarios, you’ll see how simple configuration mistakes create massive data volumes, then learn practical solutions: smart sampling that captures 100% of errors while reducing normal traffic by 95%, edge filtering that stops expensive data before it hits backends, and retention strategies that slash storage costs 60-80%. This isn’t about avoiding OpenTelemetry—it’s about using it smartly. You’ll gain actionable frameworks for cost-controlled implementation, team accountability models, and monitoring tools to prevent bill shock. Leave with battle-tested strategies from companies handling massive scale while controlling costs, plus a practical toolkit for cost-effective observability that finance teams will approve.",
+ "thumbnailUrl": [
+  "https://sreday.com/2025-chennai-q4/teasers/Mukta%20Aphale.png",
+  "https://i.ytimg.com/vi/WGH-CCf5WIU/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/WGH-CCf5WIU",
+ "url": "https://sreday.com/2025-chennai-q4/Mukta_Aphale_Last9_The_Hidden_Cost_of_Telemetry_at_Scale.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2025-11-15T09:00:00+04:30",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2025-chennai-q4/#event",
+  "name": "SREday Chennai 2025 Q4",
+  "url": "https://sreday.com/2025-chennai-q4/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "HCLTech",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Chennai",
+    "streetAddress": "HCLTech, 138, 602/3, Medavakkam High Road, Elcot Sez, Sholinganallur, Chennai, Tamil Nadu 600119, India",
+    "addressCountry": "India"
+   }
+  },
+  "startDate": "2025-10-11T09:30:00+04:30",
+  "endDate": "2025-10-11T16:00:00+04:30"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Mukta Aphale",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Last9"
+   },
+   "sameAs": "https://www.linkedin.com/in/muktaa/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday Chennai 2025 Q4"
+ ],
+ "transcript": "Hi. So this is my first time in Chennai but I'd like to share some of my thoughts on the observability costs. I think in the previous session actually talked to us about the importance of observability and the different facets of observability. But then the next thing that leads to it is cost. Okay. So I'll be talking about it but first and foremost okay who am I? Okay, I am a lot of these jarens. Basically, I started my career as a developer but then eventually moved into DevOps. I also ran my own company which would did DevOps consulting. I also led the observability and reliability at one of the gaming companies, one of the fast growing gaming companies and have substantially contributed to the observability space for several years. Currently I'm working as a developer evangelist or an entrepreneur. All amazing words to have in last night. Okay. So this is not showing up well. What is last 9? Okay. It's a hidden thing. Okay. So last 9 is a unified observ platform and we are based on top of open telemetry. Okay. Okay. And then what is open telemetry? Okay. So what is telemetry in general? So telemetry is basically three pillars. They say metrics, logs and traces. Okay. Events is also something which comes under etc. Something that doesn't fall under metrics, logs and events typically is metrics, logs and traces comes as events. One question quick question from the previous session. So there was a mention. So can you guess what could this event be? If it's not a metric logs and traces, can you just do a guesswork? What could an event be or an example CI/CD events there was a build that was deployed or released or these are some of these things which are not typically telemetry but you would want to capture them there could be some of your custom business metrics also which you would want to send across to an observability platform right so typically all of this telemetry is a word which you actually capture all this information about how your application how your systems and how your business is performing and take it into one big processing powerhouse which is like an observity platform. Okay. Now we talk about telemetry but what is open telemetry? Okay. So open telemetry is actually a universal standard for observability data. Okay. It's something which has gained a lot of momentum in the recent years. One of the things why it is widely adopted is that it is vendor neutral. Okay, you are not stuck with some specific form of communication or dealing with your telemetry. You have full control over what you're doing with this telemetry data and it has established some very good protocols. Why this is good here? Just a question here. Anybody here who has worked on open telemetry or knows open telemetry? Anybody knows open telemetry here? Okay, there are fewer hands but this is something you can go back and try to find out what is open telemetry. One thing that you can also do after this session is based on your tech stack just Google for how good the open telemetry support is there for say example you're using Java or you're using NodeJS or are you using Kubernetes so what is it that is available with open telemetry it will be a good read for you so you can try to understand okay now we'll come to let's talk about money few questions here anybody here knows exact spends. So basically anybody here knows your cloud bills or your infra bills. How many of you all know how much are your core bills? Okay, a lot of people, right? Okay. And how many of youall know your observability costs? Okay. And how many of you all think your observability costs are under control? Okay, nobody. Okay, one person. Okay, we should talk. Okay, typically this is one observability cost crisis. These are some stats. Basically over the period of long time there is a lot of observability data which is being collected. Why? Okay, one more thing I'll just step back. So why is observability important? We have covered that in the previous session. So you want to have most reliable systems, right? So observability is important. Okay, observity leads to a lot of telemetry data. Okay, which you're capturing and then you're querying. Okay, that has a cost. Okay, and you would want your systems to be reliable, more reliable. Let's gather more telemetry data, right? Okay, so what has happened is there is a lot of data that is coming in and it is leading to a problem which is a cost concern, cost of observability. So one question here. So what do you what do you think should be an ideal cost of your observability? Anybody would want to answer what should be the cost of your observability platform. Okay. Yeah. Somebody's telling 20%. Yeah. So there's 20%. Yeah. So typically industry average today is somewhere between 10 to 30%. So you are kind of bang on. But can you optimize it? Can you bring it down to less than 10% of your infra cost? So 20% of your infra cost. So example, if you're spending $1 million on your cloud infra, so how much should you spend on your observability? So today almost 20k 200k would we spend on your observative costs which would probably be an acceptable range because it's 10 to 30%. But seriously, do you really want to do that? Should we actually bring it down to 50k? Is it really possible and at what cost? Okay. So this is something we'll go through in this session. There are some other parameters when you talk about observability. There are some other hidden costs. It's like the platform fees any platform a basic platform key. There are egress. Okay. So egress is essentially data transfer from your application into an observ platform. There is an engineering time and effort which is spent in maintaining ensuring that you are observing everything and you're observing it right and then you're quering correctly. Okay. And then there could you could have actually used that there's an opportunity cost. So basically you could have actually used some other tool instead of that you have ended up spending an observability. So these are some other hidden costs. Okay. But I like to quickly touch base on one of the cost paradox here. Okay. So typically we say that okay government builds a very good road for you. Does it really reduce the traffic on the road? No. Why? Because more people take their cars out. Okay. Similarly your bandwidth. So today over the last so many years network has become internet has become very cheap. Okay. But what are we doing? Okay. We are now watching Netflix. We're playing games. We are actually using it a lot. So similarly when the observability cost becomes affordable what happens what happens is that you send a lot of data to observe. So over a period of last 10 years from observability being a major cost the cost of observability per unit has reduced which has led to getting a lot of observability data into your systems. Okay. Now is that right? Is that wrong? Okay, it's a problem. Okay. So basically if what if you observe too little you would miss on some critical issues there would be at a at the time of problem errors you will see that okay my observability coverage was poor I didn't know that something was wrong I didn't know that system there could be these problems if you observe too much there's a cost problem okay so the real problem is how do you identify and control what needs to be done and this is something which we will cover right now in session what we require to be able to figure out what to observe is transparency intelligence and decisiveness okay so in the next few slides I'll just take a little bit of a deep dive into few tips on how you could optimize your observability costs by ensuring that you have control over the data that you have most of my examples would cover open telemetry but I've tried to keep it open-ended you could apply the same thing for some other platforms that you're using if you're using something which like if you're building in-house observability you can actually go ahead with these principles as well at the end of it I'll try to do a demo if the demo works today if the demo gods are okay so I'll try to do that so essentially when observ so this is what if you should know what you need to observe okay so let's address one important thing is high cardality okay how many of you here have heard cardality first time today in this room. Okay, great. So, not too many but I'll quickly mention when you talk about data. Okay, so observity is a typical data engineering problem. You have lots of data. You have to store it. You have to query it. Okay. Now data has typically two different I'd say dimensions. One is amount of data that you're sending in and the typically if you have to visualize how many number of columns you have in a data. So in a layman terms, so the data is how much volume of data you're sending and how much are the labels or attributes that you are attaching to a particular data point. So that is called as cardality. Okay, when you're sending too much data, you are actually sending data with high cardality into your systems. Okay, now this is an example. So consider that you're a SAS company and you want to monitor your API. Okay. So, example, one of the metrics would be the duration, the HTTP request duration. So, you decide that I want to capture the endpoint, user ID, session ID, request ID and instance. So, these are the things that you would be sending. So, in this case, the metric for a little bit. The metric that we are talking about is HTTP request duration. The others are attributes or labels. Okay? Now, all of these attributes and labels will have different values. Okay? And then there will be a duration in milliseconds. When you club this together, you'll get say 10 milliseconds, 20 milliseconds, 1 second, whatever is the duration that you would get out of this. Okay. Now what happens typically? Okay. When the company is small, this is working fine. Okay. But as your number of users on the systems increases, what happens in here? Anybody would like to take a stab at why would the cost grow if you have something like this that you're monitoring? Any guesses is fine. So what is wrong in this observability metric? Yeah. >> Correct. >> Yes. Perfect. And why? So he mentioned for those who couldn't hear. So there is a storage cost, there is a query cost and there is also a lot of volume that is getting generated. So why is this volume getting generated? Okay. So one of if you look at this there are actually three different parameters that we are tracking here. User ID every user will have a unique ID. More number of users more number of unique ids. Okay your cardality has increased. Now every user would have different session ids. These session ids are also pretty unique. Now you combine user ID with a session ID it's going to multiply. Okay. Same user 10 times a day they have logged in. It's actually become 10x suddenly. Okay, there is one more metric I'd like to talk about. There is something called as an instance. Would you really require an instance to be tracked for a HTTP request duration? You may not need it. So these are some of the things that you need to take a look at in this terms is the problem is that I just mentioned there are too many data getting generated because of unique attribute labels that are that are generated. One of our friends also mentioned yeah there is each time series is leads to more money to ingest store and query the egress cost storing cost as well as the query cost. Okay and then all of this starts multiplying rapidly. Okay so what's the solution? How do we solve this? Okay so this leads to three top ways of how you could address this. Okay I'll go one by one. One is basically smart labeling. Okay, typically there's this concept of bounded and unbounded metrics. You really don't need something like a session ID. Okay, you may not require a request ID. Okay, you may or may not require user ID based on your use case. This is where you have to take but user ID is bounded. Session IDs are unbounded. So first rule is do not use labels which are unbounded. So you can go back take a look at what are these metrics that are getting generated and see do you really require those values. Second thing what you could do is do pre-agregations. So example if you want to calculate your P95 for a response time. Okay. So you want to find the latency or the time taken the duration for the P95 duration. Okay. Typically you're not going to take it per user ID. Okay. You would want to see the end point. So I'm just going to go back to this. If you want to find your P95, what are the different labels that you would use here? The endpoint. Essentially, you may not require the user ID, right? So you can what you can do is you can just aggregate it and drop that user ID. Additional thing you could do is you could transform things like in the endpoint. Consider you are sending a lot of parameters. You don't need those either. just drop them. It suddenly brings down your entire cardality and cost by 20 to 30%. Down if you do these things right. Any questions so far? Yeah. >> That's a very good question. Where do we apply this? Okay, so what are the different things? I'll actually answer this. I'll get to this. There is one slide which I'll be talking. So hang on to that. Okay, that's a very good question. Yes. Yeah. This one >> aggregation. Okay. When Yes. Yeah. So when you So this is typically there are different words for this streaming aggregation pre-agregation. You could also call it recording rules. In Prometheus it's called as recording rules. Now there are different words for this. What it does is given a particular see this is going to help you save your mainly query time performance by doing something beforehand. It's a simple thing. Logic is you get some of your like in the morning you have a lot of work at home maybe you'll get some of the things organized or sorted beforehand. Okay, that's what it is. So what do you do? So example if you want to what you would do is given a data set you will compute some small aggregate certain metrics over a period of say 5 minutes 1 minute based on your time slicing and you'll keep them premputed and ready. So in your query when you're going to query it for some complex things you would have something which is precomputed already and this reason I'm calling it as pre-agregation or the main difference between a recording rule of prometheus and a pre-agregation is so you do this pre-ingestion times so you do all of these aggregations before you actually ingest them into your storage so you have something already ready optionally what you could do is when if you're pre-agregated then what you could do is you don't need certain things at all don't store them at all. Drop them completely. Another thing would be like again so this if I'll just focus a little bit since you've asked this question. There is this thing on drop unwanted labels. Okay. I'll give you an example here again with this. Okay. Consider you're dropping instance from here. Okay. And remember this is calculating the duration. Okay. You don't really require instance. You just drop it. Okay. But what if you decide to drop user ID? it will affect your duration right so user one took 1 seconds his request took two seconds now you drop user ID it will not give you the correct numbers in that case you have to do a pre-agregation so aggregate between the two it comes to say if you say P50 or something it'll be 1.5 this has gone okay so basically that's what the pre-agregation is in terms of you can Drop a label, you pre-agregate. You create something which you might require more frequently, you pre-agregated and work with it. >> Yeah. Great. Yeah. Basically, it's a kind of a recap. Where do you apply risk when you have too many metrics with high cardality? If that is user specific, I'll just quickly skip through as we've taken a longer time. The other thing that you should apply is sampling. Okay, now this is again a sampling scenario. Okay, anyone here knows what is sampling? How many people? Okay, a lot of people. So that's great. So I'll accelerate a little bit. So basically there's this debate on should you sample your data or should you send 100% of your traces into an observability platform. So this is a question here. One of the biggest point is which again where do you if you are sampling say 50% of your requests. So what are the requests that you should sample and which are the requests you should not sample. So essentially if you are this is actually giving you you have n typically 99% 99.9% success and there are probably one or 0.1% failures. You're more interested in looking at the failures but you're storing 100% of your data. So what should you do in this case? Okay. So the other thing should you actually drop all that 99.9%? No. You might want to track which were the requests which took a long time. So they're not errored they're successful but it has taken longer time. So these are some of the decision-m criteras which I'll talk a little bit in detail. So you can quickly go through this. This is something which we have typically heard from a lot of customers that how can you bring down the costs and if you're asked the question okay what is the value add of observing everything okay so what is the solution to this problem is basically you can do tailbased sampling okay tailbased sampling I hope you can hear read so one the first one is telling you that samp do not sample so all of this is telling you don't sample anything which has an error Okay, the second block is telling you dot do not sample anything which is taking more than 500 milliseconds. Okay, basically anything which is slower than some X number, do not sample it. You want 100% of that. The second thing is what it is telling you is if it's a normal traffic, it's successful 200 request code and it's a fast request, then you can actually sample it. So take only 1% of that. Okay. And one of the other last factor over there is there are some very important endpoints. Example your payment endpoint or some checkout endpoint. Okay, you don't want to sample. You want them to get at 100%. You don't want to drop those. Okay, so these are some of the configurations. This is a notel configuration for sampling. So basically with this it's just doing the math. Basically you can actually reduce this by 90%. Don't my advice is don't go directly to that level of sampling. The way it is done is every week sample out small sets of data, see how it works and then go ahead with this over a period of one. >> Yeah. >> Yes. >> Yes. Absolutely. Uh logging you can definitely do a lot of things. You can again drop a lot of logs example debug logs or you could drop certain help check log lines. You could drop log lines based on something which is not required. You could drop those. Sampling of log lines is something which I'm not sure if that would work as expected but as in sampling is something which typically you drop the log lines which are not required but if there are some successful log lines and it's very difficult to decide it's a success or not. The only thing is the severity. Is it a warning info? You might need them. So that's how sampling and logs works. In fact, my demo is going to cover that. Yeah, the edge filtering. So this is the answer to the question on where do you stop this data? Where do you drop it? So there are actually multiple layers here. So from the application side, you stop writing metrics to the application side. Okay. The other is the hotel collector or an agent. Okay. Okay, there is an agent which cap takes your telemetry data and sends it to an observatory platform. You could actually apply it there as well. Okay, these are the two places you should apply for max benefit. But sometimes you can actually try to block drop them at the back end. Back end here is the observability platform. You can decided to do it pre-injestion as well. Okay. So there are diffe"
+}</script>
+	
+<meta name="build" content="180b9d856dbd">
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script>_later(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CQ2KV6LK8G';document.head.appendChild(s)})</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CQ2KV6LK8G');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17496979257');
+</script>
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	.theme-bg-primary {
+		background: #713660;
+	}
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+	}
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.9); color: var(--brand); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html">
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	<div id="home" class="hero-block">
+		<div id="hero-carousel" class="hero-carousel carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+			<div class="carousel-inner">
+				
+				<div class="carousel-item tinted active" style="background:url('../photos/london-2023-0.webp?v=6f56e3ec71') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-1.webp?v=39516b3bea') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-2.webp?v=2ec69187b6') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-3.webp?v=16d497ef3f') no-repeat center; background-size: cover;"></div>
+				
+			</div>
+
+		</div>
+		<div class="container">
+			<div class="hero-text-block text-center" style="max-width: 100%;">
+				<h1 class="logo retro mb-4"><img src="/assets/images/sreday_sticker.webp?v=d9588af3ae" alt="SREday" style="height: 200px;"></h1>
+				
+				<h2 class="text-white mb-3">Site Reliability, DevOps and Cloud</h2>
+				<h3 class="text-white"><i class="far fa-calendar-alt me-2"></i>October 11, 2025 <i class="fas fa-map-marker-alt mx-2"></i>HCLTech, Chennai, India</h3>
+				<div class="hero-cta hero-cta-row">
+					
+					<ul class="social-list list-inline" style="margin:0;">
+						<li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+						<li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+					</ul>
+					
+					<a class="btn btn-secondary btn-lg cta-right" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK7O9WocdrBHGRFIZYTZa06I" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="white" style="vertical-align:middle;margin-right:6px"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>Playlist</a>
+					
+			    </div>
+				
+			</div><!--//hero-text-block-->
+		</div><!--//container-->
+
+	</div><!--//hero-block-->
+	
+
+	<div class="stats-block theme-bg-primary text-white py-4 text-center">
+		<div class="container">
+			<div class="row">
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">1</div>
+						<div class="unit">Day</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						
+						
+						<div class="number">26</div>
+						<div class="unit">Speakers</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">2</div>
+						<div class="unit">Tracks</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">410</div>
+						<div class="unit">Attendees</div>
+					</div><!--//item-->
+				</div><!--//col-->
+			</div>
+		</div><!--//container-->
+	</div><!--//stats-block-->
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+<section id="speakers-section" class="speakers-section section spk-glass">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <h1 class="section-heading talk-title text-center mb-4">The Hidden Cost of Telemetry at Scale</h1>
+    <p class="talk-line aeo-hidden">Talk by Mukta Aphale (Last9) at SREday Chennai 2025 Q4, October 11, 2025, Chennai.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Mukta Aphale.webp?v=6613f6c0cc" class="card-img-top rounded-0" alt="Mukta Aphale"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/muktaa/" aria-label="Mukta Aphale on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Mukta Aphale</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Last9</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> Hi. So this is my first time in Chennai but I'd like to share some of my thoughts on the observability costs. I think in the previous session actually talked to us about the importance of observability and the different facets of observability. But then the next thing that leads to it is cost. Okay. So I'll be talking about it but first and foremost okay who am I? Okay, I am a lot of these jarens. Basically, I started my career as a developer but then eventually moved into DevOps. I also ran my own company which would did DevOps consulting. I also led the observability and reliability at one of the gaming companies, one of the fast growing gaming companies and have substantially contributed to the observability space for several years.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=49" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:49</a> Currently I'm working as a developer evangelist or an entrepreneur. All amazing words to have in last night. Okay. So this is not showing up well. What is last 9? Okay. It's a hidden thing. Okay. So last 9 is a unified observ platform and we are based on top of open telemetry. Okay. Okay. And then what is open telemetry? Okay. So what is telemetry in general? So telemetry is basically three pillars. They say metrics, logs and traces. Okay. Events is also something which comes under etc. Something that doesn't fall under metrics, logs and events typically is metrics, logs and traces comes as events. One question quick question from the previous session. So there was a mention. So can you guess what could this event be? If it's not a metric logs and traces, can you just do a guesswork?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=104" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:44</a> What could an event be or an example CI/CD events there was a build that was deployed or released or these are some of these things which are not typically telemetry but you would want to capture them there could be some of your custom business metrics also which you would want to send across to an observability platform right so typically all of this telemetry is a word which you actually capture all this information about how your application how your systems and how your business is performing and take it into one big processing powerhouse which is like an observity platform. Okay. Now we talk about telemetry but what is open telemetry? Okay. So open telemetry is actually a universal standard for observability data. Okay. It's something which has gained a lot of momentum in the recent years. One of the things why it is widely adopted is that it is vendor neutral. Okay, you are not stuck with some specific form of communication or dealing with your telemetry. You have full control over what you're doing with this telemetry data and it has established some very good protocols.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=179" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:59</a> Why this is good here? Just a question here. Anybody here who has worked on open telemetry or knows open telemetry? Anybody knows open telemetry here? Okay, there are fewer hands but this is something you can go back and try to find out what is open telemetry. One thing that you can also do after this session is based on your tech stack just Google for how good the open telemetry support is there for say example you're using Java or you're using NodeJS or are you using Kubernetes so what is it that is available with open telemetry it will be a good read for you so you can try to understand okay now we'll come to let's talk about money few questions here anybody here knows exact spends. So basically anybody here knows your cloud bills or your infra bills. How many of you all know how much are your core bills? Okay, a lot of people, right? Okay. And how many of youall know your observability costs?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=241" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:01</a> Okay. And how many of you all think your observability costs are under control? Okay, nobody. Okay, one person. Okay, we should talk. Okay, typically this is one observability cost crisis. These are some stats. Basically over the period of long time there is a lot of observability data which is being collected. Why? Okay, one more thing I'll just step back. So why is observability important? We have covered that in the previous session. So you want to have most reliable systems, right? So observability is important. Okay, observity leads to a lot of telemetry data. Okay, which you're capturing and then you're querying.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=284" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:44</a> Okay, that has a cost. Okay, and you would want your systems to be reliable, more reliable. Let's gather more telemetry data, right? Okay, so what has happened is there is a lot of data that is coming in and it is leading to a problem which is a cost concern, cost of observability. So one question here. So what do you what do you think should be an ideal cost of your observability? Anybody would want to answer what should be the cost of your observability platform. Okay. Yeah. Somebody's telling 20%. Yeah. So there's 20%. Yeah. So typically industry average today is somewhere between 10 to 30%. So you are kind of bang on. But can you optimize it? Can you bring it down to less than 10% of your infra cost? So 20% of your infra cost. So example, if you're spending $1 million on your cloud infra, so how much should you spend on your observability? So today almost 20k 200k would we spend on your observative costs which would probably be an acceptable range because it's 10 to 30%.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=350" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:50</a> But seriously, do you really want to do that? Should we actually bring it down to 50k? Is it really possible and at what cost? Okay. So this is something we'll go through in this session. There are some other parameters when you talk about observability. There are some other hidden costs. It's like the platform fees any platform a basic platform key. There are egress. Okay. So egress is essentially data transfer from your application into an observ platform. There is an engineering time and effort which is spent in maintaining ensuring that you are observing everything and you're observing it right and then you're quering correctly. Okay. And then there could you could have actually used that there's an opportunity cost. So basically you could have actually used some other tool instead of that you have ended up spending an observability. So these are some other hidden costs. Okay.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=403" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:43</a> But I like to quickly touch base on one of the cost paradox here. Okay. So typically we say that okay government builds a very good road for you. Does it really reduce the traffic on the road? No. Why? Because more people take their cars out. Okay. Similarly your bandwidth. So today over the last so many years network has become internet has become very cheap. Okay. But what are we doing? Okay. We are now watching Netflix. We're playing games. We are actually using it a lot. So similarly when the observability cost becomes affordable what happens what happens is that you send a lot of data to observe. So over a period of last 10 years from observability being a major cost the cost of observability per unit has reduced which has led to getting a lot of observability data into your systems. Okay. Now is that right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=458" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:38</a> Is that wrong? Okay, it's a problem. Okay. So basically if what if you observe too little you would miss on some critical issues there would be at a at the time of problem errors you will see that okay my observability coverage was poor I didn't know that something was wrong I didn't know that system there could be these problems if you observe too much there's a cost problem okay so the real problem is how do you identify and control what needs to be done and this is something which we will cover right now in session what we require to be able to figure out what to observe is transparency intelligence and decisiveness okay so in the next few slides I'll just take a little bit of a deep dive into few tips on how you could optimize your observability costs by ensuring that you have control over the data that you have most of my examples would cover open telemetry but I've tried to keep it open-ended you could apply the same thing for some other platforms that you're using if you're using something which like if you're building in-house observability you can actually go ahead with these principles as well at the end of it I'll try to do a demo if the demo works today if the demo gods are okay so I'll try to do that so essentially when observ so this is what if you should know what you need to observe okay so let's address one important thing is high cardality okay how many of you here have heard cardality first time</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=551" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:11</a> today in this room. Okay, great. So, not too many but I'll quickly mention when you talk about data. Okay, so observity is a typical data engineering problem. You have lots of data. You have to store it. You have to query it. Okay. Now data has typically two different I'd say dimensions. One is amount of data that you're sending in and the typically if you have to visualize how many number of columns you have in a data. So in a layman terms, so the data is how much volume of data you're sending and how much are the labels or attributes that you are attaching to a particular data point. So that is called as cardality. Okay, when you're sending too much data, you are actually sending data with high cardality into your systems. Okay, now this is an example. So consider that you're a SAS company and you want to monitor your API. Okay. So, example, one of the metrics would be the duration, the HTTP request duration. So, you decide that I want to capture the endpoint, user ID, session ID, request ID and instance. So, these are the things that you would be sending. So, in this case, the metric for a little bit.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=622" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:22</a> The metric that we are talking about is HTTP request duration. The others are attributes or labels. Okay? Now, all of these attributes and labels will have different values. Okay? And then there will be a duration in milliseconds. When you club this together, you'll get say 10 milliseconds, 20 milliseconds, 1 second, whatever is the duration that you would get out of this. Okay. Now what happens typically? Okay. When the company is small, this is working fine. Okay. But as your number of users on the systems increases, what happens in here? Anybody would like to take a stab at why would the cost grow if you have something like this that you're monitoring? Any guesses is fine. So what is wrong in this observability metric?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=669" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:09</a> Yeah. &gt;&gt; Correct. &gt;&gt; Yes. Perfect. And why? So he mentioned for those who couldn't hear. So there is a storage cost, there is a query cost and there is also a lot of volume that is getting generated. So why is this volume getting generated? Okay. So one of if you look at this there are actually three different parameters that we are tracking here. User ID every user will have a unique ID. More number of users more number of unique ids. Okay your cardality has increased. Now every user would have different session ids. These session ids are also pretty unique. Now you combine user ID with a session ID it's going to multiply. Okay. Same user 10 times a day they have logged in. It's actually become 10x suddenly. Okay, there is one more metric I'd like to talk about.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=724" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:04</a> There is something called as an instance. Would you really require an instance to be tracked for a HTTP request duration? You may not need it. So these are some of the things that you need to take a look at in this terms is the problem is that I just mentioned there are too many data getting generated because of unique attribute labels that are that are generated. One of our friends also mentioned yeah there is each time series is leads to more money to ingest store and query the egress cost storing cost as well as the query cost. Okay and then all of this starts multiplying rapidly. Okay so what's the solution? How do we solve this?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=769" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:49</a> Okay so this leads to three top ways of how you could address this. Okay I'll go one by one. One is basically smart labeling. Okay, typically there's this concept of bounded and unbounded metrics. You really don't need something like a session ID. Okay, you may not require a request ID. Okay, you may or may not require user ID based on your use case. This is where you have to take but user ID is bounded. Session IDs are unbounded. So first rule is do not use labels which are unbounded. So you can go back take a look at what are these metrics that are getting generated and see do you really require those values. Second thing what you could do is do pre-agregations. So example if you want to calculate your P95 for a response time. Okay. So you want to find the latency or the time taken the duration for the P95 duration. Okay.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=827" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:47</a> Typically you're not going to take it per user ID. Okay. You would want to see the end point. So I'm just going to go back to this. If you want to find your P95, what are the different labels that you would use here? The endpoint. Essentially, you may not require the user ID, right? So you can what you can do is you can just aggregate it and drop that user ID. Additional thing you could do is you could transform things like in the endpoint. Consider you are sending a lot of parameters. You don't need those either. just drop them. It suddenly brings down your entire cardality and cost by 20 to 30%. Down if you do these things right.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=872" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:32</a> Any questions so far? Yeah. &gt;&gt; That's a very good question. Where do we apply this? Okay, so what are the different things? I'll actually answer this. I'll get to this. There is one slide which I'll be talking. So hang on to that. Okay, that's a very good question. Yes. Yeah. This one &gt;&gt; aggregation. Okay. When Yes. Yeah. So when you So this is typically there are different words for this streaming aggregation pre-agregation. You could also call it recording rules. In Prometheus it's called as recording rules. Now there are different words for this. What it does is given a particular see this is going to help you save your mainly query time performance by doing something beforehand. It's a simple thing. Logic is you get some of your like in the morning you have a lot of work at home maybe you'll get some of the things organized or sorted beforehand. Okay, that's what it is. So what do you do? So example if you want to what you would do is given a data set you will compute some small aggregate certain metrics over a period of say 5 minutes 1 minute based on your time</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=964" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:04</a> slicing and you'll keep them premputed and ready. So in your query when you're going to query it for some complex things you would have something which is precomputed already and this reason I'm calling it as pre-agregation or the main difference between a recording rule of prometheus and a pre-agregation is so you do this pre-ingestion times so you do all of these aggregations before you actually ingest them into your storage so you have something already ready optionally what you could do is when if you're pre-agregated then what you could do is you don't need certain things at all don't store them at all. Drop them completely. Another thing would be like again so this if I'll just focus a little bit since you've asked this question. There is this thing on drop unwanted labels. Okay. I'll give you an example here again with this. Okay.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=1013" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:53</a> Consider you're dropping instance from here. Okay. And remember this is calculating the duration. Okay. You don't really require instance. You just drop it. Okay. But what if you decide to drop user ID? it will affect your duration right so user one took 1 seconds his request took two seconds now you drop user ID it will not give you the correct numbers in that case you have to do a pre-agregation so aggregate between the two it comes to say if you say P50 or something it'll be 1.5 this has gone okay so basically that's what the pre-agregation is in terms of you can Drop a label, you pre-agregate. You create something which you might require more frequently, you pre-agregated and work with it.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=1074" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:54</a> &gt;&gt; Yeah. Great. Yeah. Basically, it's a kind of a recap. Where do you apply risk when you have too many metrics with high cardality? If that is user specific, I'll just quickly skip through as we've taken a longer time. The other thing that you should apply is sampling. Okay, now this is again a sampling scenario. Okay, anyone here knows what is sampling? How many people? Okay, a lot of people. So that's great. So I'll accelerate a little bit. So basically there's this debate on should you sample your data or should you send 100% of your traces into an observability platform. So this is a question here. One of the biggest point is which again where do you if you are sampling say 50% of your requests. So what are the requests that you should sample and which are the requests you should not sample. So essentially if you are this is actually giving you you have n typically 99% 99.9% success and there are probably one or 0.1% failures.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=1132" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:52</a> You're more interested in looking at the failures but you're storing 100% of your data. So what should you do in this case? Okay. So the other thing should you actually drop all that 99.9%? No. You might want to track which were the requests which took a long time. So they're not errored they're successful but it has taken longer time. So these are some of the decision-m criteras which I'll talk a little bit in detail. So you can quickly go through this. This is something which we have typically heard from a lot of customers that how can you bring down the costs and if you're asked the question okay what is the value add of observing everything okay so what is the solution to this problem is basically you can do tailbased sampling okay tailbased sampling I hope you can hear read so one the first one is telling you that samp do not sample so all of this is telling you don't sample anything which has an error Okay, the second block is telling you dot do not sample anything which is taking more than 500 milliseconds. Okay, basically anything which is slower than some X number, do not sample it. You want 100% of that. The second thing is what it is telling you is if it's a normal traffic, it's successful 200 request code and it's a fast request, then you can actually sample it. So take only 1% of that. Okay. And one of the other last factor over there is there are some very important endpoints.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=1219" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:19</a> Example your payment endpoint or some checkout endpoint. Okay, you don't want to sample. You want them to get at 100%. You don't want to drop those. Okay, so these are some of the configurations. This is a notel configuration for sampling. So basically with this it's just doing the math. Basically you can actually reduce this by 90%. Don't my advice is don't go directly to that level of sampling. The way it is done is every week sample out small sets of data, see how it works and then go ahead with this over a period of one. &gt;&gt; Yeah. &gt;&gt; Yes.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=1268" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:08</a> &gt;&gt; Yes. Absolutely. Uh logging you can definitely do a lot of things. You can again drop a lot of logs example debug logs or you could drop certain help check log lines. You could drop log lines based on something which is not required. You could drop those. Sampling of log lines is something which I'm not sure if that would work as expected but as in sampling is something which typically you drop the log lines which are not required but if there are some successful log lines and it's very difficult to decide it's a success or not. The only thing is the severity. Is it a warning info? You might need them. So that's how sampling and logs works. In fact, my demo is going to cover that. Yeah, the edge filtering. So this is the answer to the question on where do you stop this data? Where do you drop it? So there are actually multiple layers here.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=1319" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:59</a> So from the application side, you stop writing metrics to the application side. Okay. The other is the hotel collector or an agent. Okay. Okay, there is an agent which cap takes your telemetry data and sends it to an observatory platform. You could actually apply it there as well. Okay, these are the two places you should apply for max benefit. But sometimes you can actually try to block drop them at the back end. Back end here is the observability platform. You can decided to do it pre-injestion as well. Okay. So there are different things based on where you drop there is a money associated with it. Okay. Now should you drop it at the source as in drop it at the source is the recommendation but should you really drop it at the ingestion. So developer level. So how many of you are developers here? Okay very few right? So others are devops. So the devops engineers are going to agree with me. Anything you ask the developers make this change they will never do it. Okay. So let's not go to the devs. Let's do it at the hotel collector side. We are all sres. So we can have more control over them. let developers write whatever garbage they want to we will control the cost at the hotel side. So that is the collector side. So that is the recommendation and how do you do that and that is exactly the control that you have as an S sur which you should be exploring out.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=1400" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:20</a> Okay the other thing which is not covered in the session but at the query time how optimal queries you write is also going to cost you. So if you're going to query very like this is especially true for an in-house observability platform if you're building the kind of queries you're going to run is going to cost you compute units. So can you optimize those? Can you do pre-agregations so that your queries are also going to be cheaper. Okay. So this is just what I spared. Do it at the collector side. The edge filtering do it at the collector side most recommended. There are also some observatory platforms who might give it at pre-ingestion or post injection also. So you can explore that as well. Okay, this is again an example of how you would do edge filtering at the collector side, the hotel collector.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=1451" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:11</a> I'll be sharing this presentation. So just getting this all together. These are the things that we spoke about. There are a lot more ways. Happy to discuss these after the session as well. I'll spend a few minutes in the demo to quickly show. Do we have time for the demo? Maybe a few minutes. &gt;&gt; So, we can use it for &gt;&gt; Okay. Yeah. Okay. So, this is Okay. Okay, this is one observability platform. It is last night because I worked for last night but it could be any observability platform zoom. Yeah.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=1502" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:02</a> Yeah. So basically this is showing you the logs. So this is an example of logs by the way of what you could do. There are going to be two different ways. I'll quickly show them. So this is actually showing you the logs of a notification service and an order service. You can see different types of logs debug info logs getting generated. Okay, if you want to see a trend over time, what all that I have done here is this is actually showing you the count of log lines per severity level. Example, it is telling you at the bottom of the screen. So there are a lot of debug logs rewritten and there are also some info logs and there are probably some other logs also written here. Maybe errors and war ones. There are very less of these. So if you see the trend is that there are a lot of debug logs written. Okay, let us try to drop those and I'll just show you two different ways by which you could do that. So one is at the application side. So what you could do without actually making changes in the application but here this is a spring boot application. You could say that okay I want to just set debug level to info.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=1570" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:10</a> Okay. So you can I'll just Okay. So this is my docker compose file and what I have done is I'm just going to add one line number 153 to 761. This is a typical spring boot configuration. Okay. This is at the application side. You have said that just send me info logs and don't send me anything else. This is one way. This is we'll apply this for an order service here. So this is our okay. We'll apply it for notification service other place. Okay, so there is this hotel collector config for which which is running for my order service. Okay, there are now this is actually showcasing two different ways of how you're sending these logs. I'll quickly spend one minute on that. In this particular case, the notification service is sending the logs directly to an HTTP endpoint. There's no collector in between. In this case, there is a collector. Okay, this is an hotel collector. And what we are going to tell this is just filter out logs.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=1629" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">27:09</a> Yeah. So in this pipeline I'm just going to tell it that it has to filter logs based on this. Okay. Now how would you actually apply this is basically in this particular case. Okay. Okay. So if you have made any changes any changes to the application side you'll have to restart that application which was notification service. Okay. So note here we we'll be restarting the notification service.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=1671" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">27:51</a> It's again another way we should not be doing that because any changes here it's involving changes to your application side. But if you want to apply the changes that we did for order collector service, we would have to just restart the hotel collector in that case and we are not restarting the service. Okay. So basically the advantage again of making changes with the collector is it does not require your application restart. If you make any changes to your application side, even config that I did, it will require changes to your application side. I have just restarted this. I hope it's going to work as expected. And let's see. Okay, so we have just applied those changes. And I think we've stopped getting the debug logs from around 11:00 from order service.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/WGH-CCf5WIU?t=1725" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">28:45</a> And yeah, from even from both of them, we've actually stopped getting the debug logs from 11:00 where we just applied. Let's see this count as well. So while this gets applied and starts showing up here.</p></div></details>
+</div><!--//card-->
+          <div class="card-footer text-muted">
+            <ul class="social-list list-inline mb-0">
+              <li class="list-inline-item"><a  href="https://twitter.com/muktaa"><i class="fab fa-twitter fa-fw"></i></a></li>
+              
+            </ul><!--//social-list-->
+          </div>
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Abstract</h5>
+                <p><p>OpenTelemetry makes observability simple—add an agent and instantly see every service interaction. But this ease creates a hidden trap: teams instrument everything without considering the cost impact, leading to observability bills that consume 10-30% of infrastructure budgets. This talk exposes the real cost crisis behind modern telemetry data. We’ll examine actual cases where companies faced million-dollar annual monitoring bills, break down why high-cardinality metrics create exponential cost growth, and show proven techniques to cut expenses by 60-90% while maintaining full visibility. Through live demonstrations with real production scenarios, you’ll see how simple configuration mistakes create massive data volumes, then learn practical solutions: smart sampling that captures 100% of errors while reducing normal traffic by 95%, edge filtering that stops expensive data before it hits backends, and retention strategies that slash storage costs 60-80%. This isn’t about avoiding OpenTelemetry—it’s about using it smartly. You’ll gain actionable frameworks for cost-controlled implementation, team accountability models, and monitoring tools to prevent bill shock. Leave with battle-tested strategies from companies handling massive scale while controlling costs, plus a practical toolkit for cost-effective observability that finance teams will approve.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Bio</h5>
+                <p><p>Mukta has survived 22 years of production outages, 3 startup exits and somehow still thinks observability is fun. She currently helps Last9 customers implement their Observability needs while keeping their sanity intact.</p></p>
+              </div>
+              
+
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/WGH-CCf5WIU?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/WGH-CCf5WIU/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/WGH-CCf5WIU" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup and tickets</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hcltech.com/geo-presence/india" target="_blank"><img src="../sponsors/hcltech.webp?v=075075399e" style="--trim:13%" alt="HCLTech"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.india.ford.com/about-ford/careers/" target="_blank"><img src="../sponsors/ford.webp?v=7b4d30a9ed" style="--trim:30%" alt="Ford"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.guhatek.com/" target="_blank"><img src="../sponsors/guhatek.webp?v=a30a3273c3" style="--trim:21%" alt="GuhaTek"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.linkedin.com/company/ai-geeks-chennai/" target="_blank"><img src="../sponsors/aigeeks.webp?v=1c6d57ea2a" style="--trim:14%" alt="AI Geeks"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.linkedin.com/groups/14496299" target="_blank"><img src="../sponsors/chennaisre.webp?v=3b2103059c" style="--trim:22%" alt="Chennai SRE"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.linkedin.com/groups/14523715/" target="_blank"><img src="../sponsors/srecommunitycoimbatore.webp?v=d51202c3b7" style="--trim:18%" alt="SRE Community Coimbatore"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK"><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA" checked><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$1K-5K"><span>$1K-5K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$5K-10K"><span>$5K-10K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$10K-25K"><span>$10K-25K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$25K+"><span>$25K+</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #8a4175; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #e73830; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: underline; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer py-5 theme-bg-primary">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        <div class="py-4 text-center">
+            <video class="lazy-loop" poster="/assets/maupa GIF.poster.webp?v=a31d6d6197" aria-label="SREday Maupa" muted loop playsinline preload="none" style="width:400px;max-width:100%;height:auto;aspect-ratio:1/1;"><source data-src="/assets/maupa GIF.mov?v=1fcff7e491" type='video/quicktime; codecs="hvc1"'><source data-src="/assets/maupa GIF.webm?v=48617e2b00" type="video/webm"></video>
+        </div>
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=66c966f305"></script>
+<script defer src="/assets/js/community.js?v=225c4aa3b8" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: loops load and play only while on screen */(function(){var vs=document.querySelectorAll('video.lazy-loop');if(!vs.length)return;var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType)))return;function go(v){if(!v.dataset.on){v.dataset.on=1;if(v.dataset.src){v.src=v.dataset.src}else{v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src});v.load()}}var p=v.play();p&&p.catch&&p.catch(function(){})}if(!('IntersectionObserver'in window)){vs.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go(e.target):e.target.pause()})},{rootMargin:'300px'});vs.forEach(function(v){io.observe(v)})})()</script>
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Marcin Szymaniuk: ChatGPT, LLMs, and LangChains - A Beginner's Guide | SREday London 2024</title>
+	<link rel="canonical" href="https://sreday.com/2024-london/Marcin_Szymaniuk_TantusData_ChatGPT__LLMs__and_LangChains__A_Beginners_Guide">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Marcin Szymaniuk: ChatGPT, LLMs, and LangChains - A Beginner&#x27;s Guide | SREday London">
+	<meta property="og:description" content="Would you like to do something more than just create prompts for ChatGPT? How about building an application? During the presentation you will get an intuition about what it takes to build the...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2024-london/Marcin_Szymaniuk_TantusData_ChatGPT__LLMs__and_LangChains__A_Beginners_Guide">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/91072ea12e8ac792.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/91072ea12e8ac792.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Marcin Szymaniuk: ChatGPT, LLMs, and LangChains - A Beginner&#x27;s Guide | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Marcin Szymaniuk: ChatGPT, LLMs, and LangChains - A Beginner&#x27;s Guide | SREday London">
+	<meta name="twitter:description" content="Would you like to do something more than just create prompts for ChatGPT? How about building an application? During the presentation you will get an intuition about what it takes to build the...">
+	<meta name="twitter:image" content="https://sreday.com/og/91072ea12e8ac792.jpg">
+	<meta name="twitter:image:alt" content="Marcin Szymaniuk: ChatGPT, LLMs, and LangChains - A Beginner&#x27;s Guide | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Would you like to do something more than just create prompts for ChatGPT? How about building an application? During the presentation you will get an intuition about what it takes to build the...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Twitter conversion tracking base code -->
+<script>
+	!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+	},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+	a=t.getElementsByTagName(n)[0],_later(function(){a.parentNode.insertBefore(u,a)}))}(window,document,'script');
+	twq('config','ofo1h');
+	</script>
+	<!-- End Twitter conversion tracking base code -->
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "ChatGPT, LLMs, and LangChains - A Beginner's Guide",
+ "description": "Would you like to do something more than just create prompts for ChatGPT? How about building an application? During the presentation you will get an intuition about what it takes to build the LLM-base application. From writing the code to production deployment. We will cover tricky aspects like good retrieval, costs or privacy. By the end of the presentation you will understand these kinds of problems: https://tantusdata.com/insights/what-if-the-data-is-too-large-for-the-llm-context/",
+ "thumbnailUrl": [
+  "https://sreday.com/2024-london/teasers/Marcin%20Szymaniuk.png",
+  "https://i.ytimg.com/vi/Q3h0Ql_ahd8/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/Q3h0Ql_ahd8",
+ "url": "https://sreday.com/2024-london/Marcin_Szymaniuk_TantusData_ChatGPT__LLMs__and_LangChains__A_Beginners_Guide.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2024-10-24T09:00:00+01:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2024-london/#event",
+  "name": "SREday London 2024",
+  "url": "https://sreday.com/2024-london/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Crossrail Place, Canary Wharf, E14 5AR, London, UK, Level -2",
+    "addressCountry": "UK"
+   }
+  },
+  "startDate": "2024-09-19T09:00:00+01:00",
+  "endDate": "2024-09-20"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Marcin Szymaniuk",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "TantusData"
+   },
+   "sameAs": "https://www.linkedin.com/in/marcin-szymaniuk/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday London 2024"
+ ],
+ "transcript": "hello everyone today we are going to talk about large language models and how to use long sheet framework to make something a little bit more complex than a single prompt to chart GPD we will be talking about code but code is actually quite simple code you can very easily write the apis descriptions are there but also we will be talking about tricky bits because it's actually quite tricky to make the code work end to end and we will be talking a little bit about the business perspective simply because usually that's the reason you get into the area my name is Martin I am CEO at Tantus data at Tantus data we help our customers with pretty much everything data related from building a data platform up to building a machine learning model putting that that into production and this presentation will be based on our lessons learned from multiple projects have run and it will be extremely compressed version of the workshop we do let's start with a question like this very often you when you scroll the internet you can see headlines like this AI is so good so then the question would be why don't I just copy and paste from chat GPT the problem with that approach is that sometimes AI is super good but sometimes it is extremely stupid it doesn't know whether 9 9.11 is Larter than 9.9 so if it's so stupid what can we do about it what can we really build how can we use llms or let's even ask another question how can you use llm today in a sense what is low hanging fruit so let me show you two examples to start with like sentimental analysis and text categorization and the whole point is that you can very quickly Implement that and basically it's super useful in the business if you don't have that already so what is that about let's say you are in travel industry and you have bunch of comments from your customer so you allow your customers to book hotels you get the reviews and of course you can read the reviews and understand them but if you have millions of them then it becomes super super tricky so one of the thing you can do with can apply large language model to to basically give you the sentiment tell you whether this the comment is positive or not or you can do text categorization so you understand what the customers are talking about whether it's the checking experience whether it's food facilities and so on how do you how do you do that I show you this slide this code just to show that the code can fit in one slide I don't expect you to read that yet you still do but stop we'll go through that one by one the the point is it fits one slide so we Define a chain and chain is a main concept of L chain is basically bunch of operations which happens one after another so the sentiment prompt goes to the chat API and the result of chat API call goes to string output farer so we can Fringe the result and the whole point is that this pipe operator is passing output of one operation to another so what is chat API chat API is basically an object you define in this case it's open AI API but one of the value proposition from L chain is that it allows you to switch between multiple models multiple apis very easily and in a very transparent way so if you want to test how good Google gini will be compared to open AI or how good the anthropy could be this is super easy and you don't really have to go into the details of every single API and you define the exact model you want to use and here is one of the one of the tracks because when you use a library it's super tempting to to use the best library ever the the most modern one but here it's not only about how well it will solve your business case but also about the bill which will come and there are huge differences between the the builds uh the the prices so keep that in mind and make sure that what whatever you implement it makes sense in context of your business use case that the bill will be basically Justified and then we Define a prompt you are expert in sentiment analysis justify if the website comment is positive or negative answer in one word positive or negative and that is system prompt because we Define system message and human message the whole point of system prompt is that you as an engineer Define your expected behavior of your chatbot of your application and then when a sneaky user comes and tries to do something opposite to what system prompt does then system prompt should win that's how the models were trained system prompt should have higher priority it doesn't always work but at least that's your kind first line of defense from sneaky users so once again it into one slide we are reading the comments from an array usually you want to connect to a database right back to a database but you get the point it is easy yet in some cases it will really not do what you ask it to do and you could argue okay if the comment is who are you CH GPT it's not positive it's not negative the answer Could Be You could argue that okay it's an intelligent answer but it that didn't really do what you wanted it to do so you have to be aware that every now and then you will get unexpected answers so if you are in a group of people who have huge expectation that AI should be intelligent responsible ethical and so on you really need to understand that it is as good as the data it was trained on and there is some random Factor so you need to build some intuition about what to really expect but coming back to the code and the framework why do we need that first of all it's a good obstruction of multiple apis and you don't have to deal with details of them other than that you get great Community great support lots of examples and that Community actually has built lots of connectors so connectors like postgress Google search elastic search because the reality is that the models has been trained some time ago and they have no idea about recent events or they have no idea about what happens in your business so you need to have a way of adding an external knowledge to the models if you ask about s day London 2024 and I explicitly say don't use search it says the 2024 summer par Olympics in London also known as s day London 2024 is fictional or unspecified event and so on the event I'm at does not seem to be a fictional one is it a practical problem in a business let's say so this is actually another another example what does not really work when you ask GPT 3.5 so the old model what is L chain it doesn't really know that if you ask if you build a travel assistant so that's one of the project we've been building if you build a travel assistant and your customer says I need an apartment re elevator in London the model has to know what's in your offer what's the pricing what's the availability and so on and about the long chain question it comes up with an answer it doesn't really admit it doesn't know what Lang chain is but it just figures out okay Lang so it's something about language and chain so it's something about the blockchain and it comes up with complete nonsense answer so how do we fix that so far we've been just sending a prompt to nlm and we've been hoping that it will give give us an answer what we'll do now we will use a technique called retrieval argumented generation so the retrieval part is that we retrieve data from somewhere and we provide it to the prompt in this case we'll just read documentation file from L chain and we will hope that the llm will be smart enough to read the documentation and answer our question so we're reading the file we create a little bit more complex prompt helped me understand what L is based on the content of the markdown file and we just pass the the entire content to an llm but that's cheating because we could as well read the documentation right or if it's just a single file in real world scenarios you have to deal with many files coming from many sources from even databases and so on and the selection is huge and the problem you'll have to solve is what data you need to deliver to an LM in order for it to be able to serve the purpose and one of the tool which is becoming very popular and with the growth of large language models is called Vector embeddings the idea is super simple you get text you transform it into a vector into bunch of numbers and then the promise from those vectors is that if you have two texts which are similar in meaning then the vectors produced by them will be also close to each other and the a bit naive way of using that would be that if you have a request from customer I need an apartment with elevator in London it will be close to apartment with elevator in London it will be far away from an apartment with no elevator mentioned far away from ctage in corwell whatever is not Rel relevant that does not always work but I wanted to emphasize on this word elevator because in a project we've been building we realized that these kind of systems are super good at understanding that for instance lift and elevators elevator are to the same are pretty much the same thing so this is where Vector search Vector are better than just simple keyword search but if you have such a tool you the the whole idea is that you iiz your document base you put that into Vector database so it's becoming indexed and then based on that index you know what to deliver to n llm but just the fact Vector embeddings are popular Vector databases are popular does not necessarily mean you have to use them or you have to use only them the reality is that if you already have a database plastic SE some search API why not to use it so usually you actually do that in a hybrid manner whatever works in your use case and the problem with that is you have to figure out what works in your use case because there is no single approach all use cases are different then how much time do we have history handling very quickly let's say the customer comes with this question and then that's usually not the end of the discussion usually they realize okay maybe I don't have budget for it's too hard to find an apartment with elevator I need washing machine but just skip the elevator what it really means he wants London and washing machine and you could rewrite that statement into I need an apartment with washing machine in London and it's the the longer the conversation is you need to find a way of condensating it and making sure that you are searching for something relevant because the word elevator is not relevant anymore and you get tools to which are helpful in all these kind of tricky operations you get structured output so you can say that L that you want an llm to talk to you in Json instead of talking to you in fre text you have agents you can allow llm to orchestrate for you but overall when we are talking about what's easy what's not the list of easy bits is really short writing some code which is working so so for a demo is quite quick everything else becomes the tricky bit so why and what are the tricky bits if you have this question and if you have a look at the website you can realize that okay this is something in Cornwell it's a cottage it's quite cheap and if you compare it to another listing which is and a pricey apartment in London those are two completely different listings from the point of view of a customer but if you put that into Vector embeddings can you read yeah that's the problem you cannot read that right because most of the vector embeddings has been trained on kind of General language and if you put descriptions from a very narrow domain it happens that most of the documents look very alike to to the embeddings to the vector database and that's the problem you have to solve as an engineer you have to figure out which out of 150 listings which all of them has score 0.89 which of them should be sent to an llm unfortunately magic does not exist you still yeah you have tools but you have to find a way of using them one of the secret ingredient would be quite obvious if you split the docents and if you experiment with them that that will help you but that's a bit too simple because if I say okay split the documents and play with that would be like saying okay draw two circles and complete an owl something is missing in between so you can scan this QR code we describe one of the one of the more Advanced Techniques but overall you have to play with size of the Chun you have to play with context so for instance if you you are splitting a PDF document if you take a chunk out of PDF document it doesn't make sense unless you keep the information about Which chapter it's coming from and PDF documents are Tricky by themselves because simply they are optimized for printing not for reading by a computer so if you parse them usually have to experiment with multiple parser and see which output would be the most readable for the llm and then if you are using this if you figure out the way of splitting the documents and how you search you can use multiple techniques for search and usually you want to do hybrid usually you want to get many candidates and then having a specialized rerank techniques for your specific use case but all of that leads us to a conclusion that okay it was supposed to be Ai and so smart and so on but we are back to square one and I would say it's not a surprise but the it's all about the data quality it's all about providing the right data for The Right Use card for the right question it's all about careful engineering and if you expect that this approach Shut Up And Take My Money if you expect that it will work I'm sorry I it didn't work uh for us I didn't see any any tool which is mag magically solving this problem all the tools in the area are quite new some of them are growing really fast which is on one hand good but on the other hand it introduce extra instability so what is tricky testing is extremely tricky so and especially testing with the real customers so testing is tricky because you don't really you don't really have a deterministic system so whatever is the terministic in your system like search you can test but then the output from LMS you cannot have a regular unit test for that there are techniques of testing that but they are always not deterministic and you don't have a way of forcing a model to behave in exactly the same way even though the customer even if the customer query is exactly the same then open source in the large language model World means something completely different from open source in in software because simply because you have the code or you have even the weights of the model does not mean you know what data it was trained on and even if you have the data it doesn't necessarily mean that you can reproduce that and and use it because you don't have such a big and expensive infrastructure the reason for using open source we've encountered is mostly because of the Privacy so you need to have this understanding that if your application is pulling the data from the database and processing it then eventually it will be sent to an llm which means if you're using open AI or Google it's it will be sent there and in some cases it is perfectly fine and that's the easiest possible way of building a quick solution or or quick prototype but in some cases this is just not acceptable because of the data sensitivity and that's why one of the reason uh companies are building their own infrastructure with their own private LM it could be the open source like like Lama but but they have they they basically control that then cost cost calculation is quite tricky in a sense yeah you have the price list from the API providers but there are like differences like they use different tokenizers and so on but at least there you can do back of the envelope if you decide to build your own infrastructure and it it becomes much much tricker because you have huge investment up front and you have no idea how the users will eventually be using the system so lots of blurry areas there will always be risk there will always be risk and if you are building some rocket launching system I would say probably don't go with llms which are very generic systems but I would not be very very afraid of AI taking over the the human Humanity or or you're losing jobs nothing like that nothing like that will happen there is a big potential you have to be just aware of the downsides and of realistic scope adjustment overall working with this kind of system is super nice because you get to experiment a lot and it's sometimes feels like a research I just need to warn that it's very easy it's very easy to end up in never ending research so you have to be pragmatic you have to keep in mind what you really want to achieve in the business and I managed to complete on time please sign up to to a newsletter if you were about to start if you're interested in this kind of subjects but now I would be super happy to answer your questions and I understand that I went through lots of various aspects I'd be happy to talk to you outside as well"
+}</script>
+	
+<meta name="build" content="994d2fda35a6">
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script>_later(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CQ2KV6LK8G';document.head.appendChild(s)})</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CQ2KV6LK8G');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17496979257');
+</script>
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	.theme-bg-primary {
+		background: #713660;
+	}
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+	}
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.9); color: var(--brand); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html">
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	<div id="home" class="hero-block">
+		<div id="hero-carousel" class="hero-carousel carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+			<div class="carousel-inner">
+				
+				<div class="carousel-item tinted active" style="background:url('../photos/london-2022-0.webp?v=93408224bd') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-1.webp?v=afdace342b') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-2.webp?v=9613b6cc38') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-3.webp?v=e90869425e') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-4.webp?v=e027907d42') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2022-5.webp?v=d4b542d59f') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-0.webp?v=6f56e3ec71') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-1.webp?v=39516b3bea') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-2.webp?v=2ec69187b6') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-3.webp?v=16d497ef3f') no-repeat center; background-size: cover;"></div>
+				
+			</div>
+
+		</div>
+		<div class="container">
+			<div class="hero-text-block text-center" style="max-width: 100%;">
+				<h1 class="logo retro mb-4"><img src="/assets/images/sreday_sticker.webp?v=d9588af3ae" alt="SREday" style="height: 200px;"></h1>
+				
+				<h2 class="text-white mb-3">Site Reliability, DevOps and Cloud</h2>
+				<h3 class="text-white"><i class="far fa-calendar-alt me-2"></i>Sep 19-20, 2024 <i class="fas fa-map-marker-alt mx-2"></i>London, UK</h3>
+				<div class="hero-cta hero-cta-row">
+					
+					<ul class="social-list list-inline" style="margin:0;">
+						<li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href="https://chat.whatsapp.com/KS1ce0jAHmNGAiOAoZG6zo"><i class="fab fa-whatsapp fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+						<li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+					</ul>
+					
+					<a class="btn btn-secondary btn-lg cta-right" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK6OBFSKr0ossbkyDfAMz_ix" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="white" style="vertical-align:middle;margin-right:6px"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>Playlist</a>
+					
+			    </div>
+				
+			</div><!--//hero-text-block-->
+		</div><!--//container-->
+
+	</div><!--//hero-block-->
+	
+
+	<div class="stats-block theme-bg-primary text-white py-4 text-center">
+		<div class="container">
+			<div class="row">
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">2</div>
+						<div class="unit">Days</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						
+						
+						<div class="number">55</div>
+						<div class="unit">Speakers</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">6</div>
+						<div class="unit">Tracks</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">250+</div>
+						<div class="unit">Attendees</div>
+					</div><!--//item-->
+				</div><!--//col-->
+			</div>
+		</div><!--//container-->
+	</div><!--//stats-block-->
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+<section id="speakers-section" class="speakers-section section spk-glass">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <h1 class="section-heading talk-title text-center mb-4">ChatGPT, LLMs, and LangChains - A Beginner's Guide</h1>
+    <p class="talk-line aeo-hidden">Talk by Marcin Szymaniuk (TantusData) at SREday London 2024, Sep 19-20, 2024, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Marcin Szymaniuk.webp?v=e749767040" class="card-img-top rounded-0" alt="Marcin Szymaniuk"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/marcin-szymaniuk/" aria-label="Marcin Szymaniuk on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Marcin Szymaniuk</h5>
+            <div class="card-text mb-3">
+              <div class="meta">TantusData</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/Q3h0Ql_ahd8?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> hello everyone today we are going to talk about large language models and how to use long sheet framework to make something a little bit more complex than a single prompt to chart GPD we will be talking about code but code is actually quite simple code you can very easily write the apis descriptions are there but also we will be talking about tricky bits because it's actually quite tricky to make the code work end to end and we will be talking a little bit about the business perspective simply because usually that's the reason you get into the area my name is Martin I am CEO at Tantus data at Tantus data we help our customers with pretty much everything data related from building a data platform up to building a machine learning model putting that that into production and this presentation will be based on our lessons learned from multiple projects have run and it will be extremely compressed version of the workshop we do let's start with a question like this very often you when you scroll the internet you can see headlines like this AI is so good so then the question would be why don't I just copy and paste from chat GPT the problem with that approach is that sometimes AI is super good but sometimes it is extremely stupid it doesn't know whether 9 9.11 is Larter than 9.9 so if</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Q3h0Ql_ahd8?t=95" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:35</a> it's so stupid what can we do about it what can we really build how can we use llms or let's even ask another question how can you use llm today in a sense what is low hanging fruit so let me show you two examples to start with like sentimental analysis and text categorization and the whole point is that you can very quickly Implement that and basically it's super useful in the business if you don't have that already so what is that about let's say you are in travel industry and you have bunch of comments from your customer so you allow your customers to book hotels you get the reviews and of course you can read the reviews and understand them but if you have millions of them then it becomes super super tricky so one of the thing you can do with can apply large language model to to basically give you the sentiment tell you whether this the comment is positive or not or you can do text categorization so you understand what the customers are talking about whether it's the checking experience whether it's food facilities and so on how do you how do you do that I show you this slide this code just to show that the code can fit in one slide I don't expect you to read that yet you still do but stop we'll go through that one by one the the point is</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Q3h0Ql_ahd8?t=188" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:08</a> it fits one slide so we Define a chain and chain is a main concept of L chain is basically bunch of operations which happens one after another so the sentiment prompt goes to the chat API and the result of chat API call goes to string output farer so we can Fringe the result and the whole point is that this pipe operator is passing output of one operation to another so what is chat API chat API is basically an object you define in this case it's open AI API but one of the value proposition from L chain is that it allows you to switch between multiple models multiple apis very easily and in a very transparent way so if you want to test how good Google gini will be compared to open AI or how good the anthropy could be this is super easy and you don't really have to go into the details of every single API and you define the exact model you want to use and here is one of the one of the tracks because when you use a library it's super tempting to to use the best library ever the the most modern one but here it's not only about how well it will solve your business case but also about the bill which will come and there are huge differences between the the builds uh the the prices so keep that in mind and make sure that what whatever you implement it makes sense in context of your business use case that the bill will be basically</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Q3h0Ql_ahd8?t=281" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:41</a> Justified and then we Define a prompt you are expert in sentiment analysis justify if the website comment is positive or negative answer in one word positive or negative and that is system prompt because we Define system message and human message the whole point of system prompt is that you as an engineer Define your expected behavior of your chatbot of your application and then when a sneaky user comes and tries to do something opposite to what system prompt does then system prompt should win that's how the models were trained system prompt should have higher priority it doesn't always work but at least that's your kind first line of defense from sneaky users so once again it into one slide we are reading the comments from an array usually you want to connect to a database right back to a database but you get the point it is easy yet in some cases it will really not do what you ask it to do and you could argue okay if the comment is who are you CH GPT it's not positive it's not negative the answer Could Be You could argue that okay it's an intelligent answer but it that didn't really do what you wanted it to do so you have to be aware that every now and then you will get unexpected answers so if you are in a group of people who have huge expectation that AI should be intelligent responsible ethical and so on you really need to understand that it</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Q3h0Ql_ahd8?t=375" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:15</a> is as good as the data it was trained on and there is some random Factor so you need to build some intuition about what to really expect but coming back to the code and the framework why do we need that first of all it's a good obstruction of multiple apis and you don't have to deal with details of them other than that you get great Community great support lots of examples and that Community actually has built lots of connectors so connectors like postgress Google search elastic search because the reality is that the models has been trained some time ago and they have no idea about recent events or they have no idea about what happens in your business so you need to have a way of adding an external knowledge to the models if you ask about s day London 2024 and I explicitly say don't use search it says the 2024 summer par Olympics in London also known as s day London 2024 is fictional or unspecified event and so on the event I'm at does not seem to be a fictional one is it a practical problem in a business let's say so this is actually another another example what does not really work when you ask GPT 3.5 so the old model what is L chain it doesn't really know that if you ask if you build a travel assistant</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Q3h0Ql_ahd8?t=468" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:48</a> so that's one of the project we've been building if you build a travel assistant and your customer says I need an apartment re elevator in London the model has to know what's in your offer what's the pricing what's the availability and so on and about the long chain question it comes up with an answer it doesn't really admit it doesn't know what Lang chain is but it just figures out okay Lang so it's something about language and chain so it's something about the blockchain and it comes up with complete nonsense answer so how do we fix that so far we've been just sending a prompt to nlm and we've been hoping that it will give give us an answer what we'll do now we will use a technique called retrieval argumented generation so the retrieval part is that we retrieve data from somewhere and we provide it to the prompt in this case we'll just read documentation file from L chain and we will hope that the llm will be smart enough to read the documentation and answer our question so we're reading the file we create a little bit more complex prompt helped me understand what L is based on the content of the markdown file and we just pass the the entire content to an llm but that's cheating because we could as well read the documentation right or if it's just a single file in real world scenarios you have to deal with many files coming from</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Q3h0Ql_ahd8?t=563" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:23</a> many sources from even databases and so on and the selection is huge and the problem you'll have to solve is what data you need to deliver to an LM in order for it to be able to serve the purpose and one of the tool which is becoming very popular and with the growth of large language models is called Vector embeddings the idea is super simple you get text you transform it into a vector into bunch of numbers and then the promise from those vectors is that if you have two texts which are similar in meaning then the vectors produced by them will be also close to each other and the a bit naive way of using that would be that if you have a request from customer I need an apartment with elevator in London it will be close to apartment with elevator in London it will be far away from an apartment with no elevator mentioned far away from ctage in corwell whatever is not Rel relevant that does not always work but I wanted to emphasize on this word elevator because in a project we've been building we realized that these kind of systems are super good at understanding that for instance lift and elevators elevator are to the same are pretty much the same thing so this is where Vector search Vector are better than just simple keyword search but if you have such a tool you the the whole idea is that you</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Q3h0Ql_ahd8?t=659" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:59</a> iiz your document base you put that into Vector database so it's becoming indexed and then based on that index you know what to deliver to n llm but just the fact Vector embeddings are popular Vector databases are popular does not necessarily mean you have to use them or you have to use only them the reality is that if you already have a database plastic SE some search API why not to use it so usually you actually do that in a hybrid manner whatever works in your use case and the problem with that is you have to figure out what works in your use case because there is no single approach all use cases are different then how much time do we have history handling very quickly let's say the customer comes with this question and then that's usually not the end of the discussion usually they realize okay maybe I don't have budget for it's too hard to find an apartment with elevator I need washing machine but just skip the elevator what it really means he wants London and washing machine and you could rewrite that statement into I need an apartment with washing machine in London and it's the the longer the conversation is you need to find a way of condensating it and making sure that you are searching for something relevant because the word elevator is not relevant anymore and you get tools to which are helpful in all these kind of</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Q3h0Ql_ahd8?t=755" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:35</a> tricky operations you get structured output so you can say that L that you want an llm to talk to you in Json instead of talking to you in fre text you have agents you can allow llm to orchestrate for you but overall when we are talking about what's easy what's not the list of easy bits is really short writing some code which is working so so for a demo is quite quick everything else becomes the tricky bit so why and what are the tricky bits if you have this question and if you have a look at the website you can realize that okay this is something in Cornwell it's a cottage it's quite cheap and if you compare it to another listing which is and a pricey apartment in London those are two completely different listings from the point of view of a customer but if you put that into Vector embeddings can you read yeah that's the problem you cannot read that right because most of the vector embeddings has been trained on kind of General language and if you put descriptions from a very narrow domain it happens that most of the documents look very alike to to the embeddings to the vector database and that's the problem you have to solve as an engineer you have to figure out which out of</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Q3h0Ql_ahd8?t=849" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:09</a> 150 listings which all of them has score 0.89 which of them should be sent to an llm unfortunately magic does not exist you still yeah you have tools but you have to find a way of using them one of the secret ingredient would be quite obvious if you split the docents and if you experiment with them that that will help you but that's a bit too simple because if I say okay split the documents and play with that would be like saying okay draw two circles and complete an owl something is missing in between so you can scan this QR code we describe one of the one of the more Advanced Techniques but overall you have to play with size of the Chun you have to play with context so for instance if you you are splitting a PDF document if you take a chunk out of PDF document it doesn't make sense unless you keep the information about Which chapter it's coming from and PDF documents are Tricky by themselves because simply they are optimized for printing not for reading by a computer so if you parse them usually have to experiment with multiple parser and see which output would be the most readable for the llm and then if you are using this if you figure out the way of splitting the documents and how you search you can use multiple techniques for search and usually you want to do hybrid usually you want to get many candidates and then</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Q3h0Ql_ahd8?t=943" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:43</a> having a specialized rerank techniques for your specific use case but all of that leads us to a conclusion that okay it was supposed to be Ai and so smart and so on but we are back to square one and I would say it's not a surprise but the it's all about the data quality it's all about providing the right data for The Right Use card for the right question it's all about careful engineering and if you expect that this approach Shut Up And Take My Money if you expect that it will work I'm sorry I it didn't work uh for us I didn't see any any tool which is mag magically solving this problem all the tools in the area are quite new some of them are growing really fast which is on one hand good but on the other hand it introduce extra instability so what is tricky testing is extremely tricky so and especially testing with the real customers so testing is tricky because you don't really you don't really have a deterministic system so whatever is the terministic in your system like search you can test but then the output from LMS you cannot have a regular unit test for that there are techniques of testing that but they are always not deterministic and you don't have a way of forcing a model to behave in exactly</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Q3h0Ql_ahd8?t=1039" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:19</a> the same way even though the customer even if the customer query is exactly the same then open source in the large language model World means something completely different from open source in in software because simply because you have the code or you have even the weights of the model does not mean you know what data it was trained on and even if you have the data it doesn't necessarily mean that you can reproduce that and and use it because you don't have such a big and expensive infrastructure the reason for using open source we've encountered is mostly because of the Privacy so you need to have this understanding that if your application is pulling the data from the database and processing it then eventually it will be sent to an llm which means if you're using open AI or Google it's it will be sent there and in some cases it is perfectly fine and that's the easiest possible way of building a quick solution or or quick prototype but in some cases this is just not acceptable because of the data sensitivity and that's why one of the reason uh companies are building their own infrastructure with their own private LM it could be the open source like like Lama but but they have they they basically control that then cost cost calculation is quite tricky in a sense yeah you have the price list from the API providers but there are like differences like they use different</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Q3h0Ql_ahd8?t=1133" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:53</a> tokenizers and so on but at least there you can do back of the envelope if you decide to build your own infrastructure and it it becomes much much tricker because you have huge investment up front and you have no idea how the users will eventually be using the system so lots of blurry areas there will always be risk there will always be risk and if you are building some rocket launching system I would say probably don't go with llms which are very generic systems but I would not be very very afraid of AI taking over the the human Humanity or or you're losing jobs nothing like that nothing like that will happen there is a big potential you have to be just aware of the downsides and of realistic scope adjustment overall working with this kind of system is super nice because you get to experiment a lot and it's sometimes feels like a research I just need to warn that it's very easy it's very easy to end up in never ending research so you have to be pragmatic you have to keep in mind what you really want to achieve in the business and I managed to complete on time please sign up to to a newsletter if you were about to start if you're interested in this kind of subjects but now I would be super happy to answer</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Q3h0Ql_ahd8?t=1227" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:27</a> your questions and I understand that I went through lots of various aspects I'd be happy to talk to you outside as well</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Abstract</h5>
+                <p><p>Would you like to do something more than just create prompts for ChatGPT? How about building an application? During the presentation you will get an intuition about what it takes to build the LLM-base application. From writing the code to production deployment. We will cover tricky aspects like good retrieval, costs or privacy. By the end of the presentation you will understand these kinds of problems: <a href="https://tantusdata.com/insights/what-if-the-data-is-too-large-for-the-llm-context/">https://tantusdata.com/insights/what-if-the-data-is-too-large-for-the-llm-context/</a></p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Bio</h5>
+                <p><p>Specialising in monetising big data for clients since the 07's, Marcin is leading a team of seasoned data engineers specialised in everything data: Data Engineering, ML, ML-ops, and Cloud. Marcin is an expert in non-standard issues and those more run-down-the-mill that must be solved quickly and conveniently. His experience spans industries and various project sizes. But his speciality remains the area of AI, Ml and deployment. Marcin's professional journey boasts collaborations with industry titans such as Apple, Spotify and Telia, as well as, nurturing startups. Such rich expertise makes him an excellent speaker.</p></p>
+              </div>
+              
+
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/Q3h0Ql_ahd8?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/Q3h0Ql_ahd8/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/Q3h0Ql_ahd8" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup and tickets</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://coralogix.com/" target="_blank"><img src="../sponsors/coralogix.webp?v=e823fcd01e" style="--trim:25%" alt="Coralogix"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://oxfordknight.co.uk/" target="_blank"><img src="../sponsors/oxfordknight.png?v=6230aed1c6" style="--trim:19%" alt="Oxford Knight"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.getport.io/" target="_blank"><img src="../sponsors/port.png?v=bf1c530e31" style="--trim:35%" alt="Port"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://riversafe.co.uk/devopsservices/" target="_blank"><img src="../sponsors/riversafe.webp?v=bd6800f7ea" style="--trim:41%" alt="RiverSafe"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.talos.dev/" target="_blank"><img src="../sponsors/sidero.webp?v=02ffc0b6f1" style="--trim:24%" alt="Sidero"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://spacelift.io/" target="_blank"><img src="../sponsors/spacelift.webp?v=f5cf7b9b02" style="--trim:32%" alt="Spacelift"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://kubekon.com/" target="_blank"><img src="../sponsors/k8sug.webp?v=f00e763275" style="--trim:24%" alt="K8SUG"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://kubespaces.io/" target="_blank"><img src="../sponsors/kubespaces.webp?v=3964c26428" style="--trim:17%" alt="KubeSpaces"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.netdata.cloud/" target="_blank"><img src="../sponsors/netdata.webp?v=3ae68df1c0" style="--trim:39%" alt="Netdata"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.runwhen.com/" target="_blank"><img src="../sponsors/runwhen.webp?v=a296d447e7" style="--trim:33%" alt="RunWhen"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.starterai.dev/" target="_blank"><img src="../sponsors/starterai.webp?v=31f6720601" style="--trim:0%" alt="StarterAI"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show/" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$1K-5K"><span>$1K-5K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$5K-10K"><span>$5K-10K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$10K-25K"><span>$10K-25K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$25K+"><span>$25K+</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:mark@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #8a4175; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #e73830; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: underline; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:mark@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer py-5 theme-bg-primary">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://chat.whatsapp.com/KS1ce0jAHmNGAiOAoZG6zo"><i class="fab fa-whatsapp fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        <div class="py-4 text-center">
+            <video class="lazy-loop" poster="/assets/maupa GIF.poster.webp?v=a31d6d6197" aria-label="SREday Maupa" muted loop playsinline preload="none" style="width:400px;max-width:100%;height:auto;aspect-ratio:1/1;"><source data-src="/assets/maupa GIF.mov?v=1fcff7e491" type='video/quicktime; codecs="hvc1"'><source data-src="/assets/maupa GIF.webm?v=48617e2b00" type="video/webm"></video>
+        </div>
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=66c966f305"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: loops load and play only while on screen */(function(){var vs=document.querySelectorAll('video.lazy-loop');if(!vs.length)return;var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType)))return;function go(v){if(!v.dataset.on){v.dataset.on=1;if(v.dataset.src){v.src=v.dataset.src}else{v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src});v.load()}}var p=v.play();p&&p.catch&&p.catch(function(){})}if(!('IntersectionObserver'in window)){vs.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go(e.target):e.target.pause()})},{rootMargin:'300px'});vs.forEach(function(v){io.observe(v)})})()</script>
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

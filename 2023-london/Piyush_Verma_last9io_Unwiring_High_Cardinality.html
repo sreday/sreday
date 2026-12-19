@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Piyush Verma: Unwiring High Cardinality | SREday London 2023</title>
+	<link rel="canonical" href="https://sreday.com/2023-london/Piyush_Verma_last9io_Unwiring_High_Cardinality">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Piyush Verma: Unwiring High Cardinality | SREday London">
+	<meta property="og:description" content="Observability relies on metrics as a crucial aspect, providing a cost-effective and speedy way to address SDLC and Software health queries. From combating Noisy Neighbors to battling in the Streaming...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2023-london/Piyush_Verma_last9io_Unwiring_High_Cardinality">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/ff8317c89745f52b.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/ff8317c89745f52b.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Piyush Verma: Unwiring High Cardinality | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Piyush Verma: Unwiring High Cardinality | SREday London">
+	<meta name="twitter:description" content="Observability relies on metrics as a crucial aspect, providing a cost-effective and speedy way to address SDLC and Software health queries. From combating Noisy Neighbors to battling in the Streaming...">
+	<meta name="twitter:image" content="https://sreday.com/og/ff8317c89745f52b.jpg">
+	<meta name="twitter:image:alt" content="Piyush Verma: Unwiring High Cardinality | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Observability relies on metrics as a crucial aspect, providing a cost-effective and speedy way to address SDLC and Software health queries. From combating Noisy Neighbors to battling in the Streaming...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Twitter conversion tracking base code -->
+<script>
+	!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+	},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+	a=t.getElementsByTagName(n)[0],_later(function(){a.parentNode.insertBefore(u,a)}))}(window,document,'script');
+	twq('config','ofo1h');
+	</script>
+	<!-- End Twitter conversion tracking base code -->
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Unwiring High Cardinality",
+ "description": "Observability relies on metrics as a crucial aspect, providing a cost-effective and speedy way to address SDLC and Software health queries. From combating Noisy Neighbors to battling in the Streaming Wars and dealing with the pulse of High Cardinality, what are the best workflows to deal with it?",
+ "thumbnailUrl": [
+  "https://sreday.com/2023-london/teasers/Piyush%20Verma.png",
+  "https://i.ytimg.com/vi/u1GycefvB6k/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/u1GycefvB6k",
+ "url": "https://sreday.com/2023-london/Piyush_Verma_last9io_Unwiring_High_Cardinality.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2023-10-19T09:00:00+01:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2023-london/#event",
+  "name": "SREday London 2023",
+  "url": "https://sreday.com/2023-london/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Crossrail Place, Canary Wharf, E14 5AR, London, UK, Level -2",
+    "addressCountry": "UK"
+   }
+  },
+  "startDate": "2023-09-14T09:00:00+01:00",
+  "endDate": "2023-09-15"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Piyush Verma",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "last9.io"
+   },
+   "sameAs": "https://www.linkedin.com/in/meson10/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday London 2023"
+ ],
+ "transcript": "Unwiring high cardinality. Does everybody know what metric cardinality is? No? Okay, cool. Perfect. Yeah. Yeah. For you, it's boring. For you, maybe something yes. And yeah. And then later half of the talk is for you. Yeah. Cool. How many of you know what self-driving cars are? Yeah. You know, it's so funny, like every time you say self-driving cars, people assume they're all electric cars. Nobody assumes that a regular fuel car could be self-driving as well. Somehow nobody assumes that. So anyway, uh, so that's a Waymo. Uh Now imagine when a Waymo runs, it's on the street. Have any Okay, who has been inside a self-driving car? Not the Tesla. Anybody? No? Okay. Does anybody want to be inside a self-driving car? That's it. What about the rest of you, man? Like, what are you going to do? Yeah. Okay, followers. Okay. Waiting for waiting for reviews. All right. Cool. You know, how does a self-driving car run? You know, there's signal coming in. You know, there are lidars which are constantly scanning and there's information coming in. Then there cameras as well. You know, and their radars as well. Would you trust a self-driving car if it did not have any of these three? Even if it doesn't work, doesn't matter, right? But they brand it and you believe it. Yeah, now I feel safe inside the car, right? Cars are getting reliable because they claim they have this. Because they have this instrumentation, you know, like constantly hammering the street with millions of radar points. We don't even know what they look like. We don't even care what they are, but they're constantly doing that. And that gives us a sense of reliability. But with software, we run blind. We don't care. I mean, yeah, we swipe a card on Datadog and say, I got some observability. I can measure certain stuff. More sensors means more metrics. More metrics means more knowledge. More knowledge means more reliability. I assume so. Let's explain what a metric looks like. You know, I'm going to go down to the distal down to what a metric looks like. Do you guys use metrics in your software? Who doesn't use metrics? It's okay. It's the last time you will raise your hand for this. Like, does anybody not use metrics? No? Who loves traces? So, yes by traces. You save 100% of them? You save 100% of your traces? Where does that money come from to save 100% of the traces? Oh, okay. Oh, so you save other people's traces. Oh, okay. Oh, you trace your own trace? Oh, okay. All right. Okay. So, uh Anyway, so anytime you look at a graph or a chart, right? It's effectively a metric. You know, they're the fundamental backbone of everything. Let's distill it down. I want you to imagine a cube. This is the smallest datum that will exist which holds a recording for a certain amount of time. Now, the key thing here is it's a certain amount of time. It's not at a point of time. What that means is say you're emitting a metric and you say, I want to I want to measure CPU usage for 30 seconds at time T1, which represents T1 minus 30 seconds. Because there is no recording at every single interval of time. Time is infinite. You cannot have that. So every smallest datum that you capture, which is for a particular timestamp for a period of a recording. So it cannot be broken down further. So assume that to be the smallest atomic unit of your recording and your reading, which cannot be dissected further. Now think about it. If I say I save every 30 seconds in an hour, I would have 7200 if that is that many data points. But if I save it every hour, I'll only have one. So you can think of this as resolution of saving more or less data, but as you go higher in the resolution, you cannot dissect it further because you no longer can tell which point in that point of time would it be. So if I have a recording for an hour, you cannot tell whether at the minute one the value was this or minute two the value was this or minute three the value was this. So that's the smallest cube I want you to imagine. And then everything is built on top of it. So you can stack these cubes. You want more recordings, you will keep stacking them. Now, this got multiple dimensions here. The cube. Each one of these dimensions are the attributes for which it can be saved. Now, when I say CPU, uh you understand CPU usage, right? Everybody? Okay, great. So when I say CPU usage, for what? For a server located where? In a particular data center, in a particular region or an IP address, anything that can uniquely identify the recording so that I can later use it. So these are dimensions. Now, in case of a server, it will fairly straightforward. You can use an IP address. But not all IP addresses are going to be unique. So at some point of time, you would require a subnet as well or something as well. So these additional information that you keep are called dimensions of a metric. So far so good? Okay, the next one. Now, it's not always just about, you know, when I say metrics, people always assume it's going to be infrastructure. Nobody has ever imagined it could be application metrics as well. So for the rest of the talk, I'm only going to imagine non-CPU stuff, non-resource stuff, non-memory. You have a raised hand. Oh, you support this stance. All right. You are my team. All right, cool. All right, cool. We got one follower. All right, yes. Yeah. You get one T-shirt after this. Yeah. This one do you want? Okay. So, uh so I'm going to take an example of payment completion. You know, like, uh say assume you're tracking payment completion. First of all, a lot of people get baffled. Oh, can I track payment completion using metrics? Sure you can. You must. Am I disturbing anything? Okay. So, so payment completion seconds, right? Now, say we're going to record how long does a user take to complete a payment if you're a payment provider. What are the dimensions that will be unique for us? Well, one would be the mode of the payment. Let's say I pick up a credit card. Now, next to it, there's a timestamp to it and there is a value next to it. Let's break this down further. Here's a metric name, which is the first part. Then are the dimensions of it. What does this duration fall in? Because the duration could be one second, two seconds, three seconds, four seconds. You cannot record every single second, so you put them in a bucket. A bucket of saying, I'll have zero to five, five to 10, 10 to 15 or whatever your resolution looks like. Now, the more number of buckets you create, the more the finer your resolution will be and observability would be, but the more data you generate. The lesser the buckets that you have, less data you generate, but you lose the resolution. That's always a thing with metrics. You know, whenever you use metrics, remember they're always aggregated. The more you want to save, the more you will have to generate and the slower your systems may be for that matter, because you know, you got to save that much data. Now, there's a reported at interval and there's a value for it. The anatomy of a metric looks okay. Cool. Perfect. Now, what is cardinality inside a metric? Now, let's go back to the same metric. We were tracking the bucket and the mode. One product manager stands up and says, this is not enough for me. I only want to track successful status messages. How do I care for the ones that are failing? All right, you add one more field to it. That becomes a status field to it. The same metric now being tracked also for a status. Now, that's good enough. We've tracked that. Now, another product manager comes up, the same manager comes up a week later and says status is not enough. Now I want to know which gateway is causing a problem. So we add a gateway to it. If gateway is not enough, a month later they decide, oh, it's the Android users who are actually causing a break in the SLO. I got to stack a device with it as well. So they add a device to it as well. All that is sorted. We are tracking that, but we the business team realizes, wait, the processor that we are using is the problem. Maybe it's the MX problem that we have. Maybe it's the Visa that has a problem. Maybe it's the MasterCard that has a problem. So we decide to add that as well. So you see how the same metric is increasing in the number of dimensions that it can have. So now whenever you have a payment completion metric that is coming in, it's coming in with all these fields next to it for a credit card, for a PayPal, I'm not using the real names there, for a mobile device, for a processor, payment processor, for this particular status. This is what metric cardinality looks like. The same metric, but it keeps on growing in its lifetime as your needs grow. And these needs are not unreal. These needs are pretty real. As you would go, you would wanna ask more and more questions. You raise your hand. Do you have a question? Is it? Uh, I'm really sorry. There's a mic coming to you. There's a mic coming your way. Yes. Patience. Yeah, thank you. I was just going to ask if if and the more cardinality you had to it, does it affect the dimension the dimension? You know, you start with like a cube and Yes, this is the dimension. Yes. Remember the part in the middle is the dimensions. The same metric for different dimensions. As you keep adding your dimensions is what is called cardinality. So yeah, the answer is you're right. So the cardinality is the increase in the number of dimensions. So you can no longer imagine it as a cube. You'll have to imagine it like a Christopher Nolan's tessellates and all those things, right? Which I cannot Yeah. I never got the 5D thing, man. So 4D as well. So Now, how does cardinality grow? You know, when we had only two fields, mode and bucket. Well, 20 buckets, we divide it. And let's say we have six modes, assuming there's credit card, there's debit card, there's bank transfer, there's direct debit or whatever you guys use here in UK, I don't know. And cash may be or other forms of payment. Yeah. So that's 120. We add a status to it. Assume six to eight status codes. Multiply it because there could be that many values. 960. You add that many gateways to it. Three gateways probably. I mean, every product would use probably one, two or three gateways as failover depending on cost or frugality. You know, you see the number growing as you keep multiplying this. The same metric by the time you're done observing all the fields that matter to you has almost reached 100k. Wake up. So They're kidding. So uh Now, just look at this. The same metric, that one single metric, payment completion seconds that we are tracking. That's almost 100,000 combinations being reported every reporting interval. You would have heard this as called as active time series all over the internet. You know, like every time you read active time series, this is what they meant by active time series. Basically, you're reporting that many combinations of the same metric. Now, remember, this was one metric of the system. What if I bring back the CPU? What if I bring back the memory now? The infrastructure metrics. That is that many number of metrics. And this was only payment completion. We haven't seen abandonment rate. We haven't seen we haven't seen a a checkout time. There are so many other kind of metrics in the system at all points of time. Keep multiplying them by 100,000. Now the situation will look real, you know, whenever you say billion cardinality, we'll say, we don't have billion cardinality problem. But when you actually get to it and you mean business where you want to measure your software, this bill racks up very easily. And which is why, you know, we all say cloud costs always go up, observability costs always go up. This is why they go up because our needs grow up, because we want to find those finer answers. But why do we use metrics at all? We cannot use them. Right? People say, oh, I'm not I'm not going to use metrics. I'm fine with my logs and well traces, yeah, or other people's traces. So but you have to. Imagine self-driving cars. What if they started driving without all those metrics? Would the car be safe? No, probably. I mean, I would still sit in it, by the way. I come from SF, so yeah. So I mean, any mode of transport we'll take. So uh but use of metrics, right? Now where all metrics can help you? Things where I'm going to say, let's bucket them down. Aggregated analysis, capacity planning, service level analysis. These are names. Let me drill them down further. How do you compare? How do you find bottlenecks? How do you find bottlenecks in a system? Okay, how many of you have dealt with servers where there are at least thousand requests coming in every hour? Do you Okay, thousands is a weird number. Okay, raise your hand. 100,000 every hour. Okay, each one of you is a scale engineer. Okay, distributed engineers, great. Do you dissect each and every request or do you aggregate them and see them as a whole? Right? Beyond a point, you cannot see them as individual, right? You got to aggregate them. The moment you aggregate them, average response time last week, who's got time to dissect every single request? Like, no, you cannot. So all of these aggregations are metrics itself. There's nothing else. You cannot look at individuality anymore. You know, it's not like my dad used to treat two of our sons, you know, like, okay, you got this, you got that. There was just two of us. But what if there were eight of us? You know, we're all aggregated, right? So capacity planning, resource utilization, CPU, like it's going to be a metric. How do you do max and min? Metric. Max and min is a metric. So every time you're using an operator called percentile, max, min, they're all metrics. Service level analysis. Does anybody ever has been slapped with an SLA or is about to be slapped with an SLA breach? No? Okay, cool. These are standard things of SAS providers, right? They constantly have to measure service performance. Am I serving the right amount of Well, there was a data dog outage, right? Somebody asked a question in in uh in the morning uh uh keynote uh just just after that, you know. Okay, so this is always a thing that has to be measured, you know, like one service provider to another service provider, even in inside an organization as microservice. Hey, I am good. I'm serving 99%. That 99% is a measurement. It's a metric. Long term trends. How do you measure how much are you growing, spend, consumption, wastage? All of these are just metrics. So they're everywhere. Now, why is cardinality relevant? We get it. Metric is good. But why is this why are those dimensions important? Go back to the self driving car. Now, imagine you're using a self driving car. What do you expect? Would they use high definition cameras or low definition cameras? If there was Jaguar F type pace coming your way and it said, oh, we use uh one megapixel cameras for our observability. Would you trust them? No, right? You expect them to use 42 megapixel. I'm going to say my phone has more pixels than your car. How is that even possible? How are you running this? What is this? This is cardinality, right? This is increase. You want to see more so that you can process more, not because you want to hoard more data, but because you want when something goes bad, you know, all of this observability data, why do we gather this data? Not because we want to prove something is right, but because we want to find where is something going wrong. And for that, you need to have as much granularity as possible, but only till until your kidneys hurt, you know, because these cloud providers are expensive. Now, go back to this. Imagine, you know, running on the road, this cardinality, right? It's constantly scanning everything around you, constantly. There's a person, the height of the person, the pet on the way, a zebra crossing, a weather, everything. That's cardinality. Now go back to this. All of these fields are actually important because one of these days when things do not go right, you would want to dissect it. Well, because I got to blame somebody, right? My code is right. Who do I blame? How do I find that? You know, all debugging ends with a blame. All RCAs end with a blame. Blameless RCAs don't exist. Now, but here's what we learned, right? Dimensions only keep growing. I have never been a part of any observability team where a product manager comes and tells me, hey, I've stopped tracking status. Don't give me status anymore. Never happens. They will always have one more field to add. Now, imagine all of this instrumentation engineers, software engineers are emitting. So if I as an SRE, as a DevOps, as a product, as an engineering leader, when I have to go back to an engineer and I say, can you add one more field? You know the answer that they give? Next sprint. Answer I want is today, but I get it a week later. How does that work? Outage is today. How can I find an answer tomorrow? So, what do we do? We go with a precomputed list of all possible combinations that I may ever need because I don't want to go back to that engineer and hear one next sprint. Right? What does that mean? That there are always going to be fields which I don't need today, but I may need tomorrow. But just because I don't want to interrupt that engineer or the engineering bandwidth or be blamed for being slowing down a product release because some engine is going to say, well, I was working on this observability field. I don't know. This is how sprint got late. This is why my card is not done. So it's always going to be wastage. Different metrics have different needs. You know, what I mean by that is data. We don't go back ever looking into CPU data of more than a month, but we do go back looking into the last year's performance of things. Uh has anybody ever built systems here where previous years uh sale or a carnival or something like this comes into the picture? Like do you ever go back to the previous year's performance and say last Black Friday we did this? Okay. Black Friday? Where do you come from? Oh, Christmas. Yeah. Oh, everybody celebrates Christmas like forgot. Yes. So cool. Uh as data grows, right? Now, because of this what happens is there are always silos of data that created. You know, the product team would say, oh, we are saving our metrics into lake one, which is high cardinality but only small amount of time. Infrastructure team says, oh, our data is here, low cardinality, but you can actually access it for one year. You know, different kind of levers are needed and all of these levers result in different kind of storage needs for infrastructure needs or computation needs and they build these silos. And all cardinal cost of cardinality is exponential. You know, everybody, this is the talk of the town. You walk into any talk, not just me, you know, go to anybody who's actually in the business of providing metrics, they will always say high cardinality is a problem. You know, you ask any guy who uses Prometheus or girl who uses Prometheus and they say, do you save high cardinality data? You say, no, we don't because they don't handle it because cost of cardinality is that exponential. Why is it exponential? Because storage and retrieval of that much amount of cardinality consumes energy. It takes CPU, it takes resources, it takes that much amount of resources from your computation infrastructure. Maintaining high cardinality databases, they consume exponential amount of effort. You know, think about it. We were SREs who were hired to solve our application performance because our own MySQL was degrading. Now I've got two problems because my observability database is degrading as well. How does that work? So, right? So you start with one, but you end with two problems and maybe more. And this is where Sam Altman comes into the picture for this, you know, a famous tweet actually. I'm sure some of you must have read it, right? Intelligence and energy has been the fundamental limi"
+}</script>
+	
+<meta name="build" content="a0da5bdc2a97">
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script>_later(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-CQ2KV6LK8G';document.head.appendChild(s)})</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CQ2KV6LK8G');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-17496979257');
+</script>
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	.theme-bg-primary {
+		background: #713660;
+	}
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+	}
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.9); color: var(--brand); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html">
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	<div id="home" class="hero-block">
+		<div id="hero-carousel" class="hero-carousel carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+			<div class="carousel-inner">
+				
+				<div class="carousel-item tinted active" style="background:url('../photos/london-2023-0.webp?v=6f56e3ec71') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-1.webp?v=39516b3bea') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-2.webp?v=2ec69187b6') no-repeat center; background-size: cover;"></div>
+				
+				<div class="carousel-item tinted " style="background:url('../photos/london-2023-3.webp?v=16d497ef3f') no-repeat center; background-size: cover;"></div>
+				
+			</div>
+
+		</div>
+		<div class="container">
+			<div class="hero-text-block text-center" style="max-width: 100%;">
+				<h1 class="logo retro mb-4"><img src="/assets/images/sreday_sticker.webp?v=d9588af3ae" alt="SREday" style="height: 200px;"></h1>
+				
+				<h2 class="text-white mb-3">Site Reliability, DevOps and Cloud</h2>
+				<h3 class="text-white"><i class="far fa-calendar-alt me-2"></i>Sep 14-15, 2023 <i class="fas fa-map-marker-alt mx-2"></i>London, UK</h3>
+				<div class="hero-cta hero-cta-row">
+					
+					<ul class="social-list list-inline" style="margin:0;">
+						<li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href="https://chat.whatsapp.com/KS1ce0jAHmNGAiOAoZG6zo"><i class="fab fa-whatsapp fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a target="_blank" href=""><i class="fab fa-linkedin fa-fw"></i></a></li>
+						<li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+						<li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+					</ul>
+					
+					<a class="btn btn-secondary btn-lg cta-right" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK5LRi_slmoU6K8qwo-OubrW" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="white" style="vertical-align:middle;margin-right:6px"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>Playlist</a>
+					
+			    </div>
+				
+			</div><!--//hero-text-block-->
+		</div><!--//container-->
+
+	</div><!--//hero-block-->
+	
+
+	<div class="stats-block theme-bg-primary text-white py-4 text-center">
+		<div class="container">
+			<div class="row">
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">2</div>
+						<div class="unit">Days</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						
+						
+						<div class="number">52</div>
+						<div class="unit">Speakers</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">6</div>
+						<div class="unit">Tracks</div>
+					</div><!--//item-->
+				</div><!--//col-->
+				<div class="col-6 col-md-3">
+					<div class="item">
+						<div class="number">250+</div>
+						<div class="unit">Attendees</div>
+					</div><!--//item-->
+				</div><!--//col-->
+			</div>
+		</div><!--//container-->
+	</div><!--//stats-block-->
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+<section id="speakers-section" class="speakers-section section spk-glass">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <h1 class="section-heading talk-title text-center mb-4">Unwiring High Cardinality</h1>
+    <p class="talk-line aeo-hidden">Talk by Piyush Verma (last9.io) at SREday London 2023, Sep 14-15, 2023, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Piyush Verma.webp?v=9d578c2df7" class="card-img-top rounded-0" alt="Piyush Verma"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/meson10/" aria-label="Piyush Verma on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Piyush Verma</h5>
+            <div class="card-text mb-3">
+              <div class="meta">last9.io</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> Unwiring high cardinality. Does everybody know what metric cardinality is? No? Okay, cool. Perfect. Yeah. Yeah. For you, it's boring. For you, maybe something yes. And yeah. And then later half of the talk is for you. Yeah. Cool. How many of you know what self-driving cars are? Yeah. You know, it's so funny, like every time you say self-driving cars, people assume they're all electric cars. Nobody assumes that a regular fuel car could be self-driving as well. Somehow nobody assumes that. So anyway, uh, so that's a Waymo. Uh Now imagine when a Waymo runs, it's on the street. Have any Okay, who has been inside a self-driving car? Not the Tesla. Anybody? No? Okay. Does anybody want to be inside a self-driving car? That's it.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=47" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:47</a> What about the rest of you, man? Like, what are you going to do? Yeah. Okay, followers. Okay. Waiting for waiting for reviews. All right. Cool. You know, how does a self-driving car run? You know, there's signal coming in. You know, there are lidars which are constantly scanning and there's information coming in. Then there cameras as well. You know, and their radars as well. Would you trust a self-driving car if it did not have any of these three? Even if it doesn't work, doesn't matter, right? But they brand it and you believe it. Yeah, now I feel safe inside the car, right? Cars are getting reliable because they claim they have this. Because they have this instrumentation, you know, like constantly hammering the street with millions of radar points. We don't even know what they look like. We don't even care what they are, but they're constantly doing that. And that gives us a sense of reliability. But with software, we run blind. We don't care.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=102" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:42</a> I mean, yeah, we swipe a card on Datadog and say, I got some observability. I can measure certain stuff. More sensors means more metrics. More metrics means more knowledge. More knowledge means more reliability. I assume so. Let's explain what a metric looks like. You know, I'm going to go down to the distal down to what a metric looks like. Do you guys use metrics in your software? Who doesn't use metrics? It's okay. It's the last time you will raise your hand for this. Like, does anybody not use metrics? No? Who loves traces? So, yes by traces. You save 100% of them? You save 100% of your traces?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=144" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:24</a> Where does that money come from to save 100% of the traces? Oh, okay. Oh, so you save other people's traces. Oh, okay. Oh, you trace your own trace? Oh, okay. All right. Okay. So, uh Anyway, so anytime you look at a graph or a chart, right? It's effectively a metric. You know, they're the fundamental backbone of everything. Let's distill it down. I want you to imagine a cube. This is the smallest datum that will exist which holds a recording for a certain amount of time. Now, the key thing here is it's a certain amount of time. It's not at a point of time. What that means is say you're emitting a metric and you say, I want to I want to measure CPU usage for 30 seconds at time T1, which represents T1 minus 30 seconds.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=201" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:21</a> Because there is no recording at every single interval of time. Time is infinite. You cannot have that. So every smallest datum that you capture, which is for a particular timestamp for a period of a recording. So it cannot be broken down further. So assume that to be the smallest atomic unit of your recording and your reading, which cannot be dissected further. Now think about it. If I say I save every 30 seconds in an hour, I would have 7200 if that is that many data points. But if I save it every hour, I'll only have one. So you can think of this as resolution of saving more or less data, but as you go higher in the resolution, you cannot dissect it further because you no longer can tell which point in that point of time would it be.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=253" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:13</a> So if I have a recording for an hour, you cannot tell whether at the minute one the value was this or minute two the value was this or minute three the value was this. So that's the smallest cube I want you to imagine. And then everything is built on top of it. So you can stack these cubes. You want more recordings, you will keep stacking them. Now, this got multiple dimensions here. The cube. Each one of these dimensions are the attributes for which it can be saved. Now, when I say CPU, uh you understand CPU usage, right? Everybody? Okay, great. So when I say CPU usage, for what? For a server located where? In a particular data center, in a particular region or an IP address, anything that can uniquely identify the recording so that I can later use it. So these are dimensions. Now, in case of a server, it will fairly straightforward.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=313" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:13</a> You can use an IP address. But not all IP addresses are going to be unique. So at some point of time, you would require a subnet as well or something as well. So these additional information that you keep are called dimensions of a metric. So far so good? Okay, the next one. Now, it's not always just about, you know, when I say metrics, people always assume it's going to be infrastructure. Nobody has ever imagined it could be application metrics as well. So for the rest of the talk, I'm only going to imagine non-CPU stuff, non-resource stuff, non-memory. You have a raised hand. Oh, you support this stance. All right. You are my team. All right, cool. All right, cool. We got one follower. All right, yes. Yeah. You get one T-shirt after this. Yeah. This one do you want?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=359" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:59</a> Okay. So, uh so I'm going to take an example of payment completion. You know, like, uh say assume you're tracking payment completion. First of all, a lot of people get baffled. Oh, can I track payment completion using metrics? Sure you can. You must. Am I disturbing anything? Okay. So, so payment completion seconds, right? Now, say we're going to record how long does a user take to complete a payment if you're a payment provider. What are the dimensions that will be unique for us? Well, one would be the mode of the payment. Let's say I pick up a credit card. Now, next to it, there's a timestamp to it and there is a value next to it. Let's break this down further. Here's a metric name, which is the first part.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=404" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:44</a> Then are the dimensions of it. What does this duration fall in? Because the duration could be one second, two seconds, three seconds, four seconds. You cannot record every single second, so you put them in a bucket. A bucket of saying, I'll have zero to five, five to 10, 10 to 15 or whatever your resolution looks like. Now, the more number of buckets you create, the more the finer your resolution will be and observability would be, but the more data you generate. The lesser the buckets that you have, less data you generate, but you lose the resolution. That's always a thing with metrics. You know, whenever you use metrics, remember they're always aggregated. The more you want to save, the more you will have to generate and the slower your systems may be for that matter, because you know, you got to save that much data. Now, there's a reported at interval and there's a value for it.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=453" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:33</a> The anatomy of a metric looks okay. Cool. Perfect. Now, what is cardinality inside a metric? Now, let's go back to the same metric. We were tracking the bucket and the mode. One product manager stands up and says, this is not enough for me. I only want to track successful status messages. How do I care for the ones that are failing? All right, you add one more field to it. That becomes a status field to it. The same metric now being tracked also for a status. Now, that's good enough. We've tracked that. Now, another product manager comes up, the same manager comes up a week later and says status is not enough. Now I want to know which gateway is causing a problem. So we add a gateway to it. If gateway is not enough, a month later they decide, oh, it's the Android users who are actually causing a break in the SLO. I got to stack a device with it as well. So they add a device to it as well. All that is sorted. We are tracking that, but we the business team realizes, wait, the processor that we are using is the problem. Maybe it's the MX problem that we have. Maybe it's the Visa that has a problem. Maybe it's the MasterCard that has a problem. So we decide to add that as well. So you see how the same metric is increasing in the number of dimensions that it can have.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=529" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:49</a> So now whenever you have a payment completion metric that is coming in, it's coming in with all these fields next to it for a credit card, for a PayPal, I'm not using the real names there, for a mobile device, for a processor, payment processor, for this particular status. This is what metric cardinality looks like. The same metric, but it keeps on growing in its lifetime as your needs grow. And these needs are not unreal. These needs are pretty real. As you would go, you would wanna ask more and more questions. You raise your hand. Do you have a question? Is it? Uh, I'm really sorry. There's a mic coming to you.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=573" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:33</a> There's a mic coming your way. Yes. Patience. Yeah, thank you. I was just going to ask if if and the more cardinality you had to it, does it affect the dimension the dimension? You know, you start with like a cube and Yes, this is the dimension. Yes. Remember the part in the middle is the dimensions. The same metric for different dimensions. As you keep adding your dimensions is what is called cardinality. So yeah, the answer is you're right. So the cardinality is the increase in the number of dimensions. So you can no longer imagine it as a cube. You'll have to imagine it like a Christopher Nolan's tessellates and all those things, right? Which I cannot Yeah. I never got the 5D thing, man. So 4D as well. So Now, how does cardinality grow? You know, when we had only two fields, mode and bucket. Well, 20 buckets, we divide it. And let's say we have six modes, assuming there's credit card, there's debit card, there's bank transfer, there's direct debit or whatever you guys use here in UK, I don't know. And cash may be or other forms of payment.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=640" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:40</a> Yeah. So that's 120. We add a status to it. Assume six to eight status codes. Multiply it because there could be that many values. 960. You add that many gateways to it. Three gateways probably. I mean, every product would use probably one, two or three gateways as failover depending on cost or frugality. You know, you see the number growing as you keep multiplying this. The same metric by the time you're done observing all the fields that matter to you has almost reached 100k. Wake up. So They're kidding. So uh Now, just look at this. The same metric, that one single metric, payment completion seconds that we are tracking.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=685" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:25</a> That's almost 100,000 combinations being reported every reporting interval. You would have heard this as called as active time series all over the internet. You know, like every time you read active time series, this is what they meant by active time series. Basically, you're reporting that many combinations of the same metric. Now, remember, this was one metric of the system. What if I bring back the CPU? What if I bring back the memory now? The infrastructure metrics. That is that many number of metrics. And this was only payment completion. We haven't seen abandonment rate. We haven't seen we haven't seen a a checkout time. There are so many other kind of metrics in the system at all points of time. Keep multiplying them by 100,000.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=730" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:10</a> Now the situation will look real, you know, whenever you say billion cardinality, we'll say, we don't have billion cardinality problem. But when you actually get to it and you mean business where you want to measure your software, this bill racks up very easily. And which is why, you know, we all say cloud costs always go up, observability costs always go up. This is why they go up because our needs grow up, because we want to find those finer answers. But why do we use metrics at all? We cannot use them. Right? People say, oh, I'm not I'm not going to use metrics. I'm fine with my logs and well traces, yeah, or other people's traces. So but you have to. Imagine self-driving cars. What if they started driving without all those metrics? Would the car be safe?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=777" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:57</a> No, probably. I mean, I would still sit in it, by the way. I come from SF, so yeah. So I mean, any mode of transport we'll take. So uh but use of metrics, right? Now where all metrics can help you? Things where I'm going to say, let's bucket them down. Aggregated analysis, capacity planning, service level analysis. These are names. Let me drill them down further. How do you compare? How do you find bottlenecks? How do you find bottlenecks in a system? Okay, how many of you have dealt with servers where there are at least thousand requests coming in every hour? Do you Okay, thousands is a weird number. Okay, raise your hand. 100,000 every hour. Okay, each one of you is a scale engineer. Okay, distributed engineers, great. Do you dissect each and every request or do you aggregate them and see them as a whole?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=823" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:43</a> Right? Beyond a point, you cannot see them as individual, right? You got to aggregate them. The moment you aggregate them, average response time last week, who's got time to dissect every single request? Like, no, you cannot. So all of these aggregations are metrics itself. There's nothing else. You cannot look at individuality anymore. You know, it's not like my dad used to treat two of our sons, you know, like, okay, you got this, you got that. There was just two of us. But what if there were eight of us? You know, we're all aggregated, right? So capacity planning, resource utilization, CPU, like it's going to be a metric. How do you do max and min? Metric. Max and min is a metric. So every time you're using an operator called percentile, max, min, they're all metrics. Service level analysis. Does anybody ever has been slapped with an SLA or is about to be slapped with an SLA breach? No? Okay, cool. These are standard things of SAS providers, right? They constantly have to measure service performance. Am I serving the right amount of Well, there was a data dog outage, right? Somebody asked a question in in uh in the morning uh uh keynote uh just just after that, you know. Okay, so this is always a thing that has to be measured, you know, like one service provider to another service provider, even in inside an organization as microservice. Hey, I am good. I'm serving 99%. That 99% is a measurement. It's a metric.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=905" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:05</a> Long term trends. How do you measure how much are you growing, spend, consumption, wastage? All of these are just metrics. So they're everywhere. Now, why is cardinality relevant? We get it. Metric is good. But why is this why are those dimensions important? Go back to the self driving car. Now, imagine you're using a self driving car. What do you expect? Would they use high definition cameras or low definition cameras? If there was Jaguar F type pace coming your way and it said, oh, we use uh one megapixel cameras for our observability. Would you trust them? No, right? You expect them to use 42 megapixel. I'm going to say my phone has more pixels than your car. How is that even possible? How are you running this? What is this? This is cardinality, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=956" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:56</a> This is increase. You want to see more so that you can process more, not because you want to hoard more data, but because you want when something goes bad, you know, all of this observability data, why do we gather this data? Not because we want to prove something is right, but because we want to find where is something going wrong. And for that, you need to have as much granularity as possible, but only till until your kidneys hurt, you know, because these cloud providers are expensive. Now, go back to this. Imagine, you know, running on the road, this cardinality, right? It's constantly scanning everything around you, constantly. There's a person, the height of the person, the pet on the way, a zebra crossing, a weather, everything. That's cardinality.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=1000" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:40</a> Now go back to this. All of these fields are actually important because one of these days when things do not go right, you would want to dissect it. Well, because I got to blame somebody, right? My code is right. Who do I blame? How do I find that? You know, all debugging ends with a blame. All RCAs end with a blame. Blameless RCAs don't exist. Now, but here's what we learned, right? Dimensions only keep growing. I have never been a part of any observability team where a product manager comes and tells me, hey, I've stopped tracking status. Don't give me status anymore. Never happens. They will always have one more field to add. Now, imagine all of this instrumentation engineers, software engineers are emitting.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=1044" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:24</a> So if I as an SRE, as a DevOps, as a product, as an engineering leader, when I have to go back to an engineer and I say, can you add one more field? You know the answer that they give? Next sprint. Answer I want is today, but I get it a week later. How does that work? Outage is today. How can I find an answer tomorrow? So, what do we do? We go with a precomputed list of all possible combinations that I may ever need because I don't want to go back to that engineer and hear one next sprint. Right? What does that mean? That there are always going to be fields which I don't need today, but I may need tomorrow. But just because I don't want to interrupt that engineer or the engineering bandwidth or be blamed for being slowing down a product release because some engine is going to say, well, I was working on this observability field. I don't know. This is how sprint got late. This is why my card is not done. So it's always going to be wastage. Different metrics have different needs. You know, what I mean by that is data. We don't go back ever looking into CPU data of more than a month, but we do go back looking into the last year's performance of things. Uh has anybody ever built systems here where previous years uh sale or a carnival or something like this comes into the picture? Like do you ever go back to the previous year's performance and say last Black Friday we did this? Okay. Black Friday?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=1128" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:48</a> Where do you come from? Oh, Christmas. Yeah. Oh, everybody celebrates Christmas like forgot. Yes. So cool. Uh as data grows, right? Now, because of this what happens is there are always silos of data that created. You know, the product team would say, oh, we are saving our metrics into lake one, which is high cardinality but only small amount of time. Infrastructure team says, oh, our data is here, low cardinality, but you can actually access it for one year. You know, different kind of levers are needed and all of these levers result in different kind of storage needs for infrastructure needs or computation needs and they build these silos. And all cardinal cost of cardinality is exponential. You know, everybody, this is the talk of the town. You walk into any talk, not just me, you know, go to anybody who's actually in the business of providing metrics, they will always say high cardinality is a problem. You know, you ask any guy who uses Prometheus or girl who uses Prometheus and they say, do you save high cardinality data? You say, no, we don't because they don't handle it because cost of cardinality is that exponential.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=1187" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:47</a> Why is it exponential? Because storage and retrieval of that much amount of cardinality consumes energy. It takes CPU, it takes resources, it takes that much amount of resources from your computation infrastructure. Maintaining high cardinality databases, they consume exponential amount of effort. You know, think about it. We were SREs who were hired to solve our application performance because our own MySQL was degrading. Now I've got two problems because my observability database is degrading as well. How does that work? So, right? So you start with one, but you end with two problems and maybe more. And this is where Sam Altman comes into the picture for this, you know, a famous tweet actually. I'm sure some of you must have read it, right? Intelligence and energy has been the fundamental limiters of many things that we want because knowledge is about cardinality.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=1243" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:43</a> Now go for Datadog costs kidneys. Do you guys work? Who would who wants to argue with this? Raise your hand. Nobody. Okay, good. All right. Do you work for Datadog? No. Okay. Good. Great. So I was going to upset you. Self-manage is toil. Who likes maintaining their own observability database? Raise your hand other than job security. Nobody. Okay. Good. And open source is not free. Repeat after me. Whoever tells you open source is free is actually lying. It is not free. It takes a lot of effort to just pull out that database, that open source software, and then scale it because now you have two problems. You don't have one. Avoiding cardinality is avoiding actionability because if you don't have that data, how you going to search it?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=1292" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:32</a> You're going to look for alternate ways. You're going to build that finest uh what? Lock storage system or a tracing system and all roads lead to Kafka. Avoiding cardinality is avoiding faster reaction times. Avoiding cardinality is avoiding knowledge. And when you do that, Sam Altman gets upset. So until energy becomes near zero to solve and all of this becomes free, how do we solve cardinality? What's the right way to tackle this problem to begin with? A quick primer on metric lifecycle. How do metrics grow? The first stage is instrumentation is where you code. This is how my application is going to emit this metric. Uh you may use Prometheus exporter, you may use open telemetry exporter, you may use a stats D exporter. All of this is in your inside your application. You know that that piece of code that you wrap and say x.observe payment completed in y time with such status. This is code that you write. It could be a drop in replacement of a plugin. It could be an SDK that you're using. It could be a node exporter that you're running, but that is instrumentation phase. This will be ingested into a system which will be a system which is receiving this data where you store it and you query it.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=1372" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:52</a> It's a pretty standard life cycle. Where do you handle cardinality? Let's take a guess on that. If I have to change my cardinality and I say five more fields or three less fields, I'll have to go back to the developer. Oh man, they do not comply. Because when they don't comply, the CTO complains that hey, because of you, my product line is actually going slow because my engineers are busy working on instrumentation. They should be shipping features. It's too early and it's too involved, you know, constantly going back and say one more one more feature, one more feature. If I solve it at the query layer, it's too late and too expensive. Don't listen to me. Listen to Sam Altman. He says that, right? It requires a lot of energy to compute. So the only two places where this can even be remotely handled is through ingestion or through storage.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=1426" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:46</a> Now, there are multiple ways to tackle cardinality. I'll cover all of that. But that's the best phase if it can be computed during flight before it has been ingested into the data or in the storage. Because I've seen accident I'll I'll give you an example of accidental cardinality explosion. So we're building a system where we decided to add path to the observability as well. And I realized somebody started putting in a real time stamp into it or question mark user ID equal to x y z question mark amp percent timestamp equal to y. Every single recording was unique. We went from thousand to a trillion in a span of a second. Now, if this was already hitting storage, imagine then querying a database where there are trillion rows. That would require that much capacity, which is all garbage.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=1481" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:41</a> There's nothing in there which is of any meaning to anybody. Who's going to consume all those timestamps for URLs? Nobody. It's just already down there, corrupted my entire system. Now, it's slow forever. So, if it had to be handled, it had to be handled at the ingestion layer or the storage layer. Now, let's take an example again on on this cardinality explosion. I want to I want to double down on this further. Say you're monitoring 20 HTTP endpoints, five status codes, five microservices, 20 VMs. Sounds legit or fabricated? You would have done more of than this for sure. Translates to around 10,000 unique time series. But well, nobody runs VMs anymore. Everybody says, oh, serverless, Kubernetes. How can there be not Kubernetes in a conference like this?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=1524" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:24</a> So, we're going to replace 20 VMs with 200 pods. And now let's say we got 10 versions of the application over life cycle as well. Everybody does A and B here, red, green, etc. All that I'm pretty much assuming. And you want to measure whether the new version of the software is inferior or better than the previous version. If you don't do that, please do. Yeah. And it eventually translates down to a million time series. Fairly straightforward. Our cardinality has grown. Now, what are the top five answers that I may need? Well, standard questions, right? Give me top five worst performing endpoints. Looks legit. Would you guys do you guys try to find these answers? You don't. Yeah.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=1565" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:05</a> Okay, great. Top five impacted virtual machines where the problem could be. Most impacted service. Well, one of the easy answers. Look, all of these are aggregates that I'm building on top of the metric data itself, right? The same same telemetry data, I'm trying to find answers. And these are standard I mean, I've just taken a pick from most questions that I've chased in my life. The 99th percentile of latency. I don't know why engineers like that, but they do. Yeah. Is the latest version performant than the earlier version. Standard question because I want to do an A and B. I want to roll out to the rest of the system, but I do not know whether this is good or not. So if by if I measure the latest version's percentile latency and I compare it with the previous one, I can always say, okay, good to go. Roll out to the next 95%.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=1610" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:50</a> Pod utilization. I just had to put it there. People love pod resource utilization. I don't know for what. Yeah. So they cannot do anything with it, but they still like it. So cool. Yeah. Now, let's imagine the amount of data scanned. Say we only have two use cases. We'll alert on it or we will build a dashboard. Everybody loves dashboards here, right? Pretty dashboards. Cool. But nobody likes alerts. But yeah. So imagine we're building dashboards and alerts. In alerting, I'll say take previous 15 minutes of data. You guys have seen alerts like that in past 15 minutes if something looks off in any one of these queries pretty fathomable. Okay, great.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=1655" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">27:35</a> Now, because we had one million cardinality which was here, imagine the amount of samples that are scanning for every single minute when the alert rule is refreshing. 15 million data points are going to be scanned in your database. Now, there could be an alert which says what if something breaks over a day? Now, that's 1.5 billion. I'm not making these numbers up. This is how numbers add up. Now, imagine if you have a service level objective alert which says if something has gone bad in the past one month or degraded, raise an alert. 45 billion data points being scanned every single minute. That's the amount of load that we generate on any single database out there and that's why they don't scale.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=1708" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">28:28</a> So when we say, oh, my dashboards are slow because this is the amount of grunt work we are making our databases do underneath for finding those answers. Or now imagine I'm building a dashboard where I'm looking at a hours worth of horizon for the same data. Hours worth, there were one million data points coming in every minute. That makes it 60 million. One day would make it 1.5 billion. And the moment somebody everybody has used Grafana, right? How easy is it to expand the horizon to a month? The moment you do that, that's 45 billion data points being scanned at the database. That's the amount of load that we generate for these databases to find these answers.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=1753" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">29:13</a> Poor database, think about it. What is a ideal high cardinality workflow that looks like? It's straight out of my notebook. When I want to wake up, I want to see is there a cardinality problem? Is there any metric which is going to break my databases back? If the answer is no, go back to sleep. Don't do anything. If okay, for a good reason, the answer is yes, I'm going to find the bad metric now. That's what we will do. We'll say, oh, so this is one Have you guys dealt with Prometheus here or any others? Has anybody ever attempted audaciously to run their own metric database here? Okay. Have you ever been complained to that, hey, it's getting slower? Right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=1798" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">29:58</a> You have? Okay. All the time? All right. And what's the next thing that you do? Ah, it hurts. So Okay. So the next So we we we try to dissect what is that metric which is genuinely causing this to to explode. You know, like you guys have run MySQL, Postgres, etcetera, right? Every time people would say, hey, my queries are getting slow. Well, you look through the query log and understand, oh, this this is the table which is actually going slower. I need to create an index here or I need to add more resources here. Quite natural. In time series world, you find what is the metric that is causing it. Now the next question that you ask is, is growth legit? I mean, it could be a guy like me who was just on the receiving end because somebody decided to inject a timestamp. Now I go back to the engineering leader and I say, do you really want a timestamp in your URLs?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=1854" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">30:54</a> Now, if they say yes, I do want a timestamp in my URL. I said, okay, I'll scale it up. That's what you did. Or if they say, no, I don't want that, I'll give them three options. Do you want to re-label your stuff? Should I drop this URL from your metric altogether? Should I drop your metric altogether? Because I can't scale this system infinitely. Sounds like a legit negotiation here, right? Like, I mean, this doesn't sound so unreal to happen. Like we're not going to just keep pumping in infrastructure resources, you know, like yes, we are backed by wealthy companies, but I mean, that money could be used elsewhere. Could be used on a Friday beer, you know, or something else or my next promotion somewhere give that money to me. So or we drop that metric or we say aggregate that metric. You know, like I understand that you got these all these metrics, but what if you're wise about this and rather than storing every single data point, you build queries which can be used to answer top five or worst five endpoints.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=1920" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">32:00</a> You know, I mean, that makes more sense. You don't want to save everything. Or any one of these, you know, these are different workflows in absence of me deciding to throw more infrastructure at it. Once I'm done, push changes, wait if the problem goes away. If it goes away, goes back to sleep. I want to go back. If it doesn't, then I'll repeat the cycle until I've narrowed this down. This is the whole life cycle of of managing a high cardinality workload when you're trying to run your own database. Now, in this we are hand waving a hand a lot of things. How do you find that bad metric in those millions of metrics? Have you seen developers throw metrics your way? I mean, these guys have no shame. They throw metrics. And when they throw metrics, they throw in plenty. You know, like they'll be like millions of metrics coming your way. Like sometimes I feel like, do you even need these metrics?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=1972" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">32:52</a> Has anybody in this world ever done anything about go GC num routines? You guys use GoLang, right? This is a metric which is coming out every single day. I have never seen any engineer use this metric. Like I ask them, what do you do of this? Nothing. It's good to see. Like I've never seen them do anything about JMX things as well, but they're still there. But okay, I mean they are there, there. I cannot fight it. So how do you find it? You have to have a system which can tell you these are the metrics where you're going to have a threat of a cardinality breach. You know what? Somebody's trying to tell you, hey, you know, uh, in an hour or so from now, you're going to have a real trouble. So you can choose to ignore this or you can pay attention to this.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=2022" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">33:42</a> And if you don't listen, there's a cardinality breach that happens. So you want a system which can actually tell you, you know, I'm not going to sit every moment and say, okay, refresh, refresh, refresh. Is there anything which has broken my cardinality? Or I'm not going to wait for an engineer to say, hey, your database sucks. Like come on man, you threw in the metric in there. So rate control, right? Or we need flow and locality control. These are real ways on how do you stay on top of all of these, this explosion of data that happens. What do you mean by flow and locality control? Don't listen to me. Listen to this guy, another Sam. I think Sams are to be trusted when it comes to technology. I'm thinking of changing my name. You know, do you guys know who Sam Lambert is? Uh, hey, okay, he's the CEO of PlanetScale. So the only proven massive scale database pattern is sharding.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=2071" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">34:31</a> What database do you use by yourself, by the way? Yeah. When you say your place, your home or your office? Oh, okay. Oh, sequel right? Okay. So, and you store metrics in it? No. Oh. Oh, Prometheus, right? So now think about it, right? These databases are so pedestrian and so native right are so naive right now, there's no concept of such sharding. You know, all of these are built concepts. If I was to introduce this concept of sharding to somebody who's used MySQL, somebody who's used any Apache powerhouse of Cassandra or Flink or you know, or uh pick a name, a good database, you know. These guys are aware of all that. But for the time series world, these are very new constructs right now and still catching up with this entire domain of you know, okay, I have a meaningful workload where I may have to consider sharding into the picture.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=2124" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">35:24</a> Sharding could mean uh both compute sharding or locality of storage as well. You know, you may decide to do computations in certain places and then store the data in one place. This could be sharded or the data itself could be sharded. But you can almost imagine that a meaningful database which your business is going to rely on must have this construct. But none of your open source alternates actually have this right now. You know, they just don't have this phenomenon, but it's required. So that's data sharding, that's control sharding or think about this another phenomenon called streaming aggregation. How many of you are aware of Apache Spark? Uh Apache Flink? Okay. Uh Kafka?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=2173" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">36:13</a> Everybody knows Kafka. Come on. You are not raising your hand. What do you know? You know something that I don't know. Okay. So you guys are aware of how streaming aggregations work, right? Basically, streaming aggregation is somebody's throwing you a large amount of data. I'm going to give you a car example again. Now imagine those self-driving cars again, one more time. All that data coming in, you know, sensor data. What do you think they'll be doing? They first store it in a database and then they keep querying it or do they act in real time? Like there's somebody in the front who shows up and the car is basically saving the data to a MySQL database and there's a select star from pedestrian traffic where if if you know, all of this, if this thing looks like a pet, etc. somebody creates a material. No way. No way. No way in world they're doing that. They're basically running on this stream of conscious data that is coming into the car at all points of time. Why? Because it is such an insane amount of data.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=2235" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">37:15</a> Let's learn from them because they are making reliable stuff. We are not making reliable software, but they're making reliable cars. Is basically stream of data coming in and then processing it at that level of cardinality to extract meaningful information out of it. Not everything. Not every raw data sample is stored in that car at the boot of it, by the way, that is where their compute engines are. They don't save it everything. They only save what is meaningful. But the entire but that's not stopping the sensors from actually pumping in the data. They're still sending all that data. They just add new layers of knowledge extraction on top of it. That's what streaming aggregation means. Or you can think of it like, let me give you another example of it.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=2277" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">37:57</a> How many of you have used materialized views in SQL? Right. There you go. Think with something very simple, right? So there's a pre-built view which is constantly getting updated but on steroids. Now, imagine if those streaming aggregation available, what would those scans look like? They get slashed because now I only want those answers. Remember my alerting rules? I only want those pre-aggregated alerting rules. I do not want to scan 15 million anymore because only one data point and it's there are 10 data points why the cardinality of buy end point, there were 10 endpoints to begin with. My sample scanned at any point of time will be 150. My database is going to like fly. I don't need to spend that much energy on top of it. I can scale faster. And by solving this, this means that I can actually save that much amount of more valuable data. Now, this is a way you stay on top of this cardinality abuse that we are going through as a world right now.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=2340" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">39:00</a> But all of this must be present in the database as a lever, as a as a capability to be done because in absence of this, your only answers are ah hurts. And that's why we actually built Levitate. Uh now this is a shameful plug here. Uh while I explained everything else on how cardinality is a problem and how it must be solved, we have already solved it. And well, Sam Altman's going to be happy because technology prediction says that cost of intelligence energy has to go down. But until that goes down, you still need a way to solve this problem. And that is why fully managed high cardinality, open telemetry compatible, Prometheus compatible, time series data warehouse.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=2386" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">39:46</a> The only question I have for you guys is, once this cardinality is not a problem, once knowledge extraction is not a problem, you guys as SREs, you guys as engineering leaders, what are you going to do with that cardinality? How do you use that to make your software more reliable? What do you want to save in it? And that's the problem that you rather solve rather than actually trying to just throw more infrastructure at it. Yeah. Thank you. That is the white paper that we have on Levitate. You can actually download that. We've explained everything on how this has been built from ground up to solve the the problem of this time series storage system. Thank you.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=2428" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">40:28</a> Great talk, Piyush. Um I you mentioned the the data points saved versus data points scanned. It felt magical how you went from 15 million to 150. Yeah. But how do you slash down? So it's in two part question one is to be able for you to slash down the data scanned you need to know what you want to query. Yes. And uh uh so we can we can never have this sort of optimization when we don't know what to query. Uh how do you create an index in a SQL database? Oh yeah, I know what I want to query in that case, yes.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=2471" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">41:11</a> See, there you go. You pretty much know at all points of time what you can possibly what are you key indexes to query. So you create a buy on that. Mhm. This like creating an index, right? So streaming aggregations are basically saying that create generate output like okay, think about this, right? Now let's look at this. Oh, come on. I would to go all the way back, right? If I was to save this information what are the key things here? I'm going to have one buy gateway because you may want to query by gateway. I'll say create a view which is by device. Effectively, you're not reducing your number of samples saved you're effectively creating an index on it to say that the next time I have to query it, it becomes easier for me to reduce the search space of it. This ability to just create an index is I think I got to return this adapter now.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=2522" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">42:02</a> I'm out of time. Do I have to? Perfect. Yeah, okay. All right, cool. So does that answer the question in some way? So imagine creating indexes, right? So it's an ability to create an index which Yeah. is absent, but it's kind of see all of this makes intuitive sense, right? Like the moment I throw an SQL analogy at you, you you get it there. But this is absent in the time series world as of today. So it's like creating a new index out of it as simple as an index. That's it. Right. Sounds like a very common requirement that should have been solved, but it's not there. But well, let me tell it has that. Yeah. Got it. Thank you. We have a race condition. I like this gentleman shirt. Yes.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=2571" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">42:51</a> Thank you. Um yeah, great chat. So so In terms of what you just said, so if you are going to define these indexes or certainly what you're interested in, is the sacrifice there like the auto discovery or the dynamicness of your data in that, say, you want to set up some new monitoring for a new service, you have to go to the developers and say, "Right, you've got all this, the, the high cardinality data, what are we actually interested in at the moment as opposed to just, yeah, scraping it all and then deciding that later." So you you you have less cardinality but also less dynamism in your data. It's a multifaceted question what I'm hearing. You're basically, if I want to reiterate it so that I understand I'm getting you right, you're saying if I have to declare these things first up, how do I accommodate for discovery and things that are going to show up later?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=2622" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">43:42</a> Let's say, and the example you're citing is a new service. Am I hearing that correct? Yeah, yeah. Okay, perfect. Uh, let me answer it in uh two parts. One is this is not the only way you'll handle it, right? Like these are uh one of the many ways to handle it which I highlighted. Uh, if there could be two cases, service showing up may show up with a different metric altogether or it may show up with the same same metric but as a different value, right? So let's say the very famous one, HTTP request duration milliseconds. Every service emits that, right? Now the label of the service may change. Uh, but because you got your indexes pre-created, you have to do nothing because it's just one of the values that shows up, right? So that tackles the auto discovery part.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=2673" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">44:33</a> The second would be I got a brand new metric coming up. I'm a service which is let's say a login service, right? And I say invalid auth attempts. A brand new metric has never existed in the system before. Now this metric I see is actually going on all smooth. At one point I realize, oh, it's causing a max cardinality problem or what my database is provisioned for. You know, like uh uh now fundamentally every new storage engine can only solve it to a certain degree. If this was being recorded uh let's say you had a four node cluster where your payment things were happening very well and you could serve 10 million cardinality very easily.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=2721" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">45:21</a> Now uh suddenly you decide that I'm for the same database, I'm actually going to start saving now every session count as well. You can pretty much imagine that the infrastructure is not going to be sufficient. You and I don't even have to uh double guess this. You know, it's it's evident that when it's 10 million, it's going to serve, but if it's larger, it won't serve, right? At this point, we need a way to do a localized sharding. Can I, which is what I expressed, that when I start sharding, can I say this particular metric goes into a separate lake which has more infrastructure? That's one of the solutions that I could take. Another solution I could take is when it fails, I'm going to create a new index on top of it. You know, the the scale out strategy could depend based on uh on how uh how severe or how large the metric is and how much business value does it have? Because if I go to the CTO and say, I'm going to do a session count, but I need a 50 node cluster, my CTO will say, doesn't matter, man. It just it's okay if this is slow.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=2783" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">46:23</a> But the moment I go to the CFO and I say, I need a payment checkout count, I'll say, oh, yeah, yeah, throw 50 more nodes, right? So each one of them may take a different decision based on the metric. Am I able to answer your question? Yeah, and but so but they're both reactive in terms of resolving that the cardinality, right? All of them is going to be it's not reactive. It's like a strategy that you follow after a certain scale is hit. You know, like okay, imagine you're going to pick up a MySQL database today. You know, like nobody will say that, you know, bring me the infinite most database ever. You know, like uh most of these scale outs are are a very a negotiation thing, you know, you you provision up to a certain amount. Like think about think about your compute infrastructure as well, right? Today, when you're going to launch a login service, are you going to launch with 1 million servers or 100 servers?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=2832" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">47:12</a> Yeah. Well, like I guess I'm thinking more just like accidental cardinality cuz I I give my developers auto scaling group that Correct. Yeah. Actually, there's a cool part there about levitated. You know, it has these uh we have actually written these uh uh data structures from ground up. So we don't use any of the existing probabilistic data structure because they're very compute heavy. Uh so we have these flips that actually move in which go from a coarse mode to a fine mode. So when so you define these like max upper limits as a system architect that I only want 20 million daily cardinality to be served or 50 million daily cardinality. So anything which is accidental, the system goes into a circuit breaker mode and pages you to say this is one of those metrics which can actually go up. What do you want to do? Do you want to throttle it? Do you want to limit it? Do you want to drop it? Etc. So at all points of time, solving the noisy neighbor problem basically, you know, like one of the metrics should not bring down the rest of the metrics. So yeah, the white paper actually covers a handful of this and I'm more than happy to chat with you in detail about how we have done this.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=2893" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">48:13</a> Yeah, definitely. Thank you. Yeah. Or I can conduct another one hour talk after this about the internals. So my question would be around when would you like move away from metrics to like an event view? That is to say, say you have high cardinality and someone can't let go of their timestamp or their username or the full URL etc. And then just transferring um from storage to compute as the tradeoff. Right. What are the kind of circumstances that you would consider that a valid choice? I'll give you two answers. One, when I raise series C is when you will do it. So kidding. Uh so event uh it's a great part, you know, like so what we encourage our users is and a lot of our users basically send almost very similar use cases of trillion events. You know, like they're constantly trying to create watch streams uh across live media devices into metrics.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=2952" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">49:12</a> Uh so those those are all I don't think you switch them. Uh in certain cases you already know uh your your emission is coming out as aggregated from a code view. In certain cases it may come out as per event itself, which cannot be aggregated at a device level itself, right? So one of the examples could be let's say you are a media company and you have a CDN download hit. Am I on the right track that you're trying to imagine? Okay, cool. So now these hits are going to be per event, right? And you want to say do an aggregation of live concurrent users. Is that a kind of a use case? Right. So this you would throw all the data to the aggregator unit and expect that the aggregator unit has a rule out there. So you should actually check out our uh our aggregation framework. What it does is while it allows you to create those indexes, what it also allows you to do is in-flight Prometheus queries.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=3011" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">50:11</a> So you can actually run an in-flight Prometheus query which can absorb all that billion data points and then emit a a single metric out of it. So you basically shifted from storage to compute automatically. So that's what this was built for, for exactly that use case. Okay, thank you. Does somebody else? Five pounds for the next question. Oh, sorry. One pound. I'm a Kenyan, so I don't have money. Uh I was going to ask that some of the um problems you raised with cardinality problem or even with like storage and queries, does this matter if you actually run your own um metric system or do you push some of that away with like systems like um Datadog or equivalents? So I want to know if it's sometimes need to um solve like the shading and all of that if I'm using like a third party provider.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=3077" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">51:17</a> Uh yeah. And the second question is like is there like an open source computing tool or that will allow me track or is this like a feature that you expect from my third party service where the cardinality like blows up? Uh I had some tough time hearing you, so I'm going to narrate that again and see if I'm getting it right. Okay, I think the first one was if you're running your own set if you are using a third party system Right. do you have to deal with some of these problems that you stated or is something Right. to be expected as a feature? Okay, right, understood. So I'm going to take it one by one. Uh yes, it's a third party feature, but it costs.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=3121" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">52:01</a> Like you can have as many EC2 servers as long as you're willing to pay. Now, when you use something like Datadog, clearly your engineering manager hasn't come after you right now to say reduce this cardinality. They will only give you so much for for 10,000 uh cardinality. But anyway, uh so they have limits, right? So and you moment you cross these limits, you have to basically pay up more and sometimes these limits are very hard limits. And these limits are very pedestrian at times, you know, 10,000. Again, I'm not here to for to diss Datadog or any service provider, but uh in your experience, when you actually play with those systems, you will realize that you hit those limits very fast. And any meaningful operation that you have to do, you find it very limiting to be done. So you are in your mindset, you have reduced the number of questions that you can actually ask, so you send only that kind of data. So they are very, very frugal limits. We are talking about here millions compared to thousands, right? So it's it's the limit will always be there and very soon your your your CTO, your director of engineering or your CFO is going to come and say hey, can we reduce this number of data points etc. So while it's not your problem, but cost becomes a problem at one point of time.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=3196" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">53:16</a> And yes, it's a third party system problem for sure, but even there you will hit a limit for that. Uh alternate would be you will try to do this in house at home all these stunts, right? And when you do that, then you will face the scale out problems by yourself. Second question that you ask is is there an open source alternative for this? Yeah, in terms of like tracking the problem itself, like or is it like a feature to expect? So like knowing when a is going to like blow out like knowing Oh, right. These features don't exist in existing databases which are out there and I haven't seen those. So which is why we had to build all of this as a system. Uh one of the subsequent question that you may have is that are we open source? No, not yet. So Yeah.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=3244" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">54:04</a> Thank you. Say it again. It's a good question. Uh raise uh we I mean if we have uh I mean we got a uh like a like a design principles are open source. Like none of the algorithms are proprietary. I've published them in free domain. Uh the thing here is that you know, like it's like S there is no free version of S there is no open source S3 because it's not a software that I can actually provide that you can scale. It's a service that actually makes a difference to it, right? The way we run our global gateways, the way we run our infrastructure, there's a recipe behind that. And uh that makes it easier. So while I could open source it, but that would be just me flexing my muscle, right? Because it's it's not really going to provide any benefit. Like if today S3 says or look Spanner, Google Spanner, right? If Google Spanner becomes open source, are you going to run the same amount of infrastructure to become Google Spanner? Google Spanner is economical because they run it at scale.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/u1GycefvB6k?t=3308" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">55:08</a> their hardware, it's their infrastructure, and a lot of people are using it as a shared service and the cost benefit is passed to you. It's a very similar paradigm that works for us as well. You know, we we are in business because we can sustain that uh shared infrastructure at that scale and keep scaling it. Does that kind of make sense? So hence we never felt like there's a need for it. The need for it is though, can we try it out? And the answer to that is yes. Yeah. Try it out and blow it and break it. We we appreciate that. And some of our customers in fact have done that. You know, they they they run very large simulated test cases and then they request more features as well, you know, and uh yeah, that works fairly okay because we we want the system to get better and we don't charge them for that.</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Abstract</h5>
+                <p><p>Observability relies on metrics as a crucial aspect, providing a cost-effective and speedy way to address SDLC and Software health queries. From combating Noisy Neighbors to battling in the Streaming Wars and dealing with the pulse of High Cardinality, what are the best workflows to deal with it?</p></p>
+              </div>
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <p><p>Observability relies on metrics as a crucial aspect, providing a cost-effective and speedy way to address queries regarding SDLC and Software health, which can otherwise be challenging.
+With metrics, inevitably, you hit High cardinality problems. While searching for profound insights from their systems, we often face restrictions due to the cardinality limitations of the observability tools. But what makes high cardinality significant, and why is it an inevitable challenge when monitoring systems on a vast scale?
+We will delve into the anatomy of a metric and issues that high cardinality can help resolve, from combating Noisy Neighbors to battling in the Streaming Wars and dealing with the pulse of High Cardinality.
+However, modern systems' limitations make cardinality an unsolved problem. To find the best solution for cardinality, it is crucial to understand the Metric Lifecycle. Lastly, we will define workflows that enable scaling cardinality to millions, not just thousands.
+When software is in production, it's crucial to have telemetry and instrumentation to troubleshoot issues. Unfortunately, this can be a time-consuming and costly process. Often, we resort to using generic solutions that may not address all the unique needs of our specific system. This can lead to missed opportunities for improvement and wasted time looking for answers elsewhere. I've spent a decade working in this field and can help the audience explore new questions and simplify their workflows.
+Most importantly, it will allow architects and engineering leaders to keep things SIMPLE and reach that 9 with much less pain.</p></p>
+              </div>
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Bio</h5>
+                <p><p>Piyush Verma is co-founder and CTO at Last9.io, an SRE platform that aims to minimize the toil that SREs and decision-makers need to go through to reduce the time to make a decision.
+Earlier, he led SRE @ TrustingSocial.com to produce 600 million credit scores a day across 4 countries. In his past life, he built oogway.in (exit to TrustingSocial.com), datascale.io (exit to Datastax), and siminars.com.</p></p>
+              </div>
+              
+
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/u1GycefvB6k?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/u1GycefvB6k/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/u1GycefvB6k" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup and tickets</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://oxfordknight.co.uk/" target="_blank"><img src="../sponsors/oxfordknight.png?v=6230aed1c6" style="--trim:19%" alt="Oxford Knight"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://rootly.com" target="_blank"><img src="../sponsors/rootly.webp?v=4c5515f2d9" style="--trim:33%" alt="Rootly"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.stormforge.io/?utm_medium=website&utm_source=conference-website&utm_campaign=2023-09_sreday" target="_blank"><img src="../sponsors/stormforge.webp?v=0dee792db5" style="--trim:24%" alt="StormForge"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://devitjobs.uk" target="_blank"><img src="../sponsors/devitjobs.webp?v=ba47fa7e9e" style="--trim:23%" alt="DevITjobs"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://qubit-labs.com/" target="_blank"><img src="../sponsors/qubit.webp?v=bbc777ff2c" style="--trim:30%" alt="Qubit Labs"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://unpack.tech" target="_blank"><img src="../sponsors/unpack.webp?v=4956335118" style="--trim:15%" alt="unpack.tech"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="Under $1K"><span>Under $1K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$1K-5K"><span>$1K-5K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$5K-10K"><span>$5K-10K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$10K-25K"><span>$10K-25K</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="$25K+"><span>$25K+</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:mark@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #8a4175; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #e73830; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: underline; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:mark@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer py-5 theme-bg-primary">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://chat.whatsapp.com/KS1ce0jAHmNGAiOAoZG6zo"><i class="fab fa-whatsapp fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href=""><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        <div class="py-4 text-center">
+            <video class="lazy-loop" poster="/assets/maupa GIF.poster.webp?v=a31d6d6197" aria-label="SREday Maupa" muted loop playsinline preload="none" style="width:400px;max-width:100%;height:auto;aspect-ratio:1/1;"><source data-src="/assets/maupa GIF.mov?v=1fcff7e491" type='video/quicktime; codecs="hvc1"'><source data-src="/assets/maupa GIF.webm?v=48617e2b00" type="video/webm"></video>
+        </div>
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=66c966f305"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: loops load and play only while on screen */(function(){var vs=document.querySelectorAll('video.lazy-loop');if(!vs.length)return;var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType)))return;function go(v){if(!v.dataset.on){v.dataset.on=1;if(v.dataset.src){v.src=v.dataset.src}else{v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src});v.load()}}var p=v.play();p&&p.catch&&p.catch(function(){})}if(!('IntersectionObserver'in window)){vs.forEach(go);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?go(e.target):e.target.pause()})},{rootMargin:'300px'});vs.forEach(function(v){io.observe(v)})})()</script>
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>
