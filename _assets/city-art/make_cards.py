@@ -1,7 +1,8 @@
 import sys, numpy as np
 from PIL import Image
 G='/Users/marek/Documents/GitHub/'
-ART={'nyc':'nyc_c','sf':'sf_b','lon':'lon_a','ams':'ams_b'}
+ART={'nyc':'nyc_c','sf':'sf_b','lon':'lon_d','ams':'ams_b'}
+TALL_OK={'lon'}
 CARDS=[('website','sreday-2027-nyc-q1','nyc'),('website','sreday-2027-san-francisco-q2','sf'),('website','sreday-2027-london-q1','lon'),('website','sreday-2026-amsterdam-q4','ams'),
        ('llmday','llmday-2027-nyc-q1','nyc'),('llmday','llmday-2027-nyc-q2','nyc'),('llmday','llmday-2027-san-francisco-q2','sf'),
        ('platformday','platformday-2027-london-q2','lon'),('platformday','platformday-2027-nyc-q1','nyc'),('platformday','platformday-2027-san-francisco-q2','sf')]
@@ -68,7 +69,7 @@ def build(repo,name,city):
     # art
     src=Image.open(f'/tmp/pune/gen/{ART[city]}.png').convert('L')
     best=None
-    for sc in (1.0,1.1,1.2,1.3):
+    for sc in ((1.0,) if city in TALL_OK else (1.0,1.1,1.2,1.3)):
         aw=int(W*sc); ah=int(src.height*aw/src.width)
         Lf=np.asarray(src.resize((aw,ah),Image.LANCZOS)).astype(float)/255
         Lf=np.clip((Lf-0.10)/0.85,0,1)
@@ -80,7 +81,10 @@ def build(repo,name,city):
                 return r.min() if len(r) else ah
             off1=(bottom+24)-coltop(x0-30,x1+30)
             off2=max((g[-1]+22)-coltop(sp[0]-20,sp[1]+20) for g,sp in zip(blk,spans))
-            off4=blk[1][0]-coltop(0,W)
+            if city in TALL_OK:   # a hero landmark may rise beside the text, not above y=30
+                off4=max(30-coltop(0,W), blk[1][0]-coltop(tx0-20,tx1+20))
+            else:
+                off4=blk[1][0]-coltop(0,W)
             off=max(off1,off2,off4)
             # visible share of the art's body (rows below its median top)
             vis=H-off
@@ -99,4 +103,6 @@ def build(repo,name,city):
     o=Image.fromarray(np.clip(out,0,255).astype(np.uint8))
     o.save(f'/tmp/pune/out/{name}.png',optimize=True)
     print(name,'scale',sc,'x',xo,'off',off, 'cropped rows', max(0,off+ah-H))
-for c in CARDS: build(*c)
+import sys
+for c in CARDS:
+    if len(sys.argv)<2 or c[2] in sys.argv[1:]: build(*c)
