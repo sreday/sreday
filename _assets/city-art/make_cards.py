@@ -1,11 +1,15 @@
-import sys, numpy as np
+"""Lay a city drawing under the text of an event card, in the card's own brand colour.
+
+    python make_cards.py <out folder> <card.png>=<city> [...]    city: nyc, san-francisco, london, amsterdam
+    python make_cards.py <out folder> <card.png>=own:<px>:<boxes>   keep the card's own drawing, lowered by <px>;
+                                                            boxes = top-bottom-left-right of logo, title, date, joined with +
+
+The card's logo, title, date and FREE badge stay as they are. Look at the result before copying it over the card.
+"""
+import os, sys, numpy as np
 from PIL import Image
-G='/Users/marek/Documents/GitHub/'
-ART={'nyc':'nyc_c','sf':'sf_b','lon':'lon_d','ams':'ams_b'}
-TALL_OK={'lon'}
-CARDS=[('website','sreday-2027-nyc-q1','nyc'),('website','sreday-2027-san-francisco-q2','sf'),('website','sreday-2027-london-q1','lon'),('website','sreday-2026-amsterdam-q4','ams'),
-       ('llmday','llmday-2027-nyc-q1','nyc'),('llmday','llmday-2027-nyc-q2','nyc'),('llmday','llmday-2027-san-francisco-q2','sf'),
-       ('platformday','platformday-2027-london-q2','lon'),('platformday','platformday-2027-nyc-q1','nyc'),('platformday','platformday-2027-san-francisco-q2','sf')]
+HERE=os.path.dirname(os.path.abspath(__file__))
+TALL_OK={'london'}
 
 def fit_bg(a, mask):
     H,W,_=a.shape; yy,xx=np.mgrid[0:H,0:W]; x=xx/W; y=yy/H
@@ -33,13 +37,34 @@ def text_box(a,bg):
         else: groups.append([r])
     return groups
 
-def build(repo,name,city):
-    p=f'{G}{repo}/home/assets/images/events/{name}.png'
+def save(out,alpha,badge,a,out_dir,name):
+    out=out*(1-alpha[...,None])+255*alpha[...,None]
+    out[badge]=a[badge]
+    Image.fromarray(np.clip(out,0,255).astype(np.uint8)).save(os.path.join(out_dir,name+'.png'),optimize=True)
+
+def build(out_dir,p,city):
+    name=os.path.splitext(os.path.basename(p))[0]
     im=Image.open(p).convert('RGB'); W,H=im.size; a=np.asarray(im).astype(float)
     # clean zone for bg fit: top 25% everywhere, plus sides above 55%
     yy,xx=np.mgrid[0:H,0:W]
     mask=((yy<H*.22)|(((xx<W*.12)|(xx>W*.88))&(yy<H*.5)))&~((xx>W*.8)&(yy<H*.32))
     bg=fit_bg(a,mask)
+    # FREE badge: a white disc in the top right corner, kept as it is
+    badge=np.zeros((H,W),bool)
+    if a[8,W-8].min()>240: badge=(xx-742*W/800)**2+(yy-42*H/400)**2<(80*W/800)**2
+    if city.startswith('own:'):
+        _,dy,boxes=city.split(':'); dy=int(dy)
+        boxes=[tuple(int(v) for v in b.split('-')) for b in boxes.split('+')]
+        tmask=np.zeros((H,W),bool)
+        for r0,r1,c0,c1 in boxes: tmask[r0-3:r1+4,c0-3:c1+4]=True
+        alpha=np.clip((a-bg).max(-1)/np.maximum(255-bg.max(-1),1),0,1)*tmask
+        res=(a-bg)*~badge[...,None]
+        for r0,r1,c0,c1 in boxes:   # fill the text's place with the plain colour around it, so no patch travels down
+            y0,y1,x0,x1=r0-3,r1+4,c0-3,c1+4
+            ring=np.zeros((H,W),bool); ring[y0-4:y1+4,x0-4:x1+4]=True; ring&=~tmask
+            res[y0:y1,x0:x1]=np.median(res[ring],0)
+        low=np.zeros_like(res); low[dy:]=res[:H-dy]
+        save(bg+low,alpha,badge,a,out_dir,name); print(name,'own drawing, lowered',dy); return
     groups=text_box(a,bg)
     # text block = groups in upper area; last text line = date
     lines=[g for g in groups if g[0]<H*.7]
@@ -67,7 +92,7 @@ def build(repo,name,city):
     # text alpha: whiteness over bg
     alpha=np.clip((a-bg).max(-1)/np.maximum(255-bg.max(-1),1),0,1)*tmask
     # art
-    src=Image.open(f'/tmp/pune/gen/{ART[city]}.png').convert('L')
+    src=Image.open(os.path.join(HERE,city+'.png')).convert('L')
     best=None
     for sc in ((1.0,) if city in TALL_OK else (1.0,1.1,1.2,1.3)):
         aw=int(W*sc); ah=int(src.height*aw/src.width)
@@ -98,11 +123,10 @@ def build(repo,name,city):
         elif sy>=ah: canvas[y]=L[ah-1]
     A=canvas*0.92
     out=bg*(1-A[...,None])+255*A[...,None]
-    # keep the card's own grain: add residual noise from original top area? skip
-    out=out*(1-alpha[...,None])+255*alpha[...,None]
-    o=Image.fromarray(np.clip(out,0,255).astype(np.uint8))
-    o.save(f'/tmp/pune/out/{name}.png',optimize=True)
+    save(out,alpha,badge,a,out_dir,name)
     print(name,'scale',sc,'x',xo,'off',off, 'cropped rows', max(0,off+ah-H))
-import sys
-for c in CARDS:
-    if len(sys.argv)<2 or c[2] in sys.argv[1:]: build(*c)
+
+if __name__=='__main__':
+    os.makedirs(sys.argv[1],exist_ok=True)
+    for c in sys.argv[2:]:
+        card,city=c.rsplit('=',1); build(sys.argv[1],card,city)
