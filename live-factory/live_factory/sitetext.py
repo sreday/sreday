@@ -23,6 +23,7 @@ import html
 import json
 import os
 import re
+import shutil
 import subprocess
 import time
 import urllib.request
@@ -121,7 +122,12 @@ def _folders_showing(cfg, video_id):
 
 
 def _git(repo, *args, timeout=300):
-    p = subprocess.run(("git",) + args, cwd=repo, capture_output=True, timeout=timeout)
+    # git by its full path where it is not on the PATH (Git for Windows "Git Bash only": PowerShell and scheduled
+    # tasks do not see it - Amsterdam Q4 2026: "site transcripts not done - [WinError 2]" on every catch-up round);
+    # the same line as sitepush.py and publish.py, kept inside this file so a run that is going never needs a
+    # second file to be new
+    exe = shutil.which("git") or (r"C:\Program Files\Git\cmd\git.exe" if os.name == "nt" else "git")
+    p = subprocess.run((exe,) + args, cwd=repo, capture_output=True, timeout=timeout)
     return p.returncode, (p.stdout + p.stderr).decode("utf-8", "replace").strip()
 
 

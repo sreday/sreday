@@ -43,6 +43,8 @@ def secret_name(brand):
 
 
 def _run(cmd, cwd=None, timeout=3600):
+    if cmd and cmd[0] == "git":   # by its full path where it is not on the PATH (PowerShell, scheduled tasks on Windows)
+        cmd = [shutil.which("git") or (r"C:\Program Files\Git\cmd\git.exe" if os.name == "nt" else "git")] + list(cmd[1:])
     try:
         p = subprocess.run(cmd, cwd=cwd, capture_output=True, timeout=timeout)
     except FileNotFoundError:  # gh (or git) not installed: a failed call, not a crash - the run stays on the laptop

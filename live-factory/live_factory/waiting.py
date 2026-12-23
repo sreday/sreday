@@ -18,9 +18,16 @@ Descript leftovers need a Descript call: `leftovers <event>` (the ship report li
 import datetime
 import json
 import os
+import shutil
 import subprocess
 
 NUDGE_DAYS = 7          # a held talk asked for more than a week ago: time for another nudge
+
+
+def _git():
+    """git by its full path where it is not on the PATH (PowerShell and scheduled tasks on Windows); the same
+    line as sitepush.py and publish.py."""
+    return shutil.which("git") or (r"C:\Program Files\Git\cmd\git.exe" if os.name == "nt" else "git")
 
 
 def _days_since(day):
@@ -33,7 +40,7 @@ def _days_since(day):
 
 def _repo_of(path):
     try:
-        top = subprocess.run(["git", "-C", path, "rev-parse", "--show-toplevel"], capture_output=True, text=True,
+        top = subprocess.run([_git(), "-C", path, "rev-parse", "--show-toplevel"], capture_output=True, text=True,
                              timeout=30).stdout.strip()
     except (OSError, subprocess.SubprocessError):
         return None
@@ -53,8 +60,8 @@ def deck_on_main(run, key, fetch=False):
     rel = os.path.relpath(os.path.join(run.ev["path"], "slides", talk["page"] + ".pdf"), repo).replace("\\", "/")
     try:
         if fetch:
-            subprocess.run(["git", "-C", repo, "fetch", "-q", "origin", "main"], capture_output=True, timeout=120)
-        ok = subprocess.run(["git", "-C", repo, "cat-file", "-e", "origin/main:" + rel], capture_output=True,
+            subprocess.run([_git(), "-C", repo, "fetch", "-q", "origin", "main"], capture_output=True, timeout=120)
+        ok = subprocess.run([_git(), "-C", repo, "cat-file", "-e", "origin/main:" + rel], capture_output=True,
                             timeout=30).returncode == 0
     except (OSError, subprocess.SubprocessError):
         return None
@@ -80,7 +87,7 @@ def bring_deck(run, key):
     folder = os.path.join(run.dir, "decks")
     os.makedirs(folder, exist_ok=True)
     dst = os.path.join(folder, key + ".pdf")
-    data = subprocess.run(["git", "-C", repo, "show", "origin/main:" + rel], capture_output=True, timeout=120).stdout
+    data = subprocess.run([_git(), "-C", repo, "show", "origin/main:" + rel], capture_output=True, timeout=120).stdout
     if not data.startswith(b"%PDF"):
         return None
     tmp = dst + ".tmp"
