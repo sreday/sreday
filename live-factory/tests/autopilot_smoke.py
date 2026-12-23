@@ -70,6 +70,7 @@ def fixture():
 class FakeDescript:
     """The calls pipeline.process makes, answered from the files it uploads."""
     files, n = {}, 0
+    leftovers = {}                                       # other talks' files left in the project: name -> seconds
 
     def find_project(self, name):
         return getattr(FakeDescript, "pid", None)
@@ -80,8 +81,11 @@ class FakeDescript:
     def project(self, pid):
         from live_factory import media
         comps = [{"id": c, "name": k, "duration": media.probe(p)["duration"]} for c, (k, p) in FakeDescript.files.items()]
-        return {"compositions": comps, "media_files": {k: {"duration": d["duration"]} for k, d in
-                                                       ((x["name"], x) for x in comps)}}
+        files = {k: {"duration": d["duration"]} for k, d in ((x["name"], x) for x in comps)}
+        files.update({n: {"duration": d} for n, d in FakeDescript.leftovers.items()})
+        return {"compositions": comps + [{"id": "L%d" % i, "name": os.path.splitext(n)[0], "duration": d * 0.9}
+                                         for i, (n, d) in enumerate(FakeDescript.leftovers.items())],
+                "media_files": files}
 
     def import_file(self, path, key, project_id=None, project_name=None, on_progress=None, media_name=None, language=None):
         FakeDescript.n += 1
@@ -166,6 +170,17 @@ def main():
     os.environ["LIVE_FACTORY_SETTINGS"] = settings
     from live_factory import media, pipeline, segment, ytupload
     fake = install_fakes(TMP)
+    # the upload pass on the test's own clock, the day after the event: the release - 5 weeks on, Dec 10 2026 - is then
+    # still ahead whenever the test is run (on the real clock the video went up public at once from that day on)
+    import datetime as real
+
+    class Clock(real.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            t = cls(2026, 11, 6, 12, 0, tzinfo=real.timezone.utc)
+            return t.astimezone(tz) if tz else t.replace(tzinfo=None)
+    ytupload.datetime = types.SimpleNamespace(datetime=Clock, timezone=real.timezone, timedelta=real.timedelta,
+                                              time=real.time, date=real.date)
     print("autopilot end to end in " + TMP)
     run = pipeline.Run("testbrand-2026-testcity-q4")
     run.cfg.setdefault("youtube", {}).setdefault("channels", {})["testbrand"] = "UCtest"
@@ -189,11 +204,23 @@ def main():
     c = {x["key"]: x for x in run.cuts()["cuts"]}
     check("gate 1 by Claude: both approved, who and when kept", sorted(ok) == ["Ann Lee", "Ben Ray & Cara Fox"] and
           c["Ann Lee"].get("approved_by") == "claude" and c["Ann Lee"].get("approved_at") and not held, (ok, held))
+    # a longer file of another talk by the same speaker is still in the Descript project (SREday Amsterdam 2026 Q4:
+    # "Miko Pawlikowski (2) (redo 2).mp4" made the fresh "Miko Pawlikowski" look already edited - its edit was skipped)
+    FakeDescript.leftovers = {"Ann Lee (2) (redo 2).mp4": 500.0}
     run.run()
     t = run.state["talks"]
     steps = lambda k: {s: (t[k]["steps"].get(s) or {}).get("status") for s in pipeline.STEPS}
     check("no review waited for, every step done (Ann)", all(v == "done" for v in steps("Ann Lee").values()) and
           t["Ann Lee"].get("finished"), steps("Ann Lee"))
+    check("another talk's longer file in the project is not Ann's: her edit ran and was paid once",
+          (t["Ann Lee"]["steps"].get("edit") or {}).get("credits") == 9.5, t["Ann Lee"]["steps"].get("edit"))
+    om = pipeline.own_media
+    check("own media: the upload and its re-uploads, never a file whose name only starts the same way",
+          om("Ann Lee.mp4", "Ann Lee") and om("Ann Lee (upload 2).mp4", "Ann Lee") and om("Ann Lee (173045).mp4", "Ann Lee")
+          and om("Ann Lee", "Ann Lee (redo 2)", "Ann Lee") and om("A. B. Lee.mp4", "A. B. Lee")
+          and om("Ann Lee (2).mp4", "Ann Lee (2)") and not om("Ann Lee (2) (redo 2).mp4", "Ann Lee")
+          and not om("Ann Lee (2).mp4", "Ann Lee") and not om("Ann Lee (redo 2).mp4", "Ann Lee")
+          and not om("Ann Leeson.mp4", "Ann Lee"))
     check("selfcheck passes Ann", t["Ann Lee"].get("selfcheck_ok") is True, t["Ann Lee"].get("problems"))
     check("selfcheck holds Ben (12 s of dead sound)", t["Ben Ray & Cara Fox"].get("selfcheck_ok") is False and
           any("silence" in p for p in t["Ben Ray & Cara Fox"].get("problems") or []), t["Ben Ray & Cara Fox"].get("problems"))

@@ -76,6 +76,17 @@ def signature(parts):
     return hashlib.sha1(json.dumps([[p["rec"], round(p["start"], 2), round(p["end"], 2)] for p in parts]).encode()).hexdigest()[:12]
 
 
+def own_media(name, comp_name, key=None):
+    """Is this media file of the Descript project one of this composition's own uploads? "<composition>.mp4" and its
+    re-uploads "<composition> (upload 2).mp4" / "<composition> (173045).mp4" (descript.import_file) - never another
+    talk's file whose name only starts the same way. SREday Amsterdam 2026 Q4: "Miko Pawlikowski (2) (redo 2).mp4",
+    a longer talk of the same speaker, passed for "Miko Pawlikowski"'s media, the fresh upload looked already edited
+    and its edit was skipped - the talk came out with no sound clean-up and nothing trimmed."""
+    base = os.path.splitext(name)[0]
+    return name in (key, comp_name) or base == comp_name or bool(
+        re.fullmatch(re.escape(comp_name) + r" \((upload \d+|\d{6})\)", base))
+
+
 class Run:
     def __init__(self, event_id):
         self.cfg = settings()
@@ -1463,11 +1474,11 @@ class Run:
                     pr = d.project(pid)
                     comp = next((c for c in pr.get("compositions", []) if c["id"] == cid), {})
                     mf = pr.get("media_files") or {}
-                    mine = [v for n, v in mf.items() if n == key or os.path.splitext(n)[0] == comp_name or
-                            n.startswith(comp_name + ".") or n.startswith(comp_name + " (")]
+                    mine = [v for n, v in mf.items() if own_media(n, comp_name, key)]   # this talk's own files only
                     media_len = max([(v or {}).get("duration") or 0 for v in mine] or [0])
                     if comp and media_len and comp.get("duration", media_len) < media_len * 0.99:
-                        paid = {"note": "composition already shorter than its media"}
+                        paid = {"note": "composition already shorter than its media: %.0f s of %.0f s" % (
+                            comp.get("duration") or 0, media_len)}
                 if paid:
                     self.set(key, "edit", "done", note="already edited in Descript, skipped (%s)" % (paid.get("note") or paid.get("at")))
             if not done("edit"):
@@ -1597,7 +1608,14 @@ class Run:
                 except Exception as ex:                  # noqa: BLE001 - never leaves a talk unfinished
                     problems, notes = ["the factory's own check could not run (%s)" % str(ex)[:200]], []
                 cut_doubt = (next((c for c in self.cuts()["cuts"] if c["key"] == key), {}) or {}).get("check")
-                doubts = ([cut_doubt] if cut_doubt else []) + selfcheck.doubts_of(notes)
+                # an edit skipped with no paid edit on record (only "the composition is shorter than its media") is
+                # said in the report: a wrong guess there ships a talk with no sound clean-up (SREday Amsterdam 2026 Q4)
+                ed = str((t["steps"].get("edit") or {}).get("note") or "")
+                skip_doubt = ("Descript's edit was skipped here with no paid edit on record (%s) - listen that the "
+                              "sound is cleaned" % ed[ed.find("(") + 1:].rstrip(")")) \
+                    if "already shorter than its media" in ed else None
+                doubts = ([cut_doubt] if cut_doubt else []) + ([skip_doubt] if skip_doubt else []) + \
+                    selfcheck.doubts_of(notes)
                 with self.lock:
                     t["selfcheck_ok"] = not problems
                     t["problems"] = problems
