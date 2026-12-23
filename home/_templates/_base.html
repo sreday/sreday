@@ -1,3 +1,9 @@
+{# The menu lists what the home page really has (Marek 2026-12-23: no element in the navbar that leads to nothing): the page's
+   content is made first, | sections (_build/generate.py) reads which sections are in it, and the menu is written from that
+   list. The small pages (media kit, sponsor) have none of these sections: their menu uses the home page's list (home_sections)
+   and leads back to it. A page with a menu of its own (host, ambassadorship) lists it in `menu`; an item with a / is a link.
+   The sponsor section has the button instead of an item; the terms are at the bottom of the page. -#}
+{% set _page %}{% block content %}{% endblock %}{% endset %}{% set _own = page == 'index.html' or menu is defined %}{% set _here = _page | sections if _own else home_sections -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -108,6 +114,9 @@ section[id] {
 	-webkit-backdrop-filter: blur(12px);
 	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
+/* Sponsor, in the place and the shape of Tickets on the event pages, in the brand's colour; it opens the form (Marek 2026-12-23) */
+.header .navbar-btn .btn-primary { background: #8e4d7c; }
+.header .navbar-btn .btn-primary:hover, .header .navbar-btn .btn-primary:focus, .header .navbar-btn .btn-primary:active { background: #a86e99; }
 </style>
 
 
@@ -117,9 +126,11 @@ section[id] {
 		<div class="branding">
 			<div class="container-fluid">
 				<nav class="main-nav navbar navbar-expand-lg">
-					<div class="site-logo"><a href="{{ 'index.html' if page != 'index.html' else '/' }}"></a>
+					<div class="site-logo"><a href="/"></a>
                         <!-- <img class="logo-icon" src="assets/images/logo-white.svg" alt="logo"></a> -->
                     </div>
+
+					{% if menu is not defined and 'sponsor' in _here %}<div class="navbar-btn order-lg-2"><a class="btn btn-primary" href="{{ '' if _own or page == 'sponsor.html' else '/' }}#{{ 'enquiry' if page == 'sponsor.html' else 'sponsor' }}">Sponsor</a></div>{% endif %}
 
 					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
 						<span class="navbar-toggler-icon"></span>
@@ -128,19 +139,10 @@ section[id] {
 					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
 						<ul class="nav navbar-nav">
 
-							<li class="nav-item"><a class="nav-link" href="{{ 'index.html' if page != 'index.html' else '/' }}">Home</a></li>
-							<li class="nav-item"><a class="nav-link" href="{{ 'index.html' if page != 'index.html' else '' }}#events">Upcoming events</a></li>
-							{% if events_past or meetups_past %}
-							<li class="nav-item"><a class="nav-link" href="{{ 'index.html' if page != 'index.html' else '' }}#past-events">Past events</a></li>
-							{% endif %}
-							{% if ambassadors %}
-							<li class="nav-item"><a class="nav-link" href="{{ 'index.html' if page != 'index.html' else '' }}#ambassadors">Ambassadors</a></li>
-							{% endif %}
-							{# Testimonials parked 2026-12-12 with the home section; remove "false and" to bring it back #}{% if false and testimonials %}
-							<li class="nav-item"><a class="nav-link" href="{{ 'index.html' if page != 'index.html' else '' }}#testimonials">Testimonials</a></li>
-							{% endif %}
-							<li class="nav-item"><a class="nav-link" href="{{ 'index.html' if page != 'index.html' else '' }}#sponsor">Sponsor</a></li>
-							<li class="nav-item"><a class="nav-link" target="_blank" href="./assets/tnc.pdf">Terms & Conditions</a></li>
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							{% for id, label in menu | default([('events', 'Upcoming events'), ('past-events', 'Past events'), ('ambassadors', 'Ambassadors'), ('testimonials', 'Testimonials')]) if id in _here or '/' in id -%}
+							<li class="nav-item"><a class="nav-link" href="{{ id if '/' in id else ('' if _own else '/') ~ '#' ~ id }}">{{ label }}</a></li>
+							{% endfor %}
 						</ul><!--//nav-->
 					</div><!--//navabr-collapse-->
 
@@ -175,7 +177,7 @@ section[id] {
 					<li class="list-inline-item me-3"><a href="{{ mailto }}"><i class="fas fa-envelope fa-fw"></i></a></li>
 					<li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="{{ youtube_url }}"><i class="fab fa-youtube fa-fw"></i></a></li>
 				</ul>
-				<a class="btn btn-secondary btn-lg cta-right" href="#sponsor">Sponsor</a>
+				<a class="btn btn-secondary btn-lg cta-right" href="{{ '' if page == 'index.html' else '/' }}#sponsor">Sponsor</a>
 				</div>
 			</div><!--//hero-text-block-->
 		</div><!--//container-->
@@ -216,7 +218,7 @@ section[id] {
 
 
 <!-- CONTENT -->
-{% block content %}{% endblock %}
+{{ _page }}
 
 
 
