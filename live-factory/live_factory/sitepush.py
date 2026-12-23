@@ -8,6 +8,8 @@ After each upload (and at the end of every YouTube pass, for anything a push mis
   sheets export it without the name, and the site then ignores the column).
 - `<event>/metadata.yml`: `video_release` (the exact publishAt, so the site's countdown and YouTube agree to the second)
   and `youtube_playlist` (only when it has none).
+- `<event>/_db/no_recording.txt`: only for an event delivered whole (tracks.py) - the talks confirmed to have no
+  recording, one speaker name per line. The site shows them a grey "No recording" button; a video link always wins.
 - `home/metadata.yml`: the event card's `youtube_playlist`, only when its entry has the key empty.
 
 The site shows none of it early: before the release each talk has a grey Watch button with the date on hover
@@ -167,8 +169,25 @@ def set_home_playlist(text, folder, url):
 
 # ---- the push ------------------------------------------------------------------------------------------------------
 
-def push(ev, links=None, playlist_url="", release_iso=""):
-    """One commit on origin/main of the event's website repo with what changed. Returns a line for the log."""
+NO_REC_HEAD = ("# Talks with no recording: a grey \"No recording\" button in place of Watch. Written by the LIVE factory.\n"
+               "# One speaker name per line, as in talks.csv. A YouTube link in talks.csv always wins over this list.\n")
+
+
+def mark(run):
+    """The event's "No recording" buttons, as tracks.confirmed() has them now. "" when the event was not delivered
+    whole (nothing is marked, nothing is touched)."""
+    from . import tracks
+    if not tracks.whole(run):
+        return ""
+    try:
+        return push(run.ev, no_recording=tracks.confirmed(run))
+    except Exception as ex:                              # noqa: BLE001
+        return "site: \"No recording\" not marked - %s" % ex
+
+
+def push(ev, links=None, playlist_url="", release_iso="", no_recording=None):
+    """One commit on origin/main of the event's website repo with what changed. no_recording: the full list of talks
+    to mark (None = leave the list alone). Returns a line for the log."""
     if not ENABLED:
         return "site: not pushed (switched off)"
     try:
@@ -202,6 +221,13 @@ def push(ev, links=None, playlist_url="", release_iso=""):
                     new, said = set_links(old, links)
                     if new != old:
                         files[rel] = new
+            if no_recording is not None:
+                rel = where + "/_db/no_recording.txt"
+                old = show(rel)
+                new = NO_REC_HEAD + "".join(k + "\n" for k in no_recording)
+                if new != (old or NO_REC_HEAD):
+                    files[rel] = new
+                    said.append("no recording: %s" % (", ".join(no_recording) or "none any more"))
             rel = where + "/metadata.yml"
             meta = show(rel) or ""
             new = meta
@@ -233,7 +259,8 @@ def push(ev, links=None, playlist_url="", release_iso=""):
                 pass
             what = [x for x in (("%d talk video link%s" % (sum(1 for x in said if "youtu" in x),
                                                             "s" if sum(1 for x in said if "youtu" in x) != 1 else ""))
-                                if links else "", "the playlist" if playlist_url else "") if x]
+                                if links else "", "the playlist" if playlist_url else "",
+                                "the talks with no recording" if any("no_recording" in f for f in files) else "") if x]
             msg = "%s: %s on the site (LIVE factory)" % (ev.get("title") or folder, " and ".join(what) or "video release")
             commit = _git(repo, "commit-tree", tree, "-p", base, "-m", msg).stdout.decode().strip()
             if not commit:

@@ -1996,10 +1996,19 @@ class Run:
             self.note("YouTube's day is full - waiting %.1f h for the next one, then uploading the rest" % (secs / 3600))
             WAIT(secs)
             self.youtube_pass()
+        self.mark_site()
         try:
             return self.ship_report()
         except Exception as ex:                          # noqa: BLE001
             self.note("ship report not written: %s" % ex)
+
+    def mark_site(self):
+        """Whole event delivered: the grey "No recording" buttons on the website (sitepush.mark). Never raises."""
+        from . import sitepush
+        line = sitepush.mark(self)
+        if line:
+            self.note(line)
+        return line
 
     def cuts_data_autopilot_check(self):
         """ship is the autopilot's own job: it turns autopilot on for the event if it isn't."""
@@ -2009,8 +2018,11 @@ class Run:
             self.save_cuts(data)
 
     def ship_report(self):
-        """<work folder>/ship report.md: what is on YouTube and when it goes public, what is missing and why, what is
-        problematic - the base of Claude's postmortem (Marek 2026-11-27)."""
+        """<work folder>/ship report.md: what is on YouTube and when it goes public, the count per track, what is
+        problematic - the base of Claude's postmortem (Marek 2026-11-27). Talks without a recording are "missing"
+        only when the whole event was delivered (tracks.py, Marek 2026-12-23)."""
+        from . import tracks
+        whole = tracks.whole(self)
         yt = ytupload.load(self)
         data = self.cuts()
         cuts = {c["key"]: c for c in data["cuts"]}
@@ -2023,6 +2035,7 @@ class Run:
             release = "unknown: %s" % ex
         lines = ["# %s - ship report" % self.ev["title"], "",
                  "Written %s. The videos go public %s." % (now()[:16].replace("T", " "), release), ""]
+        lines += ["## Videos by track", ""] + ["- " + x for x in tracks.lines(self)] + [""]
         rows = {"on YouTube": [], "please check": [], "problematic": [], "stopped": [], "not cut": [], "missing": []}
         for talk in events.talks(self.ev):
             k, t, rec = talk["key"], self.state["talks"].get(talk["key"]), yt.get(talk["key"]) or {}
@@ -2050,8 +2063,11 @@ class Run:
                     k, (" (" + cuts[k]["reason"][:120] + ")") if cuts[k].get("reason") else ""))
             elif k in cuts:
                 rows["stopped"].append("- **%s** - not through the factory yet" % k)
-            else:
-                rows["missing"].append("- **%s** - %s" % (k, skipped.get(k) or "not found in the recordings"))
+            elif talk["youtube"] or k.startswith("_"):    # made on another computer; a row that is no talk
+                continue
+            elif whole or (k in skipped and not tracks.absent(skipped[k])):
+                rows["missing" if whole else "not cut"].append(
+                    "- **%s** - %s" % (k, skipped.get(k) or "not found in the recordings"))
         for head, items in rows.items():
             if items:
                 lines += ["## %s (%d)" % (head[0].upper() + head[1:], len(items)), ""] + items + [""]

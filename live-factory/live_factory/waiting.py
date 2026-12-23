@@ -153,9 +153,12 @@ def items(run, fetch=False):
                         "next": "replace the video with the real slides? `restore <event> \"%s\" --replace` (a public "
                                 "video stays up unlisted with a pointer to the new one; its views stay with it)" % c["key"],
                         "since": ""})
+    from . import tracks
     for s in cuts.get("skipped", []):
         why = s.get("why", "")
         noshow = "no-show" in why.lower() or "did not show" in why.lower()
+        if tracks.absent(why) and not noshow:            # not on any recording: a count in the report, nobody waits
+            continue
         out.append({"kind": "not cut", "talk": s.get("key", "?"), "what": why,
                     "next": "nothing to get (no-show)" if noshow else "send the missing material to cut it",
                     "since": s.get("since", "")})

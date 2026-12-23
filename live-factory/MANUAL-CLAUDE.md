@@ -57,7 +57,7 @@ On YouTube, each talk gets:
 Claude also puts each link into the event's sheet (the website shows the video only from that day). Then it writes
 `ship report.md` and a postmortem:
 - what is on YouTube and when it goes public;
-- which talks are missing and why;
+- how many talks of each track are on video (talks count as missing only when you shipped the whole event);
 - which are problematic and what would fix them;
 - the Descript credits, and the leftover compositions for you to delete.
 
@@ -178,8 +178,10 @@ Things to know during a run:
   it; the run says so, and the next run (or *"upload <event>"*) carries on.
 - **Leftovers in Descript:** a failed upload can leave a composition behind. The API can't delete one, so they are
   listed in the report for you to delete.
-- **The report and the postmortem** come at the end. Talks that are missing, problematic or held are named there,
-  each with why.
+- **The report and the postmortem** come at the end. It counts the videos per track; talks
+  that are problematic or held are named, each with why. Say "this is track 2" and the other tracks are just a count;
+  say "ship LLMday London" (all the material there is) and talks without a recording are named as missing and get a
+  grey "No recording" button on the website.
 
 ## 3. Process an event step by step - what to say
 
@@ -238,6 +240,8 @@ If something looks off, just describe it - *"the sound on Raul's talk is only on
 
 ## Changelog
 
+- **2026-12-23** - Recordings come track by track: name a track ("this is track 2") and the others are just a count ("Track 1: 0 videos so far"), never "missing" and never asked for - in the report, the progress page, the Waiting list and the Factory tab. Ship the whole event ("ship LLMday London") and talks without a recording count as missing.
+- **2026-12-23** - A talk confirmed to have no recording gets a grey **No recording** button on the website, in place of Watch. It is set only when the whole event was shipped (`whole <event> on`). If the talk turns up later, ship it: the video replaces the button by itself.
 - **2026-12-18** - A computer without the GitHub command line (`gh`) no longer stops the health check with an error: the cloud upload line just says it can't reach the cloud, and the run keeps the upload on the laptop.
 - **2026-12-16** - Reliaburger talks always ship (Marek: "bypass the live factory requirements for all burger
   content"): no hold for a deck, a check or a review; what was off goes in the report as a note. See section 5.

@@ -211,9 +211,9 @@ def main():
           rec.get("playlist") is True, rec)
     check("the new playlist noted for hooking to the website", (done.get("_playlist") or {}).get("url"))
     rep = open(os.path.join(run.dir, "ship report.md"), encoding="utf-8").read()
-    check("ship report: on YouTube / problematic / missing / playlist / credits",
-          "## On YouTube (1)" in rep and "## Problematic (1)" in rep and "## Missing (1)" in rep and
-          "not recorded" in rep and "## Playlist" in rep and "AI credits used: 19.0" in rep, rep)
+    check("ship report: on YouTube / problematic / the count per track / playlist / credits, nobody \"missing\"",
+          "## On YouTube (1)" in rep and "## Problematic (1)" in rep and "## Missing" not in rep and
+          "## Videos by track" in rep and "talks on video" in rep and "## Playlist" in rep and "AI credits used: 19.0" in rep, rep)
     n = len(fake.videos)
     run.run()
     check("a second run uploads nothing again", len(fake.videos) == n, len(fake.videos))
@@ -236,8 +236,15 @@ def main():
     check("ship: the day's limit -> waits for the next YouTube day, then uploads",
           (ytupload.load(run).get("Ann Lee") or {}).get("id") and waited and 0 < waited[-1] <= 24 * 3600, waited)
     rep = open(path, encoding="utf-8").read()
-    check("ship: the report asks for the missing materials at the end", "## To ask for now" in rep and
+    check("ship, one track named: the report asks for no recording", "the recording of **Cy Doe**" not in rep, rep)
+    from live_factory import tracks
+    check("one track named: nobody is marked on the site", tracks.confirmed(run) == [] and run.mark_site() == "")
+    tracks.set_whole(run, True)
+    rep = open(run.ship_report(), encoding="utf-8").read()
+    check("the whole event shipped: missing, and the recording asked for", "## Missing (1)" in rep and
           "the recording of **Cy Doe**" in rep, rep[rep.find("## To ask"):][:300])
+    check("the whole event shipped: Cy gets the No recording button", tracks.confirmed(run) == ["Cy Doe"],
+          tracks.confirmed(run))
     print("\nfiles: " + TMP)
     print("FAILED: " + ", ".join(FAILS) if FAILS else "all good")
     sys.exit(1 if FAILS else 0)

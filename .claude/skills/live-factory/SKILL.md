@@ -243,6 +243,20 @@ benefit of the doubt and ship to have me check the final video"). Three buckets:
 - **unshippable** - not shipped: not recorded, the sound lost (no sound, silences over 10% or one of 30 s+), the start
   lost, black for 30 s+, a final under 60% of the cut. They go into the one question at launch.
 
+**Track by track, or the whole event** (Marek, 2026-12-23: "when I say 'this is track 2' ... the other tracks should
+not be reported as missing. They might be coming, just not now ... say 'OK, we have 0 videos from track 1' as a
+statement, not a problem"):
+- **He names a track** ("this is track 2"): only that track was delivered. Never call the other tracks missing, never
+  ask for them, never list their talks. The summary gives a count per track ("Track 1: 0 videos so far, track 2: 3 of 9
+  talks on video") - `report` writes those lines. Same for talks of the named track that are on none of its files: part
+  of the count, nobody is asked. Only a talk that IS on a recording and lacks something (its sound, its deck) is named.
+- **He ships the event** ("ship LLMday London" = this is ALL the material): run `whole <event> on`. Now talks
+  without a recording count as missing, the materials question below applies, and at the end of `ship` the confirmed
+  ones get a grey **"No recording"** button on the website in place of Watch (Marek: "to avoid giving false hope to
+  people") - `_db/no_recording.txt` in the event's folder. Every talk must be cut or in "skipped" with its why; one
+  that waits for a deck is never marked. A talk found later: just ship it, its video link beats the mark.
+- Not sure which it is: treat it as a track. `whole <event> off` takes the buttons away again.
+
 **Unshippable talks wait; the questions come last; the night is one job** (Marek, 2026-11-28: "let's not ship the
 talks that are unshippable, and ask if we have these materials AFTER all others are done. Basically, I want to be
 able to put the laptop down for the night and make sure it's not going to stop mid run"):
@@ -270,14 +284,15 @@ able to put the laptop down for the night and make sure it's not going to stop m
   plainly in the launch message - "this laptop is on its battery - plug it in before you leave it". The job notes it
   too, and the progress page shows a yellow banner while it lasts (Marek 2026-11-28).
   Marek, 2026-11-28: "it's ok to ask straight away when launching, but I don't want it to stop later on". So in the
-  SAME message that says the job is running, ask the materials list in one go: "Do you have the recording of X /
+  SAME message that says the job is running - whole events only, or talks that are on the recording but lack their
+  sound or slides - ask the materials list in one go: "Do you have the recording of X /
   another recording with sound of Y / the slides Z presented?". It is the only question of the whole ship, and it
   never blocks: the job is already running and ships everything else. Then: "You can put the laptop down (plugged
   in, lid open) - I'll have the report in the morning."
 - Whatever he sends later goes in as a follow-up (`add`, match, then `ship` again, which only does the new talks);
   nothing waits for it.
-- When the job ends: the sheet links (step 9), a look at the site push lines (step 10), the postmortem, and in the summary what
-  is still missing - as a statement, not a new question.
+- When the job ends: the sheet links (step 9), a look at the site push lines (step 10), the postmortem, and in the summary the
+  count per track (and, for a whole event, what is missing) - as a statement, not a new question.
 
 1. Preflight - the launch checklist of MANUAL-CLAUDE.md ("Launch checklist"):
     - `git pull` the brand repo, and read the last postmortem's open actions;
@@ -330,8 +345,8 @@ able to put the laptop down for the night and make sure it's not going to stop m
     Watch button with the date on hover; the player appears by itself at the release. Only a
     `site: not pushed ...` line needs you: fix the cause (GitHub sign-in, internet); the next pass pushes it. "HOOK
     THE PLAYLIST TO THE EVENT" now shows only when that push failed - then do it by hand in a lane.
-11. `report <event>` -> `ship report.md`, then the postmortem (`postmortem` skill): on YouTube + when public, missing
-    and why, problematic and what would fix it, credits, Descript leftovers to delete by hand. Give him the summary.
+11. `report <event>` -> `ship report.md`, then the postmortem (`postmortem` skill): on YouTube + when public, the
+    count per track (missing talks only for a whole event), problematic and what would fix it, credits, Descript leftovers to delete by hand. Give him the summary.
 
 The captions are the Descript transcript proofread in the talk's context (step `proofread`, right after the
 download): glossary.yml, then Claude through the Claude Code CLI on this computer (proofread_model: opus) - only

@@ -43,6 +43,9 @@
   python -m live_factory autopilot <event> on|off      the event runs on its own to YouTube: Claude approves the
                                                        cuts, the factory checks each final itself (no review in
                                                        Descript), the checked talks go to the brand's channel
+  python -m live_factory whole <event> [on|off]        on = Marek shipped the WHOLE event, this is all the material:
+                                                       talks without a recording count as missing and get a grey
+                                                       "No recording" button on the site. Never for a named track
   python -m live_factory approve <event> ["<talk>"...] [--by NAME]
                                                        gate 1 by Claude on autopilot (all cuts when none named; a
                                                        talk with flagged sharp ends is held, never guessed)
@@ -458,7 +461,7 @@ def datetime_today():
 
 
 def dispatch(run, cmd, argv):
-    if cmd in ("add", "unpause", "redo", "retry", "run", "ship", "analyse", "approve", "autopilot") and run.busy():
+    if cmd in ("add", "unpause", "redo", "retry", "run", "ship", "analyse", "approve", "autopilot", "whole") and run.busy():
         raise SystemExit("a job is running on this event (%s) - wait for it to finish first" % run.busy())
     if cmd == "sitetext":                                # the public videos' transcripts onto the brand site
         from live_factory import sitetext
@@ -602,6 +605,22 @@ def dispatch(run, cmd, argv):
         print("release: %s UTC%s" % (when.strftime("%Y-%m-%d %H:%M"), " (" + note + ")" if note else ""))
         for k, rec in sorted(ytupload.load(run).items()):
             print("  %-32s %s %s %s" % (k[:32], rec.get("url", "-"), rec.get("privacy", ""), rec.get("publish_at", "")))
+    elif cmd == "whole":
+        from live_factory import tracks
+        if len(argv) > 2:
+            on = argv[2].lower() in ("on", "true", "yes", "1")
+            if not on and tracks.whole(run):
+                from live_factory import sitepush
+                print(sitepush.push(run.ev, no_recording=[]))   # the buttons come off the site with it
+            tracks.set_whole(run, on)
+            if on:
+                print(run.mark_site())
+        print("%s: %s" % (run.ev["title"], "the whole event is delivered" if tracks.whole(run) else
+                          "track by track - nothing counts as missing"))
+        for x in tracks.lines(run):
+            print("  " + x)
+        for k in tracks.confirmed(run):
+            print("  no recording: " + k)
     elif cmd == "autopilot":
         data = run.cuts()
         if len(argv) > 2:

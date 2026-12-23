@@ -53,8 +53,8 @@ You need: a Mac or a Windows PC with **150 GB free** for a full day of recording
 **Start the app:** double-click **LIVE talk factory** on your Desktop (or `./run.sh` / `run.cmd` in `live-factory`).
 It opens two pages in your browser:
 
-- **Progress** - http://localhost:8043 - a plain page: a bar per stage of the day, then a bar per talk, then only
-  what needs you ("Missing recording for X", "X: not uploaded - needs a look"). Leave it open in a tab.
+- **Progress** - http://localhost:8043 - a plain page: a bar per stage of the day, then a bar per talk, then the count of
+  videos per track, then only what needs you ("X: not uploaded - needs a look"). Leave it open in a tab.
 - **Workbench** - http://localhost:8043/workbench - where you do everything by hand (cuts, review, redo).
 - **Status** - http://localhost:8043/status - read-only progress of the whole day; leave it open in a tab.
 
@@ -289,6 +289,8 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-12-23** - Recordings come track by track: name a track ("this is track 2") and the others are just a count ("Track 1: 0 videos so far"), never "missing" and never asked for - in the report, the progress page, the Waiting list and the Factory tab. Ship the whole event ("ship LLMday London") and talks without a recording count as missing.
+- **2026-12-23** - A talk confirmed to have no recording gets a grey **No recording** button on the website, in place of Watch. It is set only when the whole event was shipped (`whole <event> on`). If the talk turns up later, ship it: the video replaces the button by itself.
 - **2026-12-23** - A dark slide with only a line or two of text is no longer mistaken for a black screen and covered with the slide before it (SREday Amsterdam, a terminal-style slide). Only a truly empty black picture is filled.
 - **2026-12-18** - A computer without the GitHub command line (`gh`) no longer stops the health check with an error: the cloud upload line just says it can't reach the cloud, and the run keeps the upload on the laptop.
 - **2026-12-16** - Reliaburger talks (keynotes, talks, workshops about Reliaburger) always go up: they are never held for a missing deck, a failed check or a waiting review. What was off is named in the report as a note.

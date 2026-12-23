@@ -39,6 +39,7 @@ def _waiting(run):
 
 def event_summary(event_id):
     """One event as the page shows it - sanitised: names, steps, results."""
+    from . import tracks
     run = pipeline.Run(event_id)
     st, cuts = run.state, run.cuts()
     plan = {c["key"]: sum(p["end"] - p["start"] for p in c["parts"]) for c in cuts["cuts"] if c.get("approved")}
@@ -67,7 +68,9 @@ def event_summary(event_id):
             "running": bool(r.get("pid")), "job": st.get("job") or "",
             "recordings": len(recs), "analysed": analysed, "hours": round(hours, 1),
             "talk_hours": round(sum(plan.values()) / 3600, 1),
-            "not_recorded": [{"talk": s["key"], "why": s.get("why", "")} for s in cuts.get("skipped", [])],
+            "tracks": tracks.lines(run), "whole": tracks.whole(run),
+            "not_recorded": [{"talk": s["key"], "why": s.get("why", "")} for s in cuts.get("skipped", [])
+                             if tracks.whole(run) or not tracks.absent(s.get("why", ""))],
             "waiting": _waiting(run),
             "cuts": len(cuts["cuts"]), "approved": len(plan), "talks": talks,
             "finished": sum(1 for t in talks if t["finished"]),

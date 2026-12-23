@@ -37,7 +37,8 @@ class FakeRun:
              "deck": "decks/bo.pdf"},
             {"key": "Cy Ok", "approved": True}],
             "skipped": [{"key": "Dee Gone", "why": "no-show: the MC says so"},
-                        {"key": "Eve Lost", "why": "start lost"}]}
+                        {"key": "Eve Lost", "why": "start lost"},
+                        {"key": "Gus Away", "why": "no recording: the files cover the afternoon only"}]}
         self.state = {"talks": {
             "Bo Chen": {"finished": True, "steps": {}},
             "Cy Ok": {"error": "cut: cutting failed: x", "steps": {"cut": {"status": "failed"}}},
@@ -70,6 +71,7 @@ def main():
           kinds.get(("held", "Ann Lee")))
     check("held talk with no deck yet -> waiting", kinds.get(("held", "Bo Chen"), {}).get("next") == "waiting for them")
     check("no-show: nothing to get", kinds.get(("not cut", "Dee Gone"), {}).get("next") == "nothing to get (no-show)")
+    check("on no recording: not on the Waiting list", ("not cut", "Gus Away") not in kinds)
     check("start lost: asks for material", "material" in kinds.get(("not cut", "Eve Lost"), {}).get("next", ""))
     check("stopped talk with its reason once", kinds.get(("stopped", "Cy Ok"), {}).get("what") == "cut: cutting failed: x")
     check("Descript review counted", ("review", "1 talk(s)") in kinds)

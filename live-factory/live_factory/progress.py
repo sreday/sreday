@@ -146,7 +146,7 @@ def talk_row(key, title, t, yt_rec, held, cut, steps_total, shelf=None):
 
 
 def missing_lines(no_rec, no_show, lineup_size):
-    """Plain lines for talks without a video. Under 30% of the lineup: a mention, nothing to do. 30%+: a question."""
+    """Only for an event delivered whole (tracks.whole): plain lines for talks without a video. Under 30% of the lineup: a mention, nothing to do. 30%+: a question."""
     out = []
     if no_show:
         out.append("No-show: %s" % ", ".join(no_show))
@@ -229,13 +229,19 @@ def payload(event_id, run=None, runner=None):
     no_show, no_rec = [], []
     for t in lineup:
         k = t["key"]
+        if t["youtube"] or k.startswith("_"):             # made on another computer; a row that is no talk
+            continue
         if k in skipped and k not in cuts:
             why = skipped[k]
             gone = NO_SHOW.search(why or "") and not REC_GONE.search(why or "")
             (no_show if gone else no_rec).append(k)
         elif k not in cuts and cuts:
             no_rec.append(k)
-    issues += missing_lines(no_rec, no_show, len(lineup))
+    # Recordings come track by track (Marek 2026-12-23: "OK, we have 0 videos from track 1" as a statement, not a
+    # problem): the page shows a count per track, and talks count as missing only once the whole event was delivered.
+    from . import tracks
+    if tracks.whole(run):
+        issues += missing_lines(no_rec, no_show, len(lineup))
     for r in rows:
         if r["state"] == "problem":
             issues.append("%s: %s" % (r["name"], r["mission"]))
@@ -272,6 +278,7 @@ def payload(event_id, run=None, runner=None):
     except Exception:                                    # noqa: BLE001 - the page never breaks on the list
         wait = []
     return {"event": event_id, "title": ev["title"], "stages": stages, "talks": rows, "issues": issues,
+            "tracks": tracks.lines(run) if cuts else [],
             "waiting": wait,
             "battery": machine.battery_line(),
             "no_upload": shelf or "",

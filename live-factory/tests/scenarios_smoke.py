@@ -147,6 +147,11 @@ def main():
     check("no sound: not uploaded, stopped with a plain reason", "Dee Silent" not in up and
           ("no sound" in str(dee.get("error")) and "before Descript" in str(dee.get("error"))), dee.get("error"))
     pg = progress.payload(run.ev["id"], run=run)
+    check("the progress page, one track named: a count, Zed is no issue", pg["tracks"] and
+          not any("Zed Missing" in i for i in pg["issues"]), (pg["tracks"], pg["issues"]))
+    from live_factory import tracks
+    tracks.set_whole(run, True)                          # from here: the whole event was shipped
+    pg = progress.payload(run.ev["id"], run=run)
     issues = " | ".join(pg["issues"])
     check("the progress page: missing recording mentioned calmly, Dee needs a look, nothing about sound quality",
           "Zed Missing" in issues and "normal for a live event" in issues and "Dee Silent" in issues and "sound" not in issues.lower(),
@@ -165,7 +170,7 @@ def main():
     pb = progress.payload(run.ev["id"], run=run)
     psutil.sensors_battery = real_bat
     check("on battery: the progress page says plug it in", "plug it in" in (pb.get("battery") or ""), pb.get("battery"))
-    rep = open(os.path.join(run.dir, "ship report.md"), encoding="utf-8").read()
+    rep = open(run.ship_report(), encoding="utf-8").read()       # again, now that the whole event is shipped
     check("ship report: Bo under 'Please check' with the why", "## Please check (1)" in rep and
           "the name was not heard" in rep, rep[rep.find("## Please"):][:300])
     check("ship report: 4 on YouTube, Dee, Zed", "## On YouTube (4)" in rep and "Dee Silent" in rep and

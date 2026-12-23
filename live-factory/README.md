@@ -580,7 +580,7 @@ stay for the manual flow):
 - **The WWW sheet:** Claude writes the links through the Google Sheets connector: only empty cells, the row found by
   name.
 - **The report:** `report <event>` writes `ship report.md`, which Claude's postmortem is built on: on YouTube /
-  problematic / stopped / not cut / missing, the credits, and the Descript leftovers.
+  the count per track / problematic / stopped / not cut / missing (whole events only, `tracks.py`), the credits, and the Descript leftovers.
 
 Tested by `tests/youtube_smoke.py`: a fake YouTube, the release-time rules, and selfcheck on generated finals.
 
@@ -592,7 +592,7 @@ judgment calls (cuts, ends, decks, approve), `Run.ship()` is the rest, with noth
 - the talks that failed for a passing reason (`lasting()` says which errors won't pass) again after 30 min, twice;
 - when YouTube's day is full (`last_youtube` holds "upload limit"), `WAIT` until 08:05 UTC, then `youtube_pass()`
   again, up to 3 days;
-- `ship_report()`, now ending with "To ask for now (everything else is done)": the recordings of the missing talks,
+- `ship_report()`, now ending with "To ask for now (everything else is done)": the recordings of the missing talks (whole events only),
   another recording with sound, the slides presented.
 
 The job keeps the computer awake (machine.keep_awake). A closed lid or a restart still stops it, and a new
@@ -642,8 +642,8 @@ On Krishna Reddy's talk (Dallas) Claude made 14 fixes in 17 s, about $0.10 of su
   audio and video, finishing, uploading to YouTube;
 - then one row per talk: its mission in plain words ("fixing the audio and video", "on YouTube - public on
   2026-12-10") and a bar, going by the furthest step done;
-- then "what needs you", only real issues: "Missing speaker: X" (a no-show said plainly), "Missing recording for
-  X", "X: not uploaded - needs a look", "X: stopped - needs a look", "YouTube isn't connected", Descript leftovers
+- then "what needs you", only real issues: talks without a recording
+  (only once the whole event was shipped), "X: not uploaded - needs a look", "X: stopped - needs a look", "YouTube isn't connected", Descript leftovers
   to delete, paused edits. Never about sound quality.
 
 **The review** (three Fable reviewers over all of live_factory, 2026-11-27, plus one on the autopilot code):
@@ -695,7 +695,7 @@ On Krishna Reddy's talk (Dallas) Claude made 14 fixes in 17 s, about $0.10 of su
   - a recording id must belong to the event.
 
 **End to end:**
-- `tests/autopilot_smoke.py`: a clean talk, a talk with a dead stretch, and a missing one.
+- `tests/autopilot_smoke.py`: a clean talk, a talk with a dead stretch, and a missing one (one track named, then the whole event).
 - `tests/scenarios_smoke.py`:
   - a talk across a 720p 25 fps stereo recording and a 1080p 30 fps mono 44.1 kHz one;
   - a Polish name;
