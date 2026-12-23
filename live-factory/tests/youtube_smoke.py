@@ -50,6 +50,8 @@ class FakeYouTube:
         self.channel, self.handle = channel, handle
         self.videos, self.playlists, self.items, self.thumbs, self.caps, self.deleted = {}, {}, [], {}, {}, []
         self.quota_uploads = 100
+        self.playlist_writes = None                       # a number: that many more playlist changes, then "quota"
+        self.captions_full = False                        # True: captions are refused for the day's quota
         self.n = 0
         self.thumb_png = b"\x89PNG" + b"0" * 1000
 
@@ -85,10 +87,18 @@ class FakeYouTube:
         if url.endswith("/thumbnails/set"):
             self.thumbs[params["videoId"]] = (headers or {}).get("Content-Type")
             return Resp(200, {})
+        full = Resp(403, {"error": {"code": 403, "message": "The request cannot be completed because you have "
+                                    "exceeded your quota.", "errors": [{"reason": "quotaExceeded"}]}})
         if url.endswith("/captions"):
+            if self.captions_full:
+                return full
             vid = re.search(rb'"videoId": "(\w+)"', data).group(1).decode()
             self.caps[vid] = True
             return Resp(200, {})
+        if url.endswith("/playlistItems") and method in ("POST", "DELETE") and self.playlist_writes is not None:
+            if self.playlist_writes <= 0:
+                return full
+            self.playlist_writes -= 1
         if url.endswith("/playlists") and method == "GET":
             return Resp(200, {"items": [{"id": k, "snippet": {"title": v["title"]}} for k, v in self.playlists.items()]})
         if url.endswith("/playlists") and method == "POST":
@@ -98,7 +108,7 @@ class FakeYouTube:
         if url.endswith("/playlistItems") and method == "POST":
             iid = self._id("i")
             self.items.append({"id": iid, "pl": json["snippet"]["playlistId"], "video": json["snippet"]["resourceId"]["videoId"],
-                               "at": "2026-11-27T10:00:%02dZ" % (len(self.items) % 60)})
+                               "at": "2026-11-27T10:%02d:%02dZ" % (self.n // 60 % 60, self.n % 60)})   # later = later
             return Resp(200, {"id": iid})
         if url.endswith("/playlistItems") and method == "GET":
             return Resp(200, {"items": [{"id": i["id"], "snippet": {"resourceId": {"videoId": i["video"]},
@@ -216,6 +226,54 @@ def youtube_tests():
     fake.quota_uploads = 5
     list(ytupload.event(run, yt=yt, now=before))
     check("quota: the next pass goes on", ytupload.load(run).get("Cy Doe", {}).get("id"))
+
+    # the day's allowance ends in the middle of sorting the playlist (SREday Amsterdam 2026 Q4: every talk was taken
+    # out first, the allowance ended there and three public talks stayed out of the playlist until the reset)
+    done = ytupload.load(run)
+    ids = [done[k]["id"] for k in ("Ann Lee", "Bob Ray", "Cy Doe")]
+    pl = next(iter(fake.playlists))
+
+    def shuffle():                                       # the page's order backwards: Cy, Bob, Ann
+        for i in fake.items:
+            i["at"] = "2026-11-27T09:00:%02dZ" % (2 - ids.index(i["video"]))
+    in_order = lambda: [i["video"] for i in sorted(fake.items, key=lambda i: i["at"])]
+    shuffle()
+    fake.playlist_writes = 3                             # Bob out and in, Cy out - and no more
+    lines = list(ytupload.playlist_order(yt, run, done, "SREday Dallas 2026 Q4", pl))
+    check("playlist sort cut short by the day's allowance: one talk out at most, its record and the line say so",
+          in_order() == ids[:2] and ytupload.load(run)["Cy Doe"]["playlist"] is False and
+          ytupload.missing(ytupload.load(run)["Cy Doe"]) == ["playlist"] and
+          any("1 of 2 talks moved" in l and "Cy Doe could not be added back: the day's allowance is used up" in l
+              for l in lines) and not any("quota" in l.lower() or "upload limit" in l for l in lines), (in_order(), lines))
+    fake.playlist_writes = 1                             # the next pass goes on where it stopped: one add, no more
+    lines = list(ytupload.event(run, yt=yt, now=before))
+    check("playlist sort: the next pass adds the one talk left and moves nothing again", in_order() == ids and
+          fake.playlist_writes == 0 and ytupload.load(run)["Cy Doe"]["playlist"] is True, (in_order(), lines))
+    fake.playlist_writes = None
+    done = ytupload.load(run)
+    a, b, c, d, e, x = "ABCDEX"
+    check("playlist plan: in the page's order -> nothing to move", ytupload.readd_plan([x, a, b, c], [a, b, c]) == ([a, b, c], []))
+    check("playlist plan: one talk too early -> only that one moves", ytupload.readd_plan([a, d, b, c], [a, b, c, d]) ==
+          ([a, b, c], [d]))
+    check("playlist plan: talks missing in the middle -> they and all after them are added in order",
+          ytupload.readd_plan([x, a, b, e], [a, b, c, d, e]) == ([a, b], [c, d, e]))
+    check("playlist plan: backwards -> all but the first move", ytupload.readd_plan([x, e, d, c, b, a], [a, b, c, d, e]) ==
+          ([a], [b, c, d, e]))
+    check("playlist plan: that sort cut short after two moves goes on where it stopped",
+          ytupload.readd_plan([x, e, d, a, b, c], [a, b, c, d, e]) == ([a, b, c], [d, e]))
+    shuffle()
+    fake.captions_full = True                            # the allowance ends on a caption, before the sorting
+    done["Ann Lee"]["captions"] = False
+    ytupload.save(run, done)
+    before_sort = in_order()
+    lines = list(ytupload.event(run, yt=yt, now=before))
+    check("allowance used up in the pass: the playlist is not touched, sorting waits for the next pass",
+          in_order() == before_sort and len(fake.items) == 3 and any("allowance is used up" in l for l in lines)
+          and any("playlist order left for the next pass" in l for l in lines), (in_order(), lines))
+    fake.captions_full = False
+    lines = list(ytupload.event(run, yt=yt, now=before))
+    check("after the reset: the caption goes up and the playlist is sorted", in_order() == ids and
+          ytupload.load(run)["Ann Lee"]["captions"] is True, (in_order(), lines))
 
     # a redo of a video that was never public: the old one is deleted, the new one uploaded
     old = ytupload.load(run)["Bob Ray"]["id"]

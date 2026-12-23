@@ -94,8 +94,11 @@ def build_recording(folder):
             ff("-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", str(what), wav)
         elif NO_WHISPER:
             secs = max(4, len(what.split()) / 2.5)
+            # as loud as a spoken talk (peaks near -6 dB; ffmpeg's sine is -18 dB at volume 1). At volume=0.3 the
+            # whole day peaked at -28 dB, so since the boost of very quiet recordings (2026-12-06) it was boosted and
+            # this suite failed wherever it runs on tones: no "say" voices (Windows), or --no-whisper
             ff("-f", "lavfi", "-i", "sine=frequency=%d:sample_rate=48000" % (300 + 40 * n), "-t", "%.2f" % secs,
-               "-af", "volume=0.3," + pan, wav)
+               "-af", "volume=4," + pan, wav)
         else:
             aiff = os.path.join(folder, "p%02d.aiff" % n)
             subprocess.run(["say", "-o", aiff, what], check=True)

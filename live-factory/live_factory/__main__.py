@@ -648,9 +648,10 @@ def dispatch(run, cmd, argv):
                     problems, notes = selfcheck.check(final, t, run.cfg, t.get("ends"),
                                                       lean=lean if os.path.exists(lean) else None)
                     t["selfcheck_ok"], t["problems"] = not problems, problems
-                    t["doubts"] = selfcheck.doubts_of(notes)
-                    run.set(k, "selfcheck", "done", problems=problems, notes=notes,
+                    t["doubts"] = run.doubts_for(k, notes)   # with the cut's own note, as the run writes them
+                    run.set(k, "selfcheck", "done", problems=problems, notes=notes, doubts=t["doubts"],
                             note=("PROBLEMATIC - not for YouTube: " + "; ".join(problems)) if problems else
+                            ("shipped, please check: " + "; ".join(t["doubts"])) if t["doubts"] else
                             "; ".join(notes[:3]) or "all good")
                     st = t["steps"]["selfcheck"]
                 print("%s %s\n    %s" % ("PROBLEMATIC" if st.get("problems") else "ok         ", k,

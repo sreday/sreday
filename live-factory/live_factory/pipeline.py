@@ -1607,15 +1607,7 @@ class Run:
                                                       lean=lean if os.path.exists(lean) else None)
                 except Exception as ex:                  # noqa: BLE001 - never leaves a talk unfinished
                     problems, notes = ["the factory's own check could not run (%s)" % str(ex)[:200]], []
-                cut_doubt = (next((c for c in self.cuts()["cuts"] if c["key"] == key), {}) or {}).get("check")
-                # an edit skipped with no paid edit on record (only "the composition is shorter than its media") is
-                # said in the report: a wrong guess there ships a talk with no sound clean-up (SREday Amsterdam 2026 Q4)
-                ed = str((t["steps"].get("edit") or {}).get("note") or "")
-                skip_doubt = ("Descript's edit was skipped here with no paid edit on record (%s) - listen that the "
-                              "sound is cleaned" % ed[ed.find("(") + 1:].rstrip(")")) \
-                    if "already shorter than its media" in ed else None
-                doubts = ([cut_doubt] if cut_doubt else []) + ([skip_doubt] if skip_doubt else []) + \
-                    selfcheck.doubts_of(notes)
+                doubts = self.doubts_for(key, notes)
                 with self.lock:
                     t["selfcheck_ok"] = not problems
                     t["problems"] = problems
@@ -1948,6 +1940,18 @@ class Run:
                 if not rep["partial"]:
                     self.set(k, "proofread", "done", fixes=st.get("fixes", 0) + len(rep["fixes"]), partial=False,
                              note="%s; Claude later: %d fixes" % (st.get("note", ""), rep["claude"]))
+
+    def doubts_for(self, key, notes):
+        """A finished talk's "please check" lines for the ship report, the same from the run and from `selfcheck
+        --again` (which used to drop the first two): the note Claude left on the cut (cuts.json "check"), an edit
+        skipped with no paid edit on record - only "the composition is shorter than its media", where a wrong guess
+        ships a talk with no sound clean-up (SREday Amsterdam 2026 Q4) - and the doubts among the final's notes."""
+        t = self.state["talks"][key]
+        cut_doubt = (next((c for c in self.cuts()["cuts"] if c["key"] == key), {}) or {}).get("check")
+        ed = str((t["steps"].get("edit") or {}).get("note") or "")
+        skip_doubt = ("Descript's edit was skipped here with no paid edit on record (%s) - listen that the sound is "
+                      "cleaned" % ed[ed.find("(") + 1:].rstrip(")")) if "already shorter than its media" in ed else None
+        return ([cut_doubt] if cut_doubt else []) + ([skip_doubt] if skip_doubt else []) + selfcheck.doubts_of(notes)
 
     def youtube_pass(self, keys=None):
         """The checked talks to the brand's YouTube channel (ytupload.event); each line to the log. Never fails the

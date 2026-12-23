@@ -289,6 +289,8 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-12-23** - The event's YouTube playlist no longer loses videos when YouTube's daily allowance runs out while it is being put in order (SREday Amsterdam: three public talks were out of the playlist for a night). Talks are moved one at a time, and when the allowance is used up the order waits for the next day.
+- **2026-12-23** - A talk whose clean-up in Descript was skipped is named under "Please check" in the ship report, and a file left by the speaker's other talk can no longer make a talk look already edited (SREday Amsterdam, a keynote; it was caught and redone before the upload).
 - **2026-12-23** - Progress page: the "Finding the talks" bar no longer looks stuck when some talks are not on the recordings. It turns yellow and says how many videos were found ("3 videos found", 3 of 9).
 - **2026-12-23** - Recordings come track by track: name a track ("this is track 2") and the others are just a count ("Track 1: 0 videos so far"), never "missing" and never asked for - in the report, the progress page, the Waiting list and the Factory tab. Ship the whole event ("ship LLMday London") and talks without a recording count as missing.
 - **2026-12-23** - A talk confirmed to have no recording gets a grey **No recording** button on the website, in place of Watch. It is set only when the whole event was shipped (`whole <event> on`). If the talk turns up later, ship it: the video replaces the button by itself.

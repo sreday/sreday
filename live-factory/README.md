@@ -1037,3 +1037,23 @@ Code: `live_factory/restore.py`, test `tests/restore_smoke.py`. Only for talks h
   - **The cut's expected last words can be wrong.** When the end check keeps failing, listen to what is actually
     said at the end and correct `ends.last` (Ram Iyengar passed on the sixth try, with the right words).
 
+
+## Learned from a real day: SREday Amsterdam 2026 Q4, track 1 (2026-12-23)
+
+- An event's Descript project holds the files of every talk in it. A speaker's second talk ("Name (2) (redo 2).mp4")
+  starts with the first talk's name, and the "already edited" guard took it for the keynote's media, so the keynote
+  went through unedited. `pipeline.own_media` now decides which files are a composition's own, and an edit skipped
+  with no paid edit on record is named under "Please check".
+- A day of YouTube holds 100 uploads and 10,000 units for the rest: 500 a talk (thumbnail 50, captions 400, playlist
+  50) and 100 for every talk the playlist sort moves. The sort moves one talk at a time (out, and straight back in at
+  the end), keeps every talk already in the page's order, and is not started in a pass whose allowance ran out; before,
+  a sort cut short left three public talks out of the playlist for a night.
+- To keep one finished talk off YouTube while a job runs, flag it for a redo in the workbench: the upload leaves out a
+  talk with a redo waiting, and the next `ship` redoes it.
+- A "please check" note that names a moment says what is on screen, or gives the finished video's time: the final is
+  shorter than the cut. `selfcheck <event> "<talk>" --again` now keeps the cut's own note.
+- The check before Descript stops a cut that ends inside a word. Move the end, cut the last seconds as a rehearsal
+  and listen, then save; the next `ship` does only that talk.
+- A test fixture has to be as loud as a real recording: since very quiet recordings are boosted, quiet test tones were
+  boosted too and five checks of `tests/smoke.py` failed for a reason that had nothing to do with them.
+- One folder per event, across tracks and days: when it is in the Recycle Bin, put it back rather than start a new one.

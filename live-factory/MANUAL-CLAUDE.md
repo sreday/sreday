@@ -240,6 +240,8 @@ If something looks off, just describe it - *"the sound on Raul's talk is only on
 
 ## Changelog
 
+- **2026-12-23** - Playlist order (`ytupload.playlist_order`, `readd_plan`): one talk at a time, every talk already in the page's order stays, a sort cut short goes on where it stopped, and no sort in a pass that said "the day's allowance is used up". The day's figures are in the skill ("YouTube order").
+- **2026-12-23** - "Please check": the cut's own note, an edit skipped with no paid edit on record, then the final's doubts - the same from the run and from `selfcheck <event> "<talk>" --again` (`Run.doubts_for`). A note that names a moment gives what is on screen or the final's time.
 - **2026-12-23** - Recordings come track by track: name a track ("this is track 2") and the others are just a count ("Track 1: 0 videos so far"), never "missing" and never asked for - in the report, the progress page, the Waiting list and the Factory tab. Ship the whole event ("ship LLMday London") and talks without a recording count as missing.
 - **2026-12-23** - A talk confirmed to have no recording gets a grey **No recording** button on the website, in place of Watch. It is set only when the whole event was shipped (`whole <event> on`). If the talk turns up later, ship it: the video replaces the button by itself.
 - **2026-12-18** - A computer without the GitHub command line (`gh`) no longer stops the health check with an error: the cloud upload line just says it can't reach the cloud, and the run keeps the upload on the laptop.

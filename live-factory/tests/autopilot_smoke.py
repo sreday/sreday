@@ -241,6 +241,18 @@ def main():
     check("ship report: on YouTube / problematic / the count per track / playlist / credits, nobody \"missing\"",
           "## On YouTube (1)" in rep and "## Problematic (1)" in rep and "## Missing" not in rep and
           "## Videos by track" in rep and "talks on video" in rep and "## Playlist" in rep and "AI credits used: 19.0" in rep, rep)
+    # the "please check" lines, the same from the run and from `selfcheck --again` (which used to drop the first two)
+    real_cuts, ed = run.cuts, t["Ann Lee"]["steps"]["edit"]
+    had = ed.get("note")
+    run.cuts = lambda: {"cuts": [{"key": "Ann Lee", "check": "the demo shows a made-up list"}]}
+    ed["note"] = "already edited in Descript, skipped (composition already shorter than its media: 40 s of 50 s)"
+    lines = run.doubts_for("Ann Lee", ["doubt: the peak is -0.2 dBTP", "the edges match"])
+    run.cuts = real_cuts
+    ed.pop("note") if had is None else ed.update(note=had)
+    check("please check: the cut's own note, an edit skipped on a guess, then the final's doubts",
+          lines == ["the demo shows a made-up list", "Descript's edit was skipped here with no paid edit on record "
+                    "(composition already shorter than its media: 40 s of 50 s) - listen that the sound is cleaned",
+                    "the peak is -0.2 dBTP"], lines)
     n = len(fake.videos)
     run.run()
     check("a second run uploads nothing again", len(fake.videos) == n, len(fake.videos))

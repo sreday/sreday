@@ -501,13 +501,15 @@ def site_order(ev, talks=None):
 
 
 def readd_plan(current, wanted):
-    """current: video ids in playlist order; wanted: our talks' video ids in page order. The talks already in order
-    at the front stay; from the first one out of place, the rest are taken out and added again in page order.
-    Returns (keep, readd)."""
-    ours = [v for v in current if v in set(wanted)]
+    """current: video ids in playlist order; wanted: our talks' video ids in page order. A talk is moved by taking
+    it out and adding it at the end, so the talks that stay are the longest start of the page's order that the
+    playlist already has in that order (other talks may sit between them); every talk after those is moved, in page
+    order. A sort cut short by the day's allowance goes on where it stopped: the talks it moved are in order at the
+    end and count as staying. Returns (keep, readd)."""
     k = 0
-    while k < len(ours) and k < len(wanted) and ours[k] == wanted[k]:
-        k += 1
+    for v in current:
+        if k < len(wanted) and v == wanted[k]:
+            k += 1
     return wanted[:k], wanted[k:]
 
 
@@ -746,9 +748,16 @@ def event_pass(run, keys=None, yt=None, now=None):
             if rec.get("publish_at") else "", "", (" - replaces %s (%s)" % (rec["replaces"][-1], "deleted, it was never "
             "public" if rec.get("old_deleted") else "kept unlisted, pointing to this one" if rec.get("old_retired") else
             "still on YouTube: delete it in Studio")) if rec.get("replaces") else "")
+    full = False
     if not getattr(run, "hold_extras", False):            # ship: talks may still be coming - their videos first
-        yield from repair(yt, run, done, talks, playlist_title, linked)
-    yield from playlist_order(yt, run, done, playlist_title, linked)
+        for line in repair(yt, run, done, talks, playlist_title, linked):
+            full = full or "allowance is used up" in line
+            yield line
+    if full:
+        # sorting takes talks out of the playlist and adds them again: never started on an allowance that just ended
+        yield "youtube: playlist order left for the next pass, after the reset"
+    else:
+        yield from playlist_order(yt, run, done, playlist_title, linked)
     yield from site_sync(run, done, playlist_id or linked or playlist_id_from((done.get(PLAYLIST) or {}).get("url")))
     if linked and (done.get(PLAYLIST) or {}).get("hooked") is not True:
         done[PLAYLIST] = {"url": "https://www.youtube.com/playlist?list=%s" % linked, "hooked": True}
@@ -900,19 +909,28 @@ def playlist_order(yt, run, done, playlist_title, linked=None):
         items_of = {}
         for i, v in items:
             items_of.setdefault(v, []).append(i)
-        for v in readd:
+        # one talk at a time: out, and straight back in at the end. When the day's allowance ends in the middle, at
+        # most that one talk is out of the playlist, and its record says so: the next pass (the catch-up comes back
+        # for it) adds it and goes on. (SREday Amsterdam 2026 Q4: every talk was taken out first and added back
+        # after; the allowance ended while taking out, and three public talks stayed out of the playlist until the
+        # reset.) The day's limit in plain words - a sort cut short is not an upload stopped, so nothing here for
+        # ship() to hand the upload off for.
+        why = lambda msg: "the day's allowance is used up" if "quota" in msg.lower() else msg[:120]
+        for n, v in enumerate(readd):
             for item in items_of.get(v, []):
                 ok, msg = yt.remove_item(item)
                 if not ok:
-                    yield "youtube: playlist not sorted - could not take out %s (%s)" % (key_of[v], msg[:120])
+                    yield "youtube: playlist - %d of %d talks moved into order, then %s could not be taken out: %s " \
+                          "(the next pass goes on)" % (n, len(readd), key_of[v], why(msg))
                     return
-        for n, v in enumerate(readd):
             if n:
                 PAUSE(1.2)                               # YouTube keeps the time added to the second
             ok, msg = yt.add_to_playlist(pid, v)
             if not ok:
-                yield "youtube: playlist - %d of %d talks added back in order, then: %s (the next pass goes on)" % (
-                    n, len(readd), msg[:160])
+                done[key_of[v]]["playlist"] = False       # out of the playlist now: "still to add" until a pass adds it
+                save(run, done)
+                yield "youtube: playlist - %d of %d talks moved into order, then %s could not be added back: %s " \
+                      "(the next pass adds it)" % (n, len(readd), key_of[v], why(msg))
                 return
         yield "youtube: playlist in the event page's order (%d kept, %d added in order)" % (len(keep), len(readd))
     except Exception as e:                               # noqa: BLE001 - sorting never fails the pass

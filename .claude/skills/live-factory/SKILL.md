@@ -31,6 +31,10 @@ you need before changing anything.
 - **One folder per event, named after the conference** (Marek, 2026-10-17): `Desktop/video factory - LLMday Austin 2026 Q4`
   (both factories; `machine.event_dir`). Never make factory folders named by id, and never one shared folder for
   several events - several conferences can be in the factory at once.
+- **An event that already ran on this computer carries on in its own folder.** Before a new track or a late talk,
+  look for the event's folder on the Desktop and, when it is gone, in the Recycle Bin: put it back and work in it. Its
+  state keeps the earlier talks in the report, in the playlist's order and in the record of what is uploaded (SREday
+  Amsterdam 2026 Q4: track 2's folder was in the bin when track 1 came). Tell the person it was put back.
 - **Keep the factories in step with the websites**: when a change to the site repos alters something a factory reads
   (folder layout like `past/`, talks.csv columns, metadata.yml keys, teaser/thumbnail URLs, brand list), adapt the
   live factory and the Conf42 factory in the same job, and test them (Marek, 2026-10-17).
@@ -110,6 +114,8 @@ the shared screen". `"fill_black": false` in a cut turns it off for that talk.
    **Private details on screen** (nobody gets doxxed, not even by themselves): an email address or phone number on a
    slide or in a demo is covered with `"hide": [{"from": "1:45:05", "to": "1:47:10", "box": [x, y, w, h]}]` in the cut
    (recording time; the box in fractions of the frame, x/y its top left corner). Look at the closing slides and the demos.
+   Check the cover in a short test cut and again in the final. A reader's hit that is left after covering: zoom in
+   before widening the box - a website link beside the address reads as one (the link and a QR code stay visible).
    **Saturated sound** (Marek, 2026-11-27: pick the better track; with no choice try the tools on a sample, judge,
    repair the whole talk with a good one - which then gets the normal Studio Sound; "Descript's studio sound is the
    last resort"): `look` also says per talk whether its sound is clipped; `clipping <event>` lists only that (the
@@ -239,7 +245,12 @@ benefit of the doubt and ship to have me check the final video"). Three buckets:
   until its release, weeks later, so he has time). For an unsure match or unsure ends you decide in: approve it by
   name (`approve <event> "<talk>"` - a named talk is not held) and put the why in its cut: `"check": "very likely
   Bo's talk, but the name was not heard"`. The factory's own check does the same for its doubts: one pause of 8-30 s,
-  10-30 s of black, a final 60-75% of the cut, first/last words heard differently, the loudness;
+  10-30 s of black, a final 60-75% of the cut, first/last words heard differently, the loudness. A note that points
+  at a moment says what is on screen then ("the user list in his demo"); a time in it is the finished video's, never
+  the cut's - the final is shorter, so a cut time is up to a minute late. After the run, time it on the final,
+  save the corrected note with `cuts`, then `selfcheck <event> "<talk>" --again` and `report`. An edit that Descript
+  was spared on a guess ("composition already shorter than its media", no paid edit on record) is named there too:
+  listen to that talk before anything else, and `redo` it when the sound is raw;
 - **unshippable** - not shipped: not recorded, the sound lost (no sound, silences over 10% or one of 30 s+), the start
   lost, black for 30 s+, a final under 60% of the cut. They go into the one question at launch.
 
@@ -324,6 +335,11 @@ able to put the laptop down for the night and make sure it's not going to stop m
    PROBLEMATIC talk does not go to YouTube. The checked talks go to the brand's channel: private, public 5 weeks after
    the event at 09:00 local, thumbnail from the website, captions, the event's playlist in page order. A talk that
    fails a step is retried by the run; a stopped one: fix it (redo, the cut, the deck) and run again - your call.
+   A talk stopped before Descript (the cut check, "the cut ends in the middle of a sound") is not tried again by the
+   same `ship`: move its end, cut the last seconds as a rehearsal and listen, save with `cuts`, and start `ship` again
+   when the job has ended - it only does that talk. To keep one finished talk off YouTube while the job still runs
+   (its edit looks wrong), flag it for a redo in the workbench: `redo` is refused while a job runs, and the upload
+   leaves out a talk with a redo waiting; the next `ship` redoes and uploads it.
 8. `upload <event>` again the next day when the day's YouTube quota stopped it (the run says so). The scheduled
    catch-up does this by itself (`catchup`, at login + every 3 h; SETUP.md section 5), and resumes a run cut off by
    a dead battery or a restart (`local/<event>-resume.log`). To stop a ship for good, `autopilot <event> off` first,
@@ -334,6 +350,9 @@ able to put the laptop down for the night and make sure it's not going to stop m
 9. The WWW sheet: each uploaded talk's `https://youtu.be/<id>` into the YouTube column of the event's tab (Google
    Sheets connector), the row found by the speaker's name right before writing (rows move), only empty cells, never
    over a typed link. The website already has them (step 10); the sheet keeps them for the next lineup ship.
+   The sheet holds people's data, so from the Personal seat it is one job for the SREday seat: `hand.py change sreday
+   "<the tab, the rules above, speaker = link ...>"` in the brain folder (it makes a dated copy first and reads the
+   cells back; about a minute for 14 links). A speaker with two talks: say which row by the talk's title.
 10. The playlist: the upload uses the one the event's website links (`youtube_playlist` in its entry of the brand's
     `home/metadata.yml`), else finds the channel's playlist for the event (brand, city, year and quarter in any order:
     the team named some by hand, "SREday London Q1 2026"), else makes one. The videos are added in the website's order
@@ -377,6 +396,13 @@ that isn't the brand's. Follow-ups: "fetch talk X" = `add` the new file, match, 
 
 "videos go first, only then thumbnails and subtitles - these can wait for the reset". The upload does this by itself
 (`ytupload.repair` comes after the last video); keep it so in anything uploaded by hand too.
+
+What a day holds (ytupload.py's own note; the reset is at 08:00 UTC): uploads have their own limit, 100 a day. The
+10,000 units go on the rest: 500 a talk (thumbnail 50, captions 400, playlist 50) and 100 for every talk the playlist
+sort moves. So a day holds the extras of 20 talks at most, about 16 when the sort moves each of them too; never
+forecast "N uploads a day" from the units. When they run out the pass says "the day's allowance is used up": every
+video is up, the playlist is left as it is, and the catch-up adds the remaining captions, thumbnails and the order
+after the reset. `ship` does not wait or hand off for that; put it in `waiting` and in the summary.
 
 ## Transcripts on the brand sites (Marek, 2026-12-12)
 
