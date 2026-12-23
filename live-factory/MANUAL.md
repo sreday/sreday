@@ -289,6 +289,7 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-12-23** - A dark slide with only a line or two of text is no longer mistaken for a black screen and covered with the slide before it (SREday Amsterdam, a terminal-style slide). Only a truly empty black picture is filled.
 - **2026-12-18** - A computer without the GitHub command line (`gh`) no longer stops the health check with an error: the cloud upload line just says it can't reach the cloud, and the run keeps the upload on the laptop.
 - **2026-12-16** - Reliaburger talks (keynotes, talks, workshops about Reliaburger) always go up: they are never held for a missing deck, a failed check or a waiting review. What was off is named in the report as a note.
 - **2026-12-16** - Videos that went out with a restored deck no longer say so in their description; the line was taken off the six Hyderabad videos too.

@@ -35,5 +35,14 @@ check("shown before and after", box(f(1.0)) > 220 and box(f(5.0)) > 220)
 check("the rest is untouched", abs(float(np.asarray(f(3.0))[20:100].mean()) - float(np.asarray(f(1.0))[20:100].mean())) < 2)
 z = media.hide_filters([{"box": [0.5, 0.5, 0.1, 0.1], "t0": 0, "t1": 1}], 1920, 1080, 1920, 1080, (960, 540, 480, 270))
 check("moves with the zoom on boxed slides", z and z[0].startswith("delogo=x=960:y=540:w=384:h=216"))
+# black screen: a dead picture is filled, a dark slide with one line of text is not (Amsterdam Q4 2026)
+dark = os.path.join(tmp, "dark.mp4")
+lav = lambda c, d: ["-f", "lavfi", "-i", "color=%s:s=1280x720:d=%d:r=10" % (c, d)]
+subprocess.run([media.tool("ffmpeg"), "-v", "error", "-y"] + lav("white", 3) + lav("black", 4) + lav("black", 4) + [
+    "-filter_complex", "[1:v]drawbox=x=400:y=350:w=300:h=3:color=white:t=fill[t];[0:v]split[w1][w2];"
+    "[w1][t][w2][2:v]concat=n=4:v=1[v]", "-map", "[v]", "-pix_fmt", "yuv420p", dark], check=True)
+gaps = media.black_stretches(dark)
+check("a dark slide with a line of text stays, a dead black picture is found",
+      len(gaps) == 1 and abs(gaps[0][0] - 10) < 0.3 and abs(gaps[0][1] - 14) < 0.3)
 print("all good" if not FAILS else "FAILED: " + ", ".join(FAILS))
 sys.exit(bool(FAILS))

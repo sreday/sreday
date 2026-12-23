@@ -681,8 +681,24 @@ def black_stretches(path, min_len=1.0):
              "scale=320:-2,blackdetect=d=%.2f:pix_th=0.08:pic_th=0.98" % min_len, "-f", "null", "-"])
     out = []
     for m in re.finditer(r"black_start:\s*([\d.]+)\s+black_end:\s*([\d.]+)", r.stderr or ""):
-        out.append((float(m.group(1)), float(m.group(2))))
+        a, b = float(m.group(1)), float(m.group(2))
+        if not _has_text(path, a, b):
+            out.append((a, b))
     return out
+
+
+def _has_text(path, t0, t1, luma=120, share=0.0004):
+    """Is a "black" stretch really a dark slide? One line of code on a black slide is under 2% of the pixels, so
+    blackdetect calls it black, and fill_black laid the slide before over it (SREday Amsterdam Q4 2026, Thijs Feryn:
+    80 s of "Cache-Control: ..." slides). Looks at three moments in full size: bright pixels on a dead screen are
+    none. Any moment with some = there is something to read, left as it is."""
+    for f in (0.2, 0.5, 0.8):
+        r = subprocess.run([tool("ffmpeg"), "-v", "error", "-ss", "%.3f" % (t0 + (t1 - t0) * f), "-i", path, "-frames:v", "1",
+                            "-vf", "scale=1280:-2", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True)
+        px = r.stdout or b""
+        if px and sum(1 for v in px if v > luma) > share * len(px):
+            return True
+    return False
 
 
 def fill_black(path, min_len=1.0, max_share=0.5, on_progress=None):
