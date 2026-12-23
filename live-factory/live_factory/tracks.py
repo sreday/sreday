@@ -67,6 +67,17 @@ def rows(run):
     return [out[k] for k in sorted(out, key=lambda x: (not x.isdigit(), int(x) if x.isdigit() else 0, x))]
 
 
+def found(run):
+    """(talks found on the recordings, talks that could be on them): the delivered tracks, or the whole lineup once
+    the whole event was delivered. A talk made on another computer is not on these recordings, so it is in neither."""
+    of, yt = _track_of(run), ytupload.load(run)
+    cut = {c["key"] for c in run.cuts().get("cuts") or []}
+    delivered = {str(r.get("track")) for r in run.state.get("recordings", {}).values() if r.get("kind") != "sound"}
+    could = [t["key"] for t in events.talks(run.ev) if not t["key"].startswith("_") and (
+        t["key"] in cut or ((whole(run) or str(of.get(t["key"]) or "1") in delivered) and not _has_video(run, t, yt)))]
+    return sum(1 for k in could if k in cut), len(could)
+
+
 def lines(run):
     """Plain statements, one per track: "Track 1: 0 videos so far", "Track 2: 3 of 9 talks on video"."""
     all_, out = rows(run), []

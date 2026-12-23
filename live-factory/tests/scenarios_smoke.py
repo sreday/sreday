@@ -149,6 +149,9 @@ def main():
     pg = progress.payload(run.ev["id"], run=run)
     check("the progress page, one track named: a count, Zed is no issue", pg["tracks"] and
           not any("Zed Missing" in i for i in pg["issues"]), (pg["tracks"], pg["issues"]))
+    fs = next(s for s in pg["stages"] if s["name"] == "Finding the talks")
+    check("Finding the talks: yellow with the number found, never stuck", fs["state"] == "partial" and
+          fs["note"] == "5 videos found" and fs["count"] == "5 of 6" and not fs["eta"], fs)
     from live_factory import tracks
     tracks.set_whole(run, True)                          # from here: the whole event was shipped
     pg = progress.payload(run.ev["id"], run=run)

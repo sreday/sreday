@@ -22,6 +22,8 @@
   .bar > i { display:block; height:100%; width:0; background:var(--blue); border-radius:999px; transition:width .6s; }
   .done .bar > i { background:var(--green); }
   .problem .bar > i { background:var(--red); }
+  .partial .bar > i { background:#f0b429; }
+  .pct { white-space:nowrap; }
   .pct { text-align:right; color:var(--soft); font-variant-numeric:tabular-nums; }
   .done .pct { color:var(--green); }
   .problem .what { color:var(--red); }
@@ -57,10 +59,10 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let event = new URLSearchParams(location.search).get('event') || '';
 
-function row(name, what, pct, state, eta) {
+function row(name, what, pct, state, eta, count) {
   const sub = [what, eta].filter(Boolean).join(' \u00b7 ');
   return `<div class="row ${state}"><div><div class="name">${esc(name)}</div>${sub ? `<div class="what">${esc(sub)}</div>` : ''}</div>
-    <div class="bar"><i style="width:${pct}%"></i></div><div class="pct">${state === 'done' ? '&#10003;' : pct + '%'}</div></div>`;
+    <div class="bar"><i style="width:${pct}%"></i></div><div class="pct">${state === 'done' ? '&#10003;' : esc(count || pct + '%')}</div></div>`;
 }
 
 async function events() {
@@ -83,7 +85,7 @@ async function tick() {
   $('title').textContent = p.title;
   $('sub').innerHTML = p.running ? '<span class="live"></span>Working on it - this page updates by itself.'
     : p.finished ? 'All done.' : p.report_ready ? 'Done, apart from what is listed below.' : 'Not running right now.';
-  $('stages').innerHTML = p.stages.map(s => row(s.name, '', s.percent, s.state, s.eta)).join('');
+  $('stages').innerHTML = p.stages.map(s => row(s.name, s.note, s.percent, s.state, s.eta, s.count)).join('');
   $('talksCard').hidden = !p.talks.length;
   $('talks').innerHTML = p.talks.map(t => row(t.name, t.mission, t.percent, t.state, t.eta)).join('');
   $('battery').hidden = !p.battery;

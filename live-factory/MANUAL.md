@@ -289,6 +289,7 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-12-23** - Progress page: the "Finding the talks" bar no longer looks stuck when some talks are not on the recordings. It turns yellow and says how many videos were found ("3 videos found", 3 of 9).
 - **2026-12-23** - Recordings come track by track: name a track ("this is track 2") and the others are just a count ("Track 1: 0 videos so far"), never "missing" and never asked for - in the report, the progress page, the Waiting list and the Factory tab. Ship the whole event ("ship LLMday London") and talks without a recording count as missing.
 - **2026-12-23** - A talk confirmed to have no recording gets a grey **No recording** button on the website, in place of Watch. It is set only when the whole event was shipped (`whole <event> on`). If the talk turns up later, ship it: the video replaces the button by itself.
 - **2026-12-23** - A dark slide with only a line or two of text is no longer mistaken for a black screen and covered with the slide before it (SREday Amsterdam, a terminal-style slide). Only a truly empty black picture is filled.

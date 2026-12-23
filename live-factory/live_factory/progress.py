@@ -194,8 +194,16 @@ def payload(event_id, run=None, runner=None):
     an = [s for s in pipeline.REC_STEPS if s != "copy"]
     stages.append(_stage("Cutting up the conference video", sum(1 for r in recs.values() for s in an if rec_done(r, s)),
                          n * len(an), partial=sum(rec_part(r, s) for r in recs.values() for s in an)))
-    found = sum(1 for t in lineup if t["key"] in cuts or t["key"] in skipped)
-    stages.append(_stage("Finding the talks", found if cuts else 0, len(lineup)))
+    # Not every talk is on the recordings, so this bar would never fill and looked stuck (Marek 2026-12-23): yellow,
+    # with how many were actually found; green only when all of them were.
+    from . import tracks
+    found, could = tracks.found(run)
+    finding = _stage("Finding the talks", found, could)
+    if found:
+        finding["note"] = "%d video%s found" % (found, "" if found == 1 else "s")
+        if found < could:
+            finding.update(state="partial", count="%d of %d" % (found, could))
+    stages.append(finding)
     approved = [k for k, c in cuts.items() if c.get("approved")]
     total = len(approved) or len(cuts)
     did = lambda step: sum(1 for k in approved if ((talks_state.get(k) or {}).get("steps", {}).get(step) or {})
@@ -239,7 +247,6 @@ def payload(event_id, run=None, runner=None):
             no_rec.append(k)
     # Recordings come track by track (Marek 2026-12-23: "OK, we have 0 videos from track 1" as a statement, not a
     # problem): the page shows a count per track, and talks count as missing only once the whole event was delivered.
-    from . import tracks
     if tracks.whole(run):
         issues += missing_lines(no_rec, no_show, len(lineup))
     for r in rows:
