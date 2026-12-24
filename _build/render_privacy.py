@@ -2,8 +2,8 @@
 
     python _build/render_privacy.py <output folder>
 
-Writes <folder>/<brand>/privacy.pdf. Copy each one to home/assets/ in its own repo
-(PEC: also portal/assets/). Every brand names only itself, plus one line saying which
+Writes <folder>/<brand>/privacy.pdf. Copy each one to home/assets/ in its own repo.
+PEC is paused since December 23 2026 and is no longer listed. Every brand names only itself, plus one line saying which
 other conferences the same company runs, because the newsletter and the data are shared.
 """
 import pathlib
@@ -15,7 +15,6 @@ BRANDS = {
     "sreday": ("SREday", "sreday.com", "mark@sreday.com"),
     "llmday": ("LLMday", "llmday.com", "mark@llmday.com"),
     "platformday": ("PLATFORMday", "platformday.com", "mark@platformday.com"),
-    "pec": ("Prompt Engineering Conference", "promptengineering.rocks", "mark@sreday.com"),
 }
 CHROMES = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
