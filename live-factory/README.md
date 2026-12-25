@@ -1003,9 +1003,11 @@ Code: `live_factory/restore.py`, test `tests/restore_smoke.py`. Only for talks h
   description says nothing about it (Marek 2026-12-16: "I want this gone everywhere").
 - **The real deck arrives** - before `--serve`: the catch-up ships the talk with it as for any held talk. After:
   `waiting` shows a `[replace]` item, and `restore <event> "<talk>" --replace` puts the cut back and redoes the talk
-  with the real deck. YouTube cannot swap a video's file: a never-public old video is deleted (the redo rule); a
-  public one stays up unlisted, out of the playlist, its description starting with a pointer to the new one (views
-  and comments stay with the old one - the suggestion says so).
+  with the real deck. A talk that ran on `"slides"` marks (filmed off a projector) loses them here, because they
+  number the restored pages: write new ones for the real deck straight away ("Learned on the first swap" below).
+  YouTube cannot swap a video's file: a never-public old video is deleted (the redo rule); a public one stays up
+  unlisted, out of the playlist, its description starting with a pointer to the new one (views and comments stay with
+  the old one - the suggestion says so).
 - **Late decks, old events** - the brand repos' Deck dump job stops 14 days after an event; the catch-up starts it
   for the event once a day (`gh workflow run deckdump.yml -f event=<folder>`) while a talk is held for its deck or
   went out with a restored one.
@@ -1036,6 +1038,21 @@ Code: `live_factory/restore.py`, test `tests/restore_smoke.py`. Only for talks h
     "shown" share with matching pages is fine (demos, speaker close-ups), a mismatch is a wrong state time.
   - **The cut's expected last words can be wrong.** When the end check keeps failing, listen to what is actually
     said at the end and correct `ends.last` (Ram Iyengar passed on the sixth try, with the right words).
+- **Learned on the first swap for a real deck (Vinay Gattu, 2026-12-25):**
+  - **New page times first.** The other five restored Hyderabad talks run on marks too. The automatic match finds too
+    little on a washed-out projector, so a swap without marks would send out the filmed slides. Have the marks ready
+    before `--replace` (the times are in `restored/<talk>/states.json`, the page numbers are the real deck's) and
+    write `"picture": "deck"` + `"slides"` into the cut right after it: the catch-up can start the redo by itself.
+  - **Reveals.** A mark shows a whole page, so a name or a picture can be up long before the speaker reveals it (here
+    43 s). Make a copy of the deck, `decks/build steps - <talk>.pdf`: the speaker's pages unchanged, and at the end
+    one more page per reveal with the parts not shown yet covered in the background colour (pymupdf `fullcopy_page`
+    and `draw_rect`). Name it in the cut's `"deck"`. The file name must not start with the talk's name, or it is
+    taken for the deck itself.
+  - **Slides the camera did not film.** While the camera stays on the speaker, the wall beside the screen still takes
+    the slide's light: its green/red and blue/red ratio (4 frames a second) jumps at a slide change. Together with the
+    words that placed two pages the restored video did not have (93 s).
+  - **Check every mark:** the frame a second after the change, the page, the frame just before the next change; then
+    the same moments in the finished `cuts/<talk>.mp4`.
 
 
 ## Learned from a real day: SREday Amsterdam 2026 Q4, track 1 (2026-12-23)
