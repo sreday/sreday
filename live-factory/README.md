@@ -527,10 +527,11 @@ stay for the manual flow):
   - Videos that sit private all the same: `release <event> [--dry]` makes the ones the website links public. It needs
     the brand's sign-in on this computer.
   - No sign-in here: the cloud repo (sreday/live-factory-cloud) does it. Add `events/<event id>/where.json` (`repo`,
-    `dir`, `folder`, as the others have) and `release.json` with `{"done": false, "dry": true}`, make a GitHub release
-    there named `<event id>` with any one file in it (the workflow downloads from it), push, and
-    `gh workflow run "youtube uploads" -R sreday/live-factory-cloud`. It looks first and writes what it saw into
-    `release.json`; the same again without `"dry"` opens them.
+    `dir`, `folder`, as the others have) and `release.json` with `{"done": false, "dry": true}`, push, make a GitHub
+    release there with one labelled file in it (`gh release create <event id> "release.json#the request, no video"`: the
+    workflow downloads from it and stops at a file without a label), and `gh workflow run "youtube uploads" -R
+    sreday/live-factory-cloud`. It looks first and writes what it saw into `release.json`; the same again without
+    `"dry"` opens them.
 - **A redo:** the new video goes up. The old one is deleted only when it was never public; otherwise it stays, and
   the log says so.
 - **Channels:** `youtube-login <brand> <client_secret.json>`, by the person in the browser, writes

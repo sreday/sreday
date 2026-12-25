@@ -50,3 +50,13 @@ fetched five months after the event (2026-06-27).
 - Cost: about 305 ElevenLabs credits a picture from the plan, no overage; Descript as for any talk.
 - Left: an address for Deepanshu Kalra; the five training-room talks have no recording; the finished videos were
   checked by sheets and frames, not watched end to end.
+
+## 2026-12-25: out three days early, as they should have been from the start
+
+- Marek saw "Videos available in 3 days" on the June event and asked why. The date was ours, not his rule: "it's always 5
+  weeks after the conference date, not after upload date. So an event that waits months to be uploaded, jumps straight
+  in". The ten videos went public and the `video_release` line left the event's metadata.yml.
+- **Fixed for good:** a `video_release` later than five weeks after the event is not taken any more (`release_at`, and
+  `videos_at` on the three sites); the README's advice to set one is gone. The other three events with a date of their own
+  (Campinas, Montevideo, London, all Q4) had the right one.
+- This computer had no sign-in for the channel, so the cloud repo opened them: `release`, new, README "Late events".

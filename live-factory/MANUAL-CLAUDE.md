@@ -52,7 +52,8 @@ On YouTube, each talk gets:
 - its title, description and chapters;
 - the website's thumbnail and the subtitles;
 - a place in the event's playlist, in the order of the schedule;
-- a schedule: **private, public exactly 5 weeks after the event at 09:00 local time**.
+- a schedule: **private, public exactly 5 weeks after the event at 09:00 local time**. An event older than that is
+  public as soon as it is uploaded.
 
 Claude also puts each link into the event's sheet (the website shows the video only from that day). Then it writes
 `ship report.md` and a postmortem:
@@ -71,7 +72,7 @@ a closed lid or an update restart still stops it. Through the night the job:
 
 Talks that are fine are shipped. Talks that are very likely fine but have something to look at (an unsure match, a
 long pause, a short blackout) are shipped too, and listed under "Please check" - they stay private until the release
-date, so there is time to watch them. Talks that can't be shipped (not recorded, sound lost) are left out, not
+date, so there is time to watch them (not when the event is older than five weeks: those are public at once). Talks that can't be shipped (not recorded, sound lost) are left out, not
 shipped broken. When Claude starts the night
 job, it asks its one question in the same message: whether you have the missing material. It doesn't wait for the
 answer - everything else is already shipping - and whatever you send later goes in as a follow-up. After that it
@@ -240,6 +241,7 @@ If something looks off, just describe it - *"the sound on Raul's talk is only on
 
 ## Changelog
 
+- **2026-12-25** - Late events (Marek: "it's always 5 weeks after the conference date, not after upload date. So an event that waits months to be uploaded, jumps straight in"): a `video_release` later than five weeks after the event is not taken any more, by the factory (`release_at`) or by the sites (`videos_at`). New: `release <event> [--dry]` makes videos public that sit private past their date; the cloud repo can do it for a computer without the sign-in (README, "Late events").
 - **2026-12-23** - Playlist order (`ytupload.playlist_order`, `readd_plan`): one talk at a time, every talk already in the page's order stays, a sort cut short goes on where it stopped, and no sort in a pass that said "the day's allowance is used up". The day's figures are in the skill ("YouTube order").
 - **2026-12-23** - "Please check": the cut's own note, an edit skipped with no paid edit on record, then the final's doubts - the same from the run and from `selfcheck <event> "<talk>" --again` (`Run.doubts_for`). A note that names a moment gives what is on screen or the final's time.
 - **2026-12-23** - Recordings come track by track: name a track ("this is track 2") and the others are just a count ("Track 1: 0 videos so far"), never "missing" and never asked for - in the report, the progress page, the Waiting list and the Factory tab. Ship the whole event ("ship LLMday London") and talks without a recording count as missing.

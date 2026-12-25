@@ -240,7 +240,8 @@ the Google Sheet, never in the repo's CSV.
 With Claude, the factory can do all of this itself on **autopilot** (the "With Claude" tab, "Ship an event in one
 go"). Each talk is uploaded private and YouTube makes it public exactly 5 weeks after the event at 09:00 local, with
 its thumbnail, subtitles and the event's playlist. The website shows a talk's video only from that day, so the link
-can go into the sheet straight away.
+can go into the sheet straight away. The five weeks are always counted from the event: when the recordings come in later
+than that, the videos are public as soon as they are uploaded.
 
 ---
 
@@ -289,6 +290,7 @@ or deleted to free space - ask first, the `in/` copy may be the only backup of t
 
 ## Changelog
 
+- **2026-12-25** - The five weeks are always counted from the conference, never from the upload. An event whose recordings come in months later goes public as soon as it is uploaded, on YouTube and on the website (SREday Hyderabad had been held back two more weeks; its ten videos are out now).
 - **2026-12-23** - The event's YouTube playlist no longer loses videos when YouTube's daily allowance runs out while it is being put in order (SREday Amsterdam: three public talks were out of the playlist for a night). Talks are moved one at a time, and when the allowance is used up the order waits for the next day.
 - **2026-12-23** - A talk whose clean-up in Descript was skipped is named under "Please check" in the ship report, and a file left by the speaker's other talk can no longer make a talk look already edited (SREday Amsterdam, a keynote; it was caught and redone before the upload).
 - **2026-12-23** - Progress page: the "Finding the talks" bar no longer looks stuck when some talks are not on the recordings. It turns yellow and says how many videos were found ("3 videos found", 3 of 9).
