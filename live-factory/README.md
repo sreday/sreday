@@ -511,14 +511,26 @@ stay for the manual flow):
   - a resumable `videos.insert`, with youtube.block()'s title and description and tags for the brand, event and city
     (Science & Technology, not for kids);
   - private, with `publishAt` = the event's first day + 35 days at 09:00 in the city's IANA zone (`youtube.timezones`,
-    so summer time is right; without an entry the event's UTC offset, noted); `video_release` in metadata.yml
-    overrides it; past the release it goes up public;
+    so summer time is right; without an entry the event's UTC offset, noted); `video_release` in metadata.yml can
+    bring it forward, never put it off; past the release it goes up public ("Late events" below);
   - the website's thumbnail (/teasers/<speaker>.png, JPEG above 2 MB) and the Descript SRT as captions;
   - the event's playlist ("SREday Dallas 2026 Q4", made public when missing: its videos stay private until the
     release), kept in talks.csv order.
 - **Quota:** 100 uploads a day; thumbnails, playlist items and status reads come from 10,000 units. Hitting the day's
   limit stops the pass with a line; the next pass goes on, and also adds any refused thumbnail, captions or playlist
   item.
+- **Late events** (Marek 2026-12-25: "it's always 5 weeks after the conference date, not after upload date. So an event
+  that waits months to be uploaded, jumps straight in"): the five weeks are counted from the event's first day, whenever
+  the recordings came in. An event older than that goes up public and the website shows it at once: no private weeks to
+  look at it first, and no later `video_release` to get them. A date past the five weeks is not taken, here
+  (`release_at`) and on the three sites (`videos_at` in `_build/event_time.py`). Look closely before the upload instead.
+  - Videos that sit private all the same: `release <event> [--dry]` makes the ones the website links public. It needs
+    the brand's sign-in on this computer.
+  - No sign-in here: the cloud repo (sreday/live-factory-cloud) does it. Add `events/<event id>/where.json` (`repo`,
+    `dir`, `folder`, as the others have) and `release.json` with `{"done": false, "dry": true}`, make a GitHub release
+    there named `<event id>` with any one file in it (the workflow downloads from it), push, and
+    `gh workflow run "youtube uploads" -R sreday/live-factory-cloud`. It looks first and writes what it saw into
+    `release.json`; the same again without `"dry"` opens them.
 - **A redo:** the new video goes up. The old one is deleted only when it was never public; otherwise it stays, and
   the log says so.
 - **Channels:** `youtube-login <brand> <client_secret.json>`, by the person in the browser, writes
@@ -947,8 +959,9 @@ talk factory as well".
 - The material can be a partner's public live streams. Fetch each stream at 1080p H.264 + m4a (`yt-dlp -f 137+140`),
   name the files by their start time (the stream's `release_timestamp` gives the order and the gaps between streams),
   then `add` them as usual: the factory keeps its own read-only copies.
-- An event long past its five weeks would go public at upload. Set `video_release` in the event's metadata.yml to a
-  date about two weeks ahead first, so the videos land private and can be looked at.
+- An event long past its five weeks goes public at upload, and that is how it should be ("Late events" above). Hyderabad's
+  videos were held back two weeks with a `video_release` of our own; Marek saw "Videos available in 3 days" on an event
+  from June and asked why.
 - A stream is a wide stage shot: slides are filmed off the projector, so slide talks are held for the deck like any
   other projector recording; speeches and panels ship.
 - Talks of another room can be merged into the streamed room late in the day - read the whole afternoon, not only the

@@ -242,7 +242,8 @@ unshippable ones are stopped and questions are asked. If unsure whether it's shi
 benefit of the doubt and ship to have me check the final video"). Three buckets:
 - **good** - shipped, nothing said;
 - **very likely fine** - shipped on the benefit of the doubt, and named under "Please check" (the video is private
-  until its release, weeks later, so he has time). For an unsure match or unsure ends you decide in: approve it by
+  until its release, weeks later, so he has time; an event older than five weeks is public the moment it is uploaded, so
+  watch those stretches yourself before `ship`). For an unsure match or unsure ends you decide in: approve it by
   name (`approve <event> "<talk>"` - a named talk is not held) and put the why in its cut: `"check": "very likely
   Bo's talk, but the name was not heard"`. The factory's own check does the same for its doubts: one pause of 8-30 s,
   10-30 s of black, a final 60-75% of the cut, first/last words heard differently, the loudness. A note that points
@@ -333,7 +334,8 @@ able to put the laptop down for the night and make sure it's not going to stop m
    wait for YouTube's next day). On autopilot there is no review in Descript: after the export the factory checks each
    final itself (`selfcheck`: first and last words heard again, silences, black picture, loudness, length). A
    PROBLEMATIC talk does not go to YouTube. The checked talks go to the brand's channel: private, public 5 weeks after
-   the event at 09:00 local, thumbnail from the website, captions, the event's playlist in page order. A talk that
+   the event at 09:00 local (always counted from the event, never from the upload: a late event is public at once - never
+   set a later `video_release` to hold it, Marek 2026-12-25), thumbnail from the website, captions, the event's playlist in page order. A talk that
    fails a step is retried by the run; a stopped one: fix it (redo, the cut, the deck) and run again - your call.
    A talk stopped before Descript (the cut check, "the cut ends in the middle of a sound") is not tried again by the
    same `ship`: move its end, cut the last seconds as a rehearsal and listen, save with `cuts`, and start `ship` again

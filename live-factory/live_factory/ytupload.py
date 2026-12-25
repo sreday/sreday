@@ -269,6 +269,16 @@ class YouTube:
         r = self.call("DELETE", API + "/videos", params={"id": video_id})
         return r.status_code in (200, 204), r.text[:200]
 
+    def publish(self, video_id, status):
+        """A private video goes public now. status: what YouTube says of it today - an update replaces the whole part, so
+        what the video has is sent back with it; its date (publishAt) is not, which takes it off. (ok, why)"""
+        keep = {k: status[k] for k in ("license", "embeddable", "publicStatsViewable", "selfDeclaredMadeForKids",
+                                       "containsSyntheticMedia") if k in status}
+        r = self.call("PUT", API + "/videos", params={"part": "status"},
+                      json={"id": video_id, "status": dict(keep, privacyStatus="public")})
+        ok = r.status_code == 200 and (r.json().get("status") or {}).get("privacyStatus") == "public"
+        return ok, "" if ok else r.text[:200]
+
     def retire(self, video_id, pointer):
         """A public video replaced by a better one stays reachable (links people shared keep working) but steps
         aside: unlisted, and its description starts with the pointer line. (ok, why)"""
@@ -325,13 +335,17 @@ def release_at(ev, cfg):
     """(UTC datetime, note) when the talk videos go public: the event's first day + release_days (35: "exactly 5
     weeks after the conference") at release_time (09:00) in the city's own time zone - youtube.timezones (an IANA
     name per city, so a change to/from summer time between the event and the release is right), else the UTC offset
-    of the event's start_time (note says so). A metadata.yml `video_release` (ISO time) overrides it all."""
+    of the event's start_time (note says so). A metadata.yml `video_release` (ISO time) can bring it forward, never to
+    a later day - Marek 2026-12-25: "it's always 5 weeks after the conference date, not after upload date. So an event
+    that waits months to be uploaded, jumps straight in"."""
     yt = cfg.get("youtube") or {}
+    own = None
     if ev.get("video_release"):
-        t = datetime.datetime.fromisoformat(str(ev["video_release"]).replace("Z", "+00:00"))
-        t = t if t.tzinfo else t.replace(tzinfo=datetime.timezone.utc)
-        return t.astimezone(datetime.timezone.utc), "video_release in metadata.yml"
+        own = datetime.datetime.fromisoformat(str(ev["video_release"]).replace("Z", "+00:00"))
+        own = (own if own.tzinfo else own.replace(tzinfo=datetime.timezone.utc)).astimezone(datetime.timezone.utc)
     if not ev.get("start_time"):
+        if own:
+            return own, "video_release in metadata.yml"
         raise ValueError("%s has no start_time in metadata.yml" % ev.get("title"))
     start = datetime.datetime.fromisoformat(ev["start_time"])
     day = start.date() + datetime.timedelta(days=int(yt.get("release_days") or 35))
@@ -344,6 +358,10 @@ def release_at(ev, cfg):
         tz = start.tzinfo or datetime.timezone.utc
         note = ("no time zone for %s in settings youtube.timezones - %02d:%02d at the event's UTC offset (%s); summer "
                 "time may move it an hour" % (ev.get("city"), hh, mm, start.strftime("%z") or "UTC"))
+    if own and own.astimezone(tz).date() <= day:
+        return own, "video_release in metadata.yml"
+    if own:
+        note = "video_release in metadata.yml is later than five weeks after the event - not taken"
     local = datetime.datetime.combine(day, datetime.time(hh, mm), tzinfo=tz)
     return local.astimezone(datetime.timezone.utc), note
 
@@ -355,6 +373,44 @@ def release_plan(ev, cfg, now=None):
     if when > now + datetime.timedelta(minutes=15):
         return "private", when, note
     return "public", None, note
+
+
+def release(ev, cfg, yt=None, now=None, dry=False):
+    """The event's videos that are still private go public now, once its five weeks are over. No run needs it: YouTube
+    opens a video by itself at its date, and an event uploaded late goes up public. It is for videos that went up
+    private with a later date than the rule gives (SREday Hyderabad 2026 Q2, 2026-12-25). The videos are the ones the
+    event's website links (talks.csv); a public or unlisted one, or one on another channel, stays as it is. 51 units a
+    video. Returns (log lines, how many should be public and are not)."""
+    from . import sitepush
+    when, _ = release_at(ev, cfg)
+    if when > (now or datetime.datetime.now(datetime.timezone.utc)):
+        return ["youtube: %s opens on %s UTC, five weeks after the event - nothing changed" % (
+            ev["title"], when.strftime("%Y-%m-%d %H:%M"))], 0
+    yt = yt or YouTube.for_brand(ev["brand"])
+    mine = yt.check_channel(channel_for(cfg, ev["brand"]) or yt.c.get("channel_id"), handle_of(ev.get("channel_url")))["id"]
+    lines, seen, left = [], set(), 0
+    for t in events.talks(ev):
+        vid = sitepush.video_id(t.get("youtube"))
+        if not vid or vid in seen:
+            continue
+        seen.add(vid)
+        v = yt.status(vid) or {}
+        st = v.get("status") or {}
+        is_now = st.get("privacyStatus")
+        if not v:
+            say, left = "could not be read on YouTube", left + 1
+        elif (v.get("snippet") or {}).get("channelId") != mine:
+            say = "on another channel, left as it is (%s)" % is_now
+        elif is_now != "private":
+            say = "public already" if is_now == "public" else "%s, left as it is" % is_now
+        elif dry:
+            say, left = "private (%s) - would go public" % st.get("uploadStatus"), left + 1
+        else:
+            ok, why = yt.publish(vid, st)
+            say, left = ("public now", left) if ok else ("STILL PRIVATE (%s)" % why, left + 1)
+        lines.append("youtube: %s https://youtu.be/%s - %s" % (t["key"], vid, say))
+    lines.append("youtube: %s - %d videos on the website, %d still to open" % (ev["title"], len(seen), left))
+    return lines, left
 
 
 def tags_for(ev, talk, cfg=None):

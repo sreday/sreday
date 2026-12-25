@@ -6,12 +6,16 @@ only the upload pass (ytupload: video, thumbnail, captions, playlist, the site l
 
 Reads events/<event id>/ (state.json, cuts.json, youtube.json, srt/) from this repo and the final videos from the
 release named after the event (already downloaded into <work root>/finals by the workflow); writes youtube.json,
-state.json and the ship report back into events/<event id>/ for the workflow to commit."""
+state.json and the ship report back into events/<event id>/ for the workflow to commit.
+
+A release.json there with "done": false asks for something smaller: the event's videos that are still private go public
+(ytupload.release; "dry": true only looks). How to ask: README.md of the factory, "Late events"."""
 import glob
 import json
 import os
 import shutil
 import sys
+import time
 
 
 def unfinished(src):
@@ -21,6 +25,8 @@ def unfinished(src):
             return json.load(open(os.path.join(src, name), encoding="utf-8"))
         except (OSError, ValueError):
             return {}
+    if load("release.json").get("done") is False:
+        return True
     state, cuts, yt = load("state.json"), load("cuts.json"), load("youtube.json")
     approved = {c.get("key") for c in cuts.get("cuts") or [] if c.get("approved")}
     for key, t in (state.get("talks") or {}).items():
@@ -55,6 +61,19 @@ os.environ["LIVE_FACTORY_SETTINGS"] = overlay
 from live_factory import events, machine, pipeline   # noqa: E402
 
 cfg = pipeline.settings()
+ask = os.path.join(src, "release.json")
+asked = json.load(open(ask, encoding="utf-8")) if os.path.exists(ask) else {}
+if asked.get("done") is False:
+    from live_factory import ytupload
+    lines, left = ytupload.release(events.event(cfg, event_id), cfg, dry=bool(asked.get("dry")))
+    print("\n".join("  " + line for line in lines), flush=True)
+    tries = int(asked.get("tries") or 0) + 1               # one not opened (YouTube's day used up): the next pass goes on,
+    asked.update(done=bool(asked.get("dry")) or left == 0 or tries >= 4, left=left, tries=tries, said=lines,   # 4 at most
+                 at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+    with open(ask, "w", encoding="utf-8") as f:
+        json.dump(asked, f, indent=1, ensure_ascii=False)
+if not os.path.exists(os.path.join(src, "cuts.json")):    # nothing was handed over for an upload
+    sys.exit(0)
 work = machine.event_dir(cfg, event_id)
 os.makedirs(work, exist_ok=True)
 for name in os.listdir(src):

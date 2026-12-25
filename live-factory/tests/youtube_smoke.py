@@ -119,7 +119,11 @@ class FakeYouTube:
             return Resp(204)
         if url.endswith("/videos") and method == "GET":
             v = self.videos.get(params["id"])
-            return Resp(200, {"items": [{"id": params["id"], "status": v["status"]}] if v else []})
+            return Resp(200, {"items": [{"id": params["id"], "status": v["status"], "snippet": {
+                "channelId": v.get("channel", self.channel)}}] if v else []})
+        if url.endswith("/videos") and method == "PUT":  # the whole status is replaced by what is sent
+            self.videos[json["id"]]["status"] = dict(json["status"], uploadStatus="processed")
+            return Resp(200, {"id": json["id"], "status": self.videos[json["id"]]["status"]})
         if url.endswith("/videos") and method == "DELETE":
             self.deleted.append(params["id"])
             self.videos.pop(params["id"], None)
@@ -165,6 +169,44 @@ class FakeRun:
         self.notes.append(m)
 
 
+def late_tests(before, after):
+    """An event that waited months for its upload (Marek 2026-12-25): out at once, whatever date its videos were given."""
+    fake = FakeYouTube()
+    ytupload.requests = types.SimpleNamespace(request=fake.request, post=fake.post, RequestException=Exception)
+    yt = ytupload.YouTube({"client_id": "c", "client_secret": "s", "refresh_token": "r", "channel_id": "UCsreday"})
+    body = lambda ev: ytupload.video_body(ev, CFG, TALKS[0], [], now=after)[0]["status"]
+    late = dict(EV, video_release="2026-12-28T03:30:00Z")
+    check("late event: uploaded public, with no date", body(late)["privacyStatus"] == "public" and "publishAt" not in body(late), body(late))
+    held = {"privacyStatus": "private", "publishAt": "2026-12-28T03:30:00Z", "embeddable": True, "license": "youtube",
+            "selfDeclaredMadeForKids": False, "publicStatsViewable": True, "uploadStatus": "processed"}
+    fake.videos = {"held0000001": {"status": dict(held)}, "open0000002": {"status": dict(held, privacyStatus="public")},
+                   "unlisted003": {"status": dict(held, privacyStatus="unlisted")},
+                   "partner0004": {"status": dict(held), "channel": "UCpartner"}}
+    link = lambda v: "https://youtu.be/" + v
+    ytupload.events = types.SimpleNamespace(talks=lambda ev: [
+        {"key": "Ann", "youtube": link("held0000001")}, {"key": "Bob", "youtube": link("open0000002")},
+        {"key": "Cy", "youtube": link("unlisted003")}, {"key": "Dee", "youtube": link("partner0004")},
+        {"key": "Eve", "youtube": ""}, {"key": "Ann (2)", "youtube": link("held0000001")}])
+    now_is = lambda: {k: v["status"]["privacyStatus"] for k, v in fake.videos.items()}
+    was = now_is()
+    lines, left = ytupload.release(late, CFG, yt=yt, now=before)
+    check("late videos: nothing before the five weeks are over", now_is() == was and left == 0 and "nothing changed" in lines[0], lines)
+    lines, left = ytupload.release(late, CFG, yt=yt, now=after, dry=True)
+    check("late videos: a dry look changes nothing", now_is() == was and left == 1, lines)
+    lines, left = ytupload.release(late, CFG, yt=yt, now=after)
+    check("late videos: the private one is public, the others stay as they were", left == 0 and
+          now_is() == dict(was, held0000001="public"), (now_is(), lines))
+    st = fake.videos["held0000001"]["status"]
+    check("late videos: its date is off, the rest of its settings stay", "publishAt" not in st and st["embeddable"] is True and
+          st["license"] == "youtube" and st["selfDeclaredMadeForKids"] is False and st["publicStatsViewable"] is True, st)
+    fake.channel = "UCother"
+    try:
+        ytupload.release(late, CFG, yt=yt, now=after)
+        check("late videos: another channel's sign-in is refused", False)
+    except RuntimeError as ex:
+        check("late videos: another channel's sign-in is refused", "not the brand's channel" in str(ex), ex)
+
+
 def youtube_tests():
     print("YouTube upload")
     when, note = ytupload.release_at(EV, CFG)
@@ -174,12 +216,16 @@ def youtube_tests():
     when2, note2 = ytupload.release_at(ev2, CFG)
     check("release: no zone for the city -> the event's UTC offset, with a note",
           when2 == datetime.datetime(2026, 11, 27, 14, 0, tzinfo=UTC) and note2, (when2, note2))
-    when3, _ = ytupload.release_at(dict(EV, video_release="2026-12-01T17:00:00Z"), CFG)
-    check("release: video_release in metadata.yml wins", when3 == datetime.datetime(2026, 12, 1, 17, tzinfo=UTC), when3)
+    when3, _ = ytupload.release_at(dict(EV, video_release="2026-11-20T17:00:00Z"), CFG)
+    check("release: video_release in metadata.yml brings it forward", when3 == datetime.datetime(2026, 11, 20, 17, tzinfo=UTC), when3)
+    when4, note4 = ytupload.release_at(dict(EV, video_release="2026-12-28T03:30:00Z"), CFG)
+    check("release: never later than five weeks after the event", when4 == when and "not taken" in note4, (when4, note4))
     before = datetime.datetime(2026, 11, 1, tzinfo=UTC)
     after = datetime.datetime(2026, 12, 1, tzinfo=UTC)
     check("plan: before the release -> private + publishAt", ytupload.release_plan(EV, CFG, before)[:2] == ("private", when))
     check("plan: after the release -> public now", ytupload.release_plan(EV, CFG, after)[:2] == ("public", None))
+
+    late_tests(before, after)
 
     fake = FakeYouTube()
     ytupload.requests = types.SimpleNamespace(request=fake.request, post=fake.post, put=fake.put, get=fake.get,

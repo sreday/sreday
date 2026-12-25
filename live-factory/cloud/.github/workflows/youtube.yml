@@ -24,7 +24,7 @@ jobs:
       PYTHONUTF8: "1"
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: cloud
       - name: Anything to do?
@@ -33,14 +33,14 @@ jobs:
           n=$(cd cloud && python3 cloud_upload.py --todo)
           echo "$n event(s) not finished on YouTube" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "n=$n" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.todo.outputs.n != '0'
         with:
           repository: sreday/sreday
           path: GitHub/website
           token: ${{ secrets.SITE_PUSH_TOKEN }}
           sparse-checkout: live-factory
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: steps.todo.outputs.n != '0'
         with:
           python-version: "3.11"

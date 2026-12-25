@@ -55,6 +55,9 @@
   python -m live_factory upload <event> ["<talk>"...]  the checked talks to the brand's YouTube channel: private,
                                                        public 5 weeks after the event at 09:00 local, thumbnail,
                                                        captions, the event's playlist
+  python -m live_factory release <event> [--dry]       the event's videos that are still private go public now, once
+                                                       its five weeks are over (a late event goes up public by itself;
+                                                       this is for videos put up private with a later date)
   python -m live_factory ship <event>                  the whole night in one job, after the judgment calls: run,
                                                        failed talks again later, YouTube's next day when its limit is
                                                        hit, the ship report - nothing waits for a person
@@ -448,6 +451,12 @@ def main(argv):
         return
     if len(argv) < 2:
         raise SystemExit(__doc__)
+    if cmd == "release":                                 # needs the sign-in and the website, no work folder
+        from . import ytupload
+        cfg = pipeline.settings()
+        lines, left = ytupload.release(events.event(cfg, argv[1]), cfg, dry="--dry" in argv)
+        print("\n".join(lines))
+        sys.exit(1 if left and "--dry" not in argv else 0)
     run = pipeline.Run(argv[1])
     try:
         dispatch(run, cmd, argv)
