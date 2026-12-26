@@ -852,15 +852,17 @@ document.addEventListener('DOMContentLoaded', hideShortReadMore);
              Every field is mandatory (chip groups need at least one pick); the script re-validates. ── #}
         <div class="lead-scope" style="margin-bottom:28px;">
         <div class="text-center" style="margin-top:28px;">
-          <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+          <button class="btn-lead open" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="true" aria-controls="lead-panel">
             Email us
             <span class="btn-lead-icon" aria-hidden="true">
               <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
             </span>
           </button>
         </div>
-        {% include '_lead_form_home.html' %}
+        {% set lead_start_open = true %}{# open from the start on the front page only; /host/ and the event pages open on a click #}{% include '_lead_form_home.html' %}
         </div>
+        {# Calendly is the stand-in since 2026-12-26: the form books the call itself (_meeting.html); this appears only when that is not answering #}
+        <div id="call-standin" hidden>
         <div class="section-intro text-center" style="margin-bottom:1rem;">or schedule a call below</div>
         <div class="sponsors-cta text-center">
 <!-- Calendly inline widget begin -->
@@ -869,17 +871,22 @@ document.addEventListener('DOMContentLoaded', hideShortReadMore);
 <script>
   // Sales first (Marek 2026-10-03): the booking iframe goes in while the page is still parsing - no widget.js
   // round trip before it can start, never lazy (calendly.com is preconnected in <head>). Phones get the button above.
-  if (window.matchMedia('(min-width: 768px)').matches) {
+  function callStandin() {
+    document.getElementById('call-standin').hidden = false;
+    if (!window.matchMedia('(min-width: 768px)').matches) return;
     var calF = document.createElement('iframe');
     calF.src = 'https://calendly.com/sreday/30min?embed_domain=' + encodeURIComponent(location.host) + '&embed_type=Inline';
     calF.title = 'Select a Date & Time - Calendly'; calF.loading = 'eager';
     calF.style.cssText = 'width:100%;height:100%;border:0;';
     document.getElementById('calendly-inline').appendChild(calF);
   }
+  if (window.meetOff) callStandin(); else document.addEventListener('meet:off', callStandin, { once: true });
 </script>
 <div class="d-none d-md-block mt-3"><a style="color:var(--brand-ink)" href="https://calendly.com/sreday/30min" target="_blank" rel="noopener noreferrer">Calendar not loading? Book the call on calendly.com</a></div>
 <!-- Calendly inline widget end -->
         </div>
+        </div>
+        <noscript><p class="text-center"><a href="https://calendly.com/sreday/30min">Schedule a call</a></p></noscript>
       </div>
     </div>
   </div>
