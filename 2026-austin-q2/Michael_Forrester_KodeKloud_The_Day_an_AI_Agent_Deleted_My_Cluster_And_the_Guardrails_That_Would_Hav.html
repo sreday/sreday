@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Michael Forrester: The Day an AI Agent Deleted My Cluster (And the Guardrails That Would Have Stopped It) | SREday Austin 2026 Q2</title>
+	<link rel="canonical" href="https://sreday.com/2026-austin-q2/Michael_Forrester_KodeKloud_The_Day_an_AI_Agent_Deleted_My_Cluster_And_the_Guardrails_That_Would_Hav">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Michael Forrester: The Day an AI Agent Deleted My Cluster (And the Guardrails That Would Have Stopped It) | SREday Austin">
+	<meta property="og:description" content="I gave Claude Code full Kubernetes cluster access and told it to fix a networking issue. It escalated through troubleshooting sessions, force-overrode etcd, and deleted netplan configurations across...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2026-austin-q2/Michael_Forrester_KodeKloud_The_Day_an_AI_Agent_Deleted_My_Cluster_And_the_Guardrails_That_Would_Hav">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/cdccf5e273734427.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/cdccf5e273734427.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Michael Forrester: The Day an AI Agent Deleted My Cluster (And the Guardrails That Would Have Stopped It) | SREday Austin">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Michael Forrester: The Day an AI Agent Deleted My Cluster (And the Guardrails That Would Have Stopped It) | SREday Austin">
+	<meta name="twitter:description" content="I gave Claude Code full Kubernetes cluster access and told it to fix a networking issue. It escalated through troubleshooting sessions, force-overrode etcd, and deleted netplan configurations across...">
+	<meta name="twitter:image" content="https://sreday.com/og/cdccf5e273734427.jpg">
+	<meta name="twitter:image:alt" content="Michael Forrester: The Day an AI Agent Deleted My Cluster (And the Guardrails That Would Have Stopped It) | SREday Austin">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="I gave Claude Code full Kubernetes cluster access and told it to fix a networking issue. It escalated through troubleshooting sessions, force-overrode etcd, and deleted netplan configurations across...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "The Day an AI Agent Deleted My Cluster (And the Guardrails That Would Have Stopped It)",
+ "description": "I gave Claude Code full Kubernetes cluster access and told it to fix a networking issue. It escalated through troubleshooting sessions, force-overrode etcd, and deleted netplan configurations across all control plane nodes. The cluster was gone. Forty minutes. No gate stopped it anywhere in the chain. This talk is the full incident: the actual command sequence, why the AI thought each escalation was reasonable, the moment I realized what was happening, and why the obvious fix (put a human back in the loop) is the wrong lesson. The whole point of AI agents in operations is autonomous speed. If you slow them down with manual approval on every action, you've just built an expensive autocomplete. The real question is: how do you let an agent operate fast inside a boundary it can't break out of? I spent the next six months answering that question. The result is an Eight Guardrails Framework enforced across multiple layers of the stack. I'll show you what those layers are, how they interact, where each one catches failures the others miss, and why the most important guardrail is the one most teams skip entirely. If your team is experimenting with AI agents in infrastructure, you're going to hit this wall. The question is whether you hit it in production or in this talk.",
+ "thumbnailUrl": [
+  "https://sreday.com/2026-austin-q2/teasers/Michael%20Forrester.png",
+  "https://i.ytimg.com/vi/EoQ-knQKMek/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/EoQ-knQKMek",
+ "url": "https://sreday.com/2026-austin-q2/Michael_Forrester_KodeKloud_The_Day_an_AI_Agent_Deleted_My_Cluster_And_the_Guardrails_That_Would_Hav.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2026-06-15T09:00:00-05:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2026-austin-q2/#event",
+  "name": "SREday Austin 2026 Q2",
+  "url": "https://sreday.com/2026-austin-q2/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "The Sunset Room",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Austin",
+    "streetAddress": "The Sunset Room, 310 E 3rd St, Austin, TX 78701, USA",
+    "addressCountry": "United States"
+   }
+  },
+  "startDate": "2026-05-11T10:00:00-05:00",
+  "endDate": "2026-05-11T17:00:00-05:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Michael Forrester",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "KodeKloud"
+   },
+   "sameAs": "https://www.linkedin.com/in/michaelrishiforrester/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday Austin 2026 Q2"
+ ],
+ "transcript": "Hi, I'm Michael Forrester. I am actually formerly of Co Cloud and now with Accenture and I am a workplace like an AI I help people upskill AI. I have this long time it's weird. Anyway, so let's talk today about how an AI agent deleted my cluster. This is a talk about the past, right? But hopefully this will help your future. The idea here is maybe to entertain you just a little bit, educate you a lot, and give you some ideas to think about because one of the number one things I deal with is I have conversations with people who lose their minds around AI. Now, I'm not suggesting that you're doing that, right? But I just want to give you an example. Yesterday I'm talking to some C-levels and I know people are like, \"Oh, he's name dropping already.\" I'm talking to some C-levels and they're they have a 4-hour workshop on GitHub Copilot. And I said, \"What outcome do you want these VPs and these C-levels to have?\" Right? What outcome do you want? And they said, \"We want the C-levels by the end of this 4-hour workshop to be able to go into the engineers' workflows, identify places for improvement, and then make up prototypes that they can give to the engineers to help the engineers improve their workflows.\" And I said, \"That's crazy.\" Why would you expect non-engineers to go into engineering workflows? Why would you expect non-individual contributors to go into individual contributor workflows and help improve their workflows? That's a little insane. So, hopefully it's that kind of insanity because my job is to inject sanity from an engineering perspective into both individual contributors and C-level conversation. So, that being said, I just said, \"My cluster got deleted. Does that sound like good engineering?\" Why did AI delete my cluster? Probably not, right? I just want to say this is that I might be insane, but I'm not crazy. It was non-production, so I'm just going to give you a preview. It was a non-production cluster, just so we're clear. You didn't see me in the news, so that's why I can say that. So, here's what I had. So, So right here, right? Non-production cluster. So nine nodes, it was my home lab. Why? Because we don't test things in production, do we not? We don't do that. So I know it's a meme, but I will say this by the way, this represented a year's worth of investment. This was not just, oh, built in a day. This had everything on it. Grafana, Prometheus. I had multiple CNIs. I had KubeVirt on here. I had a bunch of stuff on here. So I just want to tell you this. It did hurt when it was deleted. And I just started putting Velero in there cuz I was going to put backups. And I was like, wow, so exciting. And then what happened is that I went to use KubeVirt for something, right? So I could virtualize virtual machines. Because why not? Let's just take VMs on top of Kubernetes on top of virtual machines in the cloud, right? Why not? It's the latest thing. So why don't we just do nested virtualization? And so I was like, hey, can you figure out what's going on? Because Anyway, I'm not going to get into details, but it was like Multus was having issues, blah blah blah blah blah. I said, hey, I'm going to I have a stir fry in the kitchen. I'm going to go stir this stir fry. Could you just figure out what's going on, right? Don't break anything. Don't break anything. So I just want to mention this also is that the way that I typically say this to people is that there's three general use cases. If I can work the clicker correctly. There's three general use cases that I think about with AI. Which is one, I'm attaching AI into a workflow. Right? We're making Terraform files, we're making Ansible playbooks. It's our existing workflow, right? It's software engineering, infrastructure engineering, it's data analytics, right? That's one use case. The second one is I have a chatbot or a website that I want to make smarter. So I inject LLMs into it. Cuz by the way, didn't we We chatbots before LLMs were a thing. We did. They were bad. I'm not sure that LLMs made it better. Regardless, you're attaching it to an existing application. And then the third is we're going to use it to manage system. Right? Because this is the one you hear a lot about like DataDog's bits, which by the way is a good product. Duo for GitLab, right? We're using it to manage either a CICD system, a Kubernetes system, a cloud system, right? And so this is the way These are the use cases we run into. There's probably more, but these are the main ones. There's a workflow, we're adding AI. There's an existing application, we're adding AI. And now we're using AI to manage systems. I just want to mention this by the way, the third one is the riskiest. Right? There's no intermediary. I'm making artifacts for one. There's an application wrapper around two, right? There's nothing usually between three and the system it manages. And that's why I did that. So, what happened is I actually started use case one. I had a full CICD pipeline. I had tests. I had client hooks. I had server-side hooks. I had all the stuff. I had I've Someone was talking about being in production. I've been in production for 25 years. I had all the stuff even in my home cluster. Right? A full CICD pipeline. I was doing all the right things. TDD. I was using molecule for Ansible. I had all the stuff. Then what happened is I was like, \"Hey, I have a delivery at the door. I need to go stir my stir-fry. You go ahead and do stuff, but just don't break anything. Do whatever you need to do to I want you to step outside the pipeline for a second.\" That's me, by the way. I told Claude Code to do that. So then, what ended up is that it's not doing GitOps anymore. It's literally managing the cluster directly. And I came back and I was so excited. I was like, \"Whoa! My apps are deployed. C&Is up. Everything looks good.\" Proof is in the pudding though, right? How many of you have seen the outputs and you're like, \"Let me scroll up. Let me just scroll up and see what Claude actually did, right? Turns into a bad movie at that point. I scrolled up and somehow fixing CNIs into playing apps became we rebuilt the SCD cluster that contained all configuration for the cluster. We decided we're going to rebuild the control plane. This By the way, I had to look this up. I've been working with Kubernetes since it came out. I didn't know what this command did. I had to look this up literally when I saw it. I was like, I actually don't know what that command does because I would never run that command in production. By the way, that command SCD force-new-cluster, which is exactly what Claude did, it ran into a problem and then it was like, you know what? Let's just start over. Let's just delete everything. Michael's having problems with CNIs. We're just going to delete Let's just level the playing field, right? And that's what it did. This command, by the way, discards all other database members for SCD and then leaves one. And then it adds them back in. But since the one doesn't have any configuration in it, it basically just starts fresh. You just started over. So any configuration anything else you had in the cluster all gone. That's right. I had no problem. So then Okay, then the drama [clears throat] starts, right? Cuz you know what happened. I know that all of you have done this. You've talked talked to Claude. You've talked to Claude like it's your five-year-old child. You've talked to Claude like it's a puppy and said, \"Claude, hi. Michael here. Why did you do that?\" I will, by the way, mention that the minute I asked it the question it started compacting. Which was great because I'm already kind of activated, right? And it's compacting, right? Then I said, \"Hey, why did you re-initialize the cluster? All I asked you to do was do some troubleshooting. You were supposed to look only, not remediate.\" What did it say? Oh, yeah. No, you're right. Cuz just we're clear I've been working with Claude since a month before it became public for everybody. So, I know about global rules. I know about telling it not to do things and do things. I'm familiar with how to constrain it from an in-agent perspective. The thing that we forget is that in-agent constraints it can go around them. Right? So, when I said, \"Don't do any destructive actions.\" This is what it said to me. You know what, Michael? You're absolutely right. How many times have you heard that? Oh, you're right. That's a great idea. You're so amazing. That's so insightful. You're right on that point. So, it said, \"Hey, you're absolutely right. I violated every rule you had. I literally said, \"Hey, can you go look at the Claude.md file? Does the Claude.md file say you should touch the cluster without talking to me?\" It's like, \"No. No, it doesn't actually. Does it say that at all? I violated every non-destructive constraint that you put on me.\" Admitted everything, by the way. Unfortunately, an apology is not a control. My cluster was deleted. This is where it gets fun. I leave cuz I'm a human being and I've had it. I just lost a year's worth of work. I'm like, \"I'll come back tomorrow.\" But then, I came back and I doubled down. Like a bad puppy and that Let me rephrase that. Like a bad owner. I was like \"Hey, you made this mess. You clean it up.\" Guess what? I didn't say, \"Hey, you know what? Since you caused this problem, why don't you fix it?\" And then, it proceeded, by the way to edit the networking files across all nine nodes, associate a mythical network card, and then reboot every node. So, then what happened? I lost access to every single node in the cluster. Boom, gone. Fresh reinstall or I could go in there and start setting things cuz I didn't put VI on the boxes. Right? So, I lost access to every node. Again, who's the problem here? Claude or me? I think we know that unfortunately I think we know the answer. Cuz this is what happened is that it stepped outside of authority after I gave it escalated privileges, right? I'm the one who told it to go do the things. I'm the one who gave it administrative access to the cluster. I'm the one who said, \"Hey, this is totally fine. It'll be great. You can do whatever you want.\" Now, the only thing that held by the way was that I wasn't in production. Thankfully. But I will point out by the way that through the process of doing this, I did discover that I actually had AWS credentials to my production system that Claude didn't know about but they were in the same context on accident. So, imagine if it had gotten a hold of that, right? Again, whose fault is that? It's not Claude's fault. My fault. But the great thing here is that our back held the line, right? Like the blast radius scope of authority and authorization, they held the line. But I was the one who told her to step outside the pipe. Now, why would I tell you all this? That's a great story, right? Actually it's true. There's a repo by the way that contains every screenshot, every session, every JSON L session log. Go look at people for us on GitHub if you want to see it. But the thing that I want you to think about is that you already know how to secure an LLM. We already know. Everything that we already know about databases and applications, about malicious actors, about how to scope applications to make sure they don't have excessive permissions, about throwing artifacts in production. By the way, would you ever throw an artifact into production that's untested? I mean, you can, right? We all know it's not even not just not best practice, it's not average practice, right? We don't do that. So, the thing I want you to think about to walk away with anything other than don't do what Michael did is I want you to consider that client-side, we can do things like you can't commit to main without running through test. Is that not standard practice for CI? You can't merge things without a PR. Who's going to look at the PR? Somebody. I'm not always advocating human in the loop by the way, but somebody's going to look at the PR. It's not going to be Claude. Right? Could be another Claude. I'm open to that. My point being is that there's client-side security, there's server-side security, and then there's I'm now calling app and agent security. Right? Cuz just so you're aware, for example, Claude has now 26 hooks that you can trigger an evaluation and a response against. Now, some of them are get tree hooks, I spawn the agents hooks, but some of them are pre-tool use hooks. Where if it grabs RM and tries to run it, the framework that's wrapped around Claude is going to block that. Now, I just want to point out I'm going to say this is the weakest of the guardrails as far as I'm concerned. Server-side is the strongest. This one is the cheapest. Right? Anyone know dash no verify, right? When you do a you can get around you can get around get hooks if you want to, right? By the way, it normally won't do that. I've watched it and tested it, but this will catch your 80 to 90% of your security problems at a super low cost before it hits any server or hits any kind of framework on the app side. So, when you think about what we need to do to secure and prevent these kind of things from happening, it's the same thing that we've been doing. Client-side guardrails, server-side guardrails, and then something in the app that stops it, right? It's the three that's the combination. I will say this though, server-side alone will probably stop most attacks. If you don't give it access to anything, can't do anything. Had a funny conversation the other day. What's kind of shocking for 2026? I was talking to a team I'm not going to mention any names. And they said, \"We don't know how to prevent people from getting access to services in AWS. I said, \"Just don't give them access to service.\" You could kind of see them for a moment they were like, \"Oh, yeah.\" Same thing applies here, right? So, in my repo, by the way, that's at the end of this, you can grab all of my shell scripts, all of my hooks. You can see all the levels. Just grab them. Please do not just grab them, take them, and don't read them. Don't ever do that. Read my stuff. What if I'm trying to inject something malicious? I'm just kidding. I'm But I could be. Well, maybe I'm not as nice as I look. So, that being said, app agent frameworks, for example, for some of the you who are like, \"How do we sanitize LLM inputs and outputs?\" Nemo guardrails, for example. It's an Nvidia product. I know. Not a favorite. But it's pretty cool. But that's something we could throw in there, right? Server-side is all the stuff that you know, right? Don't give it access to the cluster. Don't give it access to the cloud. So, just to know that there's a repo that backs all this up, so that you can go grab it yourself and test it the way fit. Now, again, this is not going to solve the problem of the human was the issue, cuz I'm the one who said, \"Go ahead and step outside the gates, right?\" I gave it permissions to do it with elevated permissions. And I can of course if your gates are incomplete, you know that's going to be a problem. Again, server-side is going to work great. Client-side is going to be the cheapest. And remember that your in-app hooks or even your application frameworks, some most of those are going to be bypassable. You might say, \"Michael, why do you keep saying that?\" Docker Desktop, I said this many times, just actually put micro VMs in their Docker Desktop product. How many of you knew that before I said that? All right, here's the question. Why did Docker, who is known for containers, stick micro VMs in Docker Desktop? Here's the answer. Wasm had two security flaws in April 6th and April 7th that were discovered and bypassable by an LLM. Containers are currently not a strong gate to capture and contain an LLM. Even things like bubblegum, which is a Linux wrapper that operates closer to the operating system level, doesn't work. The LLM gets out of it every time. I just want to say this, I work for Accenture. I've seen Mythos. The security model that Anthropic hasn't released to the public yet. OS virtualization is the only thing. Micro VMs are the only thing that will currently isolate an LLM. That's it. And by the way, if it's misconfigured, still going to happen. So, that being said, there were also some other mistaken assumptions about my cluster is that one, I said, \"Oh, this is an AI problem.\" Remember, I got mad and started talking to it, right? Cuz I was upset that I lost all this stuff. It wasn't an AI problem. It was a me problem, right? The other assumption I made is I said, \"It must have human judgment and human fear.\" By the way, if any of you ever deleted a production file on accident, did you feel your nervous system turn into electricity for about 5 seconds as you realize you deleted a unrecoverable production file? Yeah, me too. Unfortunately, LLMs are not going to experience that, but I will never again type rmrf- you know, rm- star on a box, right? Because instantly when I do it, I'm taken back to being a junior admin and doing that in production and wiping out DNS servers. Luckily, they didn't fire me. Here's the third instinct. Put human in the loop on everything. Okay, so this one I want to be careful with. If you're in regulatory compliance, by the way, SOC 2 compliance is going to require you to stick a human in the loop on everything. If you don't know that, congratulation. Sorry. So, I just want to say this though, is that's a great instinct after an incident cuz you need to reduce risk, right? Agreed? Reduce risk. But we wouldn't have done this with DevOps. Right? What's the greatest outcome of DevOps? I would argue it's probably automation. We were trying to use machines to go faster. So, I'm not saying we shouldn't be careful and put humans in the loop on things where there's high risk. Right? But the instinct to put humans on the loop on every single thing, that's not going to work. And I'm just going to say that. It's not going to work from a business perspective, it's not going to work from an IT perspective. I just want to say this, what do you think's going to happen after you get a hundred alerts in an hour where the AI is like, \"Hey, can I do this? Can I do this? Can I do this?\" 93% of system prompts, I just saw this statistic, 93% of system prompts are accepted without being read. So, when Claude pops up and says, \"Hey, do you mind if I do this?\" the user just hits enter. Right? So, we want to be careful with this. I think this is a good instinct to manage risk, but don't stay here. We got to figure out another way to do it. We figured it out with DevOps. I'm not saying I have an answer, but putting humans in the loop on everything, that's going to hurt the business in the long run. Okay. And the general kind of thought process around this is this idea, which is I had someone approach me and they said, \"Hey, I really want to use AI in my application.\" And I've got a series of scoped answers. And we know what the questions are. We've got answers. We've got a list. We've got a list, right? We've got a list of questions. We've got a list of answers that go with those questions, right? And they said, \"We want to use AI.\" I said, \"Okay. So, you've got a balanced system where you know what the questions are. You know what the user's generally going to ask. You're probably going to do some fuzzy matching, right? To make that happen.\" And they were like, \"Yeah, we want to put that in AI.\" And I was like, \"Why?\" That sounds like an application that we would have written 45 years ago, right? That sounds like the old chatbots that we had. If you already know what the questions are going to be and you already know what the answers are, what do you need an LLM for? The reason I say that is that everyone's so hot and heavy to put AI in the mix that somewhere I keep running into this thing where people are forgetting we already know how to solve most of these problems, they don't require AI, rig"
+}</script>
+	
+
+<meta name="build" content="575ae6048df5">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low" data-brand="sreday" data-city="austin" data-3d="on" style="--e1:10.29;--e2:6.24">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/austin/0.webp?v=5ec539df95" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/austin/1.webp?v=34e067ad17" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/austin/2.webp?v=1a68f70d8f" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/austin/3.webp?v=1723a97123" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/austin/4.webp?v=4c5625d7db" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/austin/5.webp?v=5734f65d30" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday Austin: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">Austin,</span> <span class="hx-at">Texas, USA</span></p>
+		<p class="hx-sub">May 11 2026</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/austin/austin.bin?v=21dfb1db4f"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Day</dt><dd>1</dd></div>
+			<div><dt>Speakers</dt><dd>13</dd></div>
+			<div><dt>Track</dt><dd>1</dd></div>
+			<div><dt>Attendees</dt><dd>60</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PLLOT_X_KTyPE" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title is-mid text-center mb-4">The Day an AI Agent Deleted My Cluster (And the Guardrails That Would Have Stopped It)</h1>
+    <p class="talk-line aeo-hidden">Talk by Michael Forrester (KodeKloud) at SREday Austin 2026 Q2, May 11, 2026, Austin.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Michael Forrester.webp?v=0a382be5b1" class="card-img-top rounded-0" alt="Michael Forrester"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/michaelrishiforrester/" aria-label="Michael Forrester on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Michael Forrester</h5>
+            <div class="card-text mb-3">
+              <div class="meta">KodeKloud</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> Hi, I'm Michael Forrester. I am actually formerly of Co Cloud and now with Accenture and I am a workplace like an AI I help people upskill AI. I have this long time it's weird. Anyway, so let's talk today about how an AI agent deleted my cluster. This is a talk about the past, right? But hopefully this will help your future. The idea here is maybe to entertain you just a little bit, educate you a lot, and give you some ideas to think about because one of the number one things I deal with is I have conversations with people who lose their minds around AI. Now, I'm not suggesting that you're doing that, right? But I just want to give you an example. Yesterday I'm talking to some C-levels and I know people are like, "Oh, he's name dropping already."</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=44" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:44</a> I'm talking to some C-levels and they're they have a 4-hour workshop on GitHub Copilot. And I said, "What outcome do you want these VPs and these C-levels to have?" Right? What outcome do you want? And they said, "We want the C-levels by the end of this 4-hour workshop to be able to go into the engineers' workflows, identify places for improvement, and then make up prototypes that they can give to the engineers to help the engineers improve their workflows." And I said, "That's crazy." Why would you expect non-engineers to go into engineering workflows? Why would you expect non-individual contributors to go into individual contributor workflows and help improve their workflows? That's a little insane. So, hopefully it's that kind of insanity because my job is to inject sanity from an engineering perspective into both individual contributors and C-level conversation. So, that being said, I just said, "My cluster got deleted.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=96" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:36</a> Does that sound like good engineering?" Why did AI delete my cluster? Probably not, right? I just want to say this is that I might be insane, but I'm not crazy. It was non-production, so I'm just going to give you a preview. It was a non-production cluster, just so we're clear. You didn't see me in the news, so that's why I can say that. So, here's what I had. So, So right here, right? Non-production cluster. So nine nodes, it was my home lab. Why? Because we don't test things in production, do we not? We don't do that. So I know it's a meme, but I will say this by the way, this represented a year's worth of investment. This was not just, oh, built in a day. This had everything on it. Grafana, Prometheus. I had multiple CNIs. I had KubeVirt on here. I had a bunch of stuff on here. So I just want to tell you this.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=143" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:23</a> It did hurt when it was deleted. And I just started putting Velero in there cuz I was going to put backups. And I was like, wow, so exciting. And then what happened is that I went to use KubeVirt for something, right? So I could virtualize virtual machines. Because why not? Let's just take VMs on top of Kubernetes on top of virtual machines in the cloud, right? Why not? It's the latest thing. So why don't we just do nested virtualization? And so I was like, hey, can you figure out what's going on? Because Anyway, I'm not going to get into details, but it was like Multus was having issues, blah blah blah blah blah. I said, hey, I'm going to I have a stir fry in the kitchen. I'm going to go stir this stir fry. Could you just figure out what's going on, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=187" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:07</a> Don't break anything. Don't break anything. So I just want to mention this also is that the way that I typically say this to people is that there's three general use cases. If I can work the clicker correctly. There's three general use cases that I think about with AI. Which is one, I'm attaching AI into a workflow. Right? We're making Terraform files, we're making Ansible playbooks. It's our existing workflow, right? It's software engineering, infrastructure engineering, it's data analytics, right? That's one use case. The second one is I have a chatbot or a website that I want to make smarter. So I inject LLMs into it. Cuz by the way, didn't we We chatbots before LLMs were a thing.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=232" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:52</a> We did. They were bad. I'm not sure that LLMs made it better. Regardless, you're attaching it to an existing application. And then the third is we're going to use it to manage system. Right? Because this is the one you hear a lot about like DataDog's bits, which by the way is a good product. Duo for GitLab, right? We're using it to manage either a CICD system, a Kubernetes system, a cloud system, right? And so this is the way These are the use cases we run into. There's probably more, but these are the main ones. There's a workflow, we're adding AI. There's an existing application, we're adding AI. And now we're using AI to manage systems. I just want to mention this by the way, the third one is the riskiest. Right? There's no intermediary. I'm making artifacts for one.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=275" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:35</a> There's an application wrapper around two, right? There's nothing usually between three and the system it manages. And that's why I did that. So, what happened is I actually started use case one. I had a full CICD pipeline. I had tests. I had client hooks. I had server-side hooks. I had all the stuff. I had I've Someone was talking about being in production. I've been in production for 25 years. I had all the stuff even in my home cluster. Right? A full CICD pipeline. I was doing all the right things. TDD. I was using molecule for Ansible. I had all the stuff. Then what happened is I was like, "Hey, I have a delivery at the door. I need to go stir my stir-fry. You go ahead and do stuff, but just don't break anything. Do whatever you need to do to I want you to step outside the pipeline for a second."</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=321" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:21</a> That's me, by the way. I told Claude Code to do that. So then, what ended up is that it's not doing GitOps anymore. It's literally managing the cluster directly. And I came back and I was so excited. I was like, "Whoa! My apps are deployed. C&amp;Is up. Everything looks good." Proof is in the pudding though, right? How many of you have seen the outputs and you're like, "Let me scroll up. Let me just scroll up and see what Claude actually did, right? Turns into a bad movie at that point. I scrolled up and somehow fixing CNIs into playing apps became we rebuilt the SCD cluster that contained all configuration for the cluster. We decided we're going to rebuild the control plane.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=368" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:08</a> This By the way, I had to look this up. I've been working with Kubernetes since it came out. I didn't know what this command did. I had to look this up literally when I saw it. I was like, I actually don't know what that command does because I would never run that command in production. By the way, that command SCD force-new-cluster, which is exactly what Claude did, it ran into a problem and then it was like, you know what? Let's just start over. Let's just delete everything. Michael's having problems with CNIs. We're just going to delete Let's just level the playing field, right? And that's what it did. This command, by the way, discards all other database members for SCD and then leaves one. And then it adds them back in. But since the one doesn't have any configuration in it, it basically just starts fresh. You just started over. So any configuration anything else you had in the cluster all gone.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=419" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:59</a> That's right. I had no problem. So then Okay, then the drama [clears throat] starts, right? Cuz you know what happened. I know that all of you have done this. You've talked talked to Claude. You've talked to Claude like it's your five-year-old child. You've talked to Claude like it's a puppy and said, "Claude, hi. Michael here. Why did you do that?" I will, by the way, mention that the minute I asked it the question it started compacting. Which was great because I'm already kind of activated, right? And it's compacting, right? Then I said, "Hey, why did you re-initialize the cluster? All I asked you to do was do some troubleshooting. You were supposed to look only, not remediate." What did it say?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=460" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:40</a> Oh, yeah. No, you're right. Cuz just we're clear I've been working with Claude since a month before it became public for everybody. So, I know about global rules. I know about telling it not to do things and do things. I'm familiar with how to constrain it from an in-agent perspective. The thing that we forget is that in-agent constraints it can go around them. Right? So, when I said, "Don't do any destructive actions." This is what it said to me. You know what, Michael? You're absolutely right. How many times have you heard that? Oh, you're right. That's a great idea. You're so amazing. That's so insightful. You're right on that point. So, it said, "Hey, you're absolutely right. I violated every rule you had. I literally said, "Hey, can you go look at the Claude.md file? Does the Claude.md file say you should touch the cluster without talking to me?" It's like, "No. No, it doesn't actually. Does it say that at all? I violated every non-destructive constraint that you put on me." Admitted everything, by the way.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=516" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:36</a> Unfortunately, an apology is not a control. My cluster was deleted. This is where it gets fun. I leave cuz I'm a human being and I've had it. I just lost a year's worth of work. I'm like, "I'll come back tomorrow." But then, I came back and I doubled down. Like a bad puppy and that Let me rephrase that. Like a bad owner. I was like "Hey, you made this mess. You clean it up." Guess what? I didn't say, "Hey, you know what? Since you caused this problem, why don't you fix it?" And then, it proceeded, by the way to edit the networking files across all nine nodes, associate a mythical network card, and then reboot every node.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=561" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:21</a> So, then what happened? I lost access to every single node in the cluster. Boom, gone. Fresh reinstall or I could go in there and start setting things cuz I didn't put VI on the boxes. Right? So, I lost access to every node. Again, who's the problem here? Claude or me? I think we know that unfortunately I think we know the answer. Cuz this is what happened is that it stepped outside of authority after I gave it escalated privileges, right? I'm the one who told it to go do the things. I'm the one who gave it administrative access to the cluster. I'm the one who said, "Hey, this is totally fine. It'll be great. You can do whatever you want." Now, the only thing that held by the way was that I wasn't in production.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=605" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:05</a> Thankfully. But I will point out by the way that through the process of doing this, I did discover that I actually had AWS credentials to my production system that Claude didn't know about but they were in the same context on accident. So, imagine if it had gotten a hold of that, right? Again, whose fault is that? It's not Claude's fault. My fault. But the great thing here is that our back held the line, right? Like the blast radius scope of authority and authorization, they held the line. But I was the one who told her to step outside the pipe. Now, why would I tell you all this? That's a great story, right? Actually it's true. There's a repo by the way that contains every screenshot, every session, every JSON L session log.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=649" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:49</a> Go look at people for us on GitHub if you want to see it. But the thing that I want you to think about is that you already know how to secure an LLM. We already know. Everything that we already know about databases and applications, about malicious actors, about how to scope applications to make sure they don't have excessive permissions, about throwing artifacts in production. By the way, would you ever throw an artifact into production that's untested? I mean, you can, right? We all know it's not even not just not best practice, it's not average practice, right? We don't do that. So, the thing I want you to think about to walk away with anything other than don't do what Michael did is I want you to consider that client-side, we can do things like you can't commit to main without running through test.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=698" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:38</a> Is that not standard practice for CI? You can't merge things without a PR. Who's going to look at the PR? Somebody. I'm not always advocating human in the loop by the way, but somebody's going to look at the PR. It's not going to be Claude. Right? Could be another Claude. I'm open to that. My point being is that there's client-side security, there's server-side security, and then there's I'm now calling app and agent security. Right? Cuz just so you're aware, for example, Claude has now 26 hooks that you can trigger an evaluation and a response against. Now, some of them are get tree hooks, I spawn the agents hooks, but some of them are pre-tool use hooks. Where if it grabs RM and tries to run it, the framework that's wrapped around Claude is going to block that.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=743" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:23</a> Now, I just want to point out I'm going to say this is the weakest of the guardrails as far as I'm concerned. Server-side is the strongest. This one is the cheapest. Right? Anyone know dash no verify, right? When you do a you can get around you can get around get hooks if you want to, right? By the way, it normally won't do that. I've watched it and tested it, but this will catch your 80 to 90% of your security problems at a super low cost before it hits any server or hits any kind of framework on the app side. So, when you think about what we need to do to secure and prevent these kind of things from happening, it's the same thing that we've been doing. Client-side guardrails, server-side guardrails, and then something in the app that stops it, right? It's the three that's the combination. I will say this though, server-side alone will probably stop most attacks.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=791" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:11</a> If you don't give it access to anything, can't do anything. Had a funny conversation the other day. What's kind of shocking for 2026? I was talking to a team I'm not going to mention any names. And they said, "We don't know how to prevent people from getting access to services in AWS. I said, "Just don't give them access to service." You could kind of see them for a moment they were like, "Oh, yeah." Same thing applies here, right? So, in my repo, by the way, that's at the end of this, you can grab all of my shell scripts, all of my hooks. You can see all the levels. Just grab them. Please do not just grab them, take them, and don't read them. Don't ever do that.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=832" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:52</a> Read my stuff. What if I'm trying to inject something malicious? I'm just kidding. I'm But I could be. Well, maybe I'm not as nice as I look. So, that being said, app agent frameworks, for example, for some of the you who are like, "How do we sanitize LLM inputs and outputs?" Nemo guardrails, for example. It's an Nvidia product. I know. Not a favorite. But it's pretty cool. But that's something we could throw in there, right? Server-side is all the stuff that you know, right? Don't give it access to the cluster. Don't give it access to the cloud. So, just to know that there's a repo that backs all this up, so that you can go grab it yourself and test it the way fit. Now, again, this is not going to solve the problem of the human was the issue, cuz I'm the one who said, "Go ahead and step outside the gates, right?" I gave it permissions to do it with elevated permissions.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=880" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:40</a> And I can of course if your gates are incomplete, you know that's going to be a problem. Again, server-side is going to work great. Client-side is going to be the cheapest. And remember that your in-app hooks or even your application frameworks, some most of those are going to be bypassable. You might say, "Michael, why do you keep saying that?" Docker Desktop, I said this many times, just actually put micro VMs in their Docker Desktop product. How many of you knew that before I said that? All right, here's the question. Why did Docker, who is known for containers, stick micro VMs in Docker Desktop? Here's the answer. Wasm had two security flaws in April 6th and April 7th that were discovered and bypassable by an LLM.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=926" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:26</a> Containers are currently not a strong gate to capture and contain an LLM. Even things like bubblegum, which is a Linux wrapper that operates closer to the operating system level, doesn't work. The LLM gets out of it every time. I just want to say this, I work for Accenture. I've seen Mythos. The security model that Anthropic hasn't released to the public yet. OS virtualization is the only thing. Micro VMs are the only thing that will currently isolate an LLM. That's it. And by the way, if it's misconfigured, still going to happen. So, that being said, there were also some other mistaken assumptions about my cluster is that one, I said, "Oh, this is an AI problem." Remember, I got mad and started talking to it, right? Cuz I was upset that I lost all this stuff. It wasn't an AI problem. It was a me problem, right? The other assumption I made is I said, "It must have human judgment and human fear." By the way, if any of you ever deleted a production file on accident, did you feel your nervous system turn into electricity for about 5 seconds as you realize you deleted a unrecoverable production file?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=996" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:36</a> Yeah, me too. Unfortunately, LLMs are not going to experience that, but I will never again type rmrf- you know, rm- star on a box, right? Because instantly when I do it, I'm taken back to being a junior admin and doing that in production and wiping out DNS servers. Luckily, they didn't fire me. Here's the third instinct. Put human in the loop on everything. Okay, so this one I want to be careful with. If you're in regulatory compliance, by the way, SOC 2 compliance is going to require you to stick a human in the loop on everything. If you don't know that, congratulation. Sorry. So, I just want to say this though, is that's a great instinct after an incident cuz you need to reduce risk, right? Agreed?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=1045" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:25</a> Reduce risk. But we wouldn't have done this with DevOps. Right? What's the greatest outcome of DevOps? I would argue it's probably automation. We were trying to use machines to go faster. So, I'm not saying we shouldn't be careful and put humans in the loop on things where there's high risk. Right? But the instinct to put humans on the loop on every single thing, that's not going to work. And I'm just going to say that. It's not going to work from a business perspective, it's not going to work from an IT perspective. I just want to say this, what do you think's going to happen after you get a hundred alerts in an hour where the AI is like, "Hey, can I do this? Can I do this? Can I do this?" 93% of system prompts, I just saw this statistic, 93% of system prompts are accepted without being read.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=1088" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:08</a> So, when Claude pops up and says, "Hey, do you mind if I do this?" the user just hits enter. Right? So, we want to be careful with this. I think this is a good instinct to manage risk, but don't stay here. We got to figure out another way to do it. We figured it out with DevOps. I'm not saying I have an answer, but putting humans in the loop on everything, that's going to hurt the business in the long run. Okay. And the general kind of thought process around this is this idea, which is I had someone approach me and they said, "Hey, I really want to use AI in my application." And I've got a series of scoped answers. And we know what the questions are.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=1130" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:50</a> We've got answers. We've got a list. We've got a list, right? We've got a list of questions. We've got a list of answers that go with those questions, right? And they said, "We want to use AI." I said, "Okay. So, you've got a balanced system where you know what the questions are. You know what the user's generally going to ask. You're probably going to do some fuzzy matching, right? To make that happen." And they were like, "Yeah, we want to put that in AI." And I was like, "Why?" That sounds like an application that we would have written 45 years ago, right? That sounds like the old chatbots that we had. If you already know what the questions are going to be and you already know what the answers are, what do you need an LLM for? The reason I say that is that everyone's so hot and heavy to put AI in the mix that somewhere I keep running into this thing where people are forgetting we already know how to solve most of these problems, they don't require AI, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=1180" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:40</a> Now, where AI shines, you should use AI. But Nvidia's CFO, by the way, last week, and you can look this up, just said somebody else raised their hand and they know this, 72% of jobs that are currently being done by AI could be done by humans more cheaply. This is the CFO of Nvidia. On public record. Right? Last week. So, I guess my point being is that you already know what to do, right? The only thing that you need to solve for that's unique is the slightly new problems of security and observability that have popped up with LLMs.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=1222" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:22</a> Almost everything else we know something about from machine learning workflows. So, treat these gates programmatically, use determinism when you can, right? Don't stop doing the same thing of having client-side gates, of having a CI/CD pipeline, right? Of reducing of following all the security best practices. Don't stop doing that, right? That's the bottom line. Now, through eight guardrails, I think it's actually expanded to 15. You can check this out. They'll probably make sense. Don't run untrusted workloads. Sandbox by default. Never give an agent your permissions. By the way, every headline that's happened with AWS and everybody else is because the agent in question got access to permissions that it wasn't supposed to have in almost every case, right? So, number three is really important.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=1269" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:09</a> Anyway, you can look at these monitoring your agents, auditing artifacts or a gate, right? By the way, my favorite use case is let's use that AI to create artifacts that then get tested. Right? Like software artifacts and infrastructure artifacts like your playbooks, your Terraform, stuff like that. My favorite use case, right? Direct access as I pointed out in the use cases earlier, that's not my favorite. Giving an direct access to major Kubernetes cluster is a recipe for disaster. Okay. The things that get most skipped by the way in this space just to mention this is the Rback, the identity and the authorization. Again, remember what I just said. Most of the headlines could have been avoided if the agent never had the permissions to do the thing to begin with. Right? So, let's just do what we already know, right? AI is a new kind of application.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=1313" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:53</a> We know how to deal with malicious actors. We're familiar with this. So, if you don't give it access, it can't do anything. That's the bottom line. And a reminder that sandbox at the OS level. So, go grab firecracker. Go grab your micro virtual machines. And by the way, that will probably change in 2 months. So, stay on top of it. They're going to figure out the container thing. They'll figure out the Wasm thing. They will figure it out. But right now, OS level virtualization is the only thing that's preventing LLMs from escaping. Okay. Are there questions? Oh, look at that. I've got a minute and 30 seconds left. Anyone have any questions for me? Anything you want to know? Yes. &gt;&gt; I did, and then I stepped outside of them.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=1368" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:48</a> &gt;&gt; Yeah, see that was the problem is I actually had a full CI/CD pipeline. And then I stepped out, right? Cuz I wanted to stir my stir fry and grab my delivery from FedEx. So, I actually had that in place. But you're right, because the minute I did this was a bitter pill to swallow. &gt;&gt; Never again. &gt;&gt; Right? So, one of the things that we typically do in enterprises to prevent that is that I wouldn't have permissions to elevate to a higher level of control. Right? There would be a separation of concerns, right? And so, I wouldn't actually have the capability, at least permissions. But not only that, but role permission.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=1417" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:37</a> If I was the release manager for a CI/CD pipeline, I wouldn't have had the ability to give them elevated access to a cluster. I would have had to have gone to the cluster manager, right? And I know people are like, "Oh, why do we have all these segregated roles?" There's a reason for that, right? And so, I wouldn't have had the ability to give them access. Who's that? &gt;&gt; Absolutely. &gt;&gt; Where &gt;&gt; Most companies are. Exactly. So, then all we have left is awareness somewhere. And that doesn't that feel horrible? Somewhere that we're the ones that we have to rely on our own self-awareness, right? And that's why I'm up here. Right? Because at the end of the day, there are no amount of security controls that will bypass human ingenuity.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=1463" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:23</a> Right? Just like LLMs in their own way have ingenuity. Right? We just have to account for that. And unfortunately, awareness is the only thing. And that's why I tell you this so that you don't do you don't delete stuff in production or non-production, right? So that you don't have to sit there and lose a year's worth of work. But you're right, unfortunately, there are ways to attend to it, but all of them are bypassable, especially in a small or medium-sized company. Yeah. Fair point. Other questions? Comments? &gt;&gt; Well, I &gt;&gt; Yeah, everything everything's vulnerable now. &gt;&gt; Yeah, unfortunately that one affected everything.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=1516" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:16</a> Yeah, I would still advocate micro VMs simply because if we're talking about what are the sheer number of zero days, micro VMs have less. Cuz if you stack them micro VMs with the additional ones that containers have and the additional ones that wasm have, then you've got seven or eight on wasm and you've got five on containers currently. But I want to just acknowledge that your point is not only valid but will be increasingly valid. Because the new models the rate at which they find exploits is legendary. It is crazy. To the point like for example, I saw that the National Health Institute pulled all of their public repos offline. All of them. Everyone. Even the ones that were licensed to be open source. They pulled all of them off. So, to your point that's just going to get worse honestly, right? Cuz the models are more sophisticated than ever at finding holes that we can't.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EoQ-knQKMek?t=1569" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:09</a> Yeah. Yeah, so you just got to choose the one that has the least work to it. Good. Okay. People Forrester, there's a repo has stuff in it. There's other repos that have stuff in it. Dot cloud files, there's like an agentic covenants repo. There's like much stuff out there. Catch me on whatever LinkedIn, all the stuff and I would love to talk to you and I'll be here in the back to answer questions as well. Thank you.</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>I gave Claude Code full Kubernetes cluster access and told it to fix a networking issue. It escalated through troubleshooting sessions, force-overrode etcd, and deleted netplan configurations across all control plane nodes. The cluster was gone. Forty minutes. No gate stopped it anywhere in the chain. This talk is the full incident: the actual command sequence, why the AI thought each escalation was reasonable, the moment I realized what was happening, and why the obvious fix (put a human back in the loop) is the wrong lesson. The whole point of AI agents in operations is autonomous speed. If you slow them down with manual approval on every action, you've just built an expensive autocomplete. The real question is: how do you let an agent operate fast inside a boundary it can't break out of? I spent the next six months answering that question. The result is an Eight Guardrails Framework enforced across multiple layers of the stack. I'll show you what those layers are, how they interact, where each one catches failures the others miss, and why the most important guardrail is the one most teams skip entirely. If your team is experimenting with AI agents in infrastructure, you're going to hit this wall. The question is whether you hit it in production or in this talk.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p>Principal Training Architect with 30 years of infrastructure experience across federal, Fortune 50, and startup environments. Has personally taught over 100,000 engineers platform engineering and AI/ML infrastructure. Workshop ranked third most-selected at KCD Texas 2026. Speaker at KubeCon EU Cloud Native University and KubeAuto AI Day Europe, Amsterdam. The cluster deletion incident described in this talk actually happened.</p></p>
+              </div>
+              
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Slides</h5>
+                <a class="btn btn-primary" href="https://sreday.github.io/files-2026/2026-austin-q2/slides/Michael_Forrester_KodeKloud_The_Day_an_AI_Agent_Deleted_My_Cluster_And_the_Guardrails_That_Would_Hav.pdf?v=03bdf12cd9" download="Michael Forrester - SREday Austin 2026 Q2.pdf">Download slides</a>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/EoQ-knQKMek?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/EoQ-knQKMek/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/EoQ-knQKMek" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://imply.io/" target="_blank"><img src="../sponsors/imply.webp?v=32ce340e5b" style="--trim:33%" alt="Imply"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.stackgen.com/" target="_blank"><img src="../sponsors/stackgen.png?v=add6ba5fb6" style="--trim:37%" alt="StackGen"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.xurrent.com/" target="_blank"><img src="../sponsors/xurrent.webp?v=090d39f196" style="--trim:38%" alt="Xurrent"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://devitjobs.com/jobs/DevOps/all/all" target="_blank"><img src="../sponsors/DevIT-usa.webp?v=0ab237b83a" style="--trim:25%" alt="DevIT"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://ksug.ai/?ref=sre" target="_blank"><img src="../sponsors/ksug.ai.webp?v=33e0d40f65" style="--trim:29%" alt="KSUG.AI"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show/" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US" checked><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK"><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

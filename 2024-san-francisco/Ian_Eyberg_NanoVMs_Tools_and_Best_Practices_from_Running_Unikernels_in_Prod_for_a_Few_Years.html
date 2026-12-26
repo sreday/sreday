@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Ian Eyberg: Tools and Best Practices from Running Unikernels in Prod for a Few Years | SREday San Francisco 2024</title>
+	<link rel="canonical" href="https://sreday.com/2024-san-francisco/Ian_Eyberg_NanoVMs_Tools_and_Best_Practices_from_Running_Unikernels_in_Prod_for_a_Few_Years">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Ian Eyberg: Tools and Best Practices from Running Unikernels in Prod for a Few Years | SREday San Francisco">
+	<meta property="og:description" content="Unikernels have been running in production for years now, and that experience has produced a set of new tools, best practices, and workflows.In this talk, come hear about how and why your peers have...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2024-san-francisco/Ian_Eyberg_NanoVMs_Tools_and_Best_Practices_from_Running_Unikernels_in_Prod_for_a_Few_Years">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/8f419273755d8531.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/8f419273755d8531.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Ian Eyberg: Tools and Best Practices from Running Unikernels in Prod for a Few Years | SREday San Francisco">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Ian Eyberg: Tools and Best Practices from Running Unikernels in Prod for a Few Years | SREday San Francisco">
+	<meta name="twitter:description" content="Unikernels have been running in production for years now, and that experience has produced a set of new tools, best practices, and workflows.In this talk, come hear about how and why your peers have...">
+	<meta name="twitter:image" content="https://sreday.com/og/8f419273755d8531.jpg">
+	<meta name="twitter:image:alt" content="Ian Eyberg: Tools and Best Practices from Running Unikernels in Prod for a Few Years | SREday San Francisco">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Unikernels have been running in production for years now, and that experience has produced a set of new tools, best practices, and workflows.In this talk, come hear about how and why your peers have...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Tools and Best Practices from Running Unikernels in Prod for a Few Years",
+ "description": "Unikernels have been running in production for years now, and that experience has produced a set of new tools, best practices, and workflows.In this talk, come hear about how and why your peers have been pushing unikernels to production and how new methods have been established. Whether it's cloud-specific monitoring, accessing GPU resources for ML workloads, or applying security policies that Linux workloads can't, we'll show you how companies, large and small, have been heavily investing in unikernel deployment.",
+ "thumbnailUrl": [
+  "https://sreday.com/2024-san-francisco/teasers/Ian%20Eyberg.png",
+  "https://i.ytimg.com/vi/lumAs7PiLQI/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/lumAs7PiLQI",
+ "url": "https://sreday.com/2024-san-francisco/Ian_Eyberg_NanoVMs_Tools_and_Best_Practices_from_Running_Unikernels_in_Prod_for_a_Few_Years.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2024-07-27T09:00:00-07:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2024-san-francisco/#event",
+  "name": "SREday San Francisco 2024",
+  "url": "https://sreday.com/2024-san-francisco/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Harness HQ",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "San Francisco",
+    "streetAddress": "55 Stockton St, San Francisco, CA 94108, United States",
+    "addressCountry": "USA"
+   }
+  },
+  "startDate": "2024-06-22T09:00:00-07:00",
+  "endDate": "2024-06-22"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Ian Eyberg",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "NanoVMs"
+   },
+   "sameAs": "https://www.linkedin.com/in/ianeyberg/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday San Francisco 2024"
+ ],
+ "transcript": "my name is Ian iberg uh I'm CEO over at nanov VMS we work with unic kernels um so this Talk's not really gonna be like an intro um we'll briefly kind of go over what what these things really are but what I really wanted to talk about was um how users are actually using them uh in prod for the past couple years because we've we've had users and customers in prod for um three or four years now uh and so there's lots of different like patterns and different ways of using these things that have kind of emerged based upon that usage uh but uh but yeah just to kind of get into it you know to describe to those in the audience that have never heard of these things you know what what exactly is a unicel um essentially you know in in the public cloud or you know in the uh Data Centers of old with Vere uh we would have virtual machines that would take an operating system and virtualize it and then you would kind of run your apps on it right uh then had the docker stack and kubernetes kind of come in and they kind of split that up a little bit more by adding more layers unic kernels kind of went the exact opposite direction instead of adding layers they uh removed them because they kind of they took this realization that when you're in the cloud um you already have that underlying operating system if I go to Google or Amazon they already have one Linux there you don't need two layers of Linux uh and so there's a lot of optimization and things that you can do when you when you realize that to get into how we even got to this situation to begin with though we have to go back in time fact we have to go back 50 years ago uh so on this uh picture on the left we got Ken Thompson Dennis Richie they're co-creating uh Unix on a P2P 7 pdp1 here um so you know just look at that computer it takes up the entire damn wall uh it it costs like you know tens of thousands of dollars when it came out um it was uh it was quite the Beast uh but that's the computers of that time period um and that's what they had to work with and so you know when you're thinking about Unix and how it works with this notion of many users and many different applications this is why that exists because of those computers back then it's not because of the computers that we have today uh so you fast forward um about uh 20 years into the future and you got this uh small uh not small you got this uh college student and um you know this this was an interesting time period because we had What's called the Unix Wars uh and we had all these different companies trying to sue each other over the rights to use various proprietary versions of Unix uh and he's like you know what well why don't we just have a free one and so uh obviously you know Linux was born and that just kind of like really changed everything uh at that time because for the first time we we really had access to uh you know this this free server environment which is interesting because it wasn't really made for that purpose back then but this was also an interesting time period because we had our first browsers like Mosaic we also had you know the first.com wave and so forth so this is a really really special time period and then you know 10 years later we have uh Diane Green and her uh husband Dr Rosen Blum and you know when I think you know VMware first came out a lot of people thought it was total and for for good reasons right but it got really good really fast and um you know that was kind of like the second big wave of what happened was when they were able to just sit there and virtualize entire um operating systems and it was really important because it set the stage for that small bookstore in Seattle called Amazon to create what we now call the public Club um you know this another five years later and so uh this Evolution that went on and this time frame it's about 30 years right this this entire Evolution created for the first time the ability to completely unshackle the chains of Hardware that developers were um you know holding on to and so for for the first time we could actually Design Systems that didn't really need to deal with underlying Hardware so if you look at like every file system ever created it's all optimized to deal with hard drives crashing basically well you're in the cloud you don't really worry about that the people who run the uh the cloud do but you as the end user don't need to worry about that certainly not in the virtual uh sense so that's where Union Cals start to come in is when you start thinking about these things and you start thinking that we can kind of change things differently um so y you know I come from the security world that's what kind of attracted me to the space uh we didn't invent this uh we kind of stole it from Academia and just started commercializing it um you'll see this like oh it's got a tenth of a attack service to me from a security perspective I don't really care about that um because it's irrelevant for me trying to break into your server uh as somebody who wants to break into your server it's just like it's like breaking into a house you know you might comeb through the door you might comeb through the window but that's not not why you're at the house you're at the house to take the guns and the jewels and the money and flat screen TVs and all that stuff it's the same thing from an attacker's perspective when they're breaking into a server you know they they EXP that uh you know uh remote process open in in the jvm just to uh just to install a crypto Miner or to spawn my SQL dump or some other nefarious activity uh and so that's that's kind of like where unic kernels come in because they really only focus on running one and only one application they quite literally can't run other applications so sure you can start pulling out all your R gadgets and go create like a MySQL dump out of pure R but I've actually never seen that before I only see a four work EXA to a shell then run my SQL down so it that's kind of the level of you know capability we want to bring um you know just to compare against something like a Docker or something uh you know Docker still has shells still runs Linux still has the notion of users like unal literally don't have users I'm going to show you a demo real quick here uh lines of code obviously performance is interesting um you know when you run under something like kubernetes uh espcially in a hosted environment your performance actually goes quite down really fast um mainly because of the usage of underlay and overlay networks um but the same thing is happening at the storage level whereas when we deploy to Amazon or Google we have raw access to that disc we have raw access to the Nick um so not only do we have all the uh less overhead from something like Kate's but we're actually running a lot faster than Linux um you know 200% faster on Google sometimes up to 30 % faster on Amazon it depends from driver to driver hypervisor to hypervisor but in general that's kind of like what we see so yeah let's just jump into a demo so you guys can kind of see what exactly we're actually even talking about here um let's see if might be hard to kind of see this in the back so hopefully I bump that up enough uh so if you know go this is your basic go web server right um just listens on uh you know Port 880 says hello uh what we can do is um I've already compiled this you can see that this is for x86 uh 64-bit I'm on an arm uh machine doesn't really matter we run x86 we run arm we even do risk 64 uh we pred that when we didn't even have hardware for it but uh but this is uh x86 because I'm going to go ahead and deploy it to Google in a second uh but to kind of show you how this works you know it's it's very similar to many other uh systems that you might be using here I'm passing in the amd64 flag just to kind of tell it hey I want want it to run there and you can see that it's up and uh and running already right so you know we can kind of hit that up says welcome to my website okay so the next step and this is what I always tell people is it's it's one thing to run it on your laptop but you're not going to get the aha moment until you actually deploy this to like Google or Amazon or something like that so we can go ahead and do that real quick um I'm basically just passing uh a bunch of uh things here see if I can get some of this a little bit readable um so last two see what else uh [Music] yeah oh here we go okay so if I can ever learn to type um essentially what we're doing is create an image uh when you create a image locally uh what it's doing is it's taking that raw elf binary um and then throwing it into a dis image uh as this actually creates I can I can kind of show you real quick what that actually looks like um so this create a dis image of like 20 meg in size and you know what I think I just I just screwed this up but uh let's uh just go ahead and tell it the right architecture um but yeah so so this was like 20 20 Megs and um and you can kind of see what it is so obviously it's a raw dis image that we're uploading here so this is everything the uh the system actually needs to boot and run and everything there's no like external orchestrator there's no external anything that you need um that's what the clog gives us uh so so you upload it and um can show the uh so these are some of the the uh instances that we already have running over here and you can see that the image is created so uh go ahead and just spin it up so an instance create um I think give it like a 8080 um so so once the image is done the instance spin up is is pretty pretty fast uh and so it's up I'm going to go ahead and refresh this so we have our instance here and we can kind of go ahead and curl it up [Music] might have messed that one up tell you what I'll uh [Music] spin spin up a couple of these guys just to see if I get it correct well um Dimo Gods Not favoring me this time but anyways uh so so it's pretty easy to spin these up um and uh as you can see it just kind of is instant uh could switch back to this so you know I mentioned uh you you know there's there's kind of the overview of uh of what these are but how people have actually been using them lately um you know monitoring is actually one that's uh it's pretty big so we have this concept of Caleb and they're basically just different kernel libraries that we can link into these uh individual applications and so native integration to like things like Cloud watch and you know digital ocean metrics and azures metrics and so forth uh you know there's things like uh gcp logging and so forth you have uh uh you know we we even have like a wire guard uh support so if you could have a wire guard Network you can just kind of Link straight in and then there's other interesting things that are like very unical specific so we ported uh Google's user uh user mode threading you uh user mode concurrency groups over um basically what it allows you to do is control over when to uh switch to different threads so that's something that pairs very well uh with uh with these things um you know which clouds which hypervisors all of them uh we support so it's it's uh it's you know literally everything you can mention um languages we have a variable Rosetta Stone language support with uh full examples uh there's there's really nothing that you can think of that that we can't run and we purposely designed it uh for that um yeah I mentioned M or a while back ago there's all the the H blah blah you can't debug unic kernels and so forth I think we've kind of proven that wrong quite a bit um not only on kind of the APM side but also just you know the the vast amount of uh debugging and so forth that we actually have to do uh just to work on stuff um so this is a big one in the past year or two uh we ported nvidia's uh GPU driver over and so um you know there's we have like more than a handful of blockchain customers and you know I I don't really know too much about that space But I do know that they really like unal and they make heavy use of gpus uh so that's that's something that has been um being used quite a lot lately uh you know there's other things that we've done like porting OB bsd's pledge and unveil over again not being Linux that gives us uh lots of freedom to do all sorts of interesting things like this um so we can provide you know different security guarantees that you know links simply can't um and I I mentioned the umcg so uh happy to jump into questions uh for here or if uh got other other uh demo things uh just one quick question so unic kernels are not Linux so does that mean that like what is a unic kernel written with like yeah so uh good question uh essentially we wrote a Kel from scratch called Nanos um and so it's it's got a Linux compatibility is um but there's there's a ton of stuff that it doesn't have so when when I was talking about Kim Thompson and Dennis Richie on their pp7 um you know for instance unicel straight up don't have users uh you can't log into them you can't SSH or you know spawn a shell or anything why because it's only running one program so it be it'd be like asking can I SSH into that go web server it just doesn't even really make sense um and when we get get rid of that construct we get rid of this kind of notion of like all these users I mean like like half this audience doesn't even use the users on L today they just sud do su up and then you know like screw it um so that concept is kind of gone out the window and and what we do is um by getting rid of that that construct we can solve a ton of security issues uh you know at the same time uh but but yeah just to you know just to kind of show you real quick um this is what the actual file system looks like uh for that for that um image that I just made that go web server this is everything on that file system um now you'll see proc there but that's like fake it's it's um it's there only because uh go and some other languages do expect certain stubs so we'll in certain cases we'll put in stubs for that I also said no users right well um you know you see this Etsy password again that's a stub that's there only to facilitate calls to you know get you ID or whatever uh because programs will expect something but what's funny is that they never really look at the result of it so it's uh it's it's pretty easy to get around a lot of those um issues and then you know you got your shirts and like uh lib andss things like that so now if if you look at like something like python or like a Java you're gonna see like a thousand files on there that's not something that we really you know try to uh try to deal with um that's kind of application specific so um I know you mentioned that debugging is still something that you guys have um have tackled but I I am curious like I think sometimes it is useful at least in the existing Stacks I've worked on to like shell into some production web server to debug stuff like what's the workflow like um with unicel yeah so so we um we say uh you know instrument whatever you think you should have instrumented and so like you know you know to start off with people will start with like logging for instance by default these things will output stuff to cereal but seral is super slow so it's not something we recommend for prod usage um in that case you know people have their Splunk or elastic search or you know whatever it is um and so you start with that and then you'll probably go to APM next so you know there's a thousand different APM Integrations um whether it's memory or disc or GC or you know whatever it is start instrumenting that um and then in other cases debugging can actually get even easier um so especially on something like Google Cloud you can export a running uh virtual machine as a dis image you can download it and attach to it locally and you can get like really crazy and we we can use GDB and everything else and we we do use it from time to time so so yeah I mean there's there's options and it's just um different workflows usually [Music] so so I feel like I've been hearing about unic kernels for a number of years now but I haven't seen a ton of adoption why do you think there hasn't been more uptake in general in the industry yeah so um so there's been like a variety of projects and some of them come and go um half of them were coming from Academia and so those really you know those really never had a chance to go anywhere um but going back to what I was talking about earlier Linux being 30 years old um at the end of the day a lot of people kind of underestimate the amount of work that goes into creating what what is actually an operating system um it's just a special type of one and so I think I think you know these projects will spring up and then there's just not enough resources thrown at them to take them anywhere um we were lucky enough to kind of um dance around that because we were able to get customers and other ways to kind of pay for the uh the continue development of it so hi I have two questions um so what's uh the state of interoperability so can I run nanoc kernel um in fargate and eks so um it's a it's a common question yes yes you can run it under Kates like uh using something like Cube vert um I wouldn't it if you're going to run it under Kates then um you definitely want to use that otherwise you're going to take a massive performance hit because these things are provisioned as virtual machines not containers um and you know generally speaking though we only recommend that if your org is like you know super heavily involved in it um if not then we say just you know deploy in into you know a VPC or whatever and uh go from there so now there's going to be a separate you know reverse question can I sidecar a kernel that's uh doing some something like uh instrumentation and uh Health checking and stuff like that and uh um you know basically sidecar to a main app kernel so sidecar is no but what you can do is you can have the exact same behavior using uh this mechanism that we call a Caleb and essentially that's how we attach kind of third-party code in a language agnostic way so um you know any of the hundred different um Integrations that people have when you walk into an engineering org of you know a few hundred people there's always like 30 40 vendors that they're talking to in various uh capacities and so all those become like different Integrations that you can integrate with um so [Music] yeah hey uh I'm kind of curious what is so what part of the mental model breaks for someone who has been used to like deploying things with containers so I'm a a developer so I had to like shift working with the containers I had to like rethink the way that I developed apps a little bit and get used to new things what would break if I switched over to a unic yeah it's it's a good question and um you know it is a common thing which is why I wanted to show that demo because a lot of people you know they uh probably one of the most common questions that we get is like oh where's the orchestrator for it and our kind of St is like you don't need one so um you can you can use one you can make your own if you want but it's it's not something that we think most people need because the clouds are so good at what they do already and you know I mean like Google talks about how their data centers are huge computers we're just providing the operating system for it so so like as an engineer like we think in terms of problem and tool to use for problem like and from your like presentation what I saw is like okay we have this company which is using n kernel we have that company which is using Nan kernel but what is the best use case like for nanel like like what is the problem like hey if you have problem a use like for sure like nonoral do you have like something like this yeah so I mean the the bread and butter software that um our users are doing is just mostly most of the software that you guys are"
+}</script>
+	
+
+<meta name="build" content="600222278589">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low" data-brand="sreday" data-city="san-francisco" data-3d="on" style="--e1:10.64;--e2:8.14">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/san-francisco/0.webp?v=0fd8069c31" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/san-francisco/1.webp?v=ed710c164a" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/san-francisco/2.webp?v=0a9240232b" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/san-francisco/3.webp?v=eefff76232" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/san-francisco/4.webp?v=649725f11e" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/san-francisco/5.webp?v=7fbcb47b37" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday San Francisco: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">San Francisco,</span> <span class="hx-at">USA</span></p>
+		<p class="hx-sub">June 22 2024</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/san-francisco/san-francisco.bin?v=e51b60078d"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Day</dt><dd>1</dd></div>
+			<div><dt>Speakers</dt><dd>12</dd></div>
+			<div><dt>Track</dt><dd>1</dd></div>
+			<div><dt>Attendees</dt><dd>100+</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK7pQ-1UlTvD01uR42dUr-NQ" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title is-mid text-center mb-4">Tools and Best Practices from Running Unikernels in Prod for a Few Years</h1>
+    <p class="talk-line aeo-hidden">Talk by Ian Eyberg (NanoVMs) at SREday San Francisco 2024, June 22, 2024, San Francisco.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Ian Eyberg.webp?v=f75ca36392" class="card-img-top rounded-0" alt="Ian Eyberg"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/ianeyberg/" aria-label="Ian Eyberg on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Ian Eyberg</h5>
+            <div class="card-text mb-3">
+              <div class="meta">NanoVMs</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/lumAs7PiLQI?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> my name is Ian iberg uh I'm CEO over at nanov VMS we work with unic kernels um so this Talk's not really gonna be like an intro um we'll briefly kind of go over what what these things really are but what I really wanted to talk about was um how users are actually using them uh in prod for the past couple years because we've we've had users and customers in prod for um three or four years now uh and so there's lots of different like patterns and different ways of using these things that have kind of emerged based upon that usage uh but uh but yeah just to kind of get into it you know to describe to those in the audience that have never heard of these things you know what what exactly is a unicel um essentially you know in in the public cloud or you know in the uh Data Centers of old with Vere uh we would have virtual machines that would take an operating system and virtualize it and then you would kind of run your apps on it right uh then had the docker stack and kubernetes kind of come in and they kind of split that up a little bit more by adding more layers unic kernels kind of went the exact opposite direction instead of adding layers they uh removed them because they kind of they took this realization that when you're in the cloud um you already have that underlying operating system if I go to Google or Amazon they already have one Linux there you don't need two layers of Linux uh and so there's a lot of optimization and things that you can do when you when you realize that to get into how we even got to this situation</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/lumAs7PiLQI?t=94" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:34</a> to begin with though we have to go back in time fact we have to go back 50 years ago uh so on this uh picture on the left we got Ken Thompson Dennis Richie they're co-creating uh Unix on a P2P 7 pdp1 here um so you know just look at that computer it takes up the entire damn wall uh it it costs like you know tens of thousands of dollars when it came out um it was uh it was quite the Beast uh but that's the computers of that time period um and that's what they had to work with and so you know when you're thinking about Unix and how it works with this notion of many users and many different applications this is why that exists because of those computers back then it's not because of the computers that we have today uh so you fast forward um about uh 20 years into the future and you got this uh small uh not small you got this uh college student and um you know this this was an interesting time period because we had What's called the Unix Wars uh and we had all these different companies trying to sue each other over the rights to use various proprietary versions of Unix uh and he's like you know what well why don't we just have a free one and so uh obviously you know Linux was born and that just kind of like really changed everything uh at that time because for the first time we we really had access to uh you know this this free server environment which is interesting because it wasn't really made for that purpose back then but this was also an</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/lumAs7PiLQI?t=186" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:06</a> interesting time period because we had our first browsers like Mosaic we also had you know the first.com wave and so forth so this is a really really special time period and then you know 10 years later we have uh Diane Green and her uh husband Dr Rosen Blum and you know when I think you know VMware first came out a lot of people thought it was total and for for good reasons right but it got really good really fast and um you know that was kind of like the second big wave of what happened was when they were able to just sit there and virtualize entire um operating systems and it was really important because it set the stage for that small bookstore in Seattle called Amazon to create what we now call the public Club um you know this another five years later and so uh this Evolution that went on and this time frame it's about 30 years right this this entire Evolution created for the first time the ability to completely unshackle the chains of Hardware that developers were um you know holding on to and so for for the first time we could actually Design Systems that didn't really need to deal with underlying Hardware so if you look at like every file system ever created it's all optimized to deal with hard drives crashing basically well you're in the cloud you don't really worry about that the people who run the uh the cloud do but you as the end user don't need to worry about that certainly not in the virtual uh sense so that's where Union</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/lumAs7PiLQI?t=280" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:40</a> Cals start to come in is when you start thinking about these things and you start thinking that we can kind of change things differently um so y you know I come from the security world that's what kind of attracted me to the space uh we didn't invent this uh we kind of stole it from Academia and just started commercializing it um you'll see this like oh it's got a tenth of a attack service to me from a security perspective I don't really care about that um because it's irrelevant for me trying to break into your server uh as somebody who wants to break into your server it's just like it's like breaking into a house you know you might comeb through the door you might comeb through the window but that's not not why you're at the house you're at the house to take the guns and the jewels and the money and flat screen TVs and all that stuff it's the same thing from an attacker's perspective when they're breaking into a server you know they they EXP that uh you know uh remote process open in in the jvm just to uh just to install a crypto Miner or to spawn my SQL dump or some other nefarious activity uh and so that's that's kind of like where unic kernels come in because they really only focus on running one and only one application they quite literally can't run other applications so sure you can start pulling out all your R gadgets and go create like a MySQL dump out of pure R but I've actually never seen that before I only see a four work EXA to a shell then run my SQL down so it that's kind of the level of you know capability we want to bring um you know just to compare against something like a Docker or something uh you know Docker still</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/lumAs7PiLQI?t=374" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:14</a> has shells still runs Linux still has the notion of users like unal literally don't have users I'm going to show you a demo real quick here uh lines of code obviously performance is interesting um you know when you run under something like kubernetes uh espcially in a hosted environment your performance actually goes quite down really fast um mainly because of the usage of underlay and overlay networks um but the same thing is happening at the storage level whereas when we deploy to Amazon or Google we have raw access to that disc we have raw access to the Nick um so not only do we have all the uh less overhead from something like Kate's but we're actually running a lot faster than Linux um you know 200% faster on Google sometimes up to 30 % faster on Amazon it depends from driver to driver hypervisor to hypervisor but in general that's kind of like what we see so yeah let's just jump into a demo so you guys can kind of see what exactly we're actually even talking about here um let's see if might be hard to kind of see this in the back so hopefully I bump that up enough uh so if you know go this is your basic go web server right um just listens on uh you know Port 880 says hello uh what we can do is um I've already compiled this you can see that this is for x86 uh 64-bit I'm on an arm uh machine doesn't really matter we run x86 we run arm we even do risk</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/lumAs7PiLQI?t=466" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:46</a> 64 uh we pred that when we didn't even have hardware for it but uh but this is uh x86 because I'm going to go ahead and deploy it to Google in a second uh but to kind of show you how this works you know it's it's very similar to many other uh systems that you might be using here I'm passing in the amd64 flag just to kind of tell it hey I want want it to run there and you can see that it's up and uh and running already right so you know we can kind of hit that up says welcome to my website okay so the next step and this is what I always tell people is it's it's one thing to run it on your laptop but you're not going to get the aha moment until you actually deploy this to like Google or Amazon or something like that so we can go ahead and do that real quick um I'm basically just passing uh a bunch of uh things here see if I can get some of this a little bit readable um so last two see what else uh [Music] yeah oh here we go okay so if I can ever learn to type</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/lumAs7PiLQI?t=566" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:26</a> um essentially what we're doing is create an image uh when you create a image locally uh what it's doing is it's taking that raw elf binary um and then throwing it into a dis image uh as this actually creates I can I can kind of show you real quick what that actually looks like um so this create a dis image of like 20 meg in size and you know what I think I just I just screwed this up but uh let's uh just go ahead and tell it the right architecture um but yeah so so this was like 20 20 Megs and um and you can kind of see what it is so obviously it's a raw dis image that we're uploading here so this is everything the uh the system actually needs to boot and run and everything there's no like external orchestrator there's no external anything that you need um that's what the clog gives us uh so so you upload it and um can show the uh so these are some of the the uh instances that we already have running over here and you can see that the image is created so uh go ahead and just spin it up so an instance create um I</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/lumAs7PiLQI?t=663" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:03</a> think give it like a 8080 um so so once the image is done the instance spin up is is pretty pretty fast uh and so it's up I'm going to go ahead and refresh this so we have our instance here and we can kind of go ahead and curl it up [Music] might have messed that one up tell you what I'll uh [Music] spin spin up a couple of these guys just to see if I get it correct well um Dimo Gods Not favoring me this</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/lumAs7PiLQI?t=768" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:48</a> time but anyways uh so so it's pretty easy to spin these up um and uh as you can see it just kind of is instant uh could switch back to this so you know I mentioned uh you you know there's there's kind of the overview of uh of what these are but how people have actually been using them lately um you know monitoring is actually one that's uh it's pretty big so we have this concept of Caleb and they're basically just different kernel libraries that we can link into these uh individual applications and so native integration to like things like Cloud watch and you know digital ocean metrics and azures metrics and so forth uh you know there's things like uh gcp logging and so forth you have uh uh you know we we even have like a wire guard uh support so if you could have a wire guard Network you can just kind of Link straight in and then there's other interesting things that are like very unical specific so we ported uh Google's user uh user mode threading you uh user mode concurrency groups over um basically what it allows you to do is control over when to uh switch to different threads so that's something that pairs very well uh with uh with these things um you know which clouds which hypervisors all of them uh we support so it's it's uh it's you know literally everything you can mention um languages we have a variable Rosetta Stone language support with uh full examples uh there's there's really</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/lumAs7PiLQI?t=862" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:22</a> nothing that you can think of that that we can't run and we purposely designed it uh for that um yeah I mentioned M or a while back ago there's all the the H blah blah you can't debug unic kernels and so forth I think we've kind of proven that wrong quite a bit um not only on kind of the APM side but also just you know the the vast amount of uh debugging and so forth that we actually have to do uh just to work on stuff um so this is a big one in the past year or two uh we ported nvidia's uh GPU driver over and so um you know there's we have like more than a handful of blockchain customers and you know I I don't really know too much about that space But I do know that they really like unal and they make heavy use of gpus uh so that's that's something that has been um being used quite a lot lately uh you know there's other things that we've done like porting OB bsd's pledge and unveil over again not being Linux that gives us uh lots of freedom to do all sorts of interesting things like this um so we can provide you know different security guarantees that you know links simply can't um and I I mentioned the umcg so uh happy to jump into questions uh for here or if uh got other other uh demo things uh just one quick question so unic kernels are not Linux so does that mean that like what is a unic kernel written with like yeah so uh good question uh essentially we wrote a Kel</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/lumAs7PiLQI?t=957" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:57</a> from scratch called Nanos um and so it's it's got a Linux compatibility is um but there's there's a ton of stuff that it doesn't have so when when I was talking about Kim Thompson and Dennis Richie on their pp7 um you know for instance unicel straight up don't have users uh you can't log into them you can't SSH or you know spawn a shell or anything why because it's only running one program so it be it'd be like asking can I SSH into that go web server it just doesn't even really make sense um and when we get get rid of that construct we get rid of this kind of notion of like all these users I mean like like half this audience doesn't even use the users on L today they just sud do su up and then you know like screw it um so that concept is kind of gone out the window and and what we do is um by getting rid of that that construct we can solve a ton of security issues uh you know at the same time uh but but yeah just to you know just to kind of show you real quick um this is what the actual file system looks like uh for that for that um image that I just made that go web server this is everything on that file system um now you'll see proc there but that's like fake it's it's um it's there only because uh go and some other languages do expect certain stubs so we'll in certain cases we'll put in stubs for that I also said no users right well um you know you see this Etsy password again that's a stub that's there only to facilitate calls to you know get you ID</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/lumAs7PiLQI?t=1052" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:32</a> or whatever uh because programs will expect something but what's funny is that they never really look at the result of it so it's uh it's it's pretty easy to get around a lot of those um issues and then you know you got your shirts and like uh lib andss things like that so now if if you look at like something like python or like a Java you're gonna see like a thousand files on there that's not something that we really you know try to uh try to deal with um that's kind of application specific so um I know you mentioned that debugging is still something that you guys have um have tackled but I I am curious like I think sometimes it is useful at least in the existing Stacks I've worked on to like shell into some production web server to debug stuff like what's the workflow like um with unicel yeah so so we um we say uh you know instrument whatever you think you should have instrumented and so like you know you know to start off with people will start with like logging for instance by default these things will output stuff to cereal but seral is super slow so it's not something we recommend for prod usage um in that case you know people have their Splunk or elastic search or you know whatever it is um and so you start with that and then you'll probably go to APM next so you know there's a thousand different APM Integrations um whether it's memory or disc or GC or you know whatever it is start instrumenting that</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/lumAs7PiLQI?t=1146" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:06</a> um and then in other cases debugging can actually get even easier um so especially on something like Google Cloud you can export a running uh virtual machine as a dis image you can download it and attach to it locally and you can get like really crazy and we we can use GDB and everything else and we we do use it from time to time so so yeah I mean there's there's options and it's just um different workflows usually [Music] so so I feel like I've been hearing about unic kernels for a number of years now but I haven't seen a ton of adoption why do you think there hasn't been more uptake in general in the industry yeah so um so there's been like a variety of projects and some of them come and go um half of them were coming from Academia and so those really you know those really never had a chance to go anywhere um but going back to what I was talking about earlier Linux being 30 years old um at the end of the day a lot of people kind of underestimate the amount of work that goes into creating what what is actually an operating system um it's just a special type of one and so I think I think you know these projects will spring up and then there's just not enough resources thrown at them to take them anywhere um we were lucky enough to kind of um dance around that because we were able to get customers and other ways to kind of pay for the uh the continue development of it so hi I have two questions um so what's</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/lumAs7PiLQI?t=1240" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:40</a> uh the state of interoperability so can I run nanoc kernel um in fargate and eks so um it's a it's a common question yes yes you can run it under Kates like uh using something like Cube vert um I wouldn't it if you're going to run it under Kates then um you definitely want to use that otherwise you're going to take a massive performance hit because these things are provisioned as virtual machines not containers um and you know generally speaking though we only recommend that if your org is like you know super heavily involved in it um if not then we say just you know deploy in into you know a VPC or whatever and uh go from there so now there's going to be a separate you know reverse question can I sidecar a kernel that's uh doing some something like uh instrumentation and uh Health checking and stuff like that and uh um you know basically sidecar to a main app kernel so sidecar is no but what you can do is you can have the exact same behavior using uh this mechanism that we call a Caleb and essentially that's how we attach kind of third-party code in a language agnostic way so um you know any of the hundred different um Integrations that people have when you walk into an engineering org of you know a few hundred people there's always like 30 40 vendors that they're talking to in various uh capacities and so all those become like different Integrations that</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/lumAs7PiLQI?t=1332" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:12</a> you can integrate with um so [Music] yeah hey uh I'm kind of curious what is so what part of the mental model breaks for someone who has been used to like deploying things with containers so I'm a a developer so I had to like shift working with the containers I had to like rethink the way that I developed apps a little bit and get used to new things what would break if I switched over to a unic yeah it's it's a good question and um you know it is a common thing which is why I wanted to show that demo because a lot of people you know they uh probably one of the most common questions that we get is like oh where's the orchestrator for it and our kind of St is like you don't need one so um you can you can use one you can make your own if you want but it's it's not something that we think most people need because the clouds are so good at what they do already and you know I mean like Google talks about how their data centers are huge computers we're just providing the operating system for it so so like as an engineer like we think in terms of problem and tool to use for problem like and from your like presentation what I saw is like okay we have this company which is using n kernel we have that company which is using Nan kernel but what is the best use case like for nanel like like what is the problem like hey if you have</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/lumAs7PiLQI?t=1424" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:44</a> problem a use like for sure like nonoral do you have like something like this yeah so I mean the the bread and butter software that um our users are doing is just mostly most of the software that you guys are using all the web app software in the world uh we don't do like interactive uh software so if you're trying to do some sort of you know uh just like typing random commands uh into the shell it's it's not really something that we do um but if it's like a server uh application that you're deploying out the prod you know that's that's a good fit um yeah so it's uh likewise it's never going to be the year of the desktop uh you know Nano system uh we don't do any sort of desktop or anything I mean it's it's strictly for kind of server workloads so okay one more how do you is it does it become more difficult to like right siiz your compute um when you're not running inside of like a kubernetes environment you just have to Raw VMS so um so in terms of like Auto scaling you can use Auto scaling groups and so forth uh we we we've got users that do both Google's and Amazon's version of that um and they like that uh I think for a lot of users though um you know it's it's really kind of comes back to your workloads uh you know do you need something with five threads or do you need like 64 gigs of RAM or I mean most I think most Engineers have a good feeling of like</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/lumAs7PiLQI?t=1517" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:17</a> what their workloads need um and so if if you don't know then I would say just use the auto scaling groups so</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>Unikernels have been running in production for years now, and that experience has produced a set of new tools, best practices, and workflows.In this talk, come hear about how and why your peers have been pushing unikernels to production and how new methods have been established. Whether it's cloud-specific monitoring, accessing GPU resources for ML workloads, or applying security policies that Linux workloads can't, we'll show you how companies, large and small, have been heavily investing in unikernel deployment.</p></p>
+              </div>
+              
+              
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/lumAs7PiLQI?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/lumAs7PiLQI/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/lumAs7PiLQI" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://cardinalhq.io/" target="_blank"><img src="../sponsors/cardinal.webp?v=fad56658c8" style="--trim:31%" alt="Cardinal"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.codejet.ai/" target="_blank"><img src="../sponsors/codejet.webp?v=96e9e5974a" style="--trim:29%" alt="Codejet"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.envzero.com/" target="_blank"><img src="../sponsors/env0.webp?v=629cf65177" style="--trim:41%" alt="env zero"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.runwhen.com/" target="_blank"><img src="../sponsors/runwhen.webp?v=a296d447e7" style="--trim:33%" alt="RunWhen"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show/" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US" checked><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK"><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:mark@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:mark@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

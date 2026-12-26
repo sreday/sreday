@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Kobi Biton: Kubernetes, Decisions | SREday London 2023</title>
+	<link rel="canonical" href="https://sreday.com/2023-london/Kobi_Biton_AWS_Kubernetes__Decisions">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Kobi Biton: Kubernetes, Decisions | SREday London">
+	<meta property="og:description" content="Top7 decisions a DevOps Architect will need to face when running kubernetes in high scale.">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2023-london/Kobi_Biton_AWS_Kubernetes__Decisions">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/81d38da555089601.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/81d38da555089601.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Kobi Biton: Kubernetes, Decisions | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Kobi Biton: Kubernetes, Decisions | SREday London">
+	<meta name="twitter:description" content="Top7 decisions a DevOps Architect will need to face when running kubernetes in high scale.">
+	<meta name="twitter:image" content="https://sreday.com/og/81d38da555089601.jpg">
+	<meta name="twitter:image:alt" content="Kobi Biton: Kubernetes, Decisions | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Top7 decisions a DevOps Architect will need to face when running kubernetes in high scale.">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Kubernetes, Decisions",
+ "description": "Top7 decisions a DevOps Architect will need to face when running kubernetes in high scale.",
+ "thumbnailUrl": [
+  "https://sreday.com/2023-london/teasers/Kobi%20Biton.png",
+  "https://i.ytimg.com/vi/evB-qrFQcM8/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/evB-qrFQcM8",
+ "url": "https://sreday.com/2023-london/Kobi_Biton_AWS_Kubernetes__Decisions.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2023-10-19T09:00:00+01:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2023-london/#event",
+  "name": "SREday London 2023",
+  "url": "https://sreday.com/2023-london/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Crossrail Place, Canary Wharf, E14 5AR, London, UK, Level -2",
+    "addressCountry": "UK"
+   }
+  },
+  "startDate": "2023-09-14T09:00:00+01:00",
+  "endDate": "2023-09-15"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Kobi Biton",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "AWS"
+   },
+   "sameAs": "https://www.linkedin.com/in/kobib/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday London 2023"
+ ],
+ "transcript": "so let me just start by introducing myself my name is Kobe biton I'm a specialist solution architect for strategic customers in AWS I mainly work on with customers on the duck and Central Europe area what I basically do I'm about eight years of solution architect focusing on Independent software vendors very large scale setups so before the kubernetes era application modernization working with with those customers to satisfy their products basically from Perpetual licenses to SAS models and over the recent years considered an expert in basically multi-tenancy networking and kubernetes what you we will discuss today is I picked up about six or seven decisions which I call Strategic decisions that my customers had to take throughout the Journey of adopting a kubernetes platform in general now it doesn't matter whether it's AKs or gke or eks or just plain vanilla kubernetes the decisions will apply highly likely will apply to most of the setups of generic kubernetes platform and it's not going to be a 500 level deep session although we can go there in the break if you want it's it's going to be more for how to take those decisions considerations and one of my customers are sharing have shared with me throughout the journey where did they failed what were the common pitfalls and just discuss about those rather than just solve problems which are a little bit more complex so that's about me about 22 years in the industry 10-year solution architect about a decade in AWS I write quite a lot so you can tune to the AWS blogs I have few articles there and I publish on my own website as well as devm.io which is a platform for developers that I write constantly on application modernization kubernetes in scale so people ask me what I do for a living that's why I normally show them when I meet the customer uh or the partner for that particular sense we we we try to be those who navigate things and not taking the the the you know the front uh stick if you wish to drive this jet the presentation today is quite simple it will be a template of a graphic that I will present the the challenge or the problems that my customers uh faced and then we're going to discuss with questions on that I believe and my customers based on that experience are Paramount to answer before you actually take a decision so kind of a technical analysis of the issue and of course I'm going to talk about patterns and anti-patterns and considerations where customer has common pitfalls or took decisions that impacted their technology strategy for their platforms so let's start with the first I would say I think if I had a dollar for every question I get from an isv I would be probably Rich by now about multi-tenancy and and running that inside kubernetes this is probably one of the most complex areas especially for customers who are either migrating to a SAS solution or hosting internal developer platforms which is a little bit easier for the latter use case because these are considered trusted tenants basically so what's the what's the challenge with kubernetes in general and multi-tenancy so I took you know I that's the first slide I show when I or a sketch when I start a chalk talk with with the CTO so CTO is not necessarily understand how kubernetes isolation model works kubernetes is great but was never meant to be a multi-tenant product right it's a single tenant orchestrator per year whatever you try to tell your friends it won't work it's a single threaded yeah there is the multi-cluster Sig which is now working to try and fix that or adding controls but the matter of effect is that in order to isolate in order to make it multi-tenant the platform engineer team needs to work super hard to put controls and to anticipate attack vectors rather than just virtually just have a checkbox there that says deploy the kubernetes in a multi-tenant fashion so the first thing to mention is that the API servers and the controller plane has a soft isolation so all the processes there are shared across the entire data plane and of course on the worker nodes namespaces are logical right so you can run out of the box customers in namespaces but they will still share without specific controls the same compute underline compute Primitives and a container it doesn't matter if you use container D or Docker what not right run C this is still a process level isolation in fact I would argue with you that there's no such thing as a container a container is an invented uh for my prospective term because at the end of the day it's kernel Technologies its namespaces in kernel and some process restriction in second so we call it container for us to be very happy but at the end of the day it's a combination of Kernel technologies that you try to isolate process basically and give that process multiple namespaces so the kernel will be able to allocate resources to it so what are the common architecture patterns that I see out there so I tend to see those three it doesn't mean that this is an exhausted list of the patterns that I see there and I try to divide them into three you just saw the trusted model The Trusted model says that you might have an internal developer platform that you trust the folks there or the application is considered trusted so instead of spinning up a cluster per development environment or developers you consider them trusted and trust me this is not your decision as platform Engineers you are in that case the planners and the executors it's the CTO and the CSO which needs to Define who is a trusted tenant once you set the strategy of tenants and isolation within your organization or with your customer then you can go to the Whiteboard and say okay and you will probably end up with multiple architectures at the same time there's no good answer it's not a zero one you might have tenants that you say okay I need to segregate them because they either pay more and they ask to be segregated so that's a business reason to follow that will follow a technical challenge in that sense The Trusted soft isolation says okay I'm willing to do a little bit of uh trade-off there and maybe my developer platforms have characteristic of application that can cause Noisy Neighbor for certain applications that runs inside the container so how do I how do I mitigate that so I just called The Trusted soft isolation and a trusted soft isolation means that you simply land applications in internal developer platform on specific nodes just for them and what you do you do that with tens and tolerates and or basically selector if you wish uh that's a pretty good architecture to isolate for Noisy Neighbor but that's about it folks still people who think that this is a decent isolation uh will be learned that I've seen a lot of attacks even using those patterns because the kubernetes pattern is a flat networking model pattern so that's and that you cannot take from kubernetes so still networking wise this is a single unit of a flat Network that front-end air can access front and B of course there are ways to make it harder for it like Network policies but you get what I'm saying right you have to work super hard every day just to make sure that things will not connect to other things uh and that's where the challenge starts and then there is the third model which we call it completely untrusted this is an area where you know that your customers or your developers might run a code that will need privileges into the cluster whether to mount uh host storage or to run as a privileged mode because you need to Tinker and see the entire networking namespace trust me there's no good way to protect that when you define those as untrusted the normal way to achieve utilization cost Effectiveness and still have some kind of an isolation would be the solution in your application and not in the kubernetes don't tempt to use untrusted for your tenants because if you have 100 tenants it means hungry clusters and then that's going to be a nightmare challenge your software architecture challenge your Chief architecture to say I want to understand what the studio function does why can't I run it as a function as a code in one of the cloud providers right why can't I basically isolate that into in separate shared cluster between all the customers and doing async approach with sqs or any other EQ system Kafka what not what I learned through the years is that the chief Architects will sometimes put the problem into your table as a platform engineer don't accept that ask the hard questions here is an example of a customer as I work with that's a classical example of a customer that just because you had an option inside this application for the users to run UDF functions that can create havoc on the underlying compute primitive in terms of security we ended up doing that architecture he started with k-native and then moved to Lambda because it was easier for him to manage we didn't want to manage infrastructure basically but that's fine fair enough it depends really on your preferences here what we see here is that the customer was still able to maintain a trusted model with customers in his service but every time his SAS service needed to execute something which is untrusted by his customers that would be executed in his separated environment very isolated environment that if this environment was compromised nothing would have happened in terms of flick of customer data Etc that might have caused operational challenge there yes but you you get what I'm saying right and the architecture can always also be asking chronic you can have the result published into an object store and then consume that so don't try to solve everything in kubernetes that's what I'm trying to say right kubernetes is not the solution for your problems right it's a platform it's an enabler it's a means to achieve something we have to look a little bit outside the microcosmos I know it's hard for me as well but that's the reality so why do you want to ask yourself when you are drawing or conclusions and and you are in the midst of the architecture what I the reason I've highlighted the top one is that I've seen sometimes X the platform D what is the application doing what is the ud function udfunction is doing 90 of the time I get the answer I have no idea they just asked me to Mount this volume and to do this no your job is to say I want to understand what the application is doing we have to understand what the application is doing we don't have to be an expert in the application what is the tenant Dimension you need to ask the business how would you define a tenant is it a service is it an application is it user urged the Chief Architect how do you segregate tenants on the software level because this is the Holy Grail to be honest tenants at the end of the day even SAS provider wants to make money the segregation needs to go to the application Level which means that you should have a dimension software Dimension called tenant ID you should have application authentication and then the underlying infrastructure becomes just the vehicle for that and cost wise per tenant this is a great business outcome but it can take years to get to that's what I said here so it's okay to have this hybrid model but with the Horizon and the North Start is to always yearn if I develop a new service that service must the tenancy must be answered on the software architecture level as well I've seen cases where customer think info was a breached just because an application was able to access the kubernetes API to scan all the namespace names it's it's weird right but if you use namespace name with customers you just had a major Bridge right so use numbers for namespaces not customer names right just uh yeah but it happens so what is the pattern and anti-pattern when you get to that design in this decision application Level isolation for my perspective this is a very opinionated opinion here with Kobe uh this is uh the holy grail for isolation uh don't uh it doesn't mean that you don't have you don't need to apply other means on the underlying layer 4 Network policies right that's standard practice policy as a code engine kiverno or oppa that protecting runtime okay so it means that if somehow your cicd pipeline didn't lint or your github's process doesn't clean and something was able to infiltrate inside your onion approach a container definition with root user so this is this is the Citadel that will protect you policy code would say hey I'm not allowing containers to run as root but this is standard practice I don't have there's a lot of people here in the crowd which know that Target 100 times better than I am don't disqualify cloud-based computer isolation I'm not here to Advocate that but have a look at that this might save you in a certain service for a certain period of time a lot of headache anti-pattern try not to bring the old into the new when asked when when I tell that the first CTO answer would be what is the old into the new I get sick when I hear that the SAS service once of customers VPN into pods don't do that sorry you you can VPN to the pods you can install openvpn in pods but then you need to give the openvpn container a privilege that you can see is all the network name space on the host and that means that it can it can create havoc and tap into your customers traffic that's not how kubernetes was designed folks if you do have those challenge the software architecture why customers need to VPN if they need to constantly connect to the environment the use case is called platform as a service pass then this is a completely different ball game if they need to connect because they need to submit data to it that's a crime sorry quote quote that the software architectures are allowing that now there are hundreds ways today if not even not more to pump data into your cluster you can do it through Object Store authentication in the application and an asynchronics job that will do that if you must do VPN in the internet isolate that particular VPN part to a different cluster or not even kubernetes just to make the VPN call some kind of a jump isolation VPC and then from there you isolate this risk inside your architecture questions here of course we don't have to wait to the end of the session by the way I tend to talk a lot or probably run over time so you'll have to stop me at some point how many clusters yes please hi so the example yeah that graph particularly so we had a use cage use case where we had to separate two very sensitive data from two different clients how would you go about like what what will be your best recommendation on separating so the API could ship could be shared between them but the actual data should be split across yeah we should talk about that on a coffee after the session because they need to understand how your data classification Works whether you obfuscate the data there's a lot of questions I need to ask as an architect but but basically the same rules apply to segregation of data also in containers if you store the data on an external storage I would go I would treat that as an untrusted tenant the data itself it's an untrusted tenant right and once you categorize it as an untrusted tenant we need to see what is the isolation level that your underlying storage allows you to do that so for example in AWS there is a way to isolate with NFS Mount points through EFS right you can create a total isolation there right but with DBS you can also do that but it's going to be a nightmare if you do EBS isolation because then you have to ship you have to make sure that the EBS volumes will connect to the relevant tenants and that's a major overhead so we will need to chat about on a coffee there and to understand a little bit more uh how to use a Storage multi-tenant storage underlying system it's not really kubernetes it's to understand which storage primitive that you're trying to use there and definitely uh what controls do you put on the application in order to to make sure that uh the data has been pulled will not be pulled by other tenants that's also another Factor this is the API part how do you authenticate the data itself does it make sense but we need to dive deep if you want no problem over a coffee I'll be more than happy sure fair enough thank you very much yeah I have to continue here because probably I'm going to get kicked really soon so how many clusters how many of you have needed to address that question right so we can say what we want to say but it's the new Norm creating cluster right it's like Pringles right kubernetes cluster you start you cannot finish you have to finish the box so yeah we need more clusters we need to confine into and Define the isolation boundary because our services are becoming huge I have customers who have 500 macro Services 2000 containers 5000 containers in a single cluster that's a huge blast radius and they work really hard just to make sure that this huge blast radius will work that's not good we have to think about business dimensions on how we do that yeah it's not easy because then you have to build another Services platform this could be a lot of implication but so I can give you all the answers here but for my experience I will just say analyze your constraints understand if you have untrusted tenants organizational boundaries an area of concerns once you have this map this multi-dimension map start to take on how many clusters and what you segregate what not but with a single rule of thumbs optimized within constraints fewer clusters we've seen that and this is data point driven what I'm saying here we've seen that customers run fewer clusters are definitely more efficient than Bean packing that's because kubernetes becomes the new server Hardware in the data center right you have more you are less efficient probably generally speaking so create when you must consolidate when you can that's my five cents here what is an anti-pattern to multi-cluster design to a number of clusters designed sorry you didn't do any constraint analysis you're just creating clusters because you want to isolate um a lack of deep day to day three challenges of kubernetes you know day three comes it becomes really complex and moving tenants between a cluster could be a daunting Solution that's why your planning should be the Holy Grail should be I will host this is just an example 15 tenets in a single cluster which will yield four petabytes of storage five applications I'm gonna reach to 200 containers if you get to that dimension you have a unit of deployment that's right authentication authorization and encryption wow a headache you have your season in the morning says I want to do mtls you ask why he doesn't have a good answer he says this is what we need to do mtls everybody's doing mtls we have to do mtls wait ask questions I'm not saying not what do you want to do this is what you want to achieve if this is what you want to achieve sometimes you end up this right and then the Seesaw is happy but you're going to be very sad not because this store is not a great product the learning curve of a service mesh is immense so just talk to the folks inside the organization as a matter of fact there is no very good solution outside service measures today to manage a Packy and mtls I have to be very honest here with you so try to challenge mtls whenever you can because this is an architecture that might solve you some problems if you do need to do just uh encryption of pot to Pod without clear identity on the application Level Wireshark wire guard sorry with psyllium will do a great job there period but the identity remains on the Node and not on the application so it really depends on how far you want to go with the identity of the in the authorization part but on the other hand going to a service mesh that's gonna that's gonna be a learning uh significant learning curve only for that purpose so "
+}</script>
+	
+
+<meta name="build" content="e5197ff813ff">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low" data-brand="sreday" data-city="london" data-3d="on" style="--e1:6.24;--e2:4.42">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/london/0.webp?v=5b655fd49e" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/london/1.webp?v=2696767e7d" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/london/2.webp?v=2387e2ba94" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/london/3.webp?v=5cc4947dc5" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/london/4.webp?v=bf0cd62b0a" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/london/5.webp?v=52c286546b" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday London: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">London,</span> <span class="hx-at">UK</span></p>
+		<p class="hx-sub">September 14-15 2023</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/london/london.bin?v=00a20195dd"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Days</dt><dd>2</dd></div>
+			<div><dt>Speakers</dt><dd>52</dd></div>
+			<div><dt>Tracks</dt><dd>6</dd></div>
+			<div><dt>Attendees</dt><dd>250+</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK5LRi_slmoU6K8qwo-OubrW" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title text-center mb-4">Kubernetes, Decisions</h1>
+    <p class="talk-line aeo-hidden">Talk by Kobi Biton (AWS) at SREday London 2023, September 14-15, 2023, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Kobi Biton.webp?v=c8b17e4360" class="card-img-top rounded-0" alt="Kobi Biton"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/kobib/" aria-label="Kobi Biton on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Kobi Biton</h5>
+            <div class="card-text mb-3">
+              <div class="meta">AWS</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> so let me just start by introducing myself my name is Kobe biton I'm a specialist solution architect for strategic customers in AWS I mainly work on with customers on the duck and Central Europe area what I basically do I'm about eight years of solution architect focusing on Independent software vendors very large scale setups so before the kubernetes era application modernization working with with those customers to satisfy their products basically from Perpetual licenses to SAS models and over the recent years considered an expert in basically multi-tenancy networking and kubernetes what you we will discuss today is I picked up about six or seven decisions which I call Strategic decisions that my customers had to take throughout the Journey of adopting a kubernetes platform in general now it doesn't matter whether it's AKs or gke or eks or just plain vanilla kubernetes the decisions will apply highly likely will apply to most of the setups of generic kubernetes platform and it's not going to be a 500 level deep session although we can go there in the break if you want it's it's going to be more for how to take those decisions considerations and one of my customers</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=93" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:33</a> are sharing have shared with me throughout the journey where did they failed what were the common pitfalls and just discuss about those rather than just solve problems which are a little bit more complex so that's about me about 22 years in the industry 10-year solution architect about a decade in AWS I write quite a lot so you can tune to the AWS blogs I have few articles there and I publish on my own website as well as devm.io which is a platform for developers that I write constantly on application modernization kubernetes in scale so people ask me what I do for a living that's why I normally show them when I meet the customer uh or the partner for that particular sense we we we try to be those who navigate things and not taking the the the you know the front uh stick if you wish to drive this jet the presentation today is quite simple it will be a template of a graphic that I will present the the challenge or the problems that my customers uh faced and then we're going to discuss with questions on that I believe and my customers based on that experience are Paramount to answer before you actually take a decision</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=185" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:05</a> so kind of a technical analysis of the issue and of course I'm going to talk about patterns and anti-patterns and considerations where customer has common pitfalls or took decisions that impacted their technology strategy for their platforms so let's start with the first I would say I think if I had a dollar for every question I get from an isv I would be probably Rich by now about multi-tenancy and and running that inside kubernetes this is probably one of the most complex areas especially for customers who are either migrating to a SAS solution or hosting internal developer platforms which is a little bit easier for the latter use case because these are considered trusted tenants basically so what's the what's the challenge with kubernetes in general and multi-tenancy so I took you know I that's the first slide I show when I or a sketch when I start a chalk talk with with the CTO so CTO is not necessarily understand how kubernetes isolation model works kubernetes is great but was never meant to be a multi-tenant product right it's a single tenant orchestrator per year whatever you try to tell your friends it won't work it's a single threaded yeah there is the multi-cluster Sig which is now working to try and fix that or adding controls but the matter of effect is that in order to</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=281" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:41</a> isolate in order to make it multi-tenant the platform engineer team needs to work super hard to put controls and to anticipate attack vectors rather than just virtually just have a checkbox there that says deploy the kubernetes in a multi-tenant fashion so the first thing to mention is that the API servers and the controller plane has a soft isolation so all the processes there are shared across the entire data plane and of course on the worker nodes namespaces are logical right so you can run out of the box customers in namespaces but they will still share without specific controls the same compute underline compute Primitives and a container it doesn't matter if you use container D or Docker what not right run C this is still a process level isolation in fact I would argue with you that there's no such thing as a container a container is an invented uh for my prospective term because at the end of the day it's kernel Technologies its namespaces in kernel and some process restriction in second so we call it container for us to be very happy but at the end of the day it's a combination of Kernel technologies that you try to isolate process basically and give that process multiple namespaces so the kernel will be able to allocate resources to it so what are the common architecture patterns that I see out there so I tend to see those three it doesn't mean that this is an exhausted list of</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=375" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:15</a> the patterns that I see there and I try to divide them into three you just saw the trusted model The Trusted model says that you might have an internal developer platform that you trust the folks there or the application is considered trusted so instead of spinning up a cluster per development environment or developers you consider them trusted and trust me this is not your decision as platform Engineers you are in that case the planners and the executors it's the CTO and the CSO which needs to Define who is a trusted tenant once you set the strategy of tenants and isolation within your organization or with your customer then you can go to the Whiteboard and say okay and you will probably end up with multiple architectures at the same time there's no good answer it's not a zero one you might have tenants that you say okay I need to segregate them because they either pay more and they ask to be segregated so that's a business reason to follow that will follow a technical challenge in that sense The Trusted soft isolation says okay I'm willing to do a little bit of uh trade-off there and maybe my developer platforms have characteristic of application that can cause Noisy Neighbor for certain applications that runs inside the container so how do I how do I mitigate that so I just called The Trusted soft isolation and a trusted soft isolation means that you simply land applications</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=469" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:49</a> in internal developer platform on specific nodes just for them and what you do you do that with tens and tolerates and or basically selector if you wish uh that's a pretty good architecture to isolate for Noisy Neighbor but that's about it folks still people who think that this is a decent isolation uh will be learned that I've seen a lot of attacks even using those patterns because the kubernetes pattern is a flat networking model pattern so that's and that you cannot take from kubernetes so still networking wise this is a single unit of a flat Network that front-end air can access front and B of course there are ways to make it harder for it like Network policies but you get what I'm saying right you have to work super hard every day just to make sure that things will not connect to other things uh and that's where the challenge starts and then there is the third model which we call it completely untrusted this is an area where you know that your customers or your developers might run a code that will need privileges into the cluster whether to mount uh host storage or to run as a privileged mode because you need to Tinker and see the entire networking namespace trust me there's no good way to protect that when you define those as untrusted the normal way to achieve utilization cost Effectiveness and still have some</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=562" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:22</a> kind of an isolation would be the solution in your application and not in the kubernetes don't tempt to use untrusted for your tenants because if you have 100 tenants it means hungry clusters and then that's going to be a nightmare challenge your software architecture challenge your Chief architecture to say I want to understand what the studio function does why can't I run it as a function as a code in one of the cloud providers right why can't I basically isolate that into in separate shared cluster between all the customers and doing async approach with sqs or any other EQ system Kafka what not what I learned through the years is that the chief Architects will sometimes put the problem into your table as a platform engineer don't accept that ask the hard questions here is an example of a customer as I work with that's a classical example of a customer that just because you had an option inside this application for the users to run UDF functions that can create havoc on the underlying compute primitive in terms of security we ended up doing that architecture he started with k-native and then moved to Lambda because it was easier for him to manage we didn't want to manage infrastructure basically but that's fine fair enough it depends really on your preferences here what we see here is that the customer was still able to maintain a trusted model with customers in his service but every time his SAS service needed to execute something which is</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=654" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:54</a> untrusted by his customers that would be executed in his separated environment very isolated environment that if this environment was compromised nothing would have happened in terms of flick of customer data Etc that might have caused operational challenge there yes but you you get what I'm saying right and the architecture can always also be asking chronic you can have the result published into an object store and then consume that so don't try to solve everything in kubernetes that's what I'm trying to say right kubernetes is not the solution for your problems right it's a platform it's an enabler it's a means to achieve something we have to look a little bit outside the microcosmos I know it's hard for me as well but that's the reality so why do you want to ask yourself when you are drawing or conclusions and and you are in the midst of the architecture what I the reason I've highlighted the top one is that I've seen sometimes X the platform D what is the application doing what is the ud function udfunction is doing 90 of the time I get the answer I have no idea they just asked me to Mount this volume and to do this no your job is to say I want to understand what the application is doing we have to understand what the application is doing we don't have to be an expert in the application what is the tenant Dimension you need to ask the business how would you define a</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=748" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:28</a> tenant is it a service is it an application is it user urged the Chief Architect how do you segregate tenants on the software level because this is the Holy Grail to be honest tenants at the end of the day even SAS provider wants to make money the segregation needs to go to the application Level which means that you should have a dimension software Dimension called tenant ID you should have application authentication and then the underlying infrastructure becomes just the vehicle for that and cost wise per tenant this is a great business outcome but it can take years to get to that's what I said here so it's okay to have this hybrid model but with the Horizon and the North Start is to always yearn if I develop a new service that service must the tenancy must be answered on the software architecture level as well I've seen cases where customer think info was a breached just because an application was able to access the kubernetes API to scan all the namespace names it's it's weird right but if you use namespace name with customers you just had a major Bridge right so use numbers for namespaces not customer names right just uh yeah but it happens so what is the pattern and anti-pattern when you get to that design in this decision application Level isolation for my perspective this is a very opinionated opinion here with Kobe uh this is uh the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=844" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:04</a> holy grail for isolation uh don't uh it doesn't mean that you don't have you don't need to apply other means on the underlying layer 4 Network policies right that's standard practice policy as a code engine kiverno or oppa that protecting runtime okay so it means that if somehow your cicd pipeline didn't lint or your github's process doesn't clean and something was able to infiltrate inside your onion approach a container definition with root user so this is this is the Citadel that will protect you policy code would say hey I'm not allowing containers to run as root but this is standard practice I don't have there's a lot of people here in the crowd which know that Target 100 times better than I am don't disqualify cloud-based computer isolation I'm not here to Advocate that but have a look at that this might save you in a certain service for a certain period of time a lot of headache anti-pattern try not to bring the old into the new when asked when when I tell that the first CTO answer would be what is the old into the new I get sick when I hear that the SAS service once of customers VPN into pods don't do that sorry you you can VPN to the pods you can install openvpn in pods but then you need to give the openvpn container a privilege that you can see is all the network name space on the host and that means that it can it can create havoc and tap into your customers traffic that's not how kubernetes was designed</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=939" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:39</a> folks if you do have those challenge the software architecture why customers need to VPN if they need to constantly connect to the environment the use case is called platform as a service pass then this is a completely different ball game if they need to connect because they need to submit data to it that's a crime sorry quote quote that the software architectures are allowing that now there are hundreds ways today if not even not more to pump data into your cluster you can do it through Object Store authentication in the application and an asynchronics job that will do that if you must do VPN in the internet isolate that particular VPN part to a different cluster or not even kubernetes just to make the VPN call some kind of a jump isolation VPC and then from there you isolate this risk inside your architecture questions here of course we don't have to wait to the end of the session by the way I tend to talk a lot or probably run over time so you'll have to stop me at some point how many clusters yes please hi so the example yeah that graph particularly so we had a use cage use</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=1033" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:13</a> case where we had to separate two very sensitive data from two different clients how would you go about like what what will be your best recommendation on separating so the API could ship could be shared between them but the actual data should be split across yeah we should talk about that on a coffee after the session because they need to understand how your data classification Works whether you obfuscate the data there's a lot of questions I need to ask as an architect but but basically the same rules apply to segregation of data also in containers if you store the data on an external storage I would go I would treat that as an untrusted tenant the data itself it's an untrusted tenant right and once you categorize it as an untrusted tenant we need to see what is the isolation level that your underlying storage allows you to do that so for example in AWS there is a way to isolate with NFS Mount points through EFS right you can create a total isolation there right but with DBS you can also do that but it's going to be a nightmare if you do EBS isolation because then you have to ship you have to make sure that the EBS volumes will connect to the relevant tenants and that's a major overhead so we will need to chat about on a coffee there and to understand a little bit more uh how to use a Storage multi-tenant storage underlying system it's not really kubernetes it's to understand which storage primitive that</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=1125" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:45</a> you're trying to use there and definitely uh what controls do you put on the application in order to to make sure that uh the data has been pulled will not be pulled by other tenants that's also another Factor this is the API part how do you authenticate the data itself does it make sense but we need to dive deep if you want no problem over a coffee I'll be more than happy sure fair enough thank you very much yeah I have to continue here because probably I'm going to get kicked really soon so how many clusters how many of you have needed to address that question right so we can say what we want to say but it's the new Norm creating cluster right it's like Pringles right kubernetes cluster you start you cannot finish you have to finish the box so yeah we need more clusters we need to confine into and Define the isolation boundary because our services are becoming huge I have customers who have 500 macro Services 2000 containers 5000 containers in a single cluster that's a huge blast radius and they work really hard just to make sure that this huge blast radius will work that's not good we have to think about business dimensions on how we do that yeah it's not easy because then you have to build another Services platform this could be a lot of implication but so I can give you all the answers here but for my experience I will just say analyze your constraints understand if you have untrusted tenants organizational boundaries an area of concerns once you have this map this multi-dimension map start to take on how many clusters and what you segregate</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=1217" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:17</a> what not but with a single rule of thumbs optimized within constraints fewer clusters we've seen that and this is data point driven what I'm saying here we've seen that customers run fewer clusters are definitely more efficient than Bean packing that's because kubernetes becomes the new server Hardware in the data center right you have more you are less efficient probably generally speaking so create when you must consolidate when you can that's my five cents here what is an anti-pattern to multi-cluster design to a number of clusters designed sorry you didn't do any constraint analysis you're just creating clusters because you want to isolate um a lack of deep day to day three challenges of kubernetes you know day three comes it becomes really complex and moving tenants between a cluster could be a daunting Solution that's why your planning should be the Holy Grail should be I will host this is just an example 15 tenets in a single cluster which will yield four petabytes of storage five applications I'm gonna reach to 200 containers if you get to that dimension you have a unit of deployment that's right authentication authorization and encryption wow a headache you have your season in the morning says I want to do mtls you ask</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=1310" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:50</a> why he doesn't have a good answer he says this is what we need to do mtls everybody's doing mtls we have to do mtls wait ask questions I'm not saying not what do you want to do this is what you want to achieve if this is what you want to achieve sometimes you end up this right and then the Seesaw is happy but you're going to be very sad not because this store is not a great product the learning curve of a service mesh is immense so just talk to the folks inside the organization as a matter of fact there is no very good solution outside service measures today to manage a Packy and mtls I have to be very honest here with you so try to challenge mtls whenever you can because this is an architecture that might solve you some problems if you do need to do just uh encryption of pot to Pod without clear identity on the application Level Wireshark wire guard sorry with psyllium will do a great job there period but the identity remains on the Node and not on the application so it really depends on how far you want to go with the identity of the in the authorization part but on the other hand going to a service mesh that's gonna that's gonna be a learning uh significant learning curve only for that purpose so don't just go for mtls start with mtls and service mesh but understand the power the things and the other features that you might use as your cluster micro services are</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=1404" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:24</a> get splitted more and more that is by the way 10 minutes work what you see here right 10 minutes not more than that so why do you want to ask yourself in the discussion with the season what is my encryption requirements everybody says zero to us that day what is a zero tors what does it mean zero trust right that's very hard everybody will tell you a different tensor if you ask them right mtls is not the zero trust mtls is a way to contribute to their overall strategy of zero trust because in mtls you do just Mutual authentication of TLS certificates so the client needs to authenticate and not accept the server will not accept any certificate Authority that's the Holy Grail of mtls and service measures were smart enough to connect that to the application Level as identity so that's the the strong part of service measures and mtls so they took that encryption level and also added the identity should use your own public key infrastructure maybe I have customers who use their own for years and this could be pretty good for mtls as well if they are if you are able to use that you don't have to go to the route of service measures so anti-pattern evaluate Services just for the encryption requirements that's from my perspective and anti-parting you can start there but you need to have a very good plan to understand what else are you going to generate purpose-built container os's</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=1504" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:04</a> I call those just enough operation system to run containers so when you go to any Cloud providers or even your data center you will be you will need to address this question what kind of an underlying OS now most of you would say Ubuntu is great I love it but Ubuntu and even Amazon Linux are bloats right this is almost like the phone from Samsung sorry bloatware right it contains so many packages that you simply don't need for containers and you're just enlarging the attack surface there now we've done a lot of fork in Amazon Linux 2 to minimize that and optimize but still it's a Linux distribution folks and what is the challenges with those traditional operating systems security because you have a lot of things that you don't need on them which you need to shave as we call it in the SRE World updates right you can remain inconsistent with packages updates we've seen that in the past overhead of management and of course drift which is the worst thing you don't know if you have at any given time a baseline there so one example why container built OS that started maybe with core OS if you wish and flat car OS those and baturated for AWS and of course Google and azure is here is an example of what battle rocket can do as a container is let's say that you have a port that escaped right you have an attacker who escaped a pod right so the other container Escape scenario it's a serious scenario folks and it can happen</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=1595" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:35</a> and he's and this attacker has an access now is trying to maliciously load kernel module a good container built OS would say sorry you can't do that I don't know this particular module so you can't load this smooth probe killer one model here so this is just a glimpse on the tip of the iceberg of what container built OSS can do better for you in terms of your security service but the only address the vertical attack vectors right containers towards the host and not the letter run necessarily so you're not solving your whole security issues with container or Essence and they will come with the price they are very hard and very opinionated if you have demons that needs to run most of the time on those hosts you won't be able to do that so you can't run any workload that you can on them but if you do happen to have this standard workload basically uh I would say that this should be your first choice of running of os to rank doesn't matter if you do AWS check I don't really care I'm just saying explore those right other areas you have no package managers in dot Oasis this is great right so there's no yam install or RPM you know what was it and they are smart enough most of them to say okay if you tinkered with the root file system or just Boot and break the OS because something happened here that I shouldn't have happened or if you tweak something in hcd in</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=1690" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">28:10</a> ETC you edited something it was simply after a boot get back to the normal because it's a read-only file system basically so what question you want to ask yourself when you choose purpose built right so I would just highlight one question due to the lack of time um does your container always Provide support for us outside the platform this is super important if you want to deploy it in your data centers or in other Cloud providers you just want to make sure that you choose one that you can get support from all the others when you deployed all the others uh what is the anti-pattern to be purpose build container OS I've seen customers sometimes try to tweak security policy to meet the container purpose build Os or not don't do that it's a security policy that drives architecture and not the opposite okay so no don't disable selinux in those because if you disable selinux in a container purpose build OS so why do you need container the selinux there is really to protect you yeah I know it's uh it's a pain in the we know where but that's why it's there right to make it harder for people to attack it's not a magic wound people can still break but it will just be very hard for them to do that one of the last decisions sensible defaults without restriction developer productivity it's a big sentence right but developers want to move fast</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=1783" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">29:43</a> platform teams are very cautious right how do you balance between those two crazy roles inside your organizations right so consider that common pattern on the right side you have the platform team on the left side application development teams so they want to deploy something an application right they get the whole integration pipeline that you as a platform Engineers created for them we're all happy the folks on the platform team use terraform cross plane whatever blueprints you have a platform up and running but then the developer says hey my application you know what it's in a database I can't believe it it needs an object store it is a dynamodb table or an aerospike table right how do you talk to that conflict who is going to deploy those resources are you going to give your developers technology such as ack or cross plane to do that or you're just going to do it as a platform team for them right well what do you think folks anyone can share his uh said moments or happy moments about that yes please go ahead okay okay that's a major this is one of the most the biggest challenges I've seen with with the customers I work with so I would I'm not going to solve it here I'm just going to tell you what I see customers doing and discussing right so one way the platform team is going to do it for you right for your developer right</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=1875" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">31:15</a> but then you create this problem waiting for the platform team right so if you don't have synchronized pipelines this process will fail you will simply deploy that and that will come after that so you have to create some kind of a mechanism to synchronize that particular part right if you choose the other approach the developers that you put the strength in their hands and it doesn't matter which technology you give them cross-plane or you give them Argo right to do that uh the platform teams might say wait a minute there is a potential risk now they're going to create like buckets like crazy here and who knows which policies they're going to put that so how do I so you might wanna have some kind of a controls here that understand that when that happens you're some kind of a validation process that does it it's very easy to do that with with pull request hooks you can do quite a lot of interesting things so just remember to make sure that you draw the demarcation Point somewhere and don't be too hard on developers so if you have folks who understand the limit infrastructure you might have this hybrid model that that particular developer group you give them the option to do that because you know that they know what they do for others you might say okay not yet right so and the last decision and I will go it really fast because I think I'm out of time multi-cluster connectivity ah the Holy Grail right I have those hundreds clusters now let's do VPN with all the Clusters way way so they are the new Norm right we talked about it isolation</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=1968" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">32:48</a> boundaries is one good reason to isolate risk mitigation shared services architecture no one wants his IDP wandering around in the customer workload vpcs or clusters government and cost domains yeah we have Cube cost and all the other great tools but let's be honest measuring in a cloud provider not only AWS all of them traffic pertain it it's going to be a nightmare so sometimes you do need to isolate to get a cost domain not for all customers maybe your biggest Spenders right and of course the rise of infrastructure as a code in gitops made clusters a declaration point right like objects so people feel more uh it's easier for them to to create new clusters but then you get this situation right now you need to connect how do you connect between those two environment this is just a simple representation right um and these are the challenges server-side discovery and interconnection declarative I would argue that the cloud load balancer integration with kubernetes it's probably the easiest way to start with I'm not saying it's the best way to connect but ingressing or service type load balancer for for for layer 4 Cloud load balancers it's probably the fastest way so don't do paralysis analysis if you need that start there it's pretty good you can put</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/evB-qrFQcM8?t=2060" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">34:20</a> a TLS certificate there you can terminate and then you need to think whether deploying hundreds of load balancers or stands of them is a cost effective solution whether and then you should put and challenge yourself do I need to interconnect all of those but that's a fairly good start because server side they provide service I discover you don't have to have any service Discovery I know it's weird but you just need to know the endpoint of the load balancer and the Ingress will do all the magic for you but then someone comes to you and says hey why not connect the two meshes together beware that's not an easy task to do I'm not saying don't do that ask service measures do not span well across boundaries they were never planned to span across boundaries like kubernetes so before you run and force them to do so like in an architecture of shared control playing with istio that's great right but if the conference goes down all your services cannot rout in all clusters so wait a minute right wait a minute we can chat about it in the break from experience I have with customers I'm going to share of course the presentation after that so you don't have to and that's it folks that was my my cue [Applause]</p></div></details>
+</div><!--//card-->
+          <div class="card-footer text-muted">
+            <ul class="social-list list-inline mb-0">
+              <li class="list-inline-item"><a  href="https://twitter.com/bitonk"><i class="fab fa-twitter fa-fw"></i></a></li>
+              
+            </ul><!--//social-list-->
+          </div>
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>Top7 decisions a DevOps Architect will need to face when running kubernetes in high scale.</p></p>
+              </div>
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <p><p>So you decided to take the red pill and run your containerised applications on Kubernetes. Day 0 looks fantastic. You deploy, scale, and monitor. Then Day 1 and Day 2 arrive. Day 3 is around the corner. You suddenly notice that Kubernetes is a Microcosmos. You are challenged to take architectural decisions. How many clusters should I create, how big? Which tenancy model should I use, SILO? multi? How do I connect services across clusters? Join me in this session where I will present a few of those key decisions that I discuss daily with my strategic customers.</p></p>
+              </div>
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p>Kobi has been working for 9 Years at AWS, spending most of the time as a solution architect working with myriad of customers, consulting and leading technology partners. Now-days he is practicing his passion for container technologies and works as a container specialist solution architect helping customers and partners to modernize, migrate and design large scale containerised environments. I focus on container networking, multi-cluster &amp; service discovery. In my line of work I mainly interact with strategic customers. Been in the cloud since 2013.</p></p>
+              </div>
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/evB-qrFQcM8?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/evB-qrFQcM8/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/evB-qrFQcM8" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://oxfordknight.co.uk/" target="_blank"><img src="../sponsors/oxfordknight.png?v=6230aed1c6" style="--trim:19%" alt="Oxford Knight"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://rootly.com" target="_blank"><img src="../sponsors/rootly.webp?v=a91afa6882" style="--trim:38%" alt="Rootly"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.stormforge.io/?utm_medium=website&utm_source=conference-website&utm_campaign=2023-09_sreday" target="_blank"><img src="../sponsors/stormforge.webp?v=0dee792db5" style="--trim:24%" alt="StormForge"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://devitjobs.uk" target="_blank"><img src="../sponsors/devitjobs.webp?v=ba47fa7e9e" style="--trim:23%" alt="DevITjobs"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://qubit-labs.com/" target="_blank"><img src="../sponsors/qubit.webp?v=bbc777ff2c" style="--trim:30%" alt="Qubit Labs"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:mark@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:mark@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href=""><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

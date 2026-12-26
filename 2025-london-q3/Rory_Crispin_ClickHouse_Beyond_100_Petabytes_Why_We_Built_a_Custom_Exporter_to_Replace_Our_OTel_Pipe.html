@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Rory Crispin: Beyond 100 Petabytes: Why We Built a Custom Exporter to Replace Our OTel Pipeline | SREday London 2025 Q3</title>
+	<link rel="canonical" href="https://sreday.com/2025-london-q3/Rory_Crispin_ClickHouse_Beyond_100_Petabytes_Why_We_Built_a_Custom_Exporter_to_Replace_Our_OTel_Pipe">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Rory Crispin: Beyond 100 Petabytes: Why We Built a Custom Exporter to Replace Our OTel Pipeline | SREday London">
+	<meta property="og:description" content="Are your observability signals trapped in separate pillars? Logs in one place, metrics in another, both losing context? At ClickHouse, we faced this challenge at a massive scale. Our solution was to...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2025-london-q3/Rory_Crispin_ClickHouse_Beyond_100_Petabytes_Why_We_Built_a_Custom_Exporter_to_Replace_Our_OTel_Pipe">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/28fe591c48f8f094.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/28fe591c48f8f094.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Rory Crispin: Beyond 100 Petabytes: Why We Built a Custom Exporter to Replace Our OTel Pipeline | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Rory Crispin: Beyond 100 Petabytes: Why We Built a Custom Exporter to Replace Our OTel Pipeline | SREday London">
+	<meta name="twitter:description" content="Are your observability signals trapped in separate pillars? Logs in one place, metrics in another, both losing context? At ClickHouse, we faced this challenge at a massive scale. Our solution was to...">
+	<meta name="twitter:image" content="https://sreday.com/og/28fe591c48f8f094.jpg">
+	<meta name="twitter:image:alt" content="Rory Crispin: Beyond 100 Petabytes: Why We Built a Custom Exporter to Replace Our OTel Pipeline | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Are your observability signals trapped in separate pillars? Logs in one place, metrics in another, both losing context? At ClickHouse, we faced this challenge at a massive scale. Our solution was to...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Beyond 100 Petabytes: Why We Built a Custom Exporter to Replace Our OTel Pipeline",
+ "description": "Are your observability signals trapped in separate pillars? Logs in one place, metrics in another, both losing context? At ClickHouse, we faced this challenge at a massive scale. Our solution was to abandon the traditional model and embrace a new philosophy: store everything, aggregate nothing. This talk charts our journey to 100 PB and 500 trillion rows, centered on the concept of \"wide events.\" Instead of shipping a simple log message and a separate, pre-aggregated metric, we store a single, context-rich event containing every possible dimension. This shift from three pillars to a single warehouse of high-cardinality telemetry was a game-changer. The key to this model is using ClickHouse itself as our observability backend. This unlocks unbounded query flexibility through full SQL. When an engineer asks \"what's the p95 pod replacement time after termination?\", we don't say \"let me ship a new metric.\" We write a SQL query. This talk will cover: The Wide-Event Philosophy: Why logging rich, structured events is more powerful than juggling separate logs and metrics, and how it defeats cardinality fears. Unbounded SQL-based Querying: We’ll show real-world examples of complex diagnostic queries (like using ASOF JOIN to correlate disparate Kubernetes events) that are impossible in traditional log-search tools. The Enabler - SysEx: How our custom, high-performance exporter made this firehose of wide-event data technically and financially viable, handling 20x the volume of OTel with 90% less CPU. Beyond Dashboards: How this approach allows us to use data science tools like Plotly and Jupyter directly on our observability data for deeper, more flexible analysis. Join us to see how treating observability as a data warehouse problem, powered by ClickHouse, gives you the speed and flexibility to answer any question about your systems, past or present.",
+ "thumbnailUrl": [
+  "https://sreday.com/2025-london-q3/teasers/Rory%20Crispin.png",
+  "https://i.ytimg.com/vi/8gJF7MnjFAo/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/8gJF7MnjFAo",
+ "url": "https://sreday.com/2025-london-q3/Rory_Crispin_ClickHouse_Beyond_100_Petabytes_Why_We_Built_a_Custom_Exporter_to_Replace_Our_OTel_Pipe.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2025-10-23T09:00:00+00:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2025-london-q3/#event",
+  "name": "SREday London 2025 Q3",
+  "url": "https://sreday.com/2025-london-q3/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Everyman Canary Wharf, Level -2, Upper Bank St, Crossrail Pl, London E14 5AR, UK",
+    "addressCountry": "United Kingdom"
+   }
+  },
+  "startDate": "2025-09-18T10:00:00+00:00",
+  "endDate": "2025-09-19T16:00:00+00:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Rory Crispin",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "ClickHouse"
+   },
+   "sameAs": "https://www.linkedin.com/in/rory-crispin/"
+  }
+ ],
+ "keywords": [
+  "platform",
+  "SREday",
+  "SREday London 2025 Q3"
+ ],
+ "transcript": "Okay, let's get started. So, do we have fans of Open Telemetry in the room here today? Brilliant. People using it. It works well for you. Excellent. Okay, I'm going to do my best to trash it a little bit. So, this is a talk about this is a talk about how we grew beyond being able to work with Open Telemetry. How the scale we grew to just made the whole thing fall over for us and some of the lessons that we learned along the way. So, yeah, I work at Clickhouse. What is ClickHouse? Click House is a very fast OLAP database. It's extremely good at working your observability workloads. Why is that? So, we heard in the keynote this morning, SQL is the killer here. Everyone in your business who's already a data practitioner knows how to work with SQL. The AI agents know how to work with SQL. If you're using SQL, you don't have the initial tech devs. You've got to find people who can learn it. You look at other observability databases where you have to learn some new thing. You end up with these heroes. You know, you everyone knows the people in the company who are really good at promql and can write these crazy big queries. Everyone can write SQL. There's no magic there. It is extremely fast. So every optimization in the book has been thrown at Clickhouse to make it process your queries as fast as physically possible. It is brilliant at storing huge volumes of data. So what we find is because of the insane compression that it can achieve, you can just store bottomless amounts of storage and you can do that over different tiers as well. So you can put your data, it can live in NVME cache on your for the the hottest data. You can then stop down to spinning disc for slightly more warm warm data and then put it on S3 for just infinite retention. And as we said, we heard about compression this morning. So click house can do 20, 30, 40 times compression, no problems really for your observability data. It is also extremely well, extremely good at scaling. So you can do everything from a docker compose on your on your laptop all the way to a platform like we'll talk about today 100 pabytes worth of data and it's not just us saying this we have a huge number of logos across the industry who are all picking click ads for exactly this set of reasons it is just so good at observe so let's focus on what does our stack look like so we are running with 100 pabytes of data stored in our observability system which by the way we call log house that is spread over 500 trillion rows for half a quadrillion events worth of data. Just this crazy volume of data and it's growing so quick as well. So just a year ago we were at 20 pabytes of data and now we're 100 and growing even further still and that's really where we started to see the creeks of open telemetry. We started building log house in exactly the way that any blog will tell you about any documentation the whole community thinks open telemetry is the way to go and it is a really good product. It achieved everything it wanted to do in making everything interoperable. You can receive logs, metrics, and traces in any format you want. You can then process them in the exact same way for any type of data. You don't have to you're not locked into any particular provider of data coming in. You can then output to any data in your into any platform. You're not tied. You can always move between things. It works pretty well. And this is what our stack looks like internally. So we have we're a Kubernetes shop. Everything at Clickhouse runs on a Kubernetes node. Kubernetes node is effectively just an EC2 instance. We're in the business of hosting Clickhouse instances. So what most of what we find on our platform is deployments of clickouse. So this is click house pods here. We can see that we've got a open telemetry collector on every single node. The job of that collector is to read the logs off vlog pods, make batches of them and then forward them over to the gateway which is a bigger deployment of open telemetry. It's there for larger amounts of processing. It's doing buffering of logs as it makes the inserts into click and for handling that insert of the data into click. Then from Clickhouse, we're quering that. We're quering it with HyperDX. We're quering it with Grafana. We're quering it with Clickhouse SQL just in the client SQL console. We get to pick and choose our platform of how we view the data as well, which is really powerful. We zoom in a little bit further and we see that we've got one of these stacks in every single region. Uh we're doing cross a optimization, so the data stays within the same A. We're never paying that cross a or cross region data transfer fee. We've got a clickcast node in every single region which is queryable via distributed table from uh hyperdx or from graphana. All works pretty well except for the fact that we have this what we call the logical course and what this is the flow of data between the source and the destination and so let me work through this a little bit. As I said we're a click house shop. What we're trying to do is move telemetry from one clickhouse instance which is the source the customer instance that's running some data into log house which is another click house instance which is hosting our observability system and we've got to step the data through this logical course to get it from A to B. So let's start where do we begin? We begin with a clickhouse server which is running and we want to get some data out of it. It's got the in-memory representation of that data and it it marshals it to JSON puts it to standard out and from there the container runtime receives that container run time takes long log lines splits them in half or splits them into smaller chunks so you get partial and full log lines. It then adds the time sample which the container runtime observed that log line being produced by the clickcast process and puts that onto disk on the node. You then have the node is also running a background damon which is rotating those logs over. So you get logs n 1 2 3 4 and then the logs get thrown away. So why is it doing that? You don't want your nodes to be ballooning full of data and so they overflow and you use all the disk on the node. You start getting unable to claim file descriptor problems from your node. So it's throwing these logs away when it's done with them. So on the node now we've got the open telemetry collector. The job of that is to read the logs off the disks. So it's tailing them. It is parsing the these split log lines. it is picking out smaller batches of those and forwarding them over to the collector or to the hotel gateway which is the bigger version of the collector. So we've already got two data transforms which have happened now. We've gone from click house inmemory we've marshed it out to JSON. We've put it on disk and the hotel collector has picked that off disk and made it into an OTLP packet which then gets forwarded to the gateway. The gateway its job is then to parse that JSON to extract things like severity to extract some timestamps from it to extract some details about where the p is running in kates form a bigger batch of those which is buffering in memory. It then makes the insert as a in a as a clickouse data part which arrives at the final log house destination gets transformed into a data part and persisted to disk. Quite a flow of information. Take a breather. So what's the problem with this? It's insanely inefficient when you're doing this at scale. We are wasting so much CPU on all these repeated transformations from one format to another when really we wanted the format that we started in. So why are we wasting all this time? We have JSON stuck in the middle. And I think of this, you've got two click senses on either side and they're communicating with this like yogurt pot on a string thing where you've got JSON in the middle like bringing the level of what we can express down to anything that can go in JSON rather than what we can express in the rich type system of clickouts on either side. And then something I didn't get to talk about is the data loss that we have from this. And this is the real killer. So I mentioned that the nodes are it recycling these logs, these log files. As they fill up, it turns them from logs one to logs two, two to three, three to four, and then it throws them away because it can't keep storing all these logs forever on the disk of the node. What you find happening is because of all this work of transforming these logs and pausing them and making batches and forwarding them over the hotel collector on the node in the Damon set doesn't actually get the opportunity to read those logs before they're thrown away off disk when Click House is logging at its peak volume which can be really high when you have Click House running in trace logging level. And so now what you have is you have this random data loss during batches of logs and you're trying to run an investigation and you realize that you're just missing critical data. It's gone. you've no way of getting a hold of it and the investigation is severely handicapped by just not being able to know what happened in the system. So we thought, okay, we can't be dealing with this data loss. How are we going to fix this? The first thing we looked at is, okay, so can we just stop the collectors from failing to read all these logs in time? And we realized that we're going to need 8,000 CPU calls just to dedicate to the collector if it's going to try and actually process all these logs before they get turned over from disk, which is completely unworkable. If we try and do this, recall that we're running this as a Damon set. This is 8,000 cores of which are coming out of the budget which we can binack for the customer instances which means we get much less efficient usage of our nodes. It also creates problems when we have these very big nodes. So sort of 128 core nodes that we try and put a single click house instance in. If you start needing to add more and more compute just so you can handle the logs from that instance. You can no longer schedule such a big pod on that node and you have to start having conversations about we need to sell smaller instances of click house so we can handle these logs. totally unworkable and it's just it was a complete no-go. So, it was clear that what we needed was a solution which didn't involve all of this wasted effort, all of this transformation from one format to the other. We just wanted to move data as quickly as possible from one clickcast instance to another instance with no transformations, no pausing, just get it across the wire. And that's what we built CISX for. So, CISX is it stands for system tables exporter and it mission is extremely simple. All it has to do is move data from one click to another. No parsing, no transforming as efficiently as we can. It also I mentioned it's system tables exporter rather than log shipper. Why is that? Click house has a whole bunch of formats of logging which it produces. The text log is one format. The text log gets persisted in the system table of the text log but it also goes to standard out of the pod and so that arrives via the hotel pipeline in log house. But we were always throwing away a whole bunch of these other sources of click house telemetry which we wanted to keep. So we have the error log, we have the part log, the trace log, the crash log, metric log. So many other logs we were never able never even able to consider collecting with OTEL because they weren't emitted to standard out of the pod. Whereas with CISX, if we're able to hook in just directly to system tables, we can ship that data to and there we go, system tables exporter. Its job is is pretty simple. We connect to a bunch of clickass instances and critically as I mentioned we make bite forbyte copies of that data from the source to the destination without any transforming. And so what does that look like? We can see here a simple example. So we've got a two curl commands one pipe to the other in bash just to demonstrate that click house can handle this transfer of data without any special clickouse knowledge. All we're doing is on the first curl we're making a select star from the query log. I believe it's a bit small on my screen. We're making a select star and format native. We then pass that over the wire using a Unix pipe to an insert into format native on the other side between two Click House instances. So just to demonstrate how efficient this can be when Clickhouse is talking to ClickHouse directly. We're not using curl in CISX. We're just doing the we're using the Go the Go Click House library which is maintained internally. But you can do the same thing with curl just to demonstrate that there's no magic happening here. So we have a few interesting problems and challenges that arrive when we start doing this. One of them is in dynamic schema generation. So I mentioned that we wanted to use the exact same schema from the source click house to the destination. And what that looks like is every time we have a different schema for a system table which happens for instance like in the example here when a click house engineer ships a new metric into the trace log that creates a new schema for the click house system table and we want to have an exact copy of that in log house. And so what we do is when CISX connects to a clickass instance and it sees, oh, we've got this pod here. It's got all of these system tables, we compare, do we already have a copy of this system table? If we do, then we can just start making the inserts. If we don't, then we create a copy of that system table based on the what we observed in the source with a few disambiguation columns. So that would be like the pod name, the region it's running in, what CPU type it's on, such things like that. So now we have an interesting problem which is that we have as we see we have 500 tables here for all tracking the same schema of the metric log and what we want to do is make this feel in clickcast like we only have one table and that is what the merge table engine solves for us really nicely and so what the merge engine does unlike the merge tree which is the the building block of storage data storage in click house the merge table engine's job is to allow you to select from a collection of tables which you describe with a regular expression and to make that appear as though you have one single table even though you could always drop down and look at the individual tables directly. And so the way it works is that it's taking it's looking at your wear clause for your query, finding all the tables which match that wear clause, building the schema for a view which would map exactly those set of tables or the supererset of the columns that they have where it converts anything to a nullable value when it needs to and then it presents that table to you for your query. And so we get to query against hundreds and hundreds of tables as though we just have one. This is actually useful beyond just the case of something like dynamic schema generation when you're building an observability platform on clickcast and you want to change the schema over time. Sometimes you want to do expensive things. You want to change the primary key of your table. For instance, if you've got a very big table, we're talking about hundreds of pabytes here. We don't want to re key the table by reordering the data on disk. We might just create a second iteration of the table with a different primary key and then we just use a merge table to track across both of them. So lots of things that we can do here which are much more efficient with click apps. Just to refresh on what we built here. So we went from OTEL which was a multi-step process massive overhead potential for data loss in our pipeline to CISX which is direct very low overhead transfer data in full fidelity. And the point I want to explain is that not many people in this room probably are trying to build systems which ship data from one clickcast to another. But when you have clicks in your observability stack, you don't have to worry about getting stuck in with one particular form of ingestion. You can just build these direct pipelines as and when you need them. But you can also use hotel and things like that when they're also totally sufficient. You never get locked into something. Just to look at the gains of CISX as well, we can see here. So we went from shipping 2 million logs a second with Otel using 8,000 CPU cores to just needing 70 cores to ship 37 million logs a second with CISX. just shows how efficient things are when you just put click house directly talking to click house that with enough bashing of hotel let's talk a bit about where we do actually use hotel we're using hotel to collect the logs from the cisex scraper itself which generates a lot of telemetry so what does that look like so here is some of the data that we collect from the hotel pardon me from the cisex scraper so we've got a piece of data point here which tells us that we've made a push or you could consider this to be a scrape as well so this push tells you that we've made a scrape from the part log table for this particular instance. This is the AZ that it's running in. We've scraped 120 seconds worth of data. It took us 0.05 seconds to do. We were 600 seconds behind real time, which happens to be the target for this scraping. We then got the exact start time that we we made the scrape from. So that's start greater than equal to and we've got the stop less than. So we've got the window exactly that we made the scrape from and then just some information about where this log line came from. So we could obviously this all goes through hotel. Of course, we can look at this in line by line like a series like a log series. This is not magic here. We can just see this is exactly what happened. We made this push, then we made that push, then the push after that. Okay, not very interesting. So, what about charting? How are we going to start drawing graphs with this thing so we can see at a more macro scale what's going on? So, you might say, okay, we're going to need to start making some metrics. Does this look like a good metric? What do we think? What's going to happen to Prometheus or a stack like that if we try to stick this metric in there? We've got we've got the exact start time as a label. We've got the stop time. We've got the name of the pod. We've got pod IP. Perhaps people using a bit of Prometheus in production are finding this a little bit of a stressful thing to look at. So what are we going to do if we want to make this work to ingest this data into clickcast or pardon me into Prometheus to understand it. We're going to have to start doing some pre-agregation of this. We're going to have to start drop removing some labels from this. What does this all start to look like? It's just data loss, right? We're throwing away in important information about our telemetry just so that our database can keep up with it. If we're using something like Prometheus or other time series engines with Clickhouse, we don't have to worry about this sort of data loss with throwing away dimensions from our data. We can just use this exact log line here as what we call a wide event. And so we just pump this through the system and we can do draw any charts we want from this. For instance, we might look at it like this. Again, all just that exact same log line emitted from the hotel or from the CISX exporter. We could look at this the insert lag, which is one of the dimensions on that piece of telemetry that we produced. And we can put look at this over time and we can see what's going on. So, we're roughly sitting at 10 minutes and then every now and again now and then the pod insert lag is jumping up a little bit. So, we can see the story that's going on here is that we're getting a little bit behind that lag "
+}</script>
+	
+
+<meta name="build" content="1e6a0c5ddc18">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low" data-brand="sreday" data-city="london" data-3d="on" style="--e1:6.24;--e2:4.42">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/london/0.webp?v=5b655fd49e" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/london/1.webp?v=2696767e7d" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/london/2.webp?v=2387e2ba94" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/london/3.webp?v=5cc4947dc5" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/london/4.webp?v=bf0cd62b0a" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/london/5.webp?v=52c286546b" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday London: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">London,</span> <span class="hx-at">UK</span></p>
+		<p class="hx-sub">September 18-19 2025</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/london/london.bin?v=00a20195dd"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Days</dt><dd>2</dd></div>
+			<div><dt>Speakers</dt><dd>47</dd></div>
+			<div><dt>Tracks</dt><dd>6</dd></div>
+			<div><dt>Attendees</dt><dd>160</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK6wZkT1zU4ivGSlF6Xg5rDW" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title is-mid text-center mb-4">Beyond 100 Petabytes: Why We Built a Custom Exporter to Replace Our OTel Pipeline</h1>
+    <p class="talk-line aeo-hidden">Talk by Rory Crispin (ClickHouse) at SREday London 2025 Q3, September 18-19, 2025, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Rory Crispin.webp?v=dfc0c51309" class="card-img-top rounded-0" alt="Rory Crispin"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/rory-crispin/" aria-label="Rory Crispin on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Rory Crispin</h5>
+            <div class="card-text mb-3">
+              <div class="meta">ClickHouse</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> Okay, let's get started. So, do we have fans of Open Telemetry in the room here today? Brilliant. People using it. It works well for you. Excellent. Okay, I'm going to do my best to trash it a little bit. So, this is a talk about this is a talk about how we grew beyond being able to work with Open Telemetry. How the scale we grew to just made the whole thing fall over for us and some of the lessons that we learned along the way. So, yeah, I work at Clickhouse. What is ClickHouse? Click House is a very fast OLAP database. It's extremely good at working your observability workloads. Why is that? So, we heard in the keynote this morning, SQL is the killer here. Everyone in your business who's already a data practitioner knows how to work with SQL. The AI agents know how to work with SQL. If you're using SQL, you don't have the initial tech devs. You've got to find people who can learn it. You look at other observability databases where you have to learn some new thing.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=46" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:46</a> You end up with these heroes. You know, you everyone knows the people in the company who are really good at promql and can write these crazy big queries. Everyone can write SQL. There's no magic there. It is extremely fast. So every optimization in the book has been thrown at Clickhouse to make it process your queries as fast as physically possible. It is brilliant at storing huge volumes of data. So what we find is because of the insane compression that it can achieve, you can just store bottomless amounts of storage and you can do that over different tiers as well. So you can put your data, it can live in NVME cache on your for the the hottest data. You can then stop down to spinning disc for slightly more warm warm data and then put it on S3 for just infinite retention. And as we said, we heard about compression this morning. So click house can do 20, 30, 40 times compression, no problems really for your observability data. It is also extremely well, extremely good at scaling. So you can do everything from a docker compose on your on your laptop all the way to a platform like we'll talk about today 100 pabytes worth of data and it's not just us saying this we have a huge number of logos across the industry who are all picking click ads for exactly this set of reasons it is just so good at observe so let's focus on what does our stack look like so we are running with 100 pabytes of data stored in our observability system which by the way we call log house that is spread over 500 trillion rows for half a quadrillion events worth of data. Just this crazy volume of data and it's growing so quick as well. So just a year ago we were at 20 pabytes of data and now we're 100 and growing even further still and that's</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=138" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:18</a> really where we started to see the creeks of open telemetry. We started building log house in exactly the way that any blog will tell you about any documentation the whole community thinks open telemetry is the way to go and it is a really good product. It achieved everything it wanted to do in making everything interoperable. You can receive logs, metrics, and traces in any format you want. You can then process them in the exact same way for any type of data. You don't have to you're not locked into any particular provider of data coming in. You can then output to any data in your into any platform. You're not tied. You can always move between things. It works pretty well. And this is what our stack looks like internally. So we have we're a Kubernetes shop. Everything at Clickhouse runs on a Kubernetes node. Kubernetes node is effectively just an EC2 instance. We're in the business of hosting Clickhouse instances. So what most of what we find on our platform is deployments of clickouse. So this is click house pods here. We can see that we've got a open telemetry collector on every single node. The job of that collector is to read the logs off vlog pods, make batches of them and then forward them over to the gateway which is a bigger deployment of open telemetry. It's there for larger amounts of processing. It's doing buffering of logs as it makes the inserts into click and for handling that insert of the data into click. Then from Clickhouse, we're quering that. We're quering it with HyperDX. We're quering it with Grafana.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=214" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:34</a> We're quering it with Clickhouse SQL just in the client SQL console. We get to pick and choose our platform of how we view the data as well, which is really powerful. We zoom in a little bit further and we see that we've got one of these stacks in every single region. Uh we're doing cross a optimization, so the data stays within the same A. We're never paying that cross a or cross region data transfer fee. We've got a clickcast node in every single region which is queryable via distributed table from uh hyperdx or from graphana. All works pretty well except for the fact that we have this what we call the logical course and what this is the flow of data between the source and the destination and so let me work through this a little bit. As I said we're a click house shop. What we're trying to do is move telemetry from one clickhouse instance which is the source the customer instance that's running some data into log house which is another click house instance which is hosting our observability system and we've got to step the data through this logical course to get it from A to B. So let's start where do we begin? We begin with a clickhouse server which is running and we want to get some data out of it. It's got the in-memory representation of that data and it it marshals it to JSON puts it to standard out and from there the container runtime receives that container run time takes long log lines splits them in half or splits them into smaller chunks so you get partial and full log lines. It then adds the time sample which the container runtime observed that log line being produced by the clickcast process and puts that onto disk on the node. You then have the node is also running a background damon which is rotating those logs over. So you get</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=306" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:06</a> logs n 1 2 3 4 and then the logs get thrown away. So why is it doing that? You don't want your nodes to be ballooning full of data and so they overflow and you use all the disk on the node. You start getting unable to claim file descriptor problems from your node. So it's throwing these logs away when it's done with them. So on the node now we've got the open telemetry collector. The job of that is to read the logs off the disks. So it's tailing them. It is parsing the these split log lines. it is picking out smaller batches of those and forwarding them over to the collector or to the hotel gateway which is the bigger version of the collector. So we've already got two data transforms which have happened now. We've gone from click house inmemory we've marshed it out to JSON. We've put it on disk and the hotel collector has picked that off disk and made it into an OTLP packet which then gets forwarded to the gateway. The gateway its job is then to parse that JSON to extract things like severity to extract some timestamps from it to extract some details about where the p is running in kates form a bigger batch of those which is buffering in memory.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=366" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:06</a> It then makes the insert as a in a as a clickouse data part which arrives at the final log house destination gets transformed into a data part and persisted to disk. Quite a flow of information. Take a breather. So what's the problem with this? It's insanely inefficient when you're doing this at scale. We are wasting so much CPU on all these repeated transformations from one format to another when really we wanted the format that we started in. So why are we wasting all this time? We have JSON stuck in the middle. And I think of this, you've got two click senses on either side and they're communicating with this like yogurt pot on a string thing where you've got JSON in the middle like bringing the level of what we can express down to anything that can go in JSON rather than what we can express in the rich type system of clickouts on either side. And then something I didn't get to talk about is the data loss that we have from this.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=412" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:52</a> And this is the real killer. So I mentioned that the nodes are it recycling these logs, these log files. As they fill up, it turns them from logs one to logs two, two to three, three to four, and then it throws them away because it can't keep storing all these logs forever on the disk of the node. What you find happening is because of all this work of transforming these logs and pausing them and making batches and forwarding them over the hotel collector on the node in the Damon set doesn't actually get the opportunity to read those logs before they're thrown away off disk when Click House is logging at its peak volume which can be really high when you have Click House running in trace logging level. And so now what you have is you have this random data loss during batches of logs and you're trying to run an investigation and you realize that you're just missing critical data. It's gone. you've no way of getting a hold of it and the investigation is severely handicapped by just not being able to know what happened in the system. So we thought, okay, we can't be dealing with this data loss. How are we going to fix this? The first thing we looked at is, okay, so can we just stop the collectors from failing to read all these logs in time? And we realized that we're going to need 8,000 CPU calls just to dedicate to the collector if it's going to try and actually process all these logs before they get turned over from disk, which is completely unworkable. If we try and do this, recall that we're running this as a Damon set. This is 8,000 cores of which are coming out of the budget which we can binack for the customer instances which means we get much less efficient usage of our nodes. It also creates problems when we have these very big nodes. So sort of 128 core nodes that we try and put a single click house instance in. If you start needing to add more and more compute just so you can handle the logs from that instance. You can no longer schedule such a big pod on</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=505" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:25</a> that node and you have to start having conversations about we need to sell smaller instances of click house so we can handle these logs. totally unworkable and it's just it was a complete no-go. So, it was clear that what we needed was a solution which didn't involve all of this wasted effort, all of this transformation from one format to the other. We just wanted to move data as quickly as possible from one clickcast instance to another instance with no transformations, no pausing, just get it across the wire. And that's what we built CISX for. So, CISX is it stands for system tables exporter and it mission is extremely simple. All it has to do is move data from one click to another. No parsing, no transforming as efficiently as we can. It also I mentioned it's system tables exporter rather than log shipper. Why is that? Click house has a whole bunch of formats of logging which it produces. The text log is one format.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=551" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:11</a> The text log gets persisted in the system table of the text log but it also goes to standard out of the pod and so that arrives via the hotel pipeline in log house. But we were always throwing away a whole bunch of these other sources of click house telemetry which we wanted to keep. So we have the error log, we have the part log, the trace log, the crash log, metric log. So many other logs we were never able never even able to consider collecting with OTEL because they weren't emitted to standard out of the pod. Whereas with CISX, if we're able to hook in just directly to system tables, we can ship that data to and there we go, system tables exporter. Its job is is pretty simple. We connect to a bunch of clickass instances and critically as I mentioned we make bite forbyte copies of that data from the source to the destination without any transforming. And so what does that look like? We can see here a simple example.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=599" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:59</a> So we've got a two curl commands one pipe to the other in bash just to demonstrate that click house can handle this transfer of data without any special clickouse knowledge. All we're doing is on the first curl we're making a select star from the query log. I believe it's a bit small on my screen. We're making a select star and format native. We then pass that over the wire using a Unix pipe to an insert into format native on the other side between two Click House instances. So just to demonstrate how efficient this can be when Clickhouse is talking to ClickHouse directly. We're not using curl in CISX. We're just doing the we're using the Go the Go Click House library which is maintained internally. But you can do the same thing with curl just to demonstrate that there's no magic happening here. So we have a few interesting problems and challenges that arrive when we start doing this. One of them is in dynamic schema generation. So I mentioned that we wanted to use the exact same schema from the source click house to the destination. And what that looks like is every time we have a different schema for a system table which happens for instance like in the example here when a click house engineer ships a new metric into the trace log that creates a new schema for the click house system table and we want to have an exact copy of that in log house. And so what we do is when CISX connects to a clickass instance and it sees, oh, we've got this pod here. It's got all of these system tables, we compare, do we already have a copy of this system table? If we do, then we can just start making the inserts. If we don't, then we create a copy of that system table based on the what we observed in the source with a few disambiguation columns. So that would be like the pod name, the region it's running in, what CPU type it's on, such things like that. So now we have an</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=691" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:31</a> interesting problem which is that we have as we see we have 500 tables here for all tracking the same schema of the metric log and what we want to do is make this feel in clickcast like we only have one table and that is what the merge table engine solves for us really nicely and so what the merge engine does unlike the merge tree which is the the building block of storage data storage in click house the merge table engine's job is to allow you to select from a collection of tables which you describe with a regular expression and to make that appear as though you have one single table even though you could always drop down and look at the individual tables directly. And so the way it works is that it's taking it's looking at your wear clause for your query, finding all the tables which match that wear clause, building the schema for a view which would map exactly those set of tables or the supererset of the columns that they have where it converts anything to a nullable value when it needs to and then it presents that table to you for your query. And so we get to query against hundreds and hundreds of tables as though we just have one. This is actually useful beyond just the case of something like dynamic schema generation when you're building an observability platform on clickcast and you want to change the schema over time. Sometimes you want to do expensive things. You want to change the primary key of your table. For instance, if you've got a very big table, we're talking about hundreds of pabytes here. We don't want to re key the table by reordering the data on disk. We might just create a second iteration of the table with a different primary key and then we just use a merge table to track across both of them. So lots of things that we can do here which are much more efficient with click apps. Just to refresh on what we built here. So we went from OTEL which was a multi-step process massive</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=784" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:04</a> overhead potential for data loss in our pipeline to CISX which is direct very low overhead transfer data in full fidelity. And the point I want to explain is that not many people in this room probably are trying to build systems which ship data from one clickcast to another. But when you have clicks in your observability stack, you don't have to worry about getting stuck in with one particular form of ingestion. You can just build these direct pipelines as and when you need them. But you can also use hotel and things like that when they're also totally sufficient. You never get locked into something. Just to look at the gains of CISX as well, we can see here. So we went from shipping 2 million logs a second with Otel using 8,000 CPU cores to just needing 70 cores to ship 37 million logs a second with CISX. just shows how efficient things are when you just put click house directly talking to click house that with enough bashing of hotel let's talk a bit about where we do actually use hotel we're using hotel to collect the logs from the cisex scraper itself which generates a lot of telemetry so what does that look like so here is some of the data that we collect from the hotel pardon me from the cisex scraper so we've got a piece of data point here which tells us that we've made a push or you could consider this to be a scrape as well so this push tells you that we've made a scrape from the part log table for this particular instance. This is the AZ that it's running in. We've scraped 120 seconds worth of data. It took us 0.05 seconds to do. We were 600 seconds behind real time, which happens to be the target for this scraping. We then got the exact start time that we we made the scrape from. So that's start greater than equal to and we've got the stop less than. So we've got the window exactly that we</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=878" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:38</a> made the scrape from and then just some information about where this log line came from. So we could obviously this all goes through hotel. Of course, we can look at this in line by line like a series like a log series. This is not magic here. We can just see this is exactly what happened. We made this push, then we made that push, then the push after that. Okay, not very interesting. So, what about charting? How are we going to start drawing graphs with this thing so we can see at a more macro scale what's going on? So, you might say, okay, we're going to need to start making some metrics. Does this look like a good metric? What do we think? What's going to happen to Prometheus or a stack like that if we try to stick this metric in there? We've got we've got the exact start time as a label. We've got the stop time. We've got the name of the pod. We've got pod IP. Perhaps people using a bit of Prometheus in production are finding this a little bit of a stressful thing to look at. So what are we going to do if we want to make this work to ingest this data into clickcast or pardon me into Prometheus to understand it. We're going to have to start doing some pre-agregation of this. We're going to have to start drop removing some labels from this. What does this all start to look like? It's just data loss, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=939" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:39</a> We're throwing away in important information about our telemetry just so that our database can keep up with it. If we're using something like Prometheus or other time series engines with Clickhouse, we don't have to worry about this sort of data loss with throwing away dimensions from our data. We can just use this exact log line here as what we call a wide event. And so we just pump this through the system and we can do draw any charts we want from this. For instance, we might look at it like this. Again, all just that exact same log line emitted from the hotel or from the CISX exporter. We could look at this the insert lag, which is one of the dimensions on that piece of telemetry that we produced. And we can put look at this over time and we can see what's going on. So, we're roughly sitting at 10 minutes and then every now and again now and then the pod insert lag is jumping up a little bit. So, we can see the story that's going on here is that we're getting a little bit behind that lag of course being how far how close to real time are we making these scrapes.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=992" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:32</a> And you can see it's jumping up a little bit. Something is obviously stopping the scraper. It's then catching that lag and bringing it back down to the desired amount. So we can see perhaps the scraper is crashing here or is being paused. We could look at it another way here. So we can see we can graph those exact events one by one. Put them in a sort of timeline like this and see that this we're being scraping scraping scraping. Pause for a bit scraping again. We can also then look at not just on the wall clock time of when the scrapes were happening but we could look at the if we look at the start greater than equal to or stop less than in series one back to back we can draw this chart of how much data have we completely scraped here all again coming from the same exact metric. So great we can look at this for a single instance and look at the lag. We can also step a level up from this and look at every single instance in the cluster and see what's going on. You can see the same the same sort of stories come up out come about. We can see that we've got these scrapes happening down from six hours at roughly the same sort of gradient, but we've got this like one purple one in the middle which is going a bit slower. The point here is that we can always jump all the way back to this line by line thing. None of the data was ever lost. We didn't throw away our telemetry when we were working with Clickhouse here. It just it's just being summarized at a higher level. We're aggregating at query time rather than at insert time. The other thing we get to do is to say that nothing in perhaps we're using some observability front end like graphana nothing in that is is our we're not tied to it. If we find that we can't express the data that we wanted or the chart that we wanted in graphana we can just take it take our problems and</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=1084" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:04</a> use any tool from the data science world right we can just put this for instance in plotly and we can make a small little Python script which makes a graph and shows the data like that again all the exact same log line that we produce. This is all just different views upon it which Click House can produce for us. So in this version of the events, we can look at the scrape time on the X axis and the wall clock time in the Y and see that you get these anomalous patterns appearing when we're making these duplicate scrapes. And those are all driven off looking at the start greater than equal to or the stop less than. So we've just got so much power with ClickHouse to log in one format and then just bounce between any way of looking upon it that we like without having to go back and reinstrument the application with different sets of metrics. Here's another one for instance, just another view up on the same data. We can look at some violin charts here to understand the cost of each scrape. How is this different from traditional metrics that we might be doing with an old traditional time series database? With traditional metrics, we have to predefine all of these aggregations, right? We when we get into an incident in the postmortem, we'll say, "Oh, we could really do with a metric for that particular piece of information. We're missing this data. Let's rein instrument the application. make a release, ship this code, and then hopefully by the time the next incident comes around, we'll have the data that we wanted during this incident. Whereas with ClickHouse, we have the full fidelity.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=1158" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:18</a> We never threw any information away about what was what our application was doing. And we can ask any question we want at incident time just by producing a new view upon the same data. And the power we get from that is that we have the full platform of data science tools to just pull out every anytime we need them because we just have a fantastic SQL database powering our observability rather than a traditional observability vendor. So thanks for your time. This talk is a abbreviated version of the blog post here which is a QR code if you're interested to hear a little bit more about clickcast and observability. Thank you. Yeah, sure. &gt;&gt; Does CISX do anything with the built-in hotel span table? No, &gt;&gt; thank you for that. Rory, you wouldn't go back two slides for me, please.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=1202" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:02</a> &gt;&gt; Yep. This one. Another one. &gt;&gt; Yeah. No, the one you had the two of those there. I had a really good question. I was going to ask you about that, but because you jumped past it, it's got out of my head. &gt;&gt; Apologies. &gt;&gt; So, are you doing an additional step with transformation or am I misunderstanding something with that CISX? Is there an additional step of transformation with the telemetry that's coming from open telemetry? &gt;&gt; No, not at all. So, CISX is the system which ships click house system table data and the second piece that I was talking about was the observability about what the CISX scraper is doing and how it's collecting that telemetry using hotel. &gt;&gt; Okay, that's you answered the question that I couldn't formulate there. So, thank you very much for that. That's great. &gt;&gt; Hi, great talk. Thank you. I've got two questions. One, you mentioned the compression, right? And I think you said 20 30 40. I wanted to know how it compares to predefined aggregations with Prometheus or Mimir stack or something like that. If you were to just throw everything without the segregations, does it actually end up storing more data or is the assumption that data is so cheap to store these days that you're just going to store everything anyway?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=1269" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:09</a> &gt;&gt; Yeah, the data is so cheap. We don't I don't have exact figures for the same data stored in Prometheus or click house because we tend to store very different types of data in the two. Prometheus you do those bucketing things into histograms or just taking like small counters where you throw away loads of labels whereas with something like clickcast and hotel you just ship everything at it so you end up having way more data available to you and yeah &gt;&gt; okay all right I lied I guess I have three questions then the click stack what does it look like and how does it compare to I guess the two main competitors would be like the elk stack and the promeius mir stack as well &gt;&gt; sure so the click stack is the observability in a box version of exactly this stuff that we were talking about here. So, ClickStack will give you a running version or quickly to build a running version of a Clickhouse instance. It'll give you an OTL ingestion pipeline. It'll give you a HyperDX front end on top of that all in one box with auto instrumentation of your applications. So, in so far as the features feature sets you get is very similar. The difference of course is that you get the full database behind the scenes as well. You get to have your whole SQL database rather than be limited to putting data into some observability platform. Clickstack is fully open source. It's MIT licensed. So you can run this on your own infrastructure rather than needing to pay high bills from some civility vendor for instance. You get much better characteristics against high cardality if you look at something like the elk stack. It's always a problem. Putting too much data in elastic gets really expensive and very slow to work with.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=1355" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:35</a> None of the problems with click house. &gt;&gt; All right. Thank you. And then last one. How do you compare to something like cockroach DB? &gt;&gt; Cockroach DB. Yeah. So cockroach DB would sit in a different space. So Cockhouse in my opinion cockroach DB being a competitor to Postgress for running at very large scale whereas Clickhouse is an OLAP database. So it's better for your analytical work workflows, observability, BI, that sort of work. Cockroach big for more transactional work. &gt;&gt; Okay. But the player is actually SQL, right? &gt;&gt; Is SQL? Yeah. &gt;&gt; Okay. All right. Thank you. &gt;&gt; Since you're copying data just from one click house table to another click house table, is there any enrichment going on? like how do you infer information like on which machine is this slick house instance currently running?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=1398" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:18</a> &gt;&gt; Yeah, sure. So what we do is we make a we make a select. So you select star and then comma a couple of enrichment columns that you would want and so then what happens is the source database produces that native binary with the enrichment that you wanted which aligns with the schema at the destination. We with Prometheus we saying that we could drop metrics to help loading and latency with all these additional metrics being ingested wouldn't there be latency or lag with Prometheus when it tries to load that data where you showed the six hours loading all this data &gt;&gt; so I didn't quite understand the question so we weren't using any Prometheus for for that example there &gt;&gt; that screen that you showed with for the that graph for us.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=1446" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:06</a> &gt;&gt; Was that not Prometheus? &gt;&gt; Oh, no. So, this isn't Prometheus. So, this is all based on the data inside Clickhouse. It's just doing similar tasks that you would do if you were using Prometheus. You would want to have metrics defined for all this. But the point being that we are draw driving all those charts off effectively log lines or events. So, you just produce a log line here with a whole bunch of dimensions on it like we have on the screen. And then you can make all of these charts based just off of the data in Click House. But is it using front for the front end? Is it using Prometheus? &gt;&gt; No, no Prometheus at all in this. So this this happens to be driven by Grafana pointed at a clickhouse instance. &gt;&gt; Okay. So the back end is Clickhouse and the front end is just Graphfana. &gt;&gt; Yeah. So the full stack here would be you've got a go binary which is the scraper which is emitting logs to standard out which is these logs here which get ingested by the hotel pipeline into a clickhouse instance where you make queries in SQL against it and just draw them as graphs like like this. So there's no there's no metrics backing this. This is all just wide events and this can be &gt;&gt; it can be in graphana. Exactly.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/8gJF7MnjFAo?t=1513" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:13</a> &gt;&gt; Brilliant. Thanks guys.</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>Are your observability signals trapped in separate pillars? Logs in one place, metrics in another, both losing context? At ClickHouse, we faced this challenge at a massive scale. Our solution was to abandon the traditional model and embrace a new philosophy: store everything, aggregate nothing.
+This talk charts our journey to 100 PB and 500 trillion rows, centered on the concept of "wide events." Instead of shipping a simple log message and a separate, pre-aggregated metric, we store a single, context-rich event containing every possible dimension. This shift from three pillars to a single warehouse of high-cardinality telemetry was a game-changer.
+The key to this model is using ClickHouse itself as our observability backend. This unlocks unbounded query flexibility through full SQL. When an engineer asks "what's the p95 pod replacement time after termination?", we don't say "let me ship a new metric." We write a SQL query.
+This talk will cover:
+The Wide-Event Philosophy: Why logging rich, structured events is more powerful than juggling separate logs and metrics, and how it defeats cardinality fears.
+Unbounded SQL-based Querying: We’ll show real-world examples of complex diagnostic queries (like using ASOF JOIN to correlate disparate Kubernetes events) that are impossible in traditional log-search tools.
+The Enabler - SysEx: How our custom, high-performance exporter made this firehose of wide-event data technically and financially viable, handling 20x the volume of OTel with 90% less CPU.
+Beyond Dashboards: How this approach allows us to use data science tools like Plotly and Jupyter directly on our observability data for deeper, more flexible analysis.
+Join us to see how treating observability as a data warehouse problem, powered by ClickHouse, gives you the speed and flexibility to answer any question about your systems, past or present.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p>Rory is a senior engineer on the observability team at ClickHouse, responsible for building and managing a 100+ petabyte observability platform. With over a decade of SRE experience, he focuses on monitoring ClickHouse Cloud, optimizing metrics pipelines and working with Grafana for visualization.</p></p>
+              </div>
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/8gJF7MnjFAo?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/8gJF7MnjFAo/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/8gJF7MnjFAo" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://cast.ai/" target="_blank"><img src="../sponsors/cast_ai.png?v=6e5e2f419c" style="--trim:37%" alt="CAST AI"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://imply.io/" target="_blank"><img src="../sponsors/imply.webp?v=32ce340e5b" style="--trim:33%" alt="Imply"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://komodor.com/" target="_blank"><img src="../sponsors/komodor.webp?v=09f3074d57" style="--trim:29%" alt="Komodor"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.shipfox.io/" target="_blank"><img src="../sponsors/shipfox.webp?v=4ebd14a416" style="--trim:37%" alt="Shipfox"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

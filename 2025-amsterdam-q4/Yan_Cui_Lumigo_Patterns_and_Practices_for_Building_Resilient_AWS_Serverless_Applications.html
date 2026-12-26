@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Yan Cui: Patterns and Practices for Building Resilient AWS Serverless Applications | SREday Amsterdam 2025 Q4</title>
+	<link rel="canonical" href="https://sreday.com/2025-amsterdam-q4/Yan_Cui_Lumigo_Patterns_and_Practices_for_Building_Resilient_AWS_Serverless_Applications">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Yan Cui: Patterns and Practices for Building Resilient AWS Serverless Applications | SREday Amsterdam">
+	<meta property="og:description" content="Lambda provides multi-AZ support out of the box, but even then, things can still go wrong in production. Region-wide outages and performance degradations can render your applications non-responsive...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2025-amsterdam-q4/Yan_Cui_Lumigo_Patterns_and_Practices_for_Building_Resilient_AWS_Serverless_Applications">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/a2d8ce20429dd7d0.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/a2d8ce20429dd7d0.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Yan Cui: Patterns and Practices for Building Resilient AWS Serverless Applications | SREday Amsterdam">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Yan Cui: Patterns and Practices for Building Resilient AWS Serverless Applications | SREday Amsterdam">
+	<meta name="twitter:description" content="Lambda provides multi-AZ support out of the box, but even then, things can still go wrong in production. Region-wide outages and performance degradations can render your applications non-responsive...">
+	<meta name="twitter:image" content="https://sreday.com/og/a2d8ce20429dd7d0.jpg">
+	<meta name="twitter:image:alt" content="Yan Cui: Patterns and Practices for Building Resilient AWS Serverless Applications | SREday Amsterdam">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Lambda provides multi-AZ support out of the box, but even then, things can still go wrong in production. Region-wide outages and performance degradations can render your applications non-responsive...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Patterns and Practices for Building Resilient AWS Serverless Applications",
+ "description": "Lambda provides multi-AZ support out of the box, but even then, things can still go wrong in production. Region-wide outages and performance degradations can render your applications non-responsive. And what if you're dealing with downstream systems that aren't as scalable as your system and can't handle the load you put on them? The bottom line is that many things can go wrong, and they often do at the worst of times. The goal of building resilient systems is not to prevent failures, but to design systems that can withstand them. In this talk, we will examine several practices and architectural patterns that can help you build more resilient serverless architectures, such as multi-region design, employing DLQs and surge queues and cell-based architectures. We'll also explore how chaos experiments can help us identify failure modes before they happen in production.",
+ "thumbnailUrl": [
+  "https://sreday.com/2025-amsterdam-q4/teasers/Yan%20Cui.png",
+  "https://i.ytimg.com/vi/f1HYot7XN38/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/f1HYot7XN38",
+ "url": "https://sreday.com/2025-amsterdam-q4/Yan_Cui_Lumigo_Patterns_and_Practices_for_Building_Resilient_AWS_Serverless_Applications.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2025-12-12T09:00:00+01:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2025-amsterdam-q4/#event",
+  "name": "SREday Amsterdam 2025 Q4",
+  "url": "https://sreday.com/2025-amsterdam-q4/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "ING Cedar - Hosting Sponsor",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Amsterdam",
+    "streetAddress": "ING Cedar, Bijlmerdreef 106, 1102 CT Amsterdam, Netherlands",
+    "addressCountry": "Netherlands"
+   }
+  },
+  "startDate": "2025-11-07T09:30:00+01:00",
+  "endDate": "2025-11-07T17:00:00+01:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Yan Cui",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Lumigo"
+   },
+   "sameAs": "https://www.linkedin.com/in/theburningmonk/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday Amsterdam 2025 Q4"
+ ],
+ "transcript": "Good afternoon and thanks for coming to this talk. Hey Helento, thanks for talking about multi because that's something I'm going to be talking about as well. The dictionary definition for resilience is not that you never go down but that it's about your ability to basically bounce back whenever you had a bit of a setback, bit of a problem. The whole thing is centered around the recovery part not that oh you never go down because failures are going to happen. as Voggo the CTO for Amazon famously said that everything goes down well everything blows down all the time it's just a fact of life right we can't really do much about that but we still want to build applications that is resilient that can quickly recover whenever we've had a outage or problem so that's where you've got for a fact that when you've got the servers running in your data centers they are going to have problems all the time but we can build systems that are more resilient to those kind of problems where you got a single server has got a limited set of CPU, memory, network bandwidth, and so on. And you've got lots of users all making the same requests to the same server, then at some point you're going to use up all of those resources. And so we're going to often see this kind of hockey stick kind of traffic pattern, not so much traffic pattern, but latency pattern whereby once you get saturated on CPU and what have you, then latency is going to go up for all the concurrent requests that the server is handling. Suddenly all of the users you're going to see no slow response from your application. So we know for decades don't know run your application on a single server. And this is the thing that really kind of makes me laugh whenever I hear people talk about oh don't go to the cloud just rent a $5 a month of VP virtual machine. It's not exact same thing right because you got a one machine yeah sure you can handle your workload today but if you go down the one machine having a problem that's it you're screwed. So we can run stuff on a data center across multiple servers that is going to give us more availability more uptime but then data centers go down like that time when Amazon I think again US1 lost one of his a because there was like a storm cloud so the cloud lost power because of cloud so we we can't just run in a single data center multiple machines that's good but single data center not good enough so we move up another layer we run across multiple data centers We got multi-AZ that talked about, but that's still not good enough because the entire regions across multiple data centers can still go down as we saw just what two weeks ago when pretty much half the internet went down with USS1 on AWS and it's always US one by the way. The best way to avoid to to avoid some of these regular downtimes from AWS regions going down is just not use one. Second better one way would be to just run your application across multiple regions. Going to talk more about this later as the gentleman earlier asked question about one or just go multi-reion. The good reason for not doing that is because it is really complex. It adds a lot of complexity and cost. I'm going to talk a little bit more about some of the practical things that I did in previous work where we had to go across multiple regions, three regions and some of the challenges that comes with that. But that just one dimension of where you're hosting or running your services, there's another dimension to consider. So where we have a distributed environment where you got microservices, maybe one have to talk to another and then another have to talk to another one when it comes to serving user requests. So this is okay where you can have a cascade issues whereby if one of the service is having an issue having outage maybe it's not even their fault maybe it's one of the vendors that they're working with is having an outage then that can still cascade through your entire system whereby other services including those that are serving user request is going to have a problem and of course customers not going to like it and they don't they're not going to blame your vendor they're going to blame you that your service is down and this is where when we have microservices with lots of different interconnections, this is a very common problem that we face where this kind of cast state failures can bring down entire system just because one share component is having a problem. So my name is Yen. I've been bringing stuff on AWS since 2010 and I've been part of the ads heroes community since 2018 and I focus around the serverless and nowadays I work for myself and helping other customers succeed with serverless and building stuff on AWS. In one of my previous full-time jobs, I worked for a company called The Zone, which is what we used to call ourselves the Netflix for live sports streaming. I was a principal engineer engineer there like 2019. And one of the famous sayings in the sports cycle is that there's no better ability than availability. And that's also equally applicable to live streaming because with on demand content, if you're down, fine, no one's happy, but then they can at least come back later and watch it again. But when you do live sports, live events, you don't have that luxury. If you're down, there's no value for somebody coming back later to re-watch a recorded of events. So that's why when I was at zone, we thought really hard and long about availability and it was at the top of our priorities when it come to our engineering charter. And when it come to thinking about you having a mental model about availability, I really love this diagram from I'm pretty sure I'm pushy fried where he breaks down how you think about availability in four kind of general quadrants in terms of thinking about having loose coupling, having isolation, latest control and around supervision and error handling and so on. I'm going to touch I'm going to try and touch you on most of this in the next 30 minutes or so and how this apply to the context of building serverless applications. The good thing about using serverless and lambda in particular is that you get pretty good isolation out of the box because every single request is executed on an isolated execution environment which means if one of the user request fails is not going to bring down any other concurrent request that's being handled by the system. Okay. And if you're building like a API, you're using API gateway and lambda, then uh well, you're also going to get multi-AZ out of the box and you only pay for usage because both those services charges you based on the requests you receive your process not by uptime. So whereas Renato talked about oh if you got multi you have to think about the cost for data transfer but also additional redundancy the value of using managed services like API gateway and lambda is that you don't pay for those directly. you pay for the I guess the premium in terms of the per request cost when you're running at a high scale but when you're not doing thousand requests per second that often times you get much a lot of value and paying less in the process as well and if you're using say really common setup where you have API gateway talking to lambda and having dynam as your database then which by the way also has got multi-AZ so your store your data is stored across multiple availability zones you can then also take a step further and make it multi-reion by making your downb tables global table so that AWS is going to synchronize your data updates across the different copies of your database across the different regions. There's some specific caveats to that especially going to be processing events from those down streams in a way that's also multi-reion. going to talk about that in a minute when we touch multi-reion active setup. But the point here is that when you see serverless technologies like API gateway, Dynamob and Lambda, you get that good baseline of resilience in terms of having that multi out of the box. But the thing to think about now is that for all of these managed services, there are different throttling limits and they're everywhere in along your entire core chain, right? user request comes in, you've got throttling link for API gateway and then for Lambda and then for DM DB and the annoying thing is they don't match up in terms of like a timeout you get. API gateway has got a hard limit of 29 seconds for your integration. Lambda can run for up to 15 minutes and if you're doing some kind of event processing or message processing then SQS has got a default visibility timeout of 30 seconds. So if your processing thing took longer than 30 seconds or your visibility timeout then you're going to get the same message again then that's going to all mess up all of your item potency stuff which you have to you have to think about that as well. So the general recommendation for from AWS is that when it comes to SQS visibility timeout, you want to set it to be about six times of your lambda function timeout to make sure that when that task becomes available again in the queue is already been pro is definitely being processed the first time around. A common question I get is when you've got APIs and that need to respond to user requests quickly. What happens if you have some kind of a long running thing is heavy computation. How you can make sure that happens without forcing your API to time out because API gateway can only run for 29 seconds even though your function can run for longer. A common pattern is that instead of doing all that heavy computation in that API function, I'm going to offload it to a queue and then have another function pick it up. So that function can run for 15 minutes, can do all the heavy computation or what have you. And because it's based on a from coming from a queue, you can then also better handle problems with say downstream systems and you've got problems with whatever you're calling in order to process those events. And you also have a DQ as well so that if the problems with say a message persist, you're not going to lose any data. That's all great, but one thing that people often don't think about when they have all of this set up is that it's great to have a DLQ, but what happens when you've got a message in the queue? What do you do to reprocess those messages? So, luckily nowadays when it comes to SQS and its own DLQs, you can just make API call SQ. But notice a small print where it says this only works if you're redriving a DLQ back to a source Q. So that works when you've got SQS triggering a lambda function. So you got your own DLQ for that source Q. But what you happen when you don't what happens when you say oh I'm not using SQS to drive my lambda function. I'm using say event bridge or SNS or something like that. But I still want DQ right to capture anything that my function can't process despite all the retries. Now I've got a DQ there or preferably using a lambda destination. What do I do those DQ messages? Because I can't just use API calls red them to to somewhere. There's no like source queue here. So what do we do about that? But firstly, what do we use to capture as a DQ to capture those fail messages? Because with lambda, you've got the DLQ itself, the mechanism DQ, but you also have the lambda destinations. Specifically, you've got on failure destinations. And nowadays you should prefer to use a lambda destinations instead of DLQ. The reason for that is because when you come to DQ your function gets triggered by say event bridge multiple times you fail every single time. Your DQ is going to capture the message that you couldn't process including what the original payload was but it doesn't tell you why you failed. So this requires you to have a good observability setup so that you can go from this whatever the payload you capture to whatever's in your logs in your metrics in your everything so that you can figure out when I see this message in the DLQ what was the reason that it was is there why did we fail the first three times whereas with lambda destinations with the on failure destination when you point to a queue you're going to get some metadata the come context so what function was triggered and how many times it was retrieded. and still failed but import and also the original payload but importantly you're also going to get the list for the unfail errors the last stack trace and error message for the last time you tried to process this message and you failed. So this allows you to see quickly at a glance, okay, we have a problem with the message, but also what was the problem? Why couldn't we process it without having to go back to your logs and metrics to figure out if there was a issue around the same time? So that's why you want to prefer lambda destinations over DLQs nowadays. Uh but regardless of what you use, you still have this problem of needing some way to replay those fail messages that you've captured in the DLQ. So the way I' I often do this is one or two options. Number one is for my on failure or destination queue. I've got another lambda function subscribe to it, but I leave it as disabled. So when messages go in there, I don't process them right away because chances are it's going to fail again anyway. But I'm going to set up an alert so that I know whenever a message is in the DQ, it gets flagged in the message in say Slack or what have you. Then I can then manually enable that connection so that you start pulling the messages and reprocess them and to make sure that because the payload may look different. So I have different function that unpacks the original payload and then reprocess them with some shared business logic. The other option is instead of having this a separate function, I will use something like event bridge pipes to then pipe the fail messages from the DLQ back to the original function. If the payload is different because I showed you earlier with a lambda destinations, it wraps your message in other envelope. Right? So I can have a transformation lambda function to unpack the message and then when pass it back to the original function. Which one do you prefer depends on couple CT variables you may have think about in terms of do I want to see metrics for the reprocessing function separate from the original function and so on but either way you want to think about circular execution because what you don't want is to leave that open running all the time and so you're always in that loop is always failing always retry always failing again and again so when you do this is something that you want to do manually to enable it when you want to reprocess the fail messages but when you're done disable the connection again All right, so back to this. There's still another point of failure where we haven't quite considered yet. We considered what happens when our functions can't process a message repeatedly. So we have a DQ for that. But what happens if there's a problem with the delivery from event bridge to lambda function? Maybe you messed up the lambda permission. So event bridge can't actually invoke your function. So in that case, event bridge is going to retry for 24 hours internally, which is great, but you don't want to lose data after the retry expires, right? So that's why when it comes to things like event bridge and SNS, you can also set a separate DLQ for the delivery so that you catch problems with the delivery as well as problems with the processing. Two separate DQs for that or maybe you want to combine them into one. But regardless, you also have to think about what to do when it comes to replay those messages. Just having a DRQ is to take in a box is not good enough. You also have to think about what you want to do once you have captured something as well. Moving on, I guess the point here is that when it comes to reliability, everyone wants the best, especially stakeholders. Why can't you just always give us five nines or nine nines? The thing they often don't understand is that every nine you add is going to be about 10 times more expensive. So that's something that often times you need to really explain to stakeholders that yeah, we all want to do our best. We're not giving you five nines or six nines, not because we don't want to or we we're not very good at our jobs, but because it's a lot of more work, a lot more expensive. All right, so back to what I was talking about in terms of offloading heavy computation from your API functions to background tasks. That G is great for things that's fine and forget in nature. But what happens if the client actually wants a response, wants something to come back, you say, okay, we've done the computation. Here's result. A nice pattern here you can use is what we call a decouple invocation. So this is whereby we essentially make API call from the client to the back end to say please do something like process a video or what have you and then that API function is going to just say okay y fine we're going to save that as a task say in Dynam we're going to quy up in the background. So that's another thing where we're going to mark it as not ready and then we're going to have we're going to respond to the original caller with a 202 to say here is a header for the location. So this is where you're going to find the result once it's ready. And in the background, in the meantime, we're going to do that background processing. So this is where we're going to encode the video. We're going to do what have you any sort of heavy computation we're going to do. And the meantime, the client is going to keep polling say, are we there yet? Are we there yet? Are we there yet? And no, we're not. So we're going to keep returning 202 with a header. And then eventually when we're done, we're going to mark the database record and say, okay, the result is here. It's ready. So the next time the client pose, we're going to return with the actual value. So this is a quite a nice pattern, quite a common pattern people use to to do the fact that you may have to do long running processes that that you don't want to hold the user while he's doing that. If you don't want to do polling, you can also use websockets instead. So you do some kind of a pushbased model. But if you don't want to run servers just so that you can have push notifications and the websocket with AWS, there's also a bunch of options. You can have websocket servers services without actually running any websocket server yourself. You can use appsain subscriptions, apps events API, API gateway has got its own websockets thing as well as IoT core. So quite a lot of different options to get that serverless websocket when you need to. But did you catch something in the diagram earlier? Because we also have a distributed transaction. Our API function is doing two things. It's writing to the database and then it's queuing something up. What happens if the second action fails? We kill something up. We try to, it failed. Now what do we do? Ideally, we won't have to roll back the database record and then respond to the cord and say, \"Hey, sorry, we can't do it right now. Please try again later.\" But then that means we got dist transaction. So how do we do it properly? The saga pattern is really good way to implement the proper trans distribute transactions in your system. So for something like a business booking like host holiday booking you may have multiple steps and I can capture the different steps as lambda functions and then I can orchestrate that with step function state machine so that we in the happy path we're going to say take a payload to say book some holiday in Dublin from from London to Dublin we're going to book a car as well. So for the happy path everything flows through just fine. Book the hotel you book the flight you book your rental car and then you finish. If the first thing you try, you failed. Okay, we're just going to roll back whatev"
+}</script>
+	
+
+<meta name="build" content="565e98c686e1">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low hx-long" data-brand="sreday" data-city="amsterdam" data-3d="on" style="--e1:19.04;--e2:12.92">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/amsterdam/0.webp?v=4af5b93678" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/amsterdam/1.webp?v=340dff8dcf" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/amsterdam/2.webp?v=4e501948e7" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/amsterdam/3.webp?v=f7b864e814" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/amsterdam/4.webp?v=23e17c63b0" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/amsterdam/5.webp?v=921885e142" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday Amsterdam: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">ING Cedar,</span> <span class="hx-at">Amsterdam, Netherlands</span></p>
+		<p class="hx-sub">November 7 2025</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/amsterdam/amsterdam.bin?v=9231f2c9a5"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Day</dt><dd>1</dd></div>
+			<div><dt>Speakers</dt><dd>24</dd></div>
+			<div><dt>Tracks</dt><dd>2</dd></div>
+			<div><dt>Attendees</dt><dd>260</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK5ujePONhHm-NsSKUeGvF1J" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title is-mid text-center mb-4">Patterns and Practices for Building Resilient AWS Serverless Applications</h1>
+    <p class="talk-line aeo-hidden">Talk by Yan Cui (Lumigo) at SREday Amsterdam 2025 Q4, November 7, 2025, Amsterdam.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Yan Cui.webp?v=d44faa9eb5" class="card-img-top rounded-0" alt="Yan Cui"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/theburningmonk/" aria-label="Yan Cui on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Yan Cui</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Lumigo</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> Good afternoon and thanks for coming to this talk. Hey Helento, thanks for talking about multi because that's something I'm going to be talking about as well. The dictionary definition for resilience is not that you never go down but that it's about your ability to basically bounce back whenever you had a bit of a setback, bit of a problem. The whole thing is centered around the recovery part not that oh you never go down because failures are going to happen. as Voggo the CTO for Amazon famously said that everything goes down well everything blows down all the time it's just a fact of life right we can't really do much about that but we still want to build applications that is resilient that can quickly recover whenever we've had a outage or problem so that's where you've got for a fact that when you've got the servers running in your data centers they are going to have problems all the time but we can build systems that are more resilient to those kind of problems where you got a single server has got a limited set of CPU, memory, network bandwidth, and so on. And you've got lots of users all making the same requests to the same server, then at some point you're going to use up all of those resources. And so we're going to often see this kind of hockey stick kind of traffic pattern, not so much traffic pattern, but latency pattern whereby once you get saturated on CPU and what have you, then latency is going to go up for all the concurrent requests that the server is handling.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=80" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:20</a> Suddenly all of the users you're going to see no slow response from your application. So we know for decades don't know run your application on a single server. And this is the thing that really kind of makes me laugh whenever I hear people talk about oh don't go to the cloud just rent a $5 a month of VP virtual machine. It's not exact same thing right because you got a one machine yeah sure you can handle your workload today but if you go down the one machine having a problem that's it you're screwed. So we can run stuff on a data center across multiple servers that is going to give us more availability more uptime but then data centers go down like that time when Amazon I think again US1 lost one of his a because there was like a storm cloud so the cloud lost power because of cloud so we we can't just run in a single data center multiple machines that's good but single data center not good enough so we move up another layer we run across multiple data centers We got multi-AZ that talked about, but that's still not good enough because the entire regions across multiple data centers can still go down as we saw just what two weeks ago when pretty much half the internet went down with USS1 on AWS and it's always US one by the way. The best way to avoid to to avoid some of these regular downtimes from AWS regions going down is just not use one. Second better one way would be to just run your application across multiple regions.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=165" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:45</a> Going to talk more about this later as the gentleman earlier asked question about one or just go multi-reion. The good reason for not doing that is because it is really complex. It adds a lot of complexity and cost. I'm going to talk a little bit more about some of the practical things that I did in previous work where we had to go across multiple regions, three regions and some of the challenges that comes with that. But that just one dimension of where you're hosting or running your services, there's another dimension to consider. So where we have a distributed environment where you got microservices, maybe one have to talk to another and then another have to talk to another one when it comes to serving user requests. So this is okay where you can have a cascade issues whereby if one of the service is having an issue having outage maybe it's not even their fault maybe it's one of the vendors that they're working with is having an outage then that can still cascade through your entire system whereby other services including those that are serving user request is going to have a problem and of course customers not going to like it and they don't they're not going to blame your vendor they're going to blame you that your service is down and this is where when we have microservices with lots of different interconnections, this is a very common problem that we face where this kind of cast state failures can bring down entire system just because one share component is having a problem. So my name is Yen. I've been bringing stuff on AWS since 2010 and I've been part of the ads heroes community since 2018 and I focus around the serverless and nowadays I work for myself and helping other customers</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=259" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:19</a> succeed with serverless and building stuff on AWS. In one of my previous full-time jobs, I worked for a company called The Zone, which is what we used to call ourselves the Netflix for live sports streaming. I was a principal engineer engineer there like 2019. And one of the famous sayings in the sports cycle is that there's no better ability than availability. And that's also equally applicable to live streaming because with on demand content, if you're down, fine, no one's happy, but then they can at least come back later and watch it again. But when you do live sports, live events, you don't have that luxury. If you're down, there's no value for somebody coming back later to re-watch a recorded of events. So that's why when I was at zone, we thought really hard and long about availability and it was at the top of our priorities when it come to our engineering charter.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=310" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:10</a> And when it come to thinking about you having a mental model about availability, I really love this diagram from I'm pretty sure I'm pushy fried where he breaks down how you think about availability in four kind of general quadrants in terms of thinking about having loose coupling, having isolation, latest control and around supervision and error handling and so on. I'm going to touch I'm going to try and touch you on most of this in the next 30 minutes or so and how this apply to the context of building serverless applications. The good thing about using serverless and lambda in particular is that you get pretty good isolation out of the box because every single request is executed on an isolated execution environment which means if one of the user request fails is not going to bring down any other concurrent request that's being handled by the system. Okay. And if you're building like a API, you're using API gateway and lambda, then uh well, you're also going to get multi-AZ out of the box and you only pay for usage because both those services charges you based on the requests you receive your process not by uptime. So whereas Renato talked about oh if you got multi you have to think about the cost for data transfer but also additional redundancy the value of using managed services like API gateway and lambda is that you don't pay for those directly. you pay for the I guess the premium in terms of the per request cost when you're running at a high scale but when you're not doing thousand requests per second that often times you get much a lot of value and paying less in the process as well and</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=404" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:44</a> if you're using say really common setup where you have API gateway talking to lambda and having dynam as your database then which by the way also has got multi-AZ so your store your data is stored across multiple availability zones you can then also take a step further and make it multi-reion by making your downb tables global table so that AWS is going to synchronize your data updates across the different copies of your database across the different regions. There's some specific caveats to that especially going to be processing events from those down streams in a way that's also multi-reion. going to talk about that in a minute when we touch multi-reion active setup. But the point here is that when you see serverless technologies like API gateway, Dynamob and Lambda, you get that good baseline of resilience in terms of having that multi out of the box. But the thing to think about now is that for all of these managed services, there are different throttling limits and they're everywhere in along your entire core chain, right? user request comes in, you've got throttling link for API gateway and then for Lambda and then for DM DB and the annoying thing is they don't match up in terms of like a timeout you get. API gateway has got a hard limit of 29 seconds for your integration. Lambda can run for up to 15 minutes and if you're doing some kind of event processing or message processing then SQS has got a default visibility timeout of 30 seconds. So if your processing thing took longer than 30 seconds or your visibility timeout then you're going to get the same message</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=497" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:17</a> again then that's going to all mess up all of your item potency stuff which you have to you have to think about that as well. So the general recommendation for from AWS is that when it comes to SQS visibility timeout, you want to set it to be about six times of your lambda function timeout to make sure that when that task becomes available again in the queue is already been pro is definitely being processed the first time around. A common question I get is when you've got APIs and that need to respond to user requests quickly. What happens if you have some kind of a long running thing is heavy computation. How you can make sure that happens without forcing your API to time out because API gateway can only run for 29 seconds even though your function can run for longer. A common pattern is that instead of doing all that heavy computation in that API function, I'm going to offload it to a queue and then have another function pick it up. So that function can run for 15 minutes, can do all the heavy computation or what have you. And because it's based on a from coming from a queue, you can then also better handle problems with say downstream systems and you've got problems with whatever you're calling in order to process those events. And you also have a DQ as well so that if the problems with say a message persist, you're not going to lose any data. That's all great, but one thing that people often don't think about when they have all of this set up is that it's great to have a DLQ, but what happens when you've got a message in the queue? What do you do to reprocess those messages? So, luckily nowadays when it comes to SQS and its</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=591" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:51</a> own DLQs, you can just make API call SQ. But notice a small print where it says this only works if you're redriving a DLQ back to a source Q. So that works when you've got SQS triggering a lambda function. So you got your own DLQ for that source Q. But what you happen when you don't what happens when you say oh I'm not using SQS to drive my lambda function. I'm using say event bridge or SNS or something like that. But I still want DQ right to capture anything that my function can't process despite all the retries. Now I've got a DQ there or preferably using a lambda destination. What do I do those DQ messages? Because I can't just use API calls red them to to somewhere. There's no like source queue here. So what do we do about that?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=640" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:40</a> But firstly, what do we use to capture as a DQ to capture those fail messages? Because with lambda, you've got the DLQ itself, the mechanism DQ, but you also have the lambda destinations. Specifically, you've got on failure destinations. And nowadays you should prefer to use a lambda destinations instead of DLQ. The reason for that is because when you come to DQ your function gets triggered by say event bridge multiple times you fail every single time. Your DQ is going to capture the message that you couldn't process including what the original payload was but it doesn't tell you why you failed. So this requires you to have a good observability setup so that you can go from this whatever the payload you capture to whatever's in your logs in your metrics in your everything so that you can figure out when I see this message in the DLQ what was the reason that it was is there why did we fail the first three times whereas with lambda destinations with the on failure destination when you point to a queue you're going to get some metadata the come context so what function was triggered and how many times it was retrieded. and still failed but import and also the original payload but importantly you're also going to get the list for the unfail errors the last stack trace and error message for the last time you tried to process this message and you failed. So this allows you to see quickly at a glance, okay, we have a problem with the message, but also what was the problem? Why couldn't we process it without having to go back to your logs and metrics to figure out if there was a issue around the same</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=734" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:14</a> time? So that's why you want to prefer lambda destinations over DLQs nowadays. Uh but regardless of what you use, you still have this problem of needing some way to replay those fail messages that you've captured in the DLQ. So the way I' I often do this is one or two options. Number one is for my on failure or destination queue. I've got another lambda function subscribe to it, but I leave it as disabled. So when messages go in there, I don't process them right away because chances are it's going to fail again anyway. But I'm going to set up an alert so that I know whenever a message is in the DQ, it gets flagged in the message in say Slack or what have you. Then I can then manually enable that connection so that you start pulling the messages and reprocess them and to make sure that because the payload may look different. So I have different function that unpacks the original payload and then reprocess them with some shared business logic. The other option is instead of having this a separate function, I will use something like event bridge pipes to then pipe the fail messages from the DLQ back to the original function. If the payload is different because I showed you earlier with a lambda destinations, it wraps your message in other envelope. Right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=806" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:26</a> So I can have a transformation lambda function to unpack the message and then when pass it back to the original function. Which one do you prefer depends on couple CT variables you may have think about in terms of do I want to see metrics for the reprocessing function separate from the original function and so on but either way you want to think about circular execution because what you don't want is to leave that open running all the time and so you're always in that loop is always failing always retry always failing again and again so when you do this is something that you want to do manually to enable it when you want to reprocess the fail messages but when you're done disable the connection again All right, so back to this. There's still another point of failure where we haven't quite considered yet. We considered what happens when our functions can't process a message repeatedly. So we have a DQ for that. But what happens if there's a problem with the delivery from event bridge to lambda function? Maybe you messed up the lambda permission. So event bridge can't actually invoke your function. So in that case, event bridge is going to retry for 24 hours internally, which is great, but you don't want to lose data after the retry expires, right? So that's why when it comes to things like event bridge and SNS, you can also set a separate DLQ for the delivery so that you catch problems with the delivery as well as problems with the processing. Two separate DQs for that or maybe you want to combine them into one. But regardless, you also have to think about what to do when it comes to replay those messages. Just having a DRQ is to take in a box is not good enough. You also have to think about what you want to do once you have</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=899" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:59</a> captured something as well. Moving on, I guess the point here is that when it comes to reliability, everyone wants the best, especially stakeholders. Why can't you just always give us five nines or nine nines? The thing they often don't understand is that every nine you add is going to be about 10 times more expensive. So that's something that often times you need to really explain to stakeholders that yeah, we all want to do our best. We're not giving you five nines or six nines, not because we don't want to or we we're not very good at our jobs, but because it's a lot of more work, a lot more expensive. All right, so back to what I was talking about in terms of offloading heavy computation from your API functions to background tasks. That G is great for things that's fine and forget in nature. But what happens if the client actually wants a response, wants something to come back, you say, okay, we've done the computation. Here's result. A nice pattern here you can use is what we call a decouple invocation. So this is whereby we essentially make API call from the client to the back end to say please do something like process a video or what have you and then that API function is going to just say okay y fine we're going to save that as a task say in Dynam we're going to quy up in the background. So that's another thing where we're going to mark it as not ready and then we're going to have we're going to respond to the original caller with a 202 to say here is a header for the location. So this is where you're going to find the result once it's ready. And in the background, in the meantime, we're going to do that background processing. So this is where we're going to encode the video. We're going to do what have you any sort of heavy computation we're going to do. And the meantime, the client is going to</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=991" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:31</a> keep polling say, are we there yet? Are we there yet? Are we there yet? And no, we're not. So we're going to keep returning 202 with a header. And then eventually when we're done, we're going to mark the database record and say, okay, the result is here. It's ready. So the next time the client pose, we're going to return with the actual value. So this is a quite a nice pattern, quite a common pattern people use to to do the fact that you may have to do long running processes that that you don't want to hold the user while he's doing that. If you don't want to do polling, you can also use websockets instead. So you do some kind of a pushbased model. But if you don't want to run servers just so that you can have push notifications and the websocket with AWS, there's also a bunch of options. You can have websocket servers services without actually running any websocket server yourself. You can use appsain subscriptions, apps events API, API gateway has got its own websockets thing as well as IoT core. So quite a lot of different options to get that serverless websocket when you need to. But did you catch something in the diagram earlier?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=1053" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:33</a> Because we also have a distributed transaction. Our API function is doing two things. It's writing to the database and then it's queuing something up. What happens if the second action fails? We kill something up. We try to, it failed. Now what do we do? Ideally, we won't have to roll back the database record and then respond to the cord and say, "Hey, sorry, we can't do it right now. Please try again later." But then that means we got dist transaction. So how do we do it properly? The saga pattern is really good way to implement the proper trans distribute transactions in your system. So for something like a business booking like host holiday booking you may have multiple steps and I can capture the different steps as lambda functions and then I can orchestrate that with step function state machine so that we in the happy path we're going to say take a payload to say book some holiday in Dublin from from London to Dublin we're going to book a car as well. So for the happy path everything flows through just fine. Book the hotel you book the flight you book your rental car and then you finish. If the first thing you try, you failed. Okay, we're just going to roll back whatever credit card payment we taken. We took the payment but we couldn't make the reservation. All right, we're going to roll that back and that cancels that for the hotel booking. But what if you're like second you you done a hotel but now you try to book the flight and that fails. So now you're going to roll back the flight booking and then you roll back the hotel booking and then you cancel the entire rest transaction and so on and so forth. So saga pattern is great for those business critical workflows. But for like really simple cases where I've got a single piece of</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=1146" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:06</a> code that just calls just two things. I don't want to bring this in. This is quite a heavy thing, right? A lot of complexity for small things. So another way to think about this is can we play some games and can we just architect the problem more way by removing the transaction from our code. So one way to do this is instead of doing that function that having that function do two things, we just have it write to the database and rely on the Dynamo DB stream to invoke a second function to carry out the second part of that leg. Okay, so we can just have the the code be saved in Dynam DB have that trigger lambda function via the stream and then put stuff in a queue or even better just do it right there and then instead of having to offload it to another queue because the DB stream is totally a queue for your application. Now this is where okay we are doing something to improve things but then everything we do have got a additional phase you got to think about. So download streams has got a data retention of 24 hours should be enough most cases but if it fails we want to find out something is wrong before we lose data. So I need to have good alerting in place to let me know whenever there's a problem. I can also set up DQ for the download stream so that if you try to invoke my function and it keeps failing after the maximum retries then I can also capture that in the in the VQ. However, the messages that you capture in the queue from the Don DB stream and the Kinesis streams do not have the actual payload for the event, only a pointer, which is why it's very important that you must fetch the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=1240" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:40</a> payload from the stream while the data is still there before they expire. And with dynamic streams, you only have 24 hours, which is why you also want to be careful with the maximum max times you set. You want to make sure that your max attempts combined with the processing time allows time for you to go back to the queue. The stream to fetch the data before they expire. Otherwise, you're going to keep trying until you either reach the the time limit or the data is no longer available. At which point having that message in the DQ means nothing because you already the data is already lost. It's already gone. Another thing to consider is that with down and deep streams is got this retry until success behavior which can be really useful if say the problems tend to be your downstream systems. They tend to have outages every now and then. So this retry and success is great because we're going to process things when it's good when it's down while we just can't process anything but once they're back online we just go back to where we were and just keep going. makes things a lot simpler but it can also then become a problem if you have poison messages. If the point of the if the messages that you want to process are important but not that important not important enough that you want to just hold off the whole thing that nothing gets processed then you got to think about what do we do with poison messages that's where with the event source mapping setting for lambda you can configure uh split batch on error so where invocation fails you can then split that big batch into small half and half again until it finds a one poison message and then it starts counting the maximum retries</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=1333" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:13</a> The problem of this is that now successful messages in the same batch is going to get retrieded along with as the system try to find the poison message which means you really do have to think about it then potency which is something you should be thinking about regardless because with most of the event triggers for lambda for asyn invocations they're all at least once delivery so you should always be thinking about item potency the next dimension to think about is in terms of retries so you got all of your functions scale really really quickly you can go from zero to thousands of concurrent invocations instantly that's great but if that system is having a problem all the invocations fail and now you want to retry okay double the request and then the more things are also trying to process things again they all fail and all retry so this poor server is having problem is being bombarded by original requests and retries and more original requests so this is what we call a retry storm so to prevent this from really breaking down taking down systems and not allow them the time to recover cover. We want to think about things like circuit breakers. Very common pattern for improving availability and uptime. So that uh we're going to try things a few times. We're going to see if it works.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=1403" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:23</a> If it still doesn't work, we're going to check the circuit and stop the request to go into that service. And then we're going to every now and then we're going to check okay. Okay, we going to fail fast. But every now and then we're going to allow one request through to see is it back yet? Is it back yet? And if it is, then okay, let's assume things are back to normal. If not, we're going to keep the circuit closed. Sorry if it succeeds, we're going to close the circuit. Otherwise, we're going to keep the circuit open. But where do you keep the state of that circuit? Two solutions that comes to mind when it comes to lambda. One, you just keep it in the lamb the memory of your lambda function, which means there's no external dependencies. But it does mean that every single invocation, every single execution environment have to independently find out that a service is down. So it takes you longer to figure out a service is down and we should stop making requests to it. or the more common and the subject more common approach is to save that state in Dynam DB. The good thing is now you can find out pretty quickly as soon as there's a problem. Everyone just check the DB table. However, now you've got another thing that potentially needs a circuit breaker to protect. So which one do you use is depending on your situation. Do you want to optimize for faster time to discover there's a problem or do you want something that's more cheaper and easier to handle? So the last one I talk about is a multi-reion active active. So this is something I spent a lot of time thinking about and doing when I was a zone with APIs. This is simple I already talked about earlier. You have your roof in front of your API and you just go okay multiple regions every region has got the same setup API gateway lambda dync</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=1496" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:56</a> have a global table set up all great but how do you get a data in the table in the first place? This is serving requests. All right fine. But then how do you get a source data into table? What if first to feed the data into database so that we can have some kind of routing through root registry that when the region is down you automatically route to other regions. This is where say imagine you've got the SNS being that kind of the initial trigger that triggers a bunch of data processing that feeds data in your database. In your single region you're going to be subscribed to both source regions. So your injection happens in different regions. So imagine you've got other multi-reion APIs that feeds data into the system and then publish events into the local event bus or SNS topic. You subscribe to both of them in a single region and that feeds your regional database and your API. Okay, so if one goes down, okay, doesn't matter.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=1546" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:46</a> You got events coming from the other region. And then the problem, the challenge here is that you can potentially get the same event from both places from both regions because chances are you want to process all the way from the beginning injection point in multiple regions. So chances are you're going to get two events, one from each region. So you need to do some dduplication in your system to make sure that you don't create duplicate records and then replicate the whole thing across multiple regions. the same event processing pipeline copied into another region subscribe to both regions in the same at the same time and have global tables set up in the middle so that everything is written to the same set of DB tables that that's replicated across multiple regions. So this way if one region goes down and doesn't matter all of your event processing are happening in the other in both regions and they all subscribe to the alternative event source so that your API is going to be working even if the entire region goes down not just whatever you know for feeding the data into the system it doesn't matter because we still have a functional region that is feeding the data into the system and also providing APIs to serve the user request at the same time. So this is the pattern you go across I go through when it come to implementing multi-reions for both APIs which is easy part but also the data processing part. It's great in terms of improving the availability uptime but also add a lot of complexity and also quite difficult to test. Can't say we ever figured out a really nice way to easy way to test this multi-reion setup without doing a lot of manual work to</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/f1HYot7XN38?t=1639" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">27:19</a> set up the right conditions for things to to happen. So in summary when I think about the resiliency in terms of building serverless applications I think about the infrastructure level I think about the application architecture level but also the people and processes. Great thing about serverless is that you get that resiliency at the infrastructure level pretty much for free because ads is doing all the chaos testing they're doing the multi and all of that stuff for you but there's still a lot of things to do in the application level as you saw already. Everything you do has implications on your availability and uptime and everything you do to improve that has got knock on effect you got to think about and we haven't even talked about things like chaos testing or things like having fallbacks if in terms of a service kinesis is down can I use SQS instead or vice versa and also for people and processes that's where you want to run game days to then really test okay your system is great but is your people ready for it do you have processes in place to handle real downtime uh so this Again, going back to that point that every extra nine you're going to add to your availability is going to be 10 times more expensive. And so, everyone want to do the best they can, but you have limited budget, time, and energy. So, focus them on the places, the workloads that actually deserve the those extra effort and cost and investment that going to give you the extra nine. And that's everything I've got. Thank you very much.</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>Lambda provides multi-AZ support out of the box, but even then, things can still go wrong in production.</p>
+<p>Region-wide outages and performance degradations can render your applications non-responsive. And what if you're dealing with downstream systems that aren't as scalable as your system and can't handle the load you put on them?</p>
+<p>The bottom line is that many things can go wrong, and they often do at the worst of times. The goal of building resilient systems is not to prevent failures, but to design systems that can withstand them.</p>
+<p>In this talk, we will examine several practices and architectural patterns that can help you build more resilient serverless architectures, such as multi-region design, employing DLQs and surge queues and cell-based architectures.</p>
+<p>We'll also explore how chaos experiments can help us identify failure modes before they happen in production.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p>Yan is an experienced engineer who has run production workload at scale on AWS since 2010. He has been an architect and principal engineer in a variety of industries ranging from banking, e-commerce, sports streaming to mobile gaming. He has worked extensively with AWS Lambda in production since 2015. Nowadays, he splits his time between advancing the state of serverless observability as a Developer Advocate at lumigo.io and helping companies around the world adopt serverless as an independent consultant.</p>
+<p>Yan is also an AWS Serverless Hero and a regular speaker at user groups and conferences internationally. He is the author of Production-Ready Serverless and co-author of Serverless Architectures on AWS, 2nd Edition. And he keeps an active blog at theburningmonk.com and hosts a serverless-focused podcast at realworldserverless.com.</p></p>
+              </div>
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/f1HYot7XN38?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/f1HYot7XN38/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/f1HYot7XN38" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.ing.com/Home.htm" target="_blank"><img src="../sponsors/ing.webp?v=1da170d645" style="--trim:35%" alt="ING"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://imply.io/" target="_blank"><img src="../sponsors/imply.webp?v=32ce340e5b" style="--trim:33%" alt="Imply"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.meetup.com/amsterdam-java-user-group/" target="_blank"><img src="../sponsors/jug-amsterdam.webp?v=5b6252af77" style="--trim:14%" alt="JUG Amsterdam"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK"><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU" checked><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

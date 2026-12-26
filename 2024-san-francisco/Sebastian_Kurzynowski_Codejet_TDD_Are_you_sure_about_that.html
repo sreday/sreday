@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Sebastian Kurzynowski: TDD: Are you sure about that? | SREday San Francisco 2024</title>
+	<link rel="canonical" href="https://sreday.com/2024-san-francisco/Sebastian_Kurzynowski_Codejet_TDD_Are_you_sure_about_that">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Sebastian Kurzynowski: TDD: Are you sure about that? | SREday San Francisco">
+	<meta property="og:description" content="Test-Driven Development (TDD) gives you the peace of mind to sleep well, knowing your code is robust and reliable. By writing tests before the implementation, you ensure that each change meets the...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2024-san-francisco/Sebastian_Kurzynowski_Codejet_TDD_Are_you_sure_about_that">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/8f06ea9d767d9760.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/8f06ea9d767d9760.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Sebastian Kurzynowski: TDD: Are you sure about that? | SREday San Francisco">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Sebastian Kurzynowski: TDD: Are you sure about that? | SREday San Francisco">
+	<meta name="twitter:description" content="Test-Driven Development (TDD) gives you the peace of mind to sleep well, knowing your code is robust and reliable. By writing tests before the implementation, you ensure that each change meets the...">
+	<meta name="twitter:image" content="https://sreday.com/og/8f06ea9d767d9760.jpg">
+	<meta name="twitter:image:alt" content="Sebastian Kurzynowski: TDD: Are you sure about that? | SREday San Francisco">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Test-Driven Development (TDD) gives you the peace of mind to sleep well, knowing your code is robust and reliable. By writing tests before the implementation, you ensure that each change meets the...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "TDD: Are you sure about that?",
+ "description": "Test-Driven Development (TDD) gives you the peace of mind to sleep well, knowing your code is robust and reliable. By writing tests before the implementation, you ensure that each change meets the requirements and works as intended, reducing the anxiety of unexpected bugs. TDD also enhances the requirements stage, as it forces clear, precise specifications, leading to a more predictable and controlled development process.",
+ "thumbnailUrl": [
+  "https://sreday.com/2024-san-francisco/teasers/Sebastian%20Kurzynowski.png",
+  "https://i.ytimg.com/vi/gVGzczPdq_A/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/gVGzczPdq_A",
+ "url": "https://sreday.com/2024-san-francisco/Sebastian_Kurzynowski_Codejet_TDD_Are_you_sure_about_that.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2024-07-27T09:00:00-07:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2024-san-francisco/#event",
+  "name": "SREday San Francisco 2024",
+  "url": "https://sreday.com/2024-san-francisco/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Harness HQ",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "San Francisco",
+    "streetAddress": "55 Stockton St, San Francisco, CA 94108, United States",
+    "addressCountry": "USA"
+   }
+  },
+  "startDate": "2024-06-22T09:00:00-07:00",
+  "endDate": "2024-06-22"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Sebastian Kurzynowski",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Codejet"
+   },
+   "sameAs": "https://www.linkedin.com/in/sebastian-k-799371126/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday San Francisco 2024"
+ ],
+ "transcript": "so my name is Sebastian I'm from Poland I'm here today to talk with you about um code quality and the standards that we use uh when we want to develop something I have like around 10 10 years of experience as a freelancer I spent most of the time in fintech projects I started as a back end developer then front end developer then I started working as well with um cloud services and then somehow I became the soft architect basically today I'm the CTO of code this is the startup for one and a half year we on the market we won product hunt last year with our idea and uh we are visiting with my friend co-founder Patrick uh for this two weeks San Francisco to share the knowledge to uh meet new people and we are really excited that we have the opportunity to be here today so test driven development normally we can think about uh using basically the good standards to create the code or the solutions but um after a while I realized this is basically some kind of Switched mindset that we that helps for us to perform better and it's not only about the coding but I will explain all of it soon so there is one way to do something quick and as Uncle Bob said this one way is to do it right basically so we always think like okay let's uh do it fast and then we can improve that or fix that uh basically it always uh it is always preparing ourselves for failure so for sure we need to be focused on the best solution at the moment that we can provide but it cost extra time and we know about it let me just open one more thing okay hope you can see my mind map okay so we can jump better so this is the startup I'm working uh on with my uh co-founder Patrick is sitting there and we basically just take the design from figma and change that into the static website so this is our goal for now but I'm here to talk about test driven development uh in last almost 10 years I've been lecturing about the frontend and backend Technologies at the private bootcamps and as well I'm teaching on a university and I'm teaching young entrepreneurs about how to uh create startups following the alen startup methodology and uh total quality management and as well uh all the um practices that help for them minimize the costs and um maximize the value that they they can provide for the for the customers for the clients so my my the joke with my friend that the joke that we made with my friend was that test driven development is is for people that basically they don't believe themselves like when you think you make you make uh some mistakes then basically you should use this test driven development and it's funny but the TRU is our brain we want to believe that our brain Works in amazing ways and uh we design amazing processes but after a while I find out in most of the cases we basically developing new features using Brute Force so we are trying something and push it forward a little bit Push It Forward a little bit and we are improving and improving and this process cost us lot of energy so we need to we need to think about yes fundamental questions of development so these are the questions or dilemma that I have basically constantly and every time I talk with my team I always ask about these things because in our company we decided to use test driven development since day one and thanks to that we had a really great um outcome from that because today the people are not afraid to do aactor of code because if you have everything covered in tests then you are not AF afraid to refactor anything you know uh what parts of the codes will can be impacted by the changes you did in the code because all the test will show you all the dependencies that you couldn't predict before so how do we ensure our changes don't break exist existing functionality so normally we believe that we understand everything but when we think about um chaos engineering we know we have two types of complexity the complexity the complexity that we know about and the complexity and the complexity that we don't know about so it's basically For Us hidden so that's why uh that's why we can never be sure how the changes that we are making in the software in the architecture basically can impact other modules it cost us lot of and why does the complex logic often load lead to sleepless nights it's more like when we are preparing some difficult solution then basically we we have we are at least two act actors at at the same time so we are someone that is designing the process so I'm right now designer I'm thinking how I should create something so this is the my first rooll but the second Ro is I'm the tester right now because I need to somehow be sure that the small steps that I'm doing to achieve my goal they are working and they are really directing me to the goal so I need to work in two roles as a designer so as a designer developer someone who will think about all the cases that I should cover and as well I work as a tester of it so I need to think about okay how to test that how can I uh is it really work should I move forward or should I improve that somehow or should I go back little bit so this is why basically when we don't automate our tests during development it can give it can uh give us a sleepless nights because our Ram when you there's a great book about uh about how our brain works and it's called getting things done and uh in this book uh there is comparison of temporary Tempo temporary memory from the computer with our brain so basically when we have too much processes in our brain so we are switching constantly between these two roles like like the designer and the tester then we basically use lot of let's call it brain kilobytes for you know only switching and because of that we whenever change we will do we need because yeah let's see little bit deeper first these two roles so basically when I'm developer I work on the solution I design solution I improve solution I keep tracking of work what means I focus okay I have three definition of done points already done I need I can move to fourth or fifth and it means that I need to keep track all of these things basically in my head in most cases when I work uh on the same ticket as this QA specialist I think about test solution what I should test it how I should prepare the data for that and I do it constantly so I spent eight hours working in this this way I'm really exhausted at the end and for example when I work on the ticket on some simple ticket and I need to prepare the data for that then I want to change something I need to retest that and then I will change something they I need to test that so basically I had to test the same part of functionality during the day like 100 times but if I write first the test for that I will write the test once and then I can write the functionality that can feel uh that can pass this test but we will move to that little bit later what is important here when we are designing and building processes for us is very important to keep our brain clean to have like 100% of CPU at the moment to focus on one thing that's important for us so designing new Pro designing new solution or thinking about uh all the external dependencies that we need to cover on or thinking about the business requirements that we should be focused on instead of jumping from one from one uh role to the another every 5 seconds because as I said the only The Brute Force itself is quite power consuming for us so this is the question are we just designing or just hacking through our problems and you want to believe that we you want to believe that we are just thinking about it and it's like bum we have the idea we can we can somehow solve our problem but in most cases like yeah there is a small Sparkle but we can but it's only ignition to start work so we still need to somehow move it little bit and change some implementation and test it many times and in the end unfortunately we are using brute force of course if we spend little time to think about it so how we can how it should work I I really love uh the Tesla engineer and he always he had all the models in his head basically so he just focus on on this visualization because the power of his brain was was very powerful and uh thanks to that he was able to create prototypes in his head but unfortunately not he yeah he hasn't have any social media then so basically probably that can help for him but not for us so we have Brute Force but when we invest that time in designing stage like before we start writing anything or creating we can call it basically the soft Brute Force so we can start you know from not from like yeah we just need to write the software to open the window so first we will take the nce and Hammer because it will be Brute Force but okay we can see how we can open the window at the beginning so this is this kind of uh soft brute force and how can we be confident our code will work tomorrow and I'm quite sure we all know that nobody can be confident about that yeah like there is infinite number of scenarios where something goes wrong and we cannot predict all of them we can be prepared on uh something that's in most cases occured in our company or the competitor's company but still there is you know this uh Black Swan so basically yeah we cannot be prepared for the black ones at all and what is else quite important when we develop new stuff is this constantly this question is it my fault or or there are external dependencies this is the the all this always cost lot of pro always cause lot of yeah it's time inefficient basically because um when we don't have any test for our software or our architecture and we we need everything test manually so even before blaming anyone from the external dependencies we should be sure that our code works properly so first of all we need to jump to the features we need to uh do reverse engineering how it should work what was the edge cases Etc and then we can test that and after all these consuming timeconsuming process we can say okay now we can start checking the external dependencies and uh that's why writing test is is so important here because when we write tests we we can be sure that at least our code worked at the moment we wrote these tests and today probably it works the same way at it behaved like one month ago when I wrote this t test and as I said why this verifying if our code Works basically cost lot of time because sometimes we need to find the ticket in jira when we are still working on this product of course read the definition of done and all the comments there is sometimes some stuff that is missing in slack communication so we are don't know how the how we should solve some architecture problems and it was like in the history of slack and then we can just test our and then we can be sure that okay maybe it's not our code fault that the application doesn't work right now and of course yeah do we remember the purpose of our modules over time absolutely not it's like we are developing so many things uh every month every year it's like when I did something like six months ago and I don't have tests for that I basically don't know what it should do yeah it's like yeah I have the naming there I have some kind of comments but for sure the tests are always for me the best kind of documentation I can create because it takes some modules and it gives some input and tests some output so basically everything that is important at the first level of the bugging so why this test driven development saves us a lot of time uh I mean as so uh the the code jet where we work with test driven development because we can quite fast find the root of the problem so as I said if I just if I can just run the test and see um the results that everything in my code works properly then I can like in one minute start searching for the external dependencies like API for example I've been working in 90 Poe uh I've been responsible for creating alarms that can communicate vessels with the operators on the shore and uh I had quite simple task like create some link that can uh redirect uh user from one product to another product and there is the map you need to pass in the link coordinates and uh basically thanks to that the pro the the product page will open and you will see your vessel at the correct position at the correct time it was quite simple but I of course I've been working in I'm working with test driven development for like eight years already it's not like every day so I'm not crazy H but still this is one of my favorite tools to do something good and to do something right so um I decided to write first the tests and what is important I said okay I started writing the test and then I realize I don't know half of the business requirements basically because it's so easy on definition of done when someone from business says yeah it should work like this this and this and we all know that basically we always agree yeah that's simple but when we are starting coding that then we see yeah okay there's like 10 more requirement that should be f through but nobody do that and this it is costed because uh we as Engineers we think little bit deeper we are more focused on these small details we can see more scenarios what can happen and the business side just want to launch something very fast to check the response from the customers so they're not really focused on details of implementation they don't care about it and that's that's okay but still we are the people that should demand all these requirements definition of done and we we need to shoot as many questions as possible and test driven development is something that force you to ask these questions at the beginning because you need to write test first so you need to understand what how your uh software should behave and in the scenario when I was creating this uh links from one product to Second product uh I realized that I don't Know full the spec all all the spec so I ask a product owner and he gives me some uh some information and I tested everything locally of course on my machine works so I deployed that on the on the dev and on the dev basically it didn't work so I realized that there is something wrong but it wasn't wrong with my software let's say uh there are there were basically some uh properties that they shouldn't be empty but they are empty in real life so okay so I improved my tests and I uh pushed the changes I thought it will take around one day but it took about three days working uh this solution and after three days I deployed that and it worked on the dev and after one day the product owner came to me and said Sebastian it doesn't work okay so normally if I don't have this you know very good test for that I would be oh yeah this is my fault okay let's check and uh Then I then spend five hours or six hours investigating my own code because I have the rule because yeah there is like I I always love that there is the uh pyramid of blaming it's like the last the last level is you will find theault in yourself but the first is like external dependencies yeah they are responsible for that so uh so I try to reverse that normally so first of all I'm trying to find the the the mistake in my code and uh how to do it I basically run all the tests so instead of five hours working after 2 minutes I had result that everything works on my side I had mocks of responses of fpf uh API all the data was there so right now I'm sure my code works properly so it took me like 10 minutes to realize that something has changed in the product size side when I was redirecting my user so um the problem was not on my side basically and it took for me like 10 minutes or 20 minutes to find the the problem and uh address the problem and my work was done basically and next week the product owner came in and he said one more time yeah sorry the code doesn't work and I run the test and I found another external dependency in so I spent like 40 minutes but if I don't have this tests I would spend like five hours debugging first day five hours debugging next day so it's all together 10 hours so basically for engineer 5 hours working is like full day of work so I would spend two days just to investigating something that uh was caused not by my code but still I was able to save this time using test driven development so how we how to be more efficient and basically the answer is think first about use cases think think uh first about the business requirements because yeah I working with Engineers I am Engineers we just love to create new toys we just like to do things that basically work and wow it just it is amazing I use the new technology there I use new uh design patterns it is amazing yeah but still we are doing our work because we want to achieve some business goals and this is the most the most important and thinking about use cases thinking about writing proper tests for that can help for us to improve uh deliver delivery time uh we can be more sure about the code that we are creating so basically test driven development and I all I I like really talk about it because uh because test driven development is very simple it's like write test then write the code that pass the tests and then write tests and write the code and this is the loop nothing more but what is important here we can change the test in the future we can change the code it's something like when I create the payment module and I want to uh write first test first tests it's not like I will connect that with the external API and I will demand all the information do the processing it's like first of all I just return the the flag that okay this is true it was paid or it this is false it wasn't paid because then this abstraction and logic inside will be growing and I will just start improving my tests but what is amazing here and what I really enjoy in when working with my team is that our perception of problems and tasks will shift and will change so we'll be more focused at the at from the first minute on the good solution that can really fulfill all the requirements because from my experience leading teams there are scenarios when people having this hardest parts the biggest challenges to the last moment and like they are working on something one week but the the most crucial part for example for the business they're waiting until the first day afternoon so because they are working on the most Pleasant you know simple things and then on the first day it's like you know what I have two very very difficult questions and then they are starting you know uh thinking about the problem that should occur basically on Monday and uh working with test driven development is something that um enforce uh this thinking about the features first because you already started testing that without writing the code or the other solution of course it's not about it's not only about the coding um okay and let's wrap up little bit this uh fundamental talents of test driven development so uh clear requirements and design when I know that today I will be writing the tests first then I will ask a lot of questions about definition of done for some for for the task that I want to make and it really impacts the Sprint plannings because the people they ask lot of questions when they've been uh Uncle Bob as well mentioned um mentioned the process of creating software for Apollo and it was like the the engineers at the at the morning they were writing the tests and there was one day Sprint basically and the rest of the day they were just writing the code that can pass the tests and I can see that sometimes when some people in my team are stucked with something or they don't understand fully the uh the business requirements I'm helping them to write the tests for example so we are sitting together for like 30 minutes and even though sometimes they don't understand what what the code should do when you are finishing writing the tests they can realize aha okay I understand that"
+}</script>
+	
+
+<meta name="build" content="211086846997">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low" data-brand="sreday" data-city="san-francisco" data-3d="on" style="--e1:10.64;--e2:8.14">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/san-francisco/0.webp?v=0fd8069c31" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/san-francisco/1.webp?v=ed710c164a" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/san-francisco/2.webp?v=0a9240232b" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/san-francisco/3.webp?v=eefff76232" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/san-francisco/4.webp?v=649725f11e" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/san-francisco/5.webp?v=7fbcb47b37" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday San Francisco: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">San Francisco,</span> <span class="hx-at">USA</span></p>
+		<p class="hx-sub">June 22 2024</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/san-francisco/san-francisco.bin?v=e51b60078d"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Day</dt><dd>1</dd></div>
+			<div><dt>Speakers</dt><dd>12</dd></div>
+			<div><dt>Track</dt><dd>1</dd></div>
+			<div><dt>Attendees</dt><dd>100+</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK7pQ-1UlTvD01uR42dUr-NQ" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title text-center mb-4">TDD: Are you sure about that?</h1>
+    <p class="talk-line aeo-hidden">Talk by Sebastian Kurzynowski (Codejet) at SREday San Francisco 2024, June 22, 2024, San Francisco.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Sebastian Kurzynowski.webp?v=5ae09bb997" class="card-img-top rounded-0" alt="Sebastian Kurzynowski"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/sebastian-k-799371126/" aria-label="Sebastian Kurzynowski on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Sebastian Kurzynowski</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Codejet</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> so my name is Sebastian I'm from Poland I'm here today to talk with you about um code quality and the standards that we use uh when we want to develop something I have like around 10 10 years of experience as a freelancer I spent most of the time in fintech projects I started as a back end developer then front end developer then I started working as well with um cloud services and then somehow I became the soft architect basically today I'm the CTO of code this is the startup for one and a half year we on the market we won product hunt last year with our idea and uh we are visiting with my friend co-founder Patrick uh for this two weeks San Francisco to share the knowledge to uh meet new people and we are really excited that we have the opportunity to be here today so test driven development normally we can think about uh using basically the good standards to create the code or the solutions but um after a while I realized this is basically some kind of Switched mindset that we that helps for us to perform better and it's not only about the coding but I will explain all of it soon so there is one way to do something quick and as Uncle Bob said this one way</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=94" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:34</a> is to do it right basically so we always think like okay let's uh do it fast and then we can improve that or fix that uh basically it always uh it is always preparing ourselves for failure so for sure we need to be focused on the best solution at the moment that we can provide but it cost extra time and we know about it let me just open one more thing okay hope you can see my mind map okay so we can jump better so this is the startup I'm working uh on with my uh co-founder Patrick is sitting there and we basically just take the design from figma and change that into the static website so this is our goal for now but I'm here to talk about test driven development uh in last almost 10 years I've been lecturing about the frontend and backend Technologies at the private bootcamps and as well I'm teaching on a university and I'm teaching young entrepreneurs about how to uh create startups following the alen startup methodology and uh total quality management and as well uh all the um practices that help for them minimize the costs and um maximize the value that they they can provide for the for the customers for the clients so my my the joke with my friend that the joke that we made with my</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=188" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:08</a> friend was that test driven development is is for people that basically they don't believe themselves like when you think you make you make uh some mistakes then basically you should use this test driven development and it's funny but the TRU is our brain we want to believe that our brain Works in amazing ways and uh we design amazing processes but after a while I find out in most of the cases we basically developing new features using Brute Force so we are trying something and push it forward a little bit Push It Forward a little bit and we are improving and improving and this process cost us lot of energy so we need to we need to think about yes fundamental questions of development so these are the questions or dilemma that I have basically constantly and every time I talk with my team I always ask about these things because in our company we decided to use test driven development since day one and thanks to that we had a really great um outcome from that because today the people are not afraid to do aactor of code because if you have everything covered in tests then you are not AF afraid to refactor anything you know uh what parts of the codes will can be impacted by the changes you did in the code because all the test will show you</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=281" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:41</a> all the dependencies that you couldn't predict before so how do we ensure our changes don't break exist existing functionality so normally we believe that we understand everything but when we think about um chaos engineering we know we have two types of complexity the complexity the complexity that we know about and the complexity and the complexity that we don't know about so it's basically For Us hidden so that's why uh that's why we can never be sure how the changes that we are making in the software in the architecture basically can impact other modules it cost us lot of and why does the complex logic often load lead to sleepless nights it's more like when we are preparing some difficult solution then basically we we have we are at least two act actors at at the same time so we are someone that is designing the process so I'm right now designer I'm thinking how I should create something so this is the my first rooll but the second Ro is I'm the tester right now because I need to somehow be sure that the small steps that I'm doing to achieve my goal they are working and they are really directing me to the goal so I need to work in two roles as a designer so as a designer developer someone who will</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=378" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:18</a> think about all the cases that I should cover and as well I work as a tester of it so I need to think about okay how to test that how can I uh is it really work should I move forward or should I improve that somehow or should I go back little bit so this is why basically when we don't automate our tests during development it can give it can uh give us a sleepless nights because our Ram when you there's a great book about uh about how our brain works and it's called getting things done and uh in this book uh there is comparison of temporary Tempo temporary memory from the computer with our brain so basically when we have too much processes in our brain so we are switching constantly between these two roles like like the designer and the tester then we basically use lot of let's call it brain kilobytes for you know only switching and because of that we whenever change we will do we need because yeah let's see little bit deeper first these two roles so basically when I'm developer I work on the solution I design solution I improve solution I keep tracking of work what means I focus okay I have three definition of done points already done I need I can move to fourth or fifth and</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=474" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:54</a> it means that I need to keep track all of these things basically in my head in most cases when I work uh on the same ticket as this QA specialist I think about test solution what I should test it how I should prepare the data for that and I do it constantly so I spent eight hours working in this this way I'm really exhausted at the end and for example when I work on the ticket on some simple ticket and I need to prepare the data for that then I want to change something I need to retest that and then I will change something they I need to test that so basically I had to test the same part of functionality during the day like 100 times but if I write first the test for that I will write the test once and then I can write the functionality that can feel uh that can pass this test but we will move to that little bit later what is important here when we are designing and building processes for us is very important to keep our brain clean to have like 100% of CPU at the moment to focus on one thing that's important for us so designing new Pro designing new solution or thinking about uh all the external dependencies that we need to cover on or thinking about the business requirements that we should be focused on instead of jumping from one from one uh role to the another every 5</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=570" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:30</a> seconds because as I said the only The Brute Force itself is quite power consuming for us so this is the question are we just designing or just hacking through our problems and you want to believe that we you want to believe that we are just thinking about it and it's like bum we have the idea we can we can somehow solve our problem but in most cases like yeah there is a small Sparkle but we can but it's only ignition to start work so we still need to somehow move it little bit and change some implementation and test it many times and in the end unfortunately we are using brute force of course if we spend little time to think about it so how we can how it should work I I really love uh the Tesla engineer and he always he had all the models in his head basically so he just focus on on this visualization because the power of his brain was was very powerful and uh thanks to that he was able to create prototypes in his head but unfortunately not he yeah he hasn't have any social media then so basically probably that can help for him but not for us so we have Brute Force but when we invest that time in designing stage like before we start writing anything or creating we can call it basically the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=663" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:03</a> soft Brute Force so we can start you know from not from like yeah we just need to write the software to open the window so first we will take the nce and Hammer because it will be Brute Force but okay we can see how we can open the window at the beginning so this is this kind of uh soft brute force and how can we be confident our code will work tomorrow and I'm quite sure we all know that nobody can be confident about that yeah like there is infinite number of scenarios where something goes wrong and we cannot predict all of them we can be prepared on uh something that's in most cases occured in our company or the competitor's company but still there is you know this uh Black Swan so basically yeah we cannot be prepared for the black ones at all and what is else quite important when we develop new stuff is this constantly this question is it my fault or or there are external dependencies this is the the all this always cost lot of pro always cause lot of yeah it's time inefficient basically because um when we don't have any test for our software or our architecture and we we need everything test manually so even before blaming anyone from the external dependencies we should</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=760" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:40</a> be sure that our code works properly so first of all we need to jump to the features we need to uh do reverse engineering how it should work what was the edge cases Etc and then we can test that and after all these consuming timeconsuming process we can say okay now we can start checking the external dependencies and uh that's why writing test is is so important here because when we write tests we we can be sure that at least our code worked at the moment we wrote these tests and today probably it works the same way at it behaved like one month ago when I wrote this t test and as I said why this verifying if our code Works basically cost lot of time because sometimes we need to find the ticket in jira when we are still working on this product of course read the definition of done and all the comments there is sometimes some stuff that is missing in slack communication so we are don't know how the how we should solve some architecture problems and it was like in the history of slack and then we can just test our and then we can be sure that okay maybe it's not our code fault that the application doesn't work right now and of course yeah do we remember the purpose of our modules over time absolutely not it's</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=855" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:15</a> like we are developing so many things uh every month every year it's like when I did something like six months ago and I don't have tests for that I basically don't know what it should do yeah it's like yeah I have the naming there I have some kind of comments but for sure the tests are always for me the best kind of documentation I can create because it takes some modules and it gives some input and tests some output so basically everything that is important at the first level of the bugging so why this test driven development saves us a lot of time uh I mean as so uh the the code jet where we work with test driven development because we can quite fast find the root of the problem so as I said if I just if I can just run the test and see um the results that everything in my code works properly then I can like in one minute start searching for the external dependencies like API for example I've been working in 90 Poe uh I've been responsible for creating alarms that can communicate vessels with the operators on the shore and uh I had quite simple task like create some link that can uh redirect uh user from one product to</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=949" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:49</a> another product and there is the map you need to pass in the link coordinates and uh basically thanks to that the pro the the product page will open and you will see your vessel at the correct position at the correct time it was quite simple but I of course I've been working in I'm working with test driven development for like eight years already it's not like every day so I'm not crazy H but still this is one of my favorite tools to do something good and to do something right so um I decided to write first the tests and what is important I said okay I started writing the test and then I realize I don't know half of the business requirements basically because it's so easy on definition of done when someone from business says yeah it should work like this this and this and we all know that basically we always agree yeah that's simple but when we are starting coding that then we see yeah okay there's like 10 more requirement that should be f through but nobody do that and this it is costed because uh we as Engineers we think little bit deeper we are more focused on these small details we can see more scenarios what can happen and the business side just want to launch something very fast to check the response from the customers so</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=1043" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:23</a> they're not really focused on details of implementation they don't care about it and that's that's okay but still we are the people that should demand all these requirements definition of done and we we need to shoot as many questions as possible and test driven development is something that force you to ask these questions at the beginning because you need to write test first so you need to understand what how your uh software should behave and in the scenario when I was creating this uh links from one product to Second product uh I realized that I don't Know full the spec all all the spec so I ask a product owner and he gives me some uh some information and I tested everything locally of course on my machine works so I deployed that on the on the dev and on the dev basically it didn't work so I realized that there is something wrong but it wasn't wrong with my software let's say uh there are there were basically some uh properties that they shouldn't be empty but they are empty in real life so okay so I improved my tests and I uh pushed the changes I thought it will take around one day but it took about three days working uh this solution and after three days I deployed that and it worked on the dev and after one day the product owner came to me and</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=1138" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:58</a> said Sebastian it doesn't work okay so normally if I don't have this you know very good test for that I would be oh yeah this is my fault okay let's check and uh Then I then spend five hours or six hours investigating my own code because I have the rule because yeah there is like I I always love that there is the uh pyramid of blaming it's like the last the last level is you will find theault in yourself but the first is like external dependencies yeah they are responsible for that so uh so I try to reverse that normally so first of all I'm trying to find the the the mistake in my code and uh how to do it I basically run all the tests so instead of five hours working after 2 minutes I had result that everything works on my side I had mocks of responses of fpf uh API all the data was there so right now I'm sure my code works properly so it took me like 10 minutes to realize that something has changed in the product size side when I was redirecting my user so um the problem was not on my side basically and it took for me like 10 minutes or 20 minutes to find the the problem and uh address the problem and my work was done basically and next week the product</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=1232" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:32</a> owner came in and he said one more time yeah sorry the code doesn't work and I run the test and I found another external dependency in so I spent like 40 minutes but if I don't have this tests I would spend like five hours debugging first day five hours debugging next day so it's all together 10 hours so basically for engineer 5 hours working is like full day of work so I would spend two days just to investigating something that uh was caused not by my code but still I was able to save this time using test driven development so how we how to be more efficient and basically the answer is think first about use cases think think uh first about the business requirements because yeah I working with Engineers I am Engineers we just love to create new toys we just like to do things that basically work and wow it just it is amazing I use the new technology there I use new uh design patterns it is amazing yeah but still we are doing our work because we want to achieve some business goals and this is the most the most important and thinking about use cases thinking about writing proper tests for that can help for us to improve uh deliver delivery time uh we can be more sure about the code that we</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=1326" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:06</a> are creating so basically test driven development and I all I I like really talk about it because uh because test driven development is very simple it's like write test then write the code that pass the tests and then write tests and write the code and this is the loop nothing more but what is important here we can change the test in the future we can change the code it's something like when I create the payment module and I want to uh write first test first tests it's not like I will connect that with the external API and I will demand all the information do the processing it's like first of all I just return the the flag that okay this is true it was paid or it this is false it wasn't paid because then this abstraction and logic inside will be growing and I will just start improving my tests but what is amazing here and what I really enjoy in when working with my team is that our perception of problems and tasks will shift and will change so we'll be more focused at the at from the first minute on the good solution that can really fulfill all the requirements because from my experience leading teams there are scenarios when people having this hardest parts the biggest challenges to the last moment</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=1420" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:40</a> and like they are working on something one week but the the most crucial part for example for the business they're waiting until the first day afternoon so because they are working on the most Pleasant you know simple things and then on the first day it's like you know what I have two very very difficult questions and then they are starting you know uh thinking about the problem that should occur basically on Monday and uh working with test driven development is something that um enforce uh this thinking about the features first because you already started testing that without writing the code or the other solution of course it's not about it's not only about the coding um okay and let's wrap up little bit this uh fundamental talents of test driven development so uh clear requirements and design when I know that today I will be writing the tests first then I will ask a lot of questions about definition of done for some for for the task that I want to make and it really impacts the Sprint plannings because the people they ask lot of questions when they've been uh Uncle Bob as well mentioned um mentioned the process of creating software for Apollo and it was like the the engineers</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=1514" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:14</a> at the at the morning they were writing the tests and there was one day Sprint basically and the rest of the day they were just writing the code that can pass the tests and I can see that sometimes when some people in my team are stucked with something or they don't understand fully the uh the business requirements I'm helping them to write the tests for example so we are sitting together for like 30 minutes and even though sometimes they don't understand what what the code should do when you are finishing writing the tests they can realize aha okay I understand that now so basically I like to do I like to do that as per programming to create the contract between between the developer and the software and Donkey hot is one of my favorite books basically and he hikers guide of the to the Galaxy the second one so don't panic yeah and improve code code quality and confidence confidence means we have are not afraid touching the code this is very important we are not afraid touching the code when we have everything covered like the pro procedures all the tests we understand how it should work what is expected Behavior then and everything is automated then we can uh do really fast very good U refactor of the code so we can improve everything and it's called red green refractor so it means that when we change something in the code and</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=1608" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:48</a> we have this red color then we should uh reverse that to the green color by some changes and uh that's basically it and okay so how to start basically with test driven development I really like the Kata so basically some challenges for the developers and some write some basic tests and that's all don't do it on the you know real job because you will waste lot of time at the beginning so but I think two or three weeks just like 30 minutes per day and uh it will be enough all right any questions to Sebastian all right I guess to us all oh there there is one so so one question I have is do you do you really use the test for documentation and the reason I asked that is whenever I come into a new code base that I'm not familiar with I never use the test I never look at the test to understand it I never find that useful I always personally find it much more useful to actually look at the code and read it rather than look at the tests to understand what the code is doing so like I know that's not the main feature of tdd but I've heard it like as and you mentioned it so do you do you actually find yourself doing that when you come to a new code base do you look at the tests understand what the code does honestly I yeah I didn't realize that but yeah I have the same experience when I you know see the new code base then the tests in everywhere B they are basically written in different way so yeah but still when I work on our produ project in the startup so I work on the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=1701" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">28:21</a> same code base for one and a half year and I will be on and I will be working on that for next 5 years then for me it helps a lot yeah but still when someone writes the test I sometimes ask myself okay what it means basically and for me in new code new code base always the best source of information were pull requests so check the check the ticket check what Chang because the big number of files that you just want to read and analyze can be overwhelmed hi um do you have plans to support the gin syntax or bdd in general yeah I've been working with that in some projects but sometimes the complexity costs too much time basically and you need to extend the language extend the the the whole syn Syntax for that yeah it helps but I about the testing I feel more yeah for me it's more interesting how the AI browser agents will work in the future because one of the one of the pl they want to do is to use this AI browser agent to prepare the scripts how he should test the application and then he should log in verify data sets Etc so I think all right any other questions for Sebastian okay one more Hello um I'm finding that uh when I'm looking at tests that are written for software they're usually thinking in terms of isolating Behavior to this</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/gVGzczPdq_A?t=1794" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">29:54</a> application how do you think about scenarios where we have many many more inter service dependencies and so you might end up spending as much time building mocks as you are actually testing the software how do how do you think about that in these more complex big architectures we find ourselves in in Mo in most cases testing is uh interfaces so in that scenarios I more focus on testing interface and this interface should behave in the proper way basically so for complexity so when you have many layers of applications that are now built on top of each other and we're mostly thinking about like to to your point like when you're looking at the software you want to think about the outputs and whether those are the correct behaviors um how do you verify that the behaviors of many layers below you are not indeed the you know the the cause of some resultant behavior on the other end basically that's a very good question basically and what is important here to mention that not all the code is good for testing basically so when you wrote when you write code without tests probably this code will be very hard to test so this is the first approach so when we write test and we the team knows that they will be forced to write tests then we'll change the solutions because it canot be you know like 100 services in one service without dependency injection for example yeah so</p></div></details>
+</div><!--//card-->
+          <div class="card-footer text-muted">
+            <ul class="social-list list-inline mb-0">
+              <li class="list-inline-item"><a  href="https://twitter.com/@Codejetai"><i class="fab fa-twitter fa-fw"></i></a></li>
+              
+            </ul><!--//social-list-->
+          </div>
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>Test-Driven Development (TDD) gives you the peace of mind to sleep well, knowing your code is robust and reliable. By writing tests before the implementation, you ensure that each change meets the requirements and works as intended, reducing the anxiety of unexpected bugs. TDD also enhances the requirements stage, as it forces clear, precise specifications, leading to a more predictable and controlled development process.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p>Sebastian is the CTO and Co-founder of Codejet. With 8 years of experience as a software architect and lecturer, he has worked at companies like Goldman Sachs, where he played a key role in developing Marcus.com. He also contributed to Stageclip.com and AndroidPolice.com. Outside of work, Sebastian enjoys Brazilian Jiu-Jitsu and motorcycles.</p></p>
+              </div>
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/gVGzczPdq_A?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/gVGzczPdq_A/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/gVGzczPdq_A" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://cardinalhq.io/" target="_blank"><img src="../sponsors/cardinal.webp?v=fad56658c8" style="--trim:31%" alt="Cardinal"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.codejet.ai/" target="_blank"><img src="../sponsors/codejet.webp?v=96e9e5974a" style="--trim:29%" alt="Codejet"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.envzero.com/" target="_blank"><img src="../sponsors/env0.webp?v=629cf65177" style="--trim:41%" alt="env zero"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.runwhen.com/" target="_blank"><img src="../sponsors/runwhen.webp?v=a296d447e7" style="--trim:33%" alt="RunWhen"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show/" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US" checked><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK"><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:mark@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:mark@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

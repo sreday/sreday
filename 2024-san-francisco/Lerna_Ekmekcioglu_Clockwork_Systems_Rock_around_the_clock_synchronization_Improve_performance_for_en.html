@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Lerna Ekmekcioglu: Rock around the clock (synchronization): Improve performance for end users with high precision time! | SREday San Francisco 2024</title>
+	<link rel="canonical" href="https://sreday.com/2024-san-francisco/Lerna_Ekmekcioglu_Clockwork_Systems_Rock_around_the_clock_synchronization_Improve_performance_for_en">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Lerna Ekmekcioglu: Rock around the clock (synchronization): Improve performance for end users with high precision time! | SREday San Francisco">
+	<meta property="og:description" content="Is the app slow or the network lagging? When it comes to latency across distributed systems, it can be hard to pinpoint where exactly the issue lies. To add to this, business demands drive where we...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2024-san-francisco/Lerna_Ekmekcioglu_Clockwork_Systems_Rock_around_the_clock_synchronization_Improve_performance_for_en">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/1f6cb2852287d6e8.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/1f6cb2852287d6e8.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Lerna Ekmekcioglu: Rock around the clock (synchronization): Improve performance for end users with high precision time! | SREday San Francisco">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Lerna Ekmekcioglu: Rock around the clock (synchronization): Improve performance for end users with high precision time! | SREday San Francisco">
+	<meta name="twitter:description" content="Is the app slow or the network lagging? When it comes to latency across distributed systems, it can be hard to pinpoint where exactly the issue lies. To add to this, business demands drive where we...">
+	<meta name="twitter:image" content="https://sreday.com/og/1f6cb2852287d6e8.jpg">
+	<meta name="twitter:image:alt" content="Lerna Ekmekcioglu: Rock around the clock (synchronization): Improve performance for end users with high precision time! | SREday San Francisco">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Is the app slow or the network lagging? When it comes to latency across distributed systems, it can be hard to pinpoint where exactly the issue lies. To add to this, business demands drive where we...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Rock around the clock (synchronization): Improve performance for end users with high precision time!",
+ "description": "Is the app slow or the network lagging? When it comes to latency across distributed systems, it can be hard to pinpoint where exactly the issue lies. To add to this, business demands drive where we run our workloads today - whether on-premises, cloud or hybrid environments - to enhance agility, reduce cost or risk, but often blurring our view into the health of our systems across these disjoint environments. Clock synchronization in distributed systems is key for identifying the true culprit when it comes to latency. In this session, I’ll demystify the building blocks for synchronizing clocks across distributed systems. I’ll go over protocols to date (NTP, PTP, PPS), their pros and cons, and best practices such as slewing clocks. I’ll dive into an algorithm that achieves higher precision clock synchronization at scale. Using this, we gain visibility into useful metrics such as one way delays, which gives us the ability to monitor response times and improve performance for our end users. The session is targeted for SRE’s, infrastructure, and platform teams who are looking to gain a deeper understanding of how to improve response times for workloads with high precision clock synchronization across distributed systems deployed on-premises, in the cloud, multi-cloud, or hybrid environments.",
+ "thumbnailUrl": [
+  "https://sreday.com/2024-san-francisco/teasers/Lerna%20Ekmekcioglu.png",
+  "https://i.ytimg.com/vi/Aihif2LThHY/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/Aihif2LThHY",
+ "url": "https://sreday.com/2024-san-francisco/Lerna_Ekmekcioglu_Clockwork_Systems_Rock_around_the_clock_synchronization_Improve_performance_for_en.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2024-07-27T09:00:00-07:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2024-san-francisco/#event",
+  "name": "SREday San Francisco 2024",
+  "url": "https://sreday.com/2024-san-francisco/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Harness HQ",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "San Francisco",
+    "streetAddress": "55 Stockton St, San Francisco, CA 94108, United States",
+    "addressCountry": "USA"
+   }
+  },
+  "startDate": "2024-06-22T09:00:00-07:00",
+  "endDate": "2024-06-22"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Lerna Ekmekcioglu",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Clockwork Systems"
+   },
+   "sameAs": "https://www.linkedin.com/in/lerna/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday San Francisco 2024"
+ ],
+ "transcript": "hi everyone this is Rock Around the Clock synchronization improve performance for your end users with high Precision Time and I'm learn mola I'm a solution engineer at Clockwork system and prior to this I was at AWS for about three years and 17 years in financial services as an infra engineer So today we're going to talk about why do we need accurate time why do we measure it how do we measure it how do we distribute it and I'm going to have demos for you and some key takeaways any sres here today I'm hoping there are some sres here good any application developers cool all right so you need to minimize your tail latencies and you need to control congestion for application performance and that's why you need accurate time any compliance people hopefully not but so compliance folks they need to provide timeline of financial transactions so that they can provide an audit Trail to regulators such that those Regulators they can prevent Market abuse and security people they want accurate time stamps on requests such that they can prevent things like replay attacks by George Washington apparently so uh in US and EU we have Regulators who want detailed reporting of trading activities and they have very prescriptive regulatory Frameworks in which they detail the max Divergence from reference time and also time stamp granularity for trading activities and this can be anywhere from milliseconds down to microsc level and here's a brief history of measuring time over time and thousands of years ago we used candle clocks and these candle clocks they were not really accurate but they did their job because they were there to provide a way to measure the passing of blocks of time later on we got smarter and we used water clocks and these were used to measure the passing of ours and then we got super smart and we invented pendulum clocks now pendulum clocks they are super revolutionary for their time this is 1650s and they were accurate within a minute per day so I want to dive deeper into how they came about it took over 150 years to you know is a long project so we had Da Vinci and da Vinci had the idea that the back and forth swings of a pendulum it can be used for an escapement of a clock Galileo 100 years had the idea that back and forth swings of a pendulum it actually takes the same amount of time regardless the distance it swings and that is for small enough oscillations hens is the inventor of the pendulum clocks and prior to hens we use mechanical clocks and they were only good in terms of accuracy within 15 minutes per day and now with hens pendulum clock we have accuracy of within a minute per day so that is pretty significant I like to think of Da Vinci as the alpha Galileo as the Beta And haens as the release to production for pendulum clocks so pendulum clocks they do this back and forth swing at a very precise accuracy and same thing can happen with quartz crystals they can provide us pretty precise accuracy they can vibrate at a precise accurac accuracy and the way that this happens is due to P electricity if we you cut a crystal to a precise shape and size such as the tiny tuning fork you see on the right hand side then it will vibrate at a precise frequency and it can become a very accurate oscillator for timekeeping sources such as the system clocks that we use in our computers today and in our servers and this is what they look like in 1929 these are built by Bell labs and they were in ginormous temperature controlled ovens and there's a good reason for that because the frequency of a quartz crystal degrades outside room temperature and that's why our system clocks they drift and that's why we need to keep them close to True Time by Distributing time time sources that we use today we talk about qu clocks they are accurate within 26 minutes per year that is a drift of assumption of 50 microc per second drift now atomic clocks they are much more precise but they require money so they're accurate within a second in millions of years and they can cost anywhere from tens of thousands of dollars they rely on quantum mechanics and cium 133 is a popular one that people use and um it basically provides a resonance frequency of 9 GHz in fact the second is defined based on 9 billion periods of the signal generated by the cesium atoms resonance frequency and Views in our data centers is most likely GPS clocks so these clocks are just atomic clocks that are in the satellites and we get the GPS signal that contains the time signal into our data center using an antenna on top of the data center and also a GPS receiver so I'm going to talk about Distributing time because we need to do that because they drift and first we're going to do a little bit of a history so this is the very first business case on why we needed to distribute time so prior to Railways uh we traveled by horse anybody remembers that okay and we really didn't need the minute level accuracy for traveling between cities and there were 144 local time uh across North America alone across different cities so Railways came along and it changed everything and now you really needed that minute level accuracy if you wanted to catch your train and passengers started missing their trains and trains started colliding with each other Railways companies they really didn't like that because they lost a lot of money so they were they are the reasons why we have standardized time zones today in addition there are also the reasons why we have distribution of time um so greenish Observatory for example we Distributing true time to all the train stations in Britain and they were doing that over the railways Telegraph Network today we use ntp PTP PPS these are some of the protocols that we use to distribute time so I'm just going to go through a couple of these so ntp is to distribute time over the network you have multiple stratas stratum zero is your time source so that is your atomic clocks and GPS receivers stratum one hooks up directly into stratum zero over cables and gets the true time from stratum Zer stratum 2 does that over the network and syncs with stratum one and so forth now you had your true time coming through your Statum zero earlier and you had your GPS receivers or automic clocks and they can have one pulse per second output like this one in the middle of this picture you see such an output and that is to Mark the beginning of a second very very accurately so you can provide that accurate time to your ntp servers in Statum one this is where Bunny and Clyde comes into play so Bunny and Cly IED they were an Infamous crime couple and they among other things robbed banks and as you all know when you rob a bank you definitely definitely need to synchronize your clocks because you need to ensure a timely Escape so Bonnie and Clyde travel with my favorite time machine they use ntp because they heard thaty can help them synchronize their clocks Clyde is a client and Bonnie is a server so Clyde has a client C clock that drifts over time and he needs to adjust his clock according to ntp servers true time so he needs to figure out the clock offset between the client clock and the server clock so this is how the ntp flow goes client is going to check the time at time T1 and Mark it and it's going to send a request to Bonnie Bonnie is going to check the time according to her own server clock T2 and then she may do some processing but then she's going to eventually respond with time and but she's going to Mark the time T3 according to the server clock which is her own clock and Clyde is going to check the time according to his own clock the client clock T4 when he received the response so now we have four time stamps where we are going to try to work out this clock offset first we need to understand the roundtrip Network delay for this request and response and that is the time that the client received the response minus the time that the client sent the request minus the server's processing time because that has nothing to do with the network DeLay So This is Delta on the left side which is the T4 minus T1 - T3 minus T2 expressed in terms of these four time stamps and we going to make a huge huge assumption in ntp for estimating the clock offset and we're going to assume that the request delay is equal to the response delay that's a big assumption but we have no other way to otherwise estimate oneway delays because we don't have synchronized clocks so we're going to make this assumption which also underneath the covers assumes um that forward path and reverse pad is symmetrical but that's kind of never the case so now that we made the Assumption we can actually estimate the time it was when the client's clock showed T4 then the server's clock must have showed T3 plus Delta over two so this is the difference in between these two is the clock offset and we're going to work it out we're going to substitute for Delta which we had from previous expression now we have Theta which is the clock offset in terms of these four time stamps and this is how ntp calculates clock offset now depending on the value of the offset we can do a couple of things to adjust C Clyde's clock which is the client clock okay so if Theta which is the offset less than 125 millisecond then we can slw the clock that's a fensive way of say saying we can speed up or slow down the frequency of the clock this is a very gentle way to catch up for C's client clock with the server this way we don't have any time gaps and uh if we are doing this for less than 125 milliseconds and assuming we can adjust by 500 microsc every second then we will converge in 5 minutes so that's not a bad deal if that offset is bigger then we have an option to step the clock to jump the clock forward to the future backward to the past is not ideal but hey like uh if it's going to take bajillion of years to slow the clock then we may have to do that and if TAA is much larger than thousand seconds then something terribly went wrong with this clock and a human operator needs to be alerted so that they can take action so this is why we need to monitor an alert of of our clock offsets well times were hard during Great Depression and these Banks really didn't have much going on in their walls so Bunny and Clyde realize that they're not making much profits out of this business and they're going to take the time machine and they are going to discover high frequency trading and as you know for high frequency trading well ntp provides clock synchronization in the orders of like milliseconds or micros seconds maybe accuracy but that's not going to cut it for high frequency trading you need better Precision than that so they just discovered Precision Time protocol and that is going to give them finer grain accuracy than ntp it can do SUB microsc down to nond level and if you want this fine grain accuracy then well you better own your own Hardware because you're going to need to buy those PTP capable Nicks and plug them in your servers and you're going to have to have PTP capable switches and have them in your rooms in your data centers and so forth they are okay with this because they're going to start small with a mom and Shop mom and pop high frequency trading shop so uh this is what PTP hierarchy looks like so you always have a two-time source whether that's your GPS receiver automic clock um and then you have a primary reference time clock which is sometimes referred as grandmas clock then you propagate that through time through the boundary clocks down to the ordinary clocks where your workloads are running Bonnie and Clyde they get greedy they want to scale out to the cloud they no longer want to or they no longer are able to own you know their own data centers so next they are going to look at hens uh which is a new um higher high Precision clock synchronization sorry I'm just trying to get my timer back okay so high pres clock synchronization from Stanford research and Clockwork has a production implementation of this Ed scale for Ed scale deployments it's purely software base and it runs from the edge uh and it runs in any environment so cloud or on es or hybrid so TCP protocols or transport protocols that we on today like TCP you have a sender you have a receiver typically you're sending data and then eventually intermediate buffer overflows and then you have these retransmits and timeouts which is going to cause like issues like tail latencies for your applications in order to do congestion control one one thing that we can do is we can synchronize our clocks at a very precise accuracy and then this way we can measure the oneway delays and if that oneway delay reaches a congestion indicating threshold then what we can do is we can pose traffic from the rece with a signal sent from the receiver to the sender and we're just posing the traffic momentarily for a few micros seconds just enough for the buffer to drain and this is the point where my animation stops so you're going to have to imagine that buffer is going to drain and um this way we eliminate those transmits and those timeouts we eliminate the delays and I'm going to have demos about this now another thing we can do is we can do allocation of bandwidth based on the priority of our workloads and for that we have a ghost buffer so we're making a bandwidth head room here our bandwidth between stand receiver is 4 gbits per second and the ghost buffer is draining just a little bit slower than that so we just given up maybe 2% and the ghost buffer is at 3.8 GBS per second so so when we hit the threshold for the buffer then the receiver is going to send a signal to the sender so we basically just generated a fake congestion signal and at this point the center is going to pose just enough for the buffer to drain a little such that we can eliminate those retransmits and timeouts and one more thing that we can do is if we can do this then we can also allocate specific bandwidth amounts for our workloads based on their priority you may have production workloads that are higher priority than other workloads and so forth so you can actually specify the amount of bandwidth you're dedicating to those workloads and this is where we go into the more interesting part which is the demo so I have two demos so here we have so here we have an e-commerce side we have about 10 microservices deployed on eks and it's it's a functional e-commerce site that is instrumented with open tetric API so it has tracing and I can buy things like um a watch add it to my cart place the order and I get some recommendations based on my selection so it's a fully functional site and each of these requests they generate um a trace so each of these dots are a full user Journey so if I click on the dots then I get like a numbered flow starting from the front end I placed you know I picked the product and so forth and I have the the the trace at the bottom with the parent span and child span so I'm going to bombard this site with a lot of traffic because I want to see like how my requests are going to do so I'm going to start like 80 user pick concurrency and 10 users started every second and here is the request completion time graph and it is in log scale so the requests are coming initially maybe like a little below 1 second but eventually they're going to Cluster around 100 millisecond range so each of these dots are generated through my load generator and I have Max request completion time I think it's spiked that once at 700 millisecond but it's now down to like hundreds of millisecond range maybe 90 for Max 99 percentile is also around like 50 milliseconds 98 percentile is similar 95th percentile is also similar in the milliseconds range double digit 90th percentile the same 80th and so forth so we have 75th and 50th as well so next I'm going to start a spark data Shuffle job that is sharing the network with my e-commerce site and this could be like a data Shuffle job for my recommendation engine for example it's going to call some contention for those requests that are coming in for my end users for the e-commerce site so it's like an elephant workload that is going to be trampling on my e-commerce sites mice workload and as you can see already the requests are getting more in the red which is 1 second to 10 seconds range for some of those e-commerce site requests and we're going to look at the request stats which is going to be looking at Max completion time and the high order tail latencies so max completion time Spike now already in the seconds range 8 to 10 seconds 9 99th percentile is similar like 4.5 seconds is what I see there 98 percentile is similar in the second range 95th same 98 maybe not it's it's like still milliseconds 80 it's also maybe not so we're not able to see this issue in the lower order percentiles 75th and 8 don't show the issue but high order tail latencies got affected now before I do this I'm going to show you also under system stats we have the systemwide delays and we also have the timeouts and the retransmissions and ever since we started that spark data Shuffle job the retransmissions they actually spiked up quite considerably as can be seen here and the throughput that we have right now is around 150 gabs per second when we have these two workloads running so now we're going to turn on congestion control and this is that posing mechanism that is going to send a pose signal from receiver to Sender to pull the traffic momentarily just for a few sub for a few microseconds enough for these um the buffer to drain so that we can minimize this R Transmissions down to virtually zero as can be seen the retransmissions went down and it's worth to say that all these nodes they already had their clocks synchronized at a high level of accuracy and we didn't lose any true put here we still at 150 gigabits per second so both workloads are still running at full speed now we can look at the requ request stats and we will see that Max request completion time went down to the milliseconds range again so we recovered those tail latencies 99 percentile recovered down to the milliseconds range 98 similarly 95th the same 98 is the same 80th was never fully affected maybe a little bit but yeah it's it's still fine and 75th and 50 just wouldn't show this issue at all so that is the first demo and I'll have another demo for the bandwidth allocation and then you can have lunch so here we have a 20 note cluster on AWS these are just easy to instances um the clocks are synchronized so I want you to see the clock offset is in the nond range for 98 percentile and the Midian clock offset and each of these ec2 instances based on the instance type you get you have actually um Network bandwidth throughput uh limitation inbound and outbound on AWS and for these it's 10 gbits per second so I'm going to blast traffic from three nodes into one node and this poor receiver node is actually bandwidth Limited at 10 gbits per second I'm blasting it so it's going to feel the pain so I'm going to actually look at how the receiver feels right now now initially the delays by sender they are in the microsc range hopefully that's visible and now that I started blasting traffic they went up thousand times more to the milliseconds range and the inbound retransmitted packets per second spiked up considerably same for the retransmitted packets per second by sender they also spiked up and the total trut for this poor E2 instance I mean it is limited at 10 gbits per second so we turn on congestion control which is the PO mechanism to pulse packets just momentarily to allow the buffer to drain and here is the retransmitted package per second that had spiked up earlier and now it went down to virtually zero and same for the retransmitted packets per second by sender they also went down and the delays also went down back to the micros seconds range which was what it was before I started blasting traffic the next thing that I'm going to look at"
+}</script>
+	
+
+<meta name="build" content="d3e5af178d2e">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low" data-brand="sreday" data-city="san-francisco" data-3d="on" style="--e1:10.64;--e2:8.14">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/san-francisco/0.webp?v=0fd8069c31" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/san-francisco/1.webp?v=ed710c164a" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/san-francisco/2.webp?v=0a9240232b" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/san-francisco/3.webp?v=eefff76232" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/san-francisco/4.webp?v=649725f11e" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/san-francisco/5.webp?v=7fbcb47b37" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday San Francisco: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">San Francisco,</span> <span class="hx-at">USA</span></p>
+		<p class="hx-sub">June 22 2024</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/san-francisco/san-francisco.bin?v=e51b60078d"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Day</dt><dd>1</dd></div>
+			<div><dt>Speakers</dt><dd>12</dd></div>
+			<div><dt>Track</dt><dd>1</dd></div>
+			<div><dt>Attendees</dt><dd>100+</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK7pQ-1UlTvD01uR42dUr-NQ" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title is-long text-center mb-4">Rock around the clock (synchronization): Improve performance for end users with high precision time!</h1>
+    <p class="talk-line aeo-hidden">Talk by Lerna Ekmekcioglu (Clockwork Systems) at SREday San Francisco 2024, June 22, 2024, San Francisco.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Lerna Ekmekcioglu.webp?v=83ffd8a855" class="card-img-top rounded-0" alt="Lerna Ekmekcioglu"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/lerna/" aria-label="Lerna Ekmekcioglu on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Lerna Ekmekcioglu</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Clockwork Systems</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/Aihif2LThHY?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> hi everyone this is Rock Around the Clock synchronization improve performance for your end users with high Precision Time and I'm learn mola I'm a solution engineer at Clockwork system and prior to this I was at AWS for about three years and 17 years in financial services as an infra engineer So today we're going to talk about why do we need accurate time why do we measure it how do we measure it how do we distribute it and I'm going to have demos for you and some key takeaways any sres here today I'm hoping there are some sres here good any application developers cool all right so you need to minimize your tail latencies and you need to control congestion for application performance and that's why you need accurate time any compliance people hopefully not but so compliance folks they need to provide timeline of financial transactions so that they can provide an audit Trail to regulators such that those Regulators they can prevent Market abuse and security people they want accurate time stamps on requests such that they can prevent things like replay attacks by George Washington apparently so uh in US and EU we have Regulators who want detailed reporting of trading activities and they have very prescriptive regulatory Frameworks in which they detail the max Divergence from reference time and also time stamp granularity for trading activities and this can be anywhere from milliseconds down to microsc</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Aihif2LThHY?t=94" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:34</a> level and here's a brief history of measuring time over time and thousands of years ago we used candle clocks and these candle clocks they were not really accurate but they did their job because they were there to provide a way to measure the passing of blocks of time later on we got smarter and we used water clocks and these were used to measure the passing of ours and then we got super smart and we invented pendulum clocks now pendulum clocks they are super revolutionary for their time this is 1650s and they were accurate within a minute per day so I want to dive deeper into how they came about it took over 150 years to you know is a long project so we had Da Vinci and da Vinci had the idea that the back and forth swings of a pendulum it can be used for an escapement of a clock Galileo 100 years had the idea that back and forth swings of a pendulum it actually takes the same amount of time regardless the distance it swings and that is for small enough oscillations hens is the inventor of the pendulum clocks and prior to hens we use mechanical clocks and they were only good in terms of accuracy within 15 minutes per day and now with hens pendulum clock we have accuracy of within a minute per day so that is pretty significant I like to think of Da Vinci as the alpha Galileo as the Beta And haens as the release to production for pendulum</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Aihif2LThHY?t=188" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:08</a> clocks so pendulum clocks they do this back and forth swing at a very precise accuracy and same thing can happen with quartz crystals they can provide us pretty precise accuracy they can vibrate at a precise accurac accuracy and the way that this happens is due to P electricity if we you cut a crystal to a precise shape and size such as the tiny tuning fork you see on the right hand side then it will vibrate at a precise frequency and it can become a very accurate oscillator for timekeeping sources such as the system clocks that we use in our computers today and in our servers and this is what they look like in 1929 these are built by Bell labs and they were in ginormous temperature controlled ovens and there's a good reason for that because the frequency of a quartz crystal degrades outside room temperature and that's why our system clocks they drift and that's why we need to keep them close to True Time by Distributing time time sources that we use today we talk about qu clocks they are accurate within 26 minutes per year that is a drift of assumption of 50 microc per second drift now atomic clocks they are much more precise but they require money so they're accurate within a second in millions of years and they can cost anywhere from tens of thousands of dollars they rely on quantum mechanics and cium 133 is a popular one that</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Aihif2LThHY?t=284" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:44</a> people use and um it basically provides a resonance frequency of 9 GHz in fact the second is defined based on 9 billion periods of the signal generated by the cesium atoms resonance frequency and Views in our data centers is most likely GPS clocks so these clocks are just atomic clocks that are in the satellites and we get the GPS signal that contains the time signal into our data center using an antenna on top of the data center and also a GPS receiver so I'm going to talk about Distributing time because we need to do that because they drift and first we're going to do a little bit of a history so this is the very first business case on why we needed to distribute time so prior to Railways uh we traveled by horse anybody remembers that okay and we really didn't need the minute level accuracy for traveling between cities and there were 144 local time uh across North America alone across different cities so Railways came along and it changed everything and now you really needed that minute level accuracy if you wanted to catch your train and passengers started missing their trains and trains started colliding with each other Railways companies they really didn't like that because they lost a lot of money so they were they are the reasons why we have standardized time zones today in addition there are also the reasons why we have distribution of time</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Aihif2LThHY?t=377" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:17</a> um so greenish Observatory for example we Distributing true time to all the train stations in Britain and they were doing that over the railways Telegraph Network today we use ntp PTP PPS these are some of the protocols that we use to distribute time so I'm just going to go through a couple of these so ntp is to distribute time over the network you have multiple stratas stratum zero is your time source so that is your atomic clocks and GPS receivers stratum one hooks up directly into stratum zero over cables and gets the true time from stratum Zer stratum 2 does that over the network and syncs with stratum one and so forth now you had your true time coming through your Statum zero earlier and you had your GPS receivers or automic clocks and they can have one pulse per second output like this one in the middle of this picture you see such an output and that is to Mark the beginning of a second very very accurately so you can provide that accurate time to your ntp servers in Statum one this is where Bunny and Clyde comes into play so Bunny and Cly IED they were an Infamous crime couple and they among other things robbed banks and as you all know when you rob a bank you definitely definitely need to synchronize your clocks because you need to ensure a timely Escape so Bonnie and Clyde travel with my favorite time machine they use ntp</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Aihif2LThHY?t=471" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:51</a> because they heard thaty can help them synchronize their clocks Clyde is a client and Bonnie is a server so Clyde has a client C clock that drifts over time and he needs to adjust his clock according to ntp servers true time so he needs to figure out the clock offset between the client clock and the server clock so this is how the ntp flow goes client is going to check the time at time T1 and Mark it and it's going to send a request to Bonnie Bonnie is going to check the time according to her own server clock T2 and then she may do some processing but then she's going to eventually respond with time and but she's going to Mark the time T3 according to the server clock which is her own clock and Clyde is going to check the time according to his own clock the client clock T4 when he received the response so now we have four time stamps where we are going to try to work out this clock offset first we need to understand the roundtrip Network delay for this request and response and that is the time that the client received the response minus the time that the client sent the request minus the server's processing time because that has nothing to do with the network DeLay So This is Delta on the left side which is the T4 minus T1 - T3 minus T2 expressed in terms of these four time stamps and we going to make a huge huge assumption in ntp for estimating the clock offset and we're going to assume that the request delay is equal to the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Aihif2LThHY?t=564" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:24</a> response delay that's a big assumption but we have no other way to otherwise estimate oneway delays because we don't have synchronized clocks so we're going to make this assumption which also underneath the covers assumes um that forward path and reverse pad is symmetrical but that's kind of never the case so now that we made the Assumption we can actually estimate the time it was when the client's clock showed T4 then the server's clock must have showed T3 plus Delta over two so this is the difference in between these two is the clock offset and we're going to work it out we're going to substitute for Delta which we had from previous expression now we have Theta which is the clock offset in terms of these four time stamps and this is how ntp calculates clock offset now depending on the value of the offset we can do a couple of things to adjust C Clyde's clock which is the client clock okay so if Theta which is the offset less than 125 millisecond then we can slw the clock that's a fensive way of say saying we can speed up or slow down the frequency of the clock this is a very gentle way to catch up for C's client clock with the server this way we don't have any time gaps and uh if we are doing this for less than 125 milliseconds and assuming we can adjust by 500 microsc every second then we will converge in 5 minutes so that's not a bad deal if that offset is bigger then we have an option to step the clock to jump</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Aihif2LThHY?t=658" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:58</a> the clock forward to the future backward to the past is not ideal but hey like uh if it's going to take bajillion of years to slow the clock then we may have to do that and if TAA is much larger than thousand seconds then something terribly went wrong with this clock and a human operator needs to be alerted so that they can take action so this is why we need to monitor an alert of of our clock offsets well times were hard during Great Depression and these Banks really didn't have much going on in their walls so Bunny and Clyde realize that they're not making much profits out of this business and they're going to take the time machine and they are going to discover high frequency trading and as you know for high frequency trading well ntp provides clock synchronization in the orders of like milliseconds or micros seconds maybe accuracy but that's not going to cut it for high frequency trading you need better Precision than that so they just discovered Precision Time protocol and that is going to give them finer grain accuracy than ntp it can do SUB microsc down to nond level and if you want this fine grain accuracy then well you better own your own Hardware because you're going to need to buy those PTP capable Nicks and plug them in your servers and you're going to have to have PTP capable switches and have them in your rooms in your data centers and so forth they are okay with this because they're going to start small with a mom and Shop mom and pop high frequency trading shop so uh this is what PTP hierarchy</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Aihif2LThHY?t=753" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:33</a> looks like so you always have a two-time source whether that's your GPS receiver automic clock um and then you have a primary reference time clock which is sometimes referred as grandmas clock then you propagate that through time through the boundary clocks down to the ordinary clocks where your workloads are running Bonnie and Clyde they get greedy they want to scale out to the cloud they no longer want to or they no longer are able to own you know their own data centers so next they are going to look at hens uh which is a new um higher high Precision clock synchronization sorry I'm just trying to get my timer back okay so high pres clock synchronization from Stanford research and Clockwork has a production implementation of this Ed scale for Ed scale deployments it's purely software base and it runs from the edge uh and it runs in any environment so cloud or on es or hybrid so TCP protocols or transport protocols that we on today like TCP you have a sender you have a receiver typically you're sending data and then eventually intermediate buffer overflows and then you have these retransmits and timeouts which is going to cause like issues like tail latencies for your applications in order to do congestion control one one thing that we can do is we can synchronize our clocks at a very precise accuracy and then this way we can measure the oneway delays and if that oneway delay reaches a congestion indicating</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Aihif2LThHY?t=846" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:06</a> threshold then what we can do is we can pose traffic from the rece with a signal sent from the receiver to the sender and we're just posing the traffic momentarily for a few micros seconds just enough for the buffer to drain and this is the point where my animation stops so you're going to have to imagine that buffer is going to drain and um this way we eliminate those transmits and those timeouts we eliminate the delays and I'm going to have demos about this now another thing we can do is we can do allocation of bandwidth based on the priority of our workloads and for that we have a ghost buffer so we're making a bandwidth head room here our bandwidth between stand receiver is 4 gbits per second and the ghost buffer is draining just a little bit slower than that so we just given up maybe 2% and the ghost buffer is at 3.8 GBS per second so so when we hit the threshold for the buffer then the receiver is going to send a signal to the sender so we basically just generated a fake congestion signal and at this point the center is going to pose just enough for the buffer to drain a little such that we can eliminate those retransmits and timeouts and one more thing that we can do is if we can do this then we can also allocate specific bandwidth amounts for our workloads based on their priority you may have production workloads that are higher priority than other workloads and so forth so you can actually specify the amount of bandwidth you're dedicating to those</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Aihif2LThHY?t=938" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:38</a> workloads and this is where we go into the more interesting part which is the demo so I have two demos so here we have so here we have an e-commerce side we have about 10 microservices deployed on eks and it's it's a functional e-commerce site that is instrumented with open tetric API so it has tracing and I can buy things like um a watch add it to my cart place the order and I get some recommendations based on my selection so it's a fully functional site and each of these requests they generate um a trace so each of these dots are a full user Journey so if I click on the dots then I get like a numbered flow starting from the front end I placed you know I picked the product and so forth and I have the the the trace at the bottom with the parent span and child span so I'm going to bombard this site with a lot of traffic because I want to see like how my requests are going to do so I'm going to start like 80 user pick concurrency and 10 users started every second and here is the request completion time graph and it is in log scale so the requests are coming initially maybe like a little below 1 second but eventually they're going to Cluster around 100 millisecond range so each of these dots are generated through my load generator and I have Max request</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Aihif2LThHY?t=1032" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:12</a> completion time I think it's spiked that once at 700 millisecond but it's now down to like hundreds of millisecond range maybe 90 for Max 99 percentile is also around like 50 milliseconds 98 percentile is similar 95th percentile is also similar in the milliseconds range double digit 90th percentile the same 80th and so forth so we have 75th and 50th as well so next I'm going to start a spark data Shuffle job that is sharing the network with my e-commerce site and this could be like a data Shuffle job for my recommendation engine for example it's going to call some contention for those requests that are coming in for my end users for the e-commerce site so it's like an elephant workload that is going to be trampling on my e-commerce sites mice workload and as you can see already the requests are getting more in the red which is 1 second to 10 seconds range for some of those e-commerce site requests and we're going to look at the request stats which is going to be looking at Max completion time and the high order tail latencies so max completion time Spike now already in the seconds range 8 to 10 seconds 9 99th percentile is similar like 4.5 seconds is what I see there 98 percentile is similar in the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Aihif2LThHY?t=1126" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:46</a> second range 95th same 98 maybe not it's it's like still milliseconds 80 it's also maybe not so we're not able to see this issue in the lower order percentiles 75th and 8 don't show the issue but high order tail latencies got affected now before I do this I'm going to show you also under system stats we have the systemwide delays and we also have the timeouts and the retransmissions and ever since we started that spark data Shuffle job the retransmissions they actually spiked up quite considerably as can be seen here and the throughput that we have right now is around 150 gabs per second when we have these two workloads running so now we're going to turn on congestion control and this is that posing mechanism that is going to send a pose signal from receiver to Sender to pull the traffic momentarily just for a few sub for a few microseconds enough for these um the buffer to drain so that we can minimize this R Transmissions down to virtually zero as can be seen the retransmissions went down and it's worth to say that all these nodes they already had their clocks synchronized at a high level of accuracy and we didn't lose any true put here we still at 150 gigabits per second so both workloads are still</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Aihif2LThHY?t=1220" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:20</a> running at full speed now we can look at the requ request stats and we will see that Max request completion time went down to the milliseconds range again so we recovered those tail latencies 99 percentile recovered down to the milliseconds range 98 similarly 95th the same 98 is the same 80th was never fully affected maybe a little bit but yeah it's it's still fine and 75th and 50 just wouldn't show this issue at all so that is the first demo and I'll have another demo for the bandwidth allocation and then you can have lunch so here we have a 20 note cluster on AWS these are just easy to instances um the clocks are synchronized so I want you to see the clock offset is in the nond range for 98 percentile and the Midian clock offset and each of these ec2 instances based on the instance type you get you have actually um Network bandwidth throughput uh limitation inbound and outbound on AWS and for these it's 10 gbits per second so I'm going to blast traffic from three nodes into one node and this poor receiver node is actually bandwidth Limited at 10 gbits per second I'm blasting it so it's going to feel the pain so I'm going to actually look at how the receiver feels right now now initially the delays by sender</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Aihif2LThHY?t=1314" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:54</a> they are in the microsc range hopefully that's visible and now that I started blasting traffic they went up thousand times more to the milliseconds range and the inbound retransmitted packets per second spiked up considerably same for the retransmitted packets per second by sender they also spiked up and the total trut for this poor E2 instance I mean it is limited at 10 gbits per second so we turn on congestion control which is the PO mechanism to pulse packets just momentarily to allow the buffer to drain and here is the retransmitted package per second that had spiked up earlier and now it went down to virtually zero and same for the retransmitted packets per second by sender they also went down and the delays also went down back to the micros seconds range which was what it was before I started blasting traffic the next thing that I'm going to look at is doing that BWI allocation based on priority of my workloads so let's say um I'm going to just give up a little bit from the bandwidth maybe 2% to create that bandwidth Headroom my uh first workload is the most important to me uh that maybe that's my high frequency trading job um 6 G gabs per</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Aihif2LThHY?t=1407" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:27</a> second is what I gave it to agent one is my second highest priority workload and I give it 3 gigs per second and the third workload is the least important one so it gets 800 megabits per second whether it likes it or not and I just want to show that the true put per Source prior to turning on congestion control is it was a bit Jagged so it wasn't as fair and as soon as we turned on congestion control which is that posing mechanism it get it got more fair cuz it's it's less Jagged more smooth and now all the way on the right hand side you see the bandwidth slicing which is slicing the bandwidth according to the configuration perfectly so three perfect slices 6 gig 3 gig and 800 Max and that's the end of this demo uh I do have some key takeaways so so just last slide clock offsets are super important we want them to be highly accurate highly precise so that we can minimize we should minimize clock offset as much as possible and there are oneway delay metrics and they can help us to understand that an congestion is upcoming and we can do clever things like controlling congestion that will help prevent impact tail latency and also we can allocate bandwidth to our workloads based on their priority thank you any questions yeah if you only had access to two-way</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Aihif2LThHY?t=1502" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:02</a> um um roundtrip times could you still Implement congestion control maybe at a lesser performance or like how how important is that Precision to get the congestion control to work the oneway delay versus the two-way right um yeah I think the oneway delay is very very important I think if you only had access to the two-way then then there's a lot of pet asymmetries that could happen in the network um so it's hard to um it's hard to estimate accurately like it could be one millisecond One Way three milliseconds the other way it's hard to estimate very accurately so I think one Med is is super crucial to this yeah good question so I have like one question what is like practical use of this toll like um what I see is we have like one kubernetes cluster and maybe like a lot of NES and then you need to control like which um workload needs to have like which b band with but but at the same time you could create many like kubernetes cluster for particular workload like okay data analytics one cluster uh don't put like everything in one work one cluster like what is practical use of this uh this is the first question and the second question you are saying you are fighting tail latency but to fight tail latency you have request Hing yes maybe it's easier to implement like request Hing like if you if it is really important for you like if you have like uh request that sometimes goes up maybe you could send</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Aihif2LThHY?t=1596" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:36</a> two request and one request will just um have this latency but the other one will complete sooner and you will return you will cancel this request with high and return one with faster so like I see you are solving two problems but what is practical use and could it be replaced just but what I mentioned I think in terms of practical use um I think this is so fundamental right it's at the end the clock synchronization which is kind of based on everything that we do uh we see a lot of practical uses in the financial services space where people truly care about their latencies and it results in like losing money um you know depending on kind of how well your clocks are synchronized um and it does have implications like on the higher part of the stack um in terms of the tail Laten and so forth I'm sure you could do different things as well like you said like you could do scaling out and so forth but each one has its own pros and cons in terms of money um so like how much you know money do you spend on scaling out like you could actually add more nodes for example to maybe compensate for the increased TA latencies in the previous example but then do you really need to do that um so I think those are the kind of questions that will be um crucial for that</p></div></details>
+</div><!--//card-->
+          <div class="card-footer text-muted">
+            <ul class="social-list list-inline mb-0">
+              <li class="list-inline-item"><a  href="https://twitter.com/@lerna_"><i class="fab fa-twitter fa-fw"></i></a></li>
+              
+            </ul><!--//social-list-->
+          </div>
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>Is the app slow or the network lagging? When it comes to latency across distributed systems, it can be hard to pinpoint where exactly the issue lies. To add to this, business demands drive where we run our workloads today - whether on-premises, cloud or hybrid environments - to enhance agility, reduce cost or risk, but often blurring our view into the health of our systems across these disjoint environments.
+Clock synchronization in distributed systems is key for identifying the true culprit when it comes to latency. In this session, I’ll demystify the building blocks for synchronizing clocks across distributed systems. I’ll go over protocols to date (NTP, PTP, PPS), their pros and cons, and best practices such as slewing clocks. I’ll dive into an algorithm that achieves higher precision clock synchronization at scale. Using this, we gain visibility into useful metrics such as one way delays, which gives us the ability to monitor response times and improve performance for our end users.
+The session is targeted for SRE’s, infrastructure, and platform teams who are looking to gain a deeper understanding of how to improve response times for workloads with high precision clock synchronization across distributed systems deployed on-premises, in the cloud, multi-cloud, or hybrid environments.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p>Lerna is a Senior Solutions Engineer at Clockwork Systems where she helps customers meet their performance goals as well as regulatory reporting objectives with software solutions built upon Clockwork.io’s foundational clock synchronization research.
+Prior to this, she was an AWS Senior Solutions Architect serving Global Financial Services customers for 3 years. Before that, Lerna spent 17 years as an infrastructure engineer in large financial services companies working on authentication systems, distributed caching, and multi region deployments using IaC and CI/CD to name a few. In her spare time, she enjoys hiking, sight seeing and backyard astronomy.</p></p>
+              </div>
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/Aihif2LThHY?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/Aihif2LThHY/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/Aihif2LThHY" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://cardinalhq.io/" target="_blank"><img src="../sponsors/cardinal.webp?v=fad56658c8" style="--trim:31%" alt="Cardinal"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.codejet.ai/" target="_blank"><img src="../sponsors/codejet.webp?v=96e9e5974a" style="--trim:29%" alt="Codejet"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.envzero.com/" target="_blank"><img src="../sponsors/env0.webp?v=629cf65177" style="--trim:41%" alt="env zero"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.runwhen.com/" target="_blank"><img src="../sponsors/runwhen.webp?v=a296d447e7" style="--trim:33%" alt="RunWhen"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show/" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US" checked><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK"><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:mark@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:mark@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Josh Lee: OpenTelemetry: Playtime Is Over | SREday NYC 2026 Q2</title>
+	<link rel="canonical" href="https://sreday.com/2026-nyc-q2/Josh_Lee_Altinity_OpenTelemetry_Playtime_Is_Over">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Josh Lee: OpenTelemetry: Playtime Is Over | SREday NYC">
+	<meta property="og:description" content="So you finally got your organization to invest in OpenTelemetry. You carefully evaluated observability backends and picked the perfect one. Everything is awesome. Then twelve months later, your costs...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2026-nyc-q2/Josh_Lee_Altinity_OpenTelemetry_Playtime_Is_Over">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/50300ee8aa138f5b.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/50300ee8aa138f5b.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Josh Lee: OpenTelemetry: Playtime Is Over | SREday NYC">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Josh Lee: OpenTelemetry: Playtime Is Over | SREday NYC">
+	<meta name="twitter:description" content="So you finally got your organization to invest in OpenTelemetry. You carefully evaluated observability backends and picked the perfect one. Everything is awesome. Then twelve months later, your costs...">
+	<meta name="twitter:image" content="https://sreday.com/og/50300ee8aa138f5b.jpg">
+	<meta name="twitter:image:alt" content="Josh Lee: OpenTelemetry: Playtime Is Over | SREday NYC">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="So you finally got your organization to invest in OpenTelemetry. You carefully evaluated observability backends and picked the perfect one. Everything is awesome. Then twelve months later, your costs...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "OpenTelemetry: Playtime Is Over",
+ "description": "So you finally got your organization to invest in OpenTelemetry. You carefully evaluated observability backends and picked the perfect one. Everything is awesome. Then twelve months later, your costs have skyrocketed and you can’t explain why. What happened? This talk examines how to emit meaningful telemetry while keeping costs under control, by exploring the following: - What to actually instrument - Which metrics to focus on - Pipeline efficiency with OTel Arrow Applying sampling, filtering, and intentional instrumentation to cut down on noise Schema management and validation with tools like Weaver We’ll review the ingredients of a mature observability implementation with OpenTelemetry: one that grows with you instead of overwhelming you. You’ll learn how to apply cost-effective techniques to achieve meaningful observability. Speaker Notes (visible to organizers only) As more organizations embrace OpenTelemetry and mature their Observability practice, we find ourselves coming out of that Observability and OpenTelemetry \"honeymoon period\". We've gone from, “We’re using OpenTelemetry, therefore we have Observability” to \"How do we actually make this work for us?\" This talk will equip organizations to build a sustainable and long-lasting observability practice built on OpenTelemetry.",
+ "thumbnailUrl": [
+  "https://sreday.com/2026-nyc-q2/teasers/Josh%20Lee.png",
+  "https://i.ytimg.com/vi/7mQARzycKs0/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/7mQARzycKs0",
+ "url": "https://sreday.com/2026-nyc-q2/Josh_Lee_Altinity_OpenTelemetry_Playtime_Is_Over.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2026-07-11T09:00:00-05:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2026-nyc-q2/#event",
+  "name": "SREday NYC 2026 Q2",
+  "url": "https://sreday.com/2026-nyc-q2/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Datadog",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "NYC",
+    "streetAddress": "Datadog, New York Times Bldg, 620 8th Ave, New York, NY 10018, USA",
+    "addressCountry": "United States"
+   }
+  },
+  "startDate": "2026-06-06T09:00:00-05:00",
+  "endDate": "2026-06-06T16:00:00-05:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Josh Lee",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Altinity"
+   },
+   "sameAs": "https://www.linkedin.com/in/joshuamlee/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday NYC 2026 Q2"
+ ],
+ "transcript": "Hey everyone, I'm Josh Lee and we're going to talk about open telemetry. How many of you are at this talk because it's in the room where lunch was? How many of you are in this talk because it's about open telemetry? Yeah, that's what I thought. And like how many of you are in this talk because of me? No, it's about open telemetry. Yeah, it's about open telemetry. I know. I know. I know where I stand. I give there are two names here. That's because I originally wrote this talk with Adriana from Datrace. She's awesome. She's not here with me today. So, I'm going to do my best to represent both halves of this talk, but I'm very sad to do it alone. As I mentioned, my name is Josh. I am an open source advocate at Altinity. Who here has heard of ClickHouse? A few people. That's interesting. Okay, I'm guessing most of you haven't heard of Altinity until you met me. If you've heard of ClickHouse, you should know about Altinity. We are the best place to do enterprise support for self-hosted Clickhouse and we are the second largest contributors to the open source project, but we are not affiliated with or associated with Click House Incorporated. And if you want to talk to me more about that, I would love to hear from you. I'm also very passionate about a bunch of CNCF things. I maintain our Helm charts, lots of stuff with Kubernetes and Kubernetes testing. And I'm a huge fan of open telemetry. I was a product manager for an observability platform and hotel has really revolutionized the way we're all doing observability, right? And that's a little bit about what we're going to be talking about today. And if you want to grab the slides and a whole bunch of useful resources, there's this QR code. It'll also be available at the end. So don't feel bad if you miss it now. I'll leave it up for just a second if anyone wants to follow along with the slides and I'll do some Jeopardy music while I wait for phones. All right, cool. So, we're past the honeymoon phase, right? Open telemetry is awesome. We're some of us may be familiar with the Gartner hype cycle and I think open telemetry itself is now maybe quickly approaching the trough of disillusionment and maybe on our individual journeys with open telemetry we're approaching the trough of disillusionment and we're starting to feel the pain of what it's like to actually use this as awesome as it is as much as we love it. So it's time to grow up right it's time to get serious and put on our big kid pants and do open telemetry correctly. This means managing our costs, right? Managing the actual volumes of things and how much all of that costs us. It means the quality, not just the quantity of the telemetry. Is the telemetry that we're gathering actually useful in our root cause analysis or is it just expensive storage? And and then it's like fleet management and dealing with thing the challenges that come with scale, right? If we have thousands of collectors, how do we keep them all up to date? How do we keep them all configured? Things like that. So, I'm going to offer a few tips and tricks at the beginning, but then we're going to get into three tools that I'm really excited about that are going to help with these challenges because the open telemetry ecosystem is maturing. And we do have these amazing tools both within and around the open telemetry project to make this all easier. So, first for those challenges, we can just go the easy way, right? We can do auto instrumentation. That solves all of our problems. Everything is perfect. Everything is fine. I can just build my app first and then be like, \"Oh, but I wanted tracing and I can just bolt it in and there are no problems with that approach.\" Or I can just build my app and let someone else worry about the instrumentation. Like why do I'm just a developer. I push code to GitHub. Don't make me think about think more than that. Someone else on the S team, they do. They care. S is a instrumentation is an SR thing clearly. No, this does not work out. So we're going to be better than this. Oh yeah. So when all of those things is that the back? All right. Yeah. When those first three things work out as fantastically as we all know that they will, of course, we can just turn to AI and say, \"Please Claude, please Mr. Claude, fix this mess that I have made.\" That will also work out great. So the first thing we need to do is actually cut down the noise, right? We can give we can have lots of tools for managing noise and signal and things like that and filtering and sampling and all of that, but the very first step is just making sure that we're cutting down the noise as close to the source as possible. And this also cuts down on costs because then we have to don't pay to transmit that noise across expensive network boundaries. So the problem is information overload and cost overload, right? And the solution auto instrumentation is a solution, but it comes with some gotchas, right? You're going to end up on a end of a fire hose like this. So you're going to get lots of spans. It is configurable. So this is actually your first choice is if you you want to go in and hit that configuration for the auto instrumentation that you're using and configure down those spans that you don't want just turn them off if [clears throat] it's possible. Now challenge here is that the configuration is going to depend on those language or the runtime that you're using the options for it are going to depend on the language or the runtime that you're using. So unlike other open telemetry things where there's like the open telemetry way in this world we're dealing with the language and runtime ways which are going to differ. There is some computational overhead. Again, this is going to depend on which language or runtime you're running in, but it's not something to completely ignore. Probably the best thing for you to do is to profile your own specific use case and see how much the overhead of your autoresentation is costing you. And like I said, filtering this stuff out or turning it off before it ever gets sent anywhere is always going to be the best choice. We want to filter as soon as possible, as close to the source as possible, both for networking and cost reasons, but also for ownership reasons. Right? the closer to the source that we're filtering, the more likely it is that the team that owns that thing is responsible for filtering it and making sure that it's emitting high quality telemetry as well. So, one solution we have is actually being intentional about this, right? Built-in instrumentation is the best form of instrumentation. This is great if you have internal libraries at your organization that you're using widely. You can build the instrumentation straight into those internal libraries and then you know you're going to have consistency across your organization. So, if you have that option, builtin is best. Not everyone has that option, right? Most of us are gluing together libraries maintained by third parties or made by open sources made coming from the open source community. And this is where we use instrumentation libraries. These are awesome. We can also make these for our own libraries. Although I would argue if you're maintaining the library, you don't need to do the tricks of instrumentation libraries. You can just build it in, right? Go up the steps a little. But yes, if you're dealing with other people's code that you don't have the ability to modify, you don't want or you don't have the ability to contribute changes upstream, instrumentation libraries are a great way to introspect those. So thumbs up there. And then no code instrumentation. So this is a mechanism in the Kubernetes operator and in the Docker runtimes where you can basically just inject the library instrumentation into your runtime without having to rebuild anything or even restart things in some cases. So that's really cool. It can feel like a silver bullet and get overused where you're like, \"Oh, I just put in the the hotel operator and like all of my problems are solved.\" And yes, that's true in some cases. If you're really heavily invested in .NET or Java, you're going to have a great experience with the open telemetry operator. If you have a really heterogeneous environment with lots of different programming languages, lots of different stacks, you're going to have a less great experience with the open telemetry operator. And then we there are some solutions that we're going to talk about towards the end of this talk that can help manage this problem. So the main thing though, the takeaway right now is just make sure you have standards that your humans can read. Expose those standards in the form of an MCP. I'm a huge fan of docs MCPs that give the agents access to the latest and most up-to-date information and we know that and we don't have to rely on them like browsing web pages to figure that out and are they even browsing the latest version of the documentation. Okay, we've filtered our noise, we've got our auto instrumentation configured, we've put in intentional instrumentation into our internal libraries and now it's time to actually deal with all right, we've got hundreds or thousands of teams submitting telemetry to this central source. We don't actually care about all of it. In many cases, we just care about the ratios. So we don't care about every 200 okay response, but we do care what percentage of responses was an HTTP 200. We might care about other dimensions as well. So if we are doing sampling, this is really the challenge, right? With sampling, we have to keep track of how much we sampled across any dimension that we might care about so that on the other side we can reinflate that number and figure out what the ratio was. It does allow you to reduce costs without losing visibility if you're doing it correctly. Doing it correctly can be challenging. As I mentioned before, it's always better to filter first and then sample. Reduce the noise as close to the source as possible and then deal with sampling it out to reduce your costs. And you do have to consider head versus tail sampling. These come with different trade-offs. I could give a full talk just about this. We're not going to dive too deep on that into that because we have a lot of other cool stuff to talk about. Metrics are deceptively complex. They look like a number and some tags, but we also have to deal with things like delta encodings and temporality and time buckets and just yeah, a whole bunch of things that make metrics deceptively complex when we're trying to implement them. But they are still one of the most valuable telemetry signals. They're smoke signals, right? They tell us when something is wrong that we need to dig into deeper. If you have dealt with metrics at scale, you have probably dealt with cardality explosions. This is one area where you can just be careful and manage your cardality the same way that you're managing your semantic conventions and the other things that we've talked about that you have to manage across your organization. But I work for a company that has a database that eats cardality for breakfast. So I would say don't worry about this. Just use a better tool. But that's not always an option. And don't scrape what you don't need. Right? Prometheus exporters. I freaking love them. There's a Prometheus exporter for everything out there. I'm running 17 of them in my home lab. They're awesome. But every single one of them exposes hundreds or thousands of metrics and you probably don't need all of them. I have a thousand metrics on an exporter and I'm using three of them on a dashboard. I am paying for a lot of useless storage. If you are using the open telemetry collector to scrape your Prometheus metrics, which is an awesome way to do it. Yay for open standards, right? We have the promql exposition format, but now we can use open telemetry collector instead of the Prometheus server to scrape it all. Everything's awesome. The target allocator is one of the processors I or it's not a processor, it's an extension for the open telemetry collector. This is really cool. basically designates a open telemetry collector from your deployment for each specific metric that you're scraping so that the metrics don't get scraped twice and that they're consistently scraped by the same collector. So target allocator processor first really cool thing. Okay, now more cool things. So I have three cool things I'm going to talk about here. I can try and go through it quickly and leave time for some questions. Okay, telemetry is really expensive, right? We all know this intrinsically. I can make jokes about where we are, but this is especially a problem at scale, right? When you get to the point where you're sending terabytes or pabytes or I've talked to one company that sends xabytes of telemetry data per day, you're paying a lot just in networking costs, right? This can be like the difference. Your network costs could basically tank the entire budget of a startup if you're doing this at enterprise scale. Uncle Andy wants this cut, right? So, OTLP probably one of my favorite parts of open telemetry, right? It's amazing. It gives us this standard for interoperability. I have given a whole talk also with Adriana about how awesome that is and why we love it so much and why it is the foundation for all of the interoperability within open telemetry. But it also has some problems especially when we're talking about it as a network wire protocol. So, it's hierarchical. It has this incredibly rich and verbose metadata, right? the semantic convent the resource attributes that go in every single piece of telemetry that's really nice when we're trying to diagnose or debug something we have all these different dimensions like I mentioned don't worry about cardality just shove it in your resource attributes and use a good database so it's very nice to have that data but sending it over the wire with every single piece of telemetry that's one thing for logs and traces it's another thing entirely on the volume when we're dealing with metrics the actual payload is a single number and maybe some tags and then we have this whole JSON glob with scope versions and resource attributes and all of this stuff that gets repeated for every single metric sample. That's a lot of data that's getting repeated over the wire. And because of the fact that it's represented in JSON or protobuff format, there are not a lot of tricks that we can do to reduce that volume. We just have to send it all. And also because the open telemetry collector is stateless, that takes away from more tricks that we could potentially use to reduce that volume. We just have to send it all and assume that it hasn't been sent because of statelessness. So we love OTLP, but ouch on the network. is row based. I kind of mentioned this, right? It's not columner. One of the negatives of this is that we're storing disparate data types, right? We're storing strings next to numbers, next to integers, next to time stamps, things like that. If we were storing things as columns and transmitting things as columns, that gives us much better ability to do things like compression and delta encoding or sorry, yeah, delta encoding where we're just calculating the difference between from one row value to the next. And then we have to do the serialization and deserialization. And so if we're dealing with JSON or if we're dealing with protobuff, right? This is just a lot of compute. Anytime the telemetry is entering or exiting and you might have three or four collectors in your pipeline, it's getting marshaled and unmarshaled every time it crosses the boundary of one of those processes and that is a lot of extra CPU, right? So we can do better arrow. So Apache arrow is a protocol and it's both a transport protocol and an in-memory format from the Apache Foundation. And there is a project, this is a joint effort between the CNCF and the Apache Foundation called Hotel Arrow. And this basically brings hotel to sorry brings arrow as a transport format to the open telemetry project solving a bunch of those problems that we just mentioned about OTLP. So it's columner which means we can do delta encoding. We can do much better compression. It uses zero copy data sharing which basically means if there are two processes running on the same machine that need to hand off the data, they don't actually need to hand off the data. it does not need to be copied in memory. You just hand off a pointer to the exact same data in memory, which means that your exporters now don't need to marshall or unmarshall the data when they're sending it over the over to your networking stack. You just say this is where the data is now. It's transmitted over the network. So, it's much lower computational overhead within your individual nodes and is available to collector components. So, you can use this today. Now, the use cases in which you'll want to use this today are limited and I'll get into that, but you can use this today. it is available now. So here's how you would actually use this now. Right? So basically we have OTLP. We're all familiar with this in our hotel collector. And then the last thing is now this thing called OTAAP or the OT arrow protocol. Right? All those nice benefits of arrow that I just mentioned. And you send it to your telemetry back end. Awesome. Except the telemetry back end has to speak arrow. And right now most of them don't because it's brand new and cutting edge. Okay. We can solve this. There's no connection there. We'll just do what we always do. we add another collector and that solves all of our problems. So you add another collector with your OTAAP receiver and then you have more processors, maybe more a batching processor or something like that and then you have your OTLP exporter and then you can talk to your back end again because most of the back ends do speak OTLP or have some other exporter that can speak like SQL or whatever language they want to speak. This seems contrived. Why would you do this? But there's a really good reason, right? If you have Oh, I think I have a I have a laser. I've never used that before. Thanks for coming on that journey with me. So if you have if you have a network boundary right there, that's where this becomes useful because then you're going to say there's going to be a lot less data being transmitted over that middle arrow and you're not going to have to pay for all of that network transfer. So this is useful. Now if you have a lot of data moving between regions, maybe you have stuff that's instrumented and being monitored in one region, but the central database storing all the telemetry is in another region. This would be a cheaper way to get your data across those regions. But in the future, the project has your back. Even if this is not your very specific enterprise use case. So in the future, it's just going to be Otel arrow all the way through. There will be Otel arrow compatible SDKs. There will be an OTEL arrow compatible pipeline tool called the Right now it's being called the Arrow data flow engine. I think that needs some work, but I'm not a maintainer, so we'll let them figure that one out. And and then you're going to have your back ends also speaking arrow. So everybody gets Arrow all the way through. Cool. Okay, now let's talk about schema management and validation. Naming things is the most fun challenge that we all deal with, right? This is why the open symmetry semantic conventions are so awesome because they give us a standard basis for naming things so that we can have the same names for things across all of our systems across our organization. But there's still drift, right? This is still not something that just solves itself just because we have a document there that says what it's supposed to be. We have to get people to actually use it. And we also might have to define things that are speci"
+}</script>
+	
+
+<meta name="build" content="23901c5e93f3">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low" data-brand="sreday" data-city="nyc" data-3d="on" style="--e1:12.37;--e2:7.16">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/nyc/0.webp?v=f0a0e2149c" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/nyc/1.webp?v=98f9191aef" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/nyc/2.webp?v=b3a55d7559" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/nyc/3.webp?v=1fdb89f833" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/nyc/4.webp?v=69a5f6568b" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/nyc/5.webp?v=8cad3774af" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday NYC: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">Datadog,</span> <span class="hx-at">New York, US</span></p>
+		<p class="hx-sub">June 6 2026</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/nyc/nyc.bin?v=250dcdbac5"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Day</dt><dd>1</dd></div>
+			<div><dt>Speakers</dt><dd>20</dd></div>
+			<div><dt>Tracks</dt><dd>2</dd></div>
+			<div><dt>Attendees</dt><dd>140</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/watch_videos?video_ids=Y0M-ZmEj2Xs,dgigx6gzgiE,FjxuNSAbbI4,x2B9i1ro7vs,7mQARzycKs0,39dGL6HOLE8,-SUfAqa_5L0,gKu2Vzb2E-0,UsJHK2O5ZKs,ryH-szYeO5Q,uNTxSEXpt4A,NCzd1D1k-bk,1EjMzJHhp_c,ckpyCOzX2B0&title=SREday%20NYC%202026%20Q2" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title text-center mb-4">OpenTelemetry: Playtime Is Over</h1>
+    <p class="talk-line aeo-hidden">Talk by Josh Lee (Altinity) at SREday NYC 2026 Q2, June 6, 2026, NYC.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Josh Lee.webp?v=c423846363" class="card-img-top rounded-0" alt="Josh Lee"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/joshuamlee/" aria-label="Josh Lee on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Josh Lee</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Altinity</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> Hey everyone, I'm Josh Lee and we're going to talk about open telemetry. How many of you are at this talk because it's in the room where lunch was? How many of you are in this talk because it's about open telemetry? Yeah, that's what I thought. And like how many of you are in this talk because of me? No, it's about open telemetry. Yeah, it's about open telemetry. I know. I know. I know where I stand. I give there are two names here. That's because I originally wrote this talk with Adriana from Datrace. She's awesome. She's not here with me today. So, I'm going to do my best to represent both halves of this talk, but I'm very sad to do it alone. As I mentioned, my name is Josh. I am an open source advocate at Altinity. Who here has heard of ClickHouse? A few people. That's interesting. Okay, I'm guessing most of you haven't heard of Altinity until you met me. If you've heard of ClickHouse, you should know about Altinity. We are the best place to do enterprise support for self-hosted Clickhouse and we are the second largest contributors to the open source project, but we are not affiliated with or associated with Click House Incorporated. And if you want to talk to me more about that, I would love to hear from you. I'm also very passionate about a bunch of CNCF things. I maintain our Helm charts, lots of stuff with Kubernetes and Kubernetes testing. And I'm a huge fan of open telemetry. I was a product manager for an observability platform and hotel has really revolutionized the way we're all doing observability, right? And that's a little bit about what we're going to be talking about today. And if you want to grab the slides and a whole bunch of useful resources, there's this QR code.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=76" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:16</a> It'll also be available at the end. So don't feel bad if you miss it now. I'll leave it up for just a second if anyone wants to follow along with the slides and I'll do some Jeopardy music while I wait for phones. All right, cool. So, we're past the honeymoon phase, right? Open telemetry is awesome. We're some of us may be familiar with the Gartner hype cycle and I think open telemetry itself is now maybe quickly approaching the trough of disillusionment and maybe on our individual journeys with open telemetry we're approaching the trough of disillusionment and we're starting to feel the pain of what it's like to actually use this as awesome as it is as much as we love it. So it's time to grow up right it's time to get serious and put on our big kid pants and do open telemetry correctly.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=119" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:59</a> This means managing our costs, right? Managing the actual volumes of things and how much all of that costs us. It means the quality, not just the quantity of the telemetry. Is the telemetry that we're gathering actually useful in our root cause analysis or is it just expensive storage? And and then it's like fleet management and dealing with thing the challenges that come with scale, right? If we have thousands of collectors, how do we keep them all up to date? How do we keep them all configured? Things like that. So, I'm going to offer a few tips and tricks at the beginning, but then we're going to get into three tools that I'm really excited about that are going to help with these challenges because the open telemetry ecosystem is maturing. And we do have these amazing tools both within and around the open telemetry project to make this all easier.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=163" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:43</a> So, first for those challenges, we can just go the easy way, right? We can do auto instrumentation. That solves all of our problems. Everything is perfect. Everything is fine. I can just build my app first and then be like, "Oh, but I wanted tracing and I can just bolt it in and there are no problems with that approach." Or I can just build my app and let someone else worry about the instrumentation. Like why do I'm just a developer. I push code to GitHub. Don't make me think about think more than that. Someone else on the S team, they do. They care. S is a instrumentation is an SR thing clearly. No, this does not work out. So we're going to be better than this. Oh yeah. So when all of those things is that the back? All right. Yeah. When those first three things work out as fantastically as we all know that they will, of course, we can just turn to AI and say, "Please Claude, please Mr.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=214" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:34</a> Claude, fix this mess that I have made." That will also work out great. So the first thing we need to do is actually cut down the noise, right? We can give we can have lots of tools for managing noise and signal and things like that and filtering and sampling and all of that, but the very first step is just making sure that we're cutting down the noise as close to the source as possible. And this also cuts down on costs because then we have to don't pay to transmit that noise across expensive network boundaries. So the problem is information overload and cost overload, right? And the solution auto instrumentation is a solution, but it comes with some gotchas, right? You're going to end up on a end of a fire hose like this. So you're going to get lots of spans. It is configurable. So this is actually your first choice is if you you want to go in and hit that configuration for the auto instrumentation that you're using and configure down those spans that you don't want just turn them off if [clears throat] it's possible. Now challenge here is that the configuration is going to depend on those language or the runtime that you're using the options for it are going to depend on the language or the runtime that you're using. So unlike other open telemetry things where there's like the open telemetry way in this world we're dealing with the language and runtime ways which are going to differ.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=281" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:41</a> There is some computational overhead. Again, this is going to depend on which language or runtime you're running in, but it's not something to completely ignore. Probably the best thing for you to do is to profile your own specific use case and see how much the overhead of your autoresentation is costing you. And like I said, filtering this stuff out or turning it off before it ever gets sent anywhere is always going to be the best choice. We want to filter as soon as possible, as close to the source as possible, both for networking and cost reasons, but also for ownership reasons. Right? the closer to the source that we're filtering, the more likely it is that the team that owns that thing is responsible for filtering it and making sure that it's emitting high quality telemetry as well. So, one solution we have is actually being intentional about this, right? Built-in instrumentation is the best form of instrumentation. This is great if you have internal libraries at your organization that you're using widely.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=328" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:28</a> You can build the instrumentation straight into those internal libraries and then you know you're going to have consistency across your organization. So, if you have that option, builtin is best. Not everyone has that option, right? Most of us are gluing together libraries maintained by third parties or made by open sources made coming from the open source community. And this is where we use instrumentation libraries. These are awesome. We can also make these for our own libraries. Although I would argue if you're maintaining the library, you don't need to do the tricks of instrumentation libraries. You can just build it in, right? Go up the steps a little. But yes, if you're dealing with other people's code that you don't have the ability to modify, you don't want or you don't have the ability to contribute changes upstream, instrumentation libraries are a great way to introspect those. So thumbs up there. And then no code instrumentation. So this is a mechanism in the Kubernetes operator and in the Docker runtimes where you can basically just inject the library instrumentation into your runtime without having to rebuild anything or even restart things in some cases. So that's really cool. It can feel like a silver bullet and get overused where you're like, "Oh, I just put in the the hotel operator and like all of my problems are solved." And yes, that's true in some cases. If you're really heavily invested in .NET or Java, you're going to have a great experience with the open telemetry operator. If you have a really heterogeneous environment with lots of different programming languages, lots of different stacks, you're going to have a less great experience with the open telemetry operator.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=408" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:48</a> And then we there are some solutions that we're going to talk about towards the end of this talk that can help manage this problem. So the main thing though, the takeaway right now is just make sure you have standards that your humans can read. Expose those standards in the form of an MCP. I'm a huge fan of docs MCPs that give the agents access to the latest and most up-to-date information and we know that and we don't have to rely on them like browsing web pages to figure that out and are they even browsing the latest version of the documentation. Okay, we've filtered our noise, we've got our auto instrumentation configured, we've put in intentional instrumentation into our internal libraries and now it's time to actually deal with all right, we've got hundreds or thousands of teams submitting telemetry to this central source. We don't actually care about all of it. In many cases, we just care about the ratios. So we don't care about every 200 okay response, but we do care what percentage of responses was an HTTP 200.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=458" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:38</a> We might care about other dimensions as well. So if we are doing sampling, this is really the challenge, right? With sampling, we have to keep track of how much we sampled across any dimension that we might care about so that on the other side we can reinflate that number and figure out what the ratio was. It does allow you to reduce costs without losing visibility if you're doing it correctly. Doing it correctly can be challenging. As I mentioned before, it's always better to filter first and then sample. Reduce the noise as close to the source as possible and then deal with sampling it out to reduce your costs. And you do have to consider head versus tail sampling. These come with different trade-offs. I could give a full talk just about this. We're not going to dive too deep on that into that because we have a lot of other cool stuff to talk about.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=500" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:20</a> Metrics are deceptively complex. They look like a number and some tags, but we also have to deal with things like delta encodings and temporality and time buckets and just yeah, a whole bunch of things that make metrics deceptively complex when we're trying to implement them. But they are still one of the most valuable telemetry signals. They're smoke signals, right? They tell us when something is wrong that we need to dig into deeper. If you have dealt with metrics at scale, you have probably dealt with cardality explosions. This is one area where you can just be careful and manage your cardality the same way that you're managing your semantic conventions and the other things that we've talked about that you have to manage across your organization. But I work for a company that has a database that eats cardality for breakfast. So I would say don't worry about this. Just use a better tool. But that's not always an option.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=543" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:03</a> And don't scrape what you don't need. Right? Prometheus exporters. I freaking love them. There's a Prometheus exporter for everything out there. I'm running 17 of them in my home lab. They're awesome. But every single one of them exposes hundreds or thousands of metrics and you probably don't need all of them. I have a thousand metrics on an exporter and I'm using three of them on a dashboard. I am paying for a lot of useless storage. If you are using the open telemetry collector to scrape your Prometheus metrics, which is an awesome way to do it. Yay for open standards, right? We have the promql exposition format, but now we can use open telemetry collector instead of the Prometheus server to scrape it all. Everything's awesome. The target allocator is one of the processors I or it's not a processor, it's an extension for the open telemetry collector. This is really cool. basically designates a open telemetry collector from your deployment for each specific metric that you're scraping so that the metrics don't get scraped twice and that they're consistently scraped by the same collector. So target allocator processor first really cool thing.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=595" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:55</a> Okay, now more cool things. So I have three cool things I'm going to talk about here. I can try and go through it quickly and leave time for some questions. Okay, telemetry is really expensive, right? We all know this intrinsically. I can make jokes about where we are, but this is especially a problem at scale, right? When you get to the point where you're sending terabytes or pabytes or I've talked to one company that sends xabytes of telemetry data per day, you're paying a lot just in networking costs, right? This can be like the difference. Your network costs could basically tank the entire budget of a startup if you're doing this at enterprise scale. Uncle Andy wants this cut, right? So, OTLP probably one of my favorite parts of open telemetry, right? It's amazing. It gives us this standard for interoperability. I have given a whole talk also with Adriana about how awesome that is and why we love it so much and why it is the foundation for all of the interoperability within open telemetry.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=652" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:52</a> But it also has some problems especially when we're talking about it as a network wire protocol. So, it's hierarchical. It has this incredibly rich and verbose metadata, right? the semantic convent the resource attributes that go in every single piece of telemetry that's really nice when we're trying to diagnose or debug something we have all these different dimensions like I mentioned don't worry about cardality just shove it in your resource attributes and use a good database so it's very nice to have that data but sending it over the wire with every single piece of telemetry that's one thing for logs and traces it's another thing entirely on the volume when we're dealing with metrics the actual payload is a single number and maybe some tags and then we have this whole JSON glob with scope versions and resource attributes and all of this stuff that gets repeated for every single metric sample. That's a lot of data that's getting repeated over the wire. And because of the fact that it's represented in JSON or protobuff format, there are not a lot of tricks that we can do to reduce that volume. We just have to send it all. And also because the open telemetry collector is stateless, that takes away from more tricks that we could potentially use to reduce that volume. We just have to send it all and assume that it hasn't been sent because of statelessness.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=716" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:56</a> So we love OTLP, but ouch on the network. is row based. I kind of mentioned this, right? It's not columner. One of the negatives of this is that we're storing disparate data types, right? We're storing strings next to numbers, next to integers, next to time stamps, things like that. If we were storing things as columns and transmitting things as columns, that gives us much better ability to do things like compression and delta encoding or sorry, yeah, delta encoding where we're just calculating the difference between from one row value to the next. And then we have to do the serialization and deserialization. And so if we're dealing with JSON or if we're dealing with protobuff, right? This is just a lot of compute. Anytime the telemetry is entering or exiting and you might have three or four collectors in your pipeline, it's getting marshaled and unmarshaled every time it crosses the boundary of one of those processes and that is a lot of extra CPU, right? So we can do better arrow.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=770" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:50</a> So Apache arrow is a protocol and it's both a transport protocol and an in-memory format from the Apache Foundation. And there is a project, this is a joint effort between the CNCF and the Apache Foundation called Hotel Arrow. And this basically brings hotel to sorry brings arrow as a transport format to the open telemetry project solving a bunch of those problems that we just mentioned about OTLP. So it's columner which means we can do delta encoding. We can do much better compression. It uses zero copy data sharing which basically means if there are two processes running on the same machine that need to hand off the data, they don't actually need to hand off the data. it does not need to be copied in memory. You just hand off a pointer to the exact same data in memory, which means that your exporters now don't need to marshall or unmarshall the data when they're sending it over the over to your networking stack. You just say this is where the data is now. It's transmitted over the network. So, it's much lower computational overhead within your individual nodes and is available to collector components. So, you can use this today.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=831" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:51</a> Now, the use cases in which you'll want to use this today are limited and I'll get into that, but you can use this today. it is available now. So here's how you would actually use this now. Right? So basically we have OTLP. We're all familiar with this in our hotel collector. And then the last thing is now this thing called OTAAP or the OT arrow protocol. Right? All those nice benefits of arrow that I just mentioned. And you send it to your telemetry back end. Awesome. Except the telemetry back end has to speak arrow. And right now most of them don't because it's brand new and cutting edge. Okay. We can solve this. There's no connection there. We'll just do what we always do. we add another collector and that solves all of our problems. So you add another collector with your OTAAP receiver and then you have more processors, maybe more a batching processor or something like that and then you have your OTLP exporter and then you can talk to your back end again because most of the back ends do speak OTLP or have some other exporter that can speak like SQL or whatever language they want to speak.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=886" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:46</a> This seems contrived. Why would you do this? But there's a really good reason, right? If you have Oh, I think I have a I have a laser. I've never used that before. Thanks for coming on that journey with me. So if you have if you have a network boundary right there, that's where this becomes useful because then you're going to say there's going to be a lot less data being transmitted over that middle arrow and you're not going to have to pay for all of that network transfer. So this is useful. Now if you have a lot of data moving between regions, maybe you have stuff that's instrumented and being monitored in one region, but the central database storing all the telemetry is in another region. This would be a cheaper way to get your data across those regions. But in the future, the project has your back. Even if this is not your very specific enterprise use case. So in the future, it's just going to be Otel arrow all the way through. There will be Otel arrow compatible SDKs. There will be an OTEL arrow compatible pipeline tool called the Right now it's being called the Arrow data flow engine. I think that needs some work, but I'm not a maintainer, so we'll let them figure that one out. And and then you're going to have your back ends also speaking arrow. So everybody gets Arrow all the way through.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=951" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:51</a> Cool. Okay, now let's talk about schema management and validation. Naming things is the most fun challenge that we all deal with, right? This is why the open symmetry semantic conventions are so awesome because they give us a standard basis for naming things so that we can have the same names for things across all of our systems across our organization. But there's still drift, right? This is still not something that just solves itself just because we have a document there that says what it's supposed to be. We have to get people to actually use it. And we also might have to define things that are specific to our organization that are not defined in the upstream semantic conventions. So how do we deal with this? With a tool called Weaver. So Weaver is really cool. It is part of the open telemetry project, but you can basically use it with anything that has YAML schemas. And it's a tool. It this slide says a tool. It's a collection of tools really. If we look at it, just like everything in open telemetry, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=1007" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:47</a> It's a whole bag of tools. And it is useful for both defining what the correct schema is for your telemetry and then validating that your telemetry follows that correct schema. How does it do that? First you create your schema. So you can this is defined in YAML and you can start with the predefined schema for the open semantic convention. You can just be like we follow the open symmetry semantic conventions and this YAML can define things like every metric must have a metric ID, every span must have a duration, right? things like all of these things that are part of the semantic conventions and you can define your own rules that are specific to your organization. Make an extension to the open telemetry collector YAML. Now you have your schema. Then you create templates. This happens in Ginga 2. Okay. Another language.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=1051" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:31</a> Okay. Okay. So you create your Ginger 2 templates. These can generate anything, right? So basically they just take the schema, apply rules to it and generate templates. The most useful thing you might use this to generate is markdown. So you be like I generated documentation so that I have a human readable version of that YAML schema and humans and agents can look at this human readable markdown document in my documentation and understand how they're supposed to use semantic conventions within our organization. But it's ginger 2. You can also generate things besides documentation, right? You can generate SDKs, you can generate client libraries, you can generate types libraries, right? There are some existing examples for various programming languages, but right now you're going to be making a lot of the if you're doing anything other than documentation, you will probably be making your own ginger 2 templates.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=1095" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:15</a> You can then generate code from those templates, right? So if we had templates that generated things like SDKs, we can generate that. And then finally in real time in our CI or even just running in production all the time, there's a validator that we can run against our telemetry that's being emitted. It exposes an OTLP endpoint. So you just send any OTLP to that endpoint. It will validate it against your rules and then it also emits its findings in OTLP. It's open telemetry all the way down. Except if not, we do need another another language. So we've got YAML, we've got Ginga, and now we've got this thing Rego as well. So yeah. Okay. And now who else has opentry collectors coming out of their couch cushions? Just me. Yeah, it's a problem.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=1142" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:02</a> There are so many of them. There are so many configuration options. Those configuration options are tied back to specific pieces of my application or my application logic and then broken up and put into my collector YAML. And I have no idea what got there or why or what for or from what team. This is just me dealing with my own stuff and the other user is me from six months ago at an organization with actual teams. So there is a tool for this too. I have one last thing to sell you and again they're all open source so I'm not really selling anything here but op amp. Opamp is really exciting. It is beginning to be adopted by some of the vendors. So your vendor may have some beta opamp support and it allows for the remote management and data of collection agents. Notice I said collection agents not collectors. Opamp is not specific to the open telemetry collector although that is a main driving use case but any vendor with their own agent can make their agent opamp compatible. So this is a really cool open standard bringing more interoperability to all of the things. Ootel I love interoperability.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=1204" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:04</a> So it's a client and a server protocol. The server is the this is like our coupube API. This is what we actually interact with as the operators where we update our configs and we can look at things like health checks for the various things that are under management. There's a client, right? This is what actually runs on the agent and reports its health checks and then updates configs and things like that. And in terms of the opamp servers, there are a few existing open source ones. I believe most of them were it none of these are really production battle tested yet unless you want to go with something like bindplane which is a commercial offering wrapping around opamp but I expect that more opamp servers will emerge and this is also something that's small enough of a surface area and simple enough that you could certainly use a coding assistant to get something up and running pretty quickly and if we want to use it on the collector we have the opamp server that's a component that we just run somewhere else and then inside every option collector we run the opm extension that does the very basics of registering the collector with the server but it doesn't do anything like config reload. So then we have this thing called opium supervisor and again counterintuitively we need one of these per open telemetry collector. Each supervisor it's a one to one relationship and it will handle all the fun things like live config reload.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=1282" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:22</a> Cool. Now we have working managed ergonomics for our fleet management. That's really cool. Okay wrap things up quickly. So these tools are really awesome and I'm really excited about them. I hope that came through in my talk. But there are some gotchas, right? They're just like a bag of Legos. There's just a lot of moving parts. You have to learn some new vocabulary just to learn how the different moving parts fit together. And just like Legos, if you step on them wrong, it hurts. But you can build anything with them. So cool. There's a bit of a learning curve, as I said, because this stuff is so flexible and so choose your own adventure. That's just the first part of the learning curve is learning what the various parts are that you need to choose and how they fit together. But then even beyond that, these are pretty complex subjects that have their own deeper learning curves.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=1327" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:07</a> And because they're all brand new and cutting edge, the documentation is, let's say, mostly aspirational, it's not really caught up yet with where the code is because the code is being written actively right now. So this just kind of makes sense that the documentation will follow as the code and the standards kind of stabilize. So this is all really exciting, but you shouldn't necessarily jump out and start using it right away just because I'm up here telling you it's cool. So what you can actually start doing right now is look for small areas of improvement. Iteration is great, right? Use AI agents not to write all of your telemetry, but as a way of keeping up to date. They're really good at that. The open telemetry project just published a list of the in the documentation. There's now a page that has a table with the latest version of every single open telemetry component, which is great. So that you know that your AI agents are reading the latest version of the documentation, not something stale from 3 or 6 months ago.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=1376" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:56</a> This stuff is changing fast. Don't boil the whole ocean. We know why. And ask for help. When we were writing this talk, we had to reach out to the maintainers of all three of the projects. All of them were amazingly helpful. So if you do get stumped on the documentation, make sure to let them know about that. They'll probably answer your question and they also want to know where the documentation can be improved or maybe you can make a PR to improve it, right? But definitely don't be shy. Reach out for help. They really want to hear from you. So if you're like, "This is awesome. I'm going to go out and implement all this today." And you still don't have anything over on that rightmost column, like hang on, just slow down. Get your basics in place first, right? Basics. That's like everyone should have that. At the very very least, you should have those things for your observability and monitoring. Once you have those things, then you can start thinking about more interesting things like tracing and SLOs's and custom dimensions and tags.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=1425" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:45</a> This better column, this is really where I think most mature organizations end up and it's a very happy place to be. You have prevalent tracing. Distributed tracing is freaking awesome. Thank you. Open telemetry. You have good instrumentation of your internal libraries or good list of libraries that you're using that have good instrumentation library instrumentation. and you have your internal semantic conventions and documentation with Weaver, not necessarily live checking. And then when you get to the scale where you're dealing with actual pabytes and exabytes, that's where things like arrow opamp and live checking with Weaver start to become really interesting. That's, as we said at the beginning, these are the things to watch out for. So, just a reminder to watch out for these things. And yeah, don't pack.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/7mQARzycKs0?t=1468" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:28</a> Thanks,</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>So you finally got your organization to invest in OpenTelemetry. You carefully evaluated observability backends and picked the perfect one. Everything is awesome. Then twelve months later, your costs have skyrocketed and you can’t explain why. What happened? This talk examines how to emit meaningful telemetry while keeping costs under control, by exploring the following: - What to actually instrument - Which metrics to focus on - Pipeline efficiency with OTel Arrow Applying sampling, filtering, and intentional instrumentation to cut down on noise Schema management and validation with tools like Weaver We’ll review the ingredients of a mature observability implementation with OpenTelemetry: one that grows with you instead of overwhelming you. You’ll learn how to apply cost-effective techniques to achieve meaningful observability. Speaker Notes (visible to organizers only) As more organizations embrace OpenTelemetry and mature their Observability practice, we find ourselves coming out of that Observability and OpenTelemetry "honeymoon period". We've gone from, “We’re using OpenTelemetry, therefore we have Observability” to "How do we actually make this work for us?" This talk will equip organizations to build a sustainable and long-lasting observability practice built on OpenTelemetry.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p>Josh Lee is an Open Source Advocate at Altinity, focused on ClickHouse, Kubernetes, and OpenTelemetry. With more than 20 years of software engineering experience, he has worked across developer advocacy, product management, observability, and full stack development. Josh is also an organizer of the Open Source Analytics Conference and a frequent speaker in the cloud native and observability community.</p></p>
+              </div>
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/7mQARzycKs0?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/7mQARzycKs0/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/7mQARzycKs0" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.datadoghq.com/" target="_blank"><img src="../sponsors/datadog.webp?v=ba2e2ba3de" style="--trim:20%" alt="Datadog"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://antimetal.com/" target="_blank"><img src="../sponsors/antimetal.png?v=6b62ab43c6" style="--trim:35%" alt="Antimetal"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.stackgen.com/" target="_blank"><img src="../sponsors/stackgen.png?v=add6ba5fb6" style="--trim:37%" alt="StackGen"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.stigian.com/" target="_blank"><img src="../sponsors/stigian.webp?v=7a3397ccf9" style="--trim:34%" alt="Stigian"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show/" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://devitjobs.com/jobs/DevOps/all/all" target="_blank"><img src="../sponsors/DevIT-usa.webp?v=0ab237b83a" style="--trim:25%" alt="DevIT"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://ksug.ai/?ref=sre" target="_blank"><img src="../sponsors/ksug.ai.webp?v=33e0d40f65" style="--trim:29%" alt="KSUG.AI"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US" checked><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK"><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

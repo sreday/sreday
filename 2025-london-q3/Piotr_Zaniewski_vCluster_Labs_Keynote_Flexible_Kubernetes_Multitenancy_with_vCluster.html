@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Piotr Zaniewski: Flexible Kubernetes Multitenancy with vCluster | SREday London 2025 Q3</title>
+	<link rel="canonical" href="https://sreday.com/2025-london-q3/Piotr_Zaniewski_vCluster_Labs_Keynote_Flexible_Kubernetes_Multitenancy_with_vCluster">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Piotr Zaniewski: Flexible Kubernetes Multitenancy with vCluster | SREday London">
+	<meta property="og:description" content="In this session, we&#x27;ll explore how to implement flexible multitenancy in Kubernetes using **vCluster**. You&#x27;ll learn how to design platforms that can adapt to different isolation requirements...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2025-london-q3/Piotr_Zaniewski_vCluster_Labs_Keynote_Flexible_Kubernetes_Multitenancy_with_vCluster">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/aa0ae1265e154c7f.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/aa0ae1265e154c7f.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Piotr Zaniewski: Flexible Kubernetes Multitenancy with vCluster | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Piotr Zaniewski: Flexible Kubernetes Multitenancy with vCluster | SREday London">
+	<meta name="twitter:description" content="In this session, we&#x27;ll explore how to implement flexible multitenancy in Kubernetes using **vCluster**. You&#x27;ll learn how to design platforms that can adapt to different isolation requirements...">
+	<meta name="twitter:image" content="https://sreday.com/og/aa0ae1265e154c7f.jpg">
+	<meta name="twitter:image:alt" content="Piotr Zaniewski: Flexible Kubernetes Multitenancy with vCluster | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="In this session, we'll explore how to implement flexible multitenancy in Kubernetes using **vCluster**. You'll learn how to design platforms that can adapt to different isolation requirements...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Flexible Kubernetes Multitenancy with vCluster",
+ "description": "In this session, we'll explore how to implement flexible multitenancy in Kubernetes using vCluster. You'll learn how to design platforms that can adapt to different isolation requirements, resource sharing needs, and trust models within a single cluster. We'll explore: - Multitenancy Spectrum Understanding the three dimensions of multitenancy: - *Isolation levels*: physical / logical / none - *Resource sharing*: dedicated / pooled / shared - *Trust boundaries*: zero / partial / full - Flexibility in Practice How to mix and match different multitenancy models for different teams and workloads. - vCluster Deep Dive How virtual clusters enable this flexibility while maintaining strong isolation boundaries. - Real-World Scenarios Live demo showing how to implement different multitenancy patterns based on actual use cases. Key Takeaways - Understanding the multitenancy conceptual framework and its three core dimensions - Practical patterns for implementing flexible isolation strategies - How to choose the right multitenancy model for different team requirements - Hands-on experience with vCluster for creating adaptable multitenant environments Why This Talk Matters Most Kubernetes multitenancy discussions focus on a single approach — either namespace isolation or full cluster isolation. Real-world platforms need flexibility to accommodate different teams with varying security, resource, and trust requirements. This talk shows how to build platforms that can adapt to these diverse needs without compromising on security or operational efficiency.",
+ "thumbnailUrl": [
+  "https://sreday.com/2025-london-q3/teasers/Piotr%20Zaniewski.png",
+  "https://i.ytimg.com/vi/sfGyBZmNxqk/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/sfGyBZmNxqk",
+ "url": "https://sreday.com/2025-london-q3/Piotr_Zaniewski_vCluster_Labs_Keynote_Flexible_Kubernetes_Multitenancy_with_vCluster.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2025-10-23T09:00:00+00:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2025-london-q3/#event",
+  "name": "SREday London 2025 Q3",
+  "url": "https://sreday.com/2025-london-q3/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Everyman Canary Wharf, Level -2, Upper Bank St, Crossrail Pl, London E14 5AR, UK",
+    "addressCountry": "United Kingdom"
+   }
+  },
+  "startDate": "2025-09-18T10:00:00+00:00",
+  "endDate": "2025-09-19T16:00:00+00:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Piotr Zaniewski",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "vCluster Labs"
+   },
+   "sameAs": "https://www.linkedin.com/in/piotr-zaniewski/"
+  }
+ ],
+ "keywords": [
+  "observability",
+  "SREday",
+  "SREday London 2025 Q3"
+ ],
+ "transcript": "Hi everyone, welcome to my talk about flexible multi-tenency with VCluster. My name is Petanki and I work at VCluster Labs. If you haven't heard about us, you can think of us as a company that likes Kubernetes so much that we put Kubernetes inside of Kubernetes. So we did that and this enables all kinds of crazy scenarios. So today we are going to talk about multi-tenency. As SRRES, we deal with this problem all the time. Having multiple teams means simply we have to provide various resources and slice and dice our clusters in various ways. So this is courtesy of ChatgPD showing us how regular tendency works in Kubernetes. So you have a noisy neighbors problem. Your neighbors plays guitar at 12 p.m. People are walking around. So in Kubernetes it's the same, right? you have pods that can steal your resources and that's usually not a big deal if you have clusters dedicated for dev or test but that can be a problem. So how vluster does it, it creates this. So it looks ridiculous. You can have a house inside of a house, inside of the apartment, but that's really what vcluster is. Essentially, you can have kubernetes control plane running inside of a pod inside of kubernetes. And this of course unlocks all kinds of scenarios. So this means that every team can have their own dedicated fullyfledged Kubernetes compliant distribution and do whatever they want with it with admin rights if you decide to give them. So here's even crazier image. So this idea supposedly represents the fact that we have a lot of underlying services in our clusters. Some of the virtual clusters we will create would want to consume those services. Some of them we want to isolate. So this is a messy world of multi-tenency. There is no one sizefits all. We might have tenants that are external to our infrastructure. We might want to isolate them significantly more. We might have internal tenants that we are happy to share our internal services with. So how virtual cluster works forget the houses we are back in Kubernetes. So the idea of virtual cluster is that each of those boxes represents a single Kubernetes pod. In this pod we have not only Kubernetes control plane so cube API scheduleuler controller manager but we also have something which is called syner. What class VC cluster does it synchronizes your resources between virtual cluster and host cluster and again this opens up quite a few interesting use cases. So here we can see team one runs all the workloads like engineext maybe web apps maybe chrome jobs whatever they want to run there and they share underlying services from host cluster your typical search manager secrets controllers and stuff like that. However, team two have their own services. So, we deploy the search manager and controller inside of the virtual clusters. So, this flexibility is really important and it opens up quite a lot of use cases. So, now we are swapping to a demo part. This will be interactive demo with sites. What I have done here, I have already deployed a kind cluster on my computer and we are going to explore how virtual cluster can fulfill this initial promise of flexible multi-tenency. So this is ready and just to iterate one more time on the same idea if we have shared services we want to at one end maybe completely isolate them. So for like dev environments maybe this is a complete zero trust we don't want to share those services at all for our internal teams we want to share some of them and maybe for external we would like to not share those services at all so we will do just that so first of all let's check what nodes we have so here we have my kind cluster running two nodes worker node and control plane node nothing exciting here just a regular kind cluster everybody knows what kind cluster people use it. Yeah, that's a Swiss Army knife tool for all the demos. So, what we're going to do first, we're going to apply EngineX controller just to get something going inside of our cluster. Nothing crazy again, just applying the manifest remotely and applying it to my kind cluster. So far, let's see how it looks in actual K9s. You can see containers are being created. Everybody uses K9s. Kines is awesome. It's a completely free plug for K9s. It's an open source tool. If you don't use it, it's a really nice tool to interact with your cluster. So those things are happening. Containers are being created. So this is good. Let's go one more one step forward here. So I need to zoom it out a little bit. Let me know if it's still okay, not too small. What is a challenge with multi-tenency in general? So when we think of namespaces, this is the first isolation model that we all know. If you work with Kubernetes and you want to give something to developers, then this is going to be typically namespace. You're going to give them namespace team A, namespace team B and so on. This is all good and fits certain use cases but creates specific problems. So first of all, there is limited isolation between tenants. Kubernetes does not provide strong guarantees for the workloads not to cross namespace boundaries. You can of course and should have things like network policies but just with name spaces it's really difficult and one important problem that namespaces create is that there is no CRD isolation. So CRD as you might know custom resource definition in Kubernetes is a global resource. So it's installed globally and it cannot have a namespace scope. And of course a subtle problem that this creates is that if you have shared services then you're locked into their versions. There's no way for team A to have a different version of East Service mesh for example. Okay let's zoom in. So how the cluster addresses this bit bigger. So for development scenarios you have dev test environments that you can create whether this is in development maybe in CI and then again people have full admin access you can give them cube cattle access they can do whatever they want there they can destroy the cluster inst anything of course you can control it there's a very high degree of control you can have and tell what are teams capable of doing on vcluster and what not so production of course you can use it in production vluster has a quite quite interesting scale of multi-tenency. I'm going to show you this table. You have to memorize this table. No, I'm joking. It's a lot of colors can be confusing. This is quite interesting document. I'll share a link with you if you're interested. And this kind of goes through the whole spectrum of multi-tenency and what you typically have. So you start with namespaces and vcluster supports all those various modes of multi-tenency that we just talked about. This exists and it's worth reading. All right. You can apply vclusters in all kinds of ways. So you can give them to your data science team and you can configure them such that they will be more useful or they will be more geared towards running inference let's say on AI. You can install a differentuler. You can swap for example regular scheduleuler with Kai scheduler from Nvidia. So all those things are possible within vcluster. That's why it solves the whole plethora of problems and my favorite partners in my case at least I often interact with the external vendors and I have to give them access to my resources one way or the other and vcaster helps here a lot because I can control in a very high fidelity what vendors can see what they cannot see and what kind of interactions are permitted from my perspective there. All right. So back to creating our first virtual cluster. So how do we go about it? It's actually super easy. So we have a file called dev values. Let me swap real quick to it. But the I can even type. So super simple YAML, right? We decide we define certain configuration parameters here. Things like policies in this case, limit ranges and sync. And I'll talk about sync a little bit more, but if you're interested, you can find all this YAML right in the docs here with explanations about every single configuration point that VC cluster exposes. And there's quite a lot of those. But for our purposes, this is just a simple YAML. So what does sync does? This is important concept in the cluster synchronizes resources between your virtual cluster and the host cluster. and let's see how this happens. So first of all, let's get it running. This will take a moment to create it. So what we are doing now, we are creating a new virtual cluster based off of the values that you've seen seen earlier. So let's use our favorite Kubernetes viewer to see what's happening here. You can see at the very bottom there is a new pod as I promised. VCluster is just a single pod. Who can tell me why this is named dev minus team minus zero any kubernetes specialist here? Why there is a zero? Yes, I have no reward but that's exactly what it is. So vclustluster uses by default stateful set because we have to initialize it in a specific order and you obviously can also configure vcluster in ha mode high availability mode where vclustluster will act as little bit more resilient. So let's see what is happening. This is a conference Wi-Fi. So this will take a moment for us to pull this Kubernetes image. But what it's doing behind the scenes, it's pulling the Kubernetes image. There you go. Now it worked. And it will initialize itself soon. And inside of this pode, we will have all the regular Kubernetes stuff. So let's go back to presentation. So this is what we did. We created a virtual cluster inside of a pod. And I promised you that this is a regular Kubernetes cluster. So let's see. Vcluster CLI gives us a easy option to connect to it. So when I initiate this command, it will essentially under the hood swap my cube config from my kind cluster to virtual cluster. So this is one thing that is typically a bit crazy to think about. But if I swap again and this was this needs to initialize. So we will still need to wait a little bit for it to initialize. Demo gods are not with us here. So we need to give it a moment. So this command is still running. VC cluster needs a little bit more time to initialize due to Wi-Fi. I should have predicted it but it should soon be done. So let's talk a little bit more about what VCluster is in general. So all the components that you will see once it initializes vcluster essentially takes the kubernetes binaries bundle which is API server controller manager scheduler initializes it by copying it into its pod and additionally it has this famous syner component which runs as a container in vcluster and takes care of synchronizing resources back and forth between virtual cluster and host cluster. Okay, finally this is done. So now I can swap here again and show you that now if you see at the at the top here the context is different. We are not anymore connected to our kind cluster. We are connected to the pod running inside of a kind cluster. And as you can see this just runs core DNS by default. There's nothing here. It just an empty Kubernetes cluster that runs inside of our kind cluster. So now let's see this. So as I mentioned init container grabs all the Kubernetes binaries. By the way those binaries are versioned independently meaning each virtual cluster can run different Kubernetes version. So you might have Kubernetes 132 on your host cluster and each virtual cluster can run different versions. There's up to three version difference that you can support. All right. So how where is the data? I always ask this question. So this is super simple in virtual cluster open source the data leaves in SQL light. So inside of our pod we have another volume where we store the data and that's how it works. This is of course just initial open source experience. You can provide external backends to vcluster. This is very easy. You can configure Aurora. You can configure posgress. You can configure external HCD cluster. This is just what you start with and we have this this data here. All right. So since this is a regular cluster, it should work as one, right? So let's apply a simple web app. This is just a web app. And here I outputed the requests because remember initially we created this cluster with certain constraints as far as resources go. So we have created this web app inside of our virtual cluster. And if you can swap here, you can see that we have this web app pod ready in it. Okay, cool. So if this works, and let's hope it does, I should be able to curl this page. Moment of truth. Port forwarding. There you go. Works. So we are serving a web page from inside of virtual cluster that is inside of the actual host cluster. So this is the picture where we had the house with small houses inside of it. So each of those small houses represented actual Kubernetes and this page is here. So we can actually see it in all its glory also accessible here. Post 8081 I think it was. Yeah, there you go. Kubernetes demo with aggressive green color. Okay, so this worked. But now what if you want to take your virtual cluster and say okay I get bunch of stuff here. I have my web pages. I have my jobs. I have my configurations. I want to recreate all of it. I want to treat it like a VM image. No problem. You can take a snapshot. So vcluster snapshot does this. If anyone has a laptop out and you want to try, you can quickly install Vclustluster or after this talk and you can restore our Vcluster with a super awesome web app from this from this OCI URL. Anybody knows the service TTLS? Another plug for free. If you ever need to share a Docker image or any OCI compliant artifact and you don't mind it being publicly accessible, this is a really cool way to do it. You don't need a login. You don't need a docker credentials. You just use this TTLSH service and you simply do this like here. So let's execute this. So now we are playing around with tenency a little bit differently. We are saying we might have a tenant that can needs this vcluster to work on a different host cluster. Let's imagine that we are moving from EKS to AKS. I don't know what anybody would do it but we decided to do it. and we take our vluster that says we have a lot of web apps, a lot of stuff deployed there and we want to make sure that all of its state is moved as if it were a VM image. That's how I like to think about it. So again, if you want to snap a photo of this page or remember this URL for an hour from now, it will be available and you can restore it with a restore command. I'll show you this command in a second. So let's create another kind cluster. So now it's getting real. We have two kind clusters. We're going to have soon lots of vclusters. And this is obviously mimicking real world to an extent. You never deal with one host cluster as SR. We usually deal with a lot of those most of them EKS and they are just sprolled all across the companies. I'm trying to simulate the same concept of having multiple host clusters as well. And now if everything goes okay, we can actually restore. You can see we create a virtual cluster with a restore flag and we are grabbing this OCI compliant artifact from the TTLSH and it should be there for an hour longer. So if anybody wants to try it of course I didn't take into account the conference Wi-Fi so this will probably take a little bit but what it will do hopefully soon it will restore everything including the current state which is really cool. I use this feature in my day job all the time because we are moving a lot of vclusters around and this is quite handy. So let us see what's happening here. So if I swap now you can see that we have kind host 2. Remember we created a second host cluster and oh this one actually was faster. So now vcluster created this snapshot and from the snapshot it will trigger creation of vcluster and it will pull all the state from CD in this case not from but from SQL light but it from its data store. So now it's creating the same vcluster as we had earlier and I hope this will be faster because we have the Kubernetes image already available but let's see it's still pulling it. All right. So this will restore it and we're going to wait a second and if this works we should have exactly same experience with our web app. Right? So our vcluster now is being restored from one infrastructure to the other. We do this from one one kind cluster to the other. But obviously in real case scenario it would be between managed Kubernetes clusters or bare metal clusters. It doesn't really matter. VC cluster runs everywhere. All right. This is clearly a lessons learned for later. Don't pull images on conference Wi-Fi. So, we're going to skip this step for now. Let's just delete this. You have to trust me that this is going to work and we would have our web app definitely there. I have deleted the kind cluster now. And now we are going to create another vcluster. This one is slightly different. This is for produce cases. And let me first cut this pro values. So cut pro values. Here you can see we have a core DNS enabled and we are synchronizing all the services and ingresses. So if we actually run something in vclustluster we have various ways of telling vcluster take all my ingresses in this case for instance and synchronize them from the host cluster which is in our case kind and it says okay I'm going to grab all your ingresses so that you don't have to install ingress controller on your virtual cluster I'm just going to synchronize the cds and synchronize all the resources same with services if you have any services that are going to be on virtual cluster I will automatically synchronize them down those are like minutiae of how synchro works but it's shows the power of virtual cluster how we are actually utilizing the dance between host cluster and the virtual cluster by being able to be very flexible with synchronizing and deciding what we want to do so now let's connect to this pro team and this should be super fast right now. Yeah, we got and if this works well, we should actually be able to apply our web app and actually resolve it on our internal DNS. This is again just showcases one of the use cases, right? Otherwise, we would have to like do port forwarding and other things, but we didn't have to do this because we have DNS available. So, another advanced configuration. So let's disconnect from this vcluster and we are going to now use one of my other favorite features which is seeding vcluster what was it partner values. So you can see here that we are creating the virtual cluster with pre-populated values and this is of something that we all do very often. So I like to think about this as a kubernetes cloud in it. So we really want to make sure that the vluster we create already has config maps. Maybe secrets is a bad idea unless I have external secrets operator somehow but it can have pods. It can have anything that we decide to configure and prepopulate the vcluster with this deployment. There's there are other ways of doing it not just in line like this but this is showing it quite nicely. So we have already disconnected it and now we're going to apply this partner team. Okay. So this will work and the partner team you will see that once the cluster comes up and everything is hopefully okay. You will see that all those config maps and secrets will be populated in the virtual cluster as well. And there they are. We have here our platform config and we have here platform c credential secret available on the virtual cluster because we decided to populate it with it. So let's sum it up what vlcluster does and what it helps us with. So we've seen essentially three separate use cases. We have a dev team that can run pods with quotas, can only interact with IP cluster IP services from the host cluster, does not have ingress shared, cannot see actual nodes. It can only see pseudo nodes and have their own config maps and their own enforced resource limits. And likewise, prod team and partner team have different tenency boundaries. So I "
+}</script>
+	
+
+<meta name="build" content="c15e36eaa5be">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low" data-brand="sreday" data-city="london" data-3d="on" style="--e1:6.24;--e2:4.42">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/london/0.webp?v=5b655fd49e" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/london/1.webp?v=2696767e7d" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/london/2.webp?v=2387e2ba94" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/london/3.webp?v=5cc4947dc5" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/london/4.webp?v=bf0cd62b0a" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/london/5.webp?v=52c286546b" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday London: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">London,</span> <span class="hx-at">UK</span></p>
+		<p class="hx-sub">September 18-19 2025</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/london/london.bin?v=00a20195dd"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Days</dt><dd>2</dd></div>
+			<div><dt>Speakers</dt><dd>47</dd></div>
+			<div><dt>Tracks</dt><dd>6</dd></div>
+			<div><dt>Attendees</dt><dd>160</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK6wZkT1zU4ivGSlF6Xg5rDW" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title text-center mb-4"><span class="kn-pill">Keynote</span>Flexible Kubernetes Multitenancy with vCluster</h1>
+    <p class="talk-line aeo-hidden">Talk by Piotr Zaniewski (vCluster Labs) at SREday London 2025 Q3, September 18-19, 2025, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Piotr Zaniewski.webp?v=09555f2801" class="card-img-top rounded-0" alt="Piotr Zaniewski"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/piotr-zaniewski/" aria-label="Piotr Zaniewski on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Piotr Zaniewski</h5>
+            <div class="card-text mb-3">
+              <div class="meta">vCluster Labs</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> Hi everyone, welcome to my talk about flexible multi-tenency with VCluster. My name is Petanki and I work at VCluster Labs. If you haven't heard about us, you can think of us as a company that likes Kubernetes so much that we put Kubernetes inside of Kubernetes. So we did that and this enables all kinds of crazy scenarios. So today we are going to talk about multi-tenency. As SRRES, we deal with this problem all the time. Having multiple teams means simply we have to provide various resources and slice and dice our clusters in various ways. So this is courtesy of ChatgPD showing us how regular tendency works in Kubernetes. So you have a noisy neighbors problem. Your neighbors plays guitar at 12 p.m. People are walking around. So in Kubernetes it's the same, right? you have pods that can steal your resources and that's usually not a big deal if you have clusters dedicated for dev or test but that can be a problem.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=64" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:04</a> So how vluster does it, it creates this. So it looks ridiculous. You can have a house inside of a house, inside of the apartment, but that's really what vcluster is. Essentially, you can have kubernetes control plane running inside of a pod inside of kubernetes. And this of course unlocks all kinds of scenarios. So this means that every team can have their own dedicated fullyfledged Kubernetes compliant distribution and do whatever they want with it with admin rights if you decide to give them. So here's even crazier image. So this idea supposedly represents the fact that we have a lot of underlying services in our clusters. Some of the virtual clusters we will create would want to consume those services. Some of them we want to isolate. So this is a messy world of multi-tenency. There is no one sizefits all. We might have tenants that are external to our infrastructure. We might want to isolate them significantly more.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=134" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:14</a> We might have internal tenants that we are happy to share our internal services with. So how virtual cluster works forget the houses we are back in Kubernetes. So the idea of virtual cluster is that each of those boxes represents a single Kubernetes pod. In this pod we have not only Kubernetes control plane so cube API scheduleuler controller manager but we also have something which is called syner. What class VC cluster does it synchronizes your resources between virtual cluster and host cluster and again this opens up quite a few interesting use cases. So here we can see team one runs all the workloads like engineext maybe web apps maybe chrome jobs whatever they want to run there and they share underlying services from host cluster your typical search manager secrets controllers and stuff like that. However, team two have their own services. So, we deploy the search manager and controller inside of the virtual clusters. So, this flexibility is really important and it opens up quite a lot of use cases. So, now we are swapping to a demo part. This will be interactive demo with sites.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=214" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:34</a> What I have done here, I have already deployed a kind cluster on my computer and we are going to explore how virtual cluster can fulfill this initial promise of flexible multi-tenency. So this is ready and just to iterate one more time on the same idea if we have shared services we want to at one end maybe completely isolate them. So for like dev environments maybe this is a complete zero trust we don't want to share those services at all for our internal teams we want to share some of them and maybe for external we would like to not share those services at all so we will do just that so first of all let's check what nodes we have so here we have my kind cluster running two nodes worker node and control plane node nothing exciting here just a regular kind cluster everybody knows what kind cluster people use it. Yeah, that's a Swiss Army knife tool for all the demos. So, what we're going to do first, we're going to apply EngineX controller just to get something going inside of our cluster. Nothing crazy again, just applying the manifest remotely and applying it to my kind cluster. So far, let's see how it looks in actual K9s.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=294" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:54</a> You can see containers are being created. Everybody uses K9s. Kines is awesome. It's a completely free plug for K9s. It's an open source tool. If you don't use it, it's a really nice tool to interact with your cluster. So those things are happening. Containers are being created. So this is good. Let's go one more one step forward here. So I need to zoom it out a little bit. Let me know if it's still okay, not too small. What is a challenge with multi-tenency in general? So when we think of namespaces, this is the first isolation model that we all know. If you work with Kubernetes and you want to give something to developers, then this is going to be typically namespace. You're going to give them namespace team A, namespace team B and so on. This is all good and fits certain use cases but creates specific problems. So first of all, there is limited isolation between tenants. Kubernetes does not provide strong guarantees for the workloads not to cross namespace boundaries. You can of course and should have things like network policies but just with name spaces it's really difficult and one important problem that namespaces create is that there is no CRD isolation. So CRD as you might know custom resource definition in Kubernetes is a global resource. So it's installed globally and it cannot have a namespace scope. And of course a subtle problem that this creates is that if you have shared services then you're locked into their versions. There's no way for team A to</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=388" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:28</a> have a different version of East Service mesh for example. Okay let's zoom in. So how the cluster addresses this bit bigger. So for development scenarios you have dev test environments that you can create whether this is in development maybe in CI and then again people have full admin access you can give them cube cattle access they can do whatever they want there they can destroy the cluster inst anything of course you can control it there's a very high degree of control you can have and tell what are teams capable of doing on vcluster and what not so production of course you can use it in production vluster has a quite quite interesting scale of multi-tenency. I'm going to show you this table. You have to memorize this table. No, I'm joking.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=436" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:16</a> It's a lot of colors can be confusing. This is quite interesting document. I'll share a link with you if you're interested. And this kind of goes through the whole spectrum of multi-tenency and what you typically have. So you start with namespaces and vcluster supports all those various modes of multi-tenency that we just talked about. This exists and it's worth reading. All right. You can apply vclusters in all kinds of ways. So you can give them to your data science team and you can configure them such that they will be more useful or they will be more geared towards running inference let's say on AI. You can install a differentuler. You can swap for example regular scheduleuler with Kai scheduler from Nvidia. So all those things are possible within vcluster. That's why it solves the whole plethora of problems and my favorite partners in my case at least I often interact with the external vendors and I have to give them access to my resources one way or the other and vcaster helps here a lot because I can control in a very high fidelity what vendors can see what they cannot see and what kind of interactions are permitted from my perspective there. All right. So back to creating our first virtual cluster. So how do we go about it? It's actually super easy. So we have a file called dev values. Let me swap real quick to it. But the I can even type. So super simple YAML, right? We decide we</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=533" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:53</a> define certain configuration parameters here. Things like policies in this case, limit ranges and sync. And I'll talk about sync a little bit more, but if you're interested, you can find all this YAML right in the docs here with explanations about every single configuration point that VC cluster exposes. And there's quite a lot of those. But for our purposes, this is just a simple YAML. So what does sync does? This is important concept in the cluster synchronizes resources between your virtual cluster and the host cluster. and let's see how this happens. So first of all, let's get it running. This will take a moment to create it. So what we are doing now, we are creating a new virtual cluster based off of the values that you've seen seen earlier. So let's use our favorite Kubernetes viewer to see what's happening here. You can see at the very bottom there is a new pod as I promised.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=594" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:54</a> VCluster is just a single pod. Who can tell me why this is named dev minus team minus zero any kubernetes specialist here? Why there is a zero? Yes, I have no reward but that's exactly what it is. So vclustluster uses by default stateful set because we have to initialize it in a specific order and you obviously can also configure vcluster in ha mode high availability mode where vclustluster will act as little bit more resilient. So let's see what is happening. This is a conference Wi-Fi. So this will take a moment for us to pull this Kubernetes image. But what it's doing behind the scenes, it's pulling the Kubernetes image. There you go. Now it worked. And it will initialize itself soon. And inside of this pode, we will have all the regular Kubernetes stuff. So let's go back to presentation. So this is what we did. We created a virtual cluster inside of a pod. And I promised you that this is a regular Kubernetes cluster. So let's see. Vcluster CLI gives us a easy option to connect to it. So when I initiate this command, it will essentially under the hood swap my cube config from my kind cluster to virtual cluster. So this is one thing that is typically a bit crazy to think about.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=681" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:21</a> But if I swap again and this was this needs to initialize. So we will still need to wait a little bit for it to initialize. Demo gods are not with us here. So we need to give it a moment. So this command is still running. VC cluster needs a little bit more time to initialize due to Wi-Fi. I should have predicted it but it should soon be done. So let's talk a little bit more about what VCluster is in general. So all the components that you will see once it initializes vcluster essentially takes the kubernetes binaries bundle which is API server controller manager scheduler initializes it by copying it into its pod and additionally it has this famous syner component which runs as a container in vcluster and takes care of synchronizing resources back and forth between virtual cluster and host cluster.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=740" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:20</a> Okay, finally this is done. So now I can swap here again and show you that now if you see at the at the top here the context is different. We are not anymore connected to our kind cluster. We are connected to the pod running inside of a kind cluster. And as you can see this just runs core DNS by default. There's nothing here. It just an empty Kubernetes cluster that runs inside of our kind cluster. So now let's see this. So as I mentioned init container grabs all the Kubernetes binaries. By the way those binaries are versioned independently meaning each virtual cluster can run different Kubernetes version. So you might have Kubernetes 132 on your host cluster and each virtual cluster can run different versions. There's up to three version difference that you can support. All right. So how where is the data? I always ask this question. So this is super simple in virtual cluster open source the data leaves in SQL light. So inside of our pod we have another volume where we store the data and that's how it works. This is of course just initial open source experience. You can provide external backends to vcluster. This is very easy. You can configure Aurora. You can configure posgress. You can configure external HCD cluster. This is just what you start with and we have this this data here. All right. So since this is a regular cluster, it should work as one, right? So let's apply a</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=833" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:53</a> simple web app. This is just a web app. And here I outputed the requests because remember initially we created this cluster with certain constraints as far as resources go. So we have created this web app inside of our virtual cluster. And if you can swap here, you can see that we have this web app pod ready in it. Okay, cool. So if this works, and let's hope it does, I should be able to curl this page. Moment of truth. Port forwarding. There you go. Works. So we are serving a web page from inside of virtual cluster that is inside of the actual host cluster. So this is the picture where we had the house with small houses inside of it. So each of those small houses represented actual Kubernetes and this page is here. So we can actually see it in all its glory also accessible here. Post 8081 I think it was. Yeah, there you go. Kubernetes demo with aggressive green color. Okay, so this worked. But now what if you want to take your virtual cluster and say okay I get bunch of stuff here. I have my web pages. I have my jobs. I have my configurations. I want to recreate all of it. I want to treat it like a VM image. No problem. You can take a snapshot. So vcluster snapshot does this. If anyone has a laptop out and you want to try, you can quickly install Vclustluster or after this talk and you</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=928" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:28</a> can restore our Vcluster with a super awesome web app from this from this OCI URL. Anybody knows the service TTLS? Another plug for free. If you ever need to share a Docker image or any OCI compliant artifact and you don't mind it being publicly accessible, this is a really cool way to do it. You don't need a login. You don't need a docker credentials. You just use this TTLSH service and you simply do this like here. So let's execute this. So now we are playing around with tenency a little bit differently. We are saying we might have a tenant that can needs this vcluster to work on a different host cluster. Let's imagine that we are moving from EKS to AKS. I don't know what anybody would do it but we decided to do it. and we take our vluster that says we have a lot of web apps, a lot of stuff deployed there and we want to make sure that all of its state is moved as if it were a VM image. That's how I like to think about it. So again, if you want to snap a photo of this page or remember this URL for an hour from now, it will be available and you can restore it with a restore command. I'll show you this command in a second. So let's create another kind cluster. So now it's getting real. We have two kind clusters.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=1010" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:50</a> We're going to have soon lots of vclusters. And this is obviously mimicking real world to an extent. You never deal with one host cluster as SR. We usually deal with a lot of those most of them EKS and they are just sprolled all across the companies. I'm trying to simulate the same concept of having multiple host clusters as well. And now if everything goes okay, we can actually restore. You can see we create a virtual cluster with a restore flag and we are grabbing this OCI compliant artifact from the TTLSH and it should be there for an hour longer. So if anybody wants to try it of course I didn't take into account the conference Wi-Fi so this will probably take a little bit but what it will do hopefully soon it will restore everything including the current state which is really cool. I use this feature in my day job all the time because we are moving a lot of vclusters around and this is quite handy. So let us see what's happening here. So if I swap now you can see that we have kind host 2.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=1078" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:58</a> Remember we created a second host cluster and oh this one actually was faster. So now vcluster created this snapshot and from the snapshot it will trigger creation of vcluster and it will pull all the state from CD in this case not from but from SQL light but it from its data store. So now it's creating the same vcluster as we had earlier and I hope this will be faster because we have the Kubernetes image already available but let's see it's still pulling it. All right. So this will restore it and we're going to wait a second and if this works we should have exactly same experience with our web app. Right? So our vcluster now is being restored from one infrastructure to the other. We do this from one one kind cluster to the other.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=1133" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:53</a> But obviously in real case scenario it would be between managed Kubernetes clusters or bare metal clusters. It doesn't really matter. VC cluster runs everywhere. All right. This is clearly a lessons learned for later. Don't pull images on conference Wi-Fi. So, we're going to skip this step for now. Let's just delete this. You have to trust me that this is going to work and we would have our web app definitely there. I have deleted the kind cluster now. And now we are going to create another vcluster. This one is slightly different. This is for produce cases. And let me first cut this pro values. So cut pro values. Here you can see we have a core DNS enabled and we are synchronizing all the services and ingresses. So if we actually run something in vclustluster we have various ways of telling vcluster take all my ingresses in this case for instance and synchronize them from the host cluster which is in our case kind and it says okay I'm going to grab all your ingresses so that you don't have to install ingress controller on your virtual cluster I'm just going to synchronize the cds and synchronize all the resources same with services if you have any services that are going to be on virtual cluster I will automatically synchronize them down those are like minutiae of how synchro works but it's shows the power of virtual cluster how</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=1226" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:26</a> we are actually utilizing the dance between host cluster and the virtual cluster by being able to be very flexible with synchronizing and deciding what we want to do so now let's connect to this pro team and this should be super fast right now. Yeah, we got and if this works well, we should actually be able to apply our web app and actually resolve it on our internal DNS. This is again just showcases one of the use cases, right? Otherwise, we would have to like do port forwarding and other things, but we didn't have to do this because we have DNS available. So, another advanced configuration. So let's disconnect from this vcluster and we are going to now use one of my other favorite features which is seeding vcluster what was it partner values. So you can see here that we are creating the virtual cluster with pre-populated values and this is of something that we all do very often. So I like to think about this as a kubernetes cloud in it.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=1295" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:35</a> So we really want to make sure that the vluster we create already has config maps. Maybe secrets is a bad idea unless I have external secrets operator somehow but it can have pods. It can have anything that we decide to configure and prepopulate the vcluster with this deployment. There's there are other ways of doing it not just in line like this but this is showing it quite nicely. So we have already disconnected it and now we're going to apply this partner team. Okay. So this will work and the partner team you will see that once the cluster comes up and everything is hopefully okay. You will see that all those config maps and secrets will be populated in the virtual cluster as well. And there they are. We have here our platform config and we have here platform c credential secret available on the virtual cluster because we decided to populate it with it. So let's sum it up what vlcluster does and what it helps us with. So we've seen essentially three separate use cases. We have a dev team that can run pods with quotas, can only interact with IP cluster IP services from the host cluster, does not have ingress shared, cannot see actual nodes.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=1379" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:59</a> It can only see pseudo nodes and have their own config maps and their own enforced resource limits. And likewise, prod team and partner team have different tenency boundaries. So I like to think of this as having multiple sliders where I can move and decide whether something is zero trust or I trust it more whether something needs their own services or I am happy to provide my own shared services and this also goes further than that recently we have released things called private nodes vcluster standalone which essentially enables you to move this isolation even more even further All right. So let's list those vclusters. It's very easy to list them.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=1427" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:47</a> So we have three of them running. This is the version of vclustluster and since when they are available as admins we can of course see it like this. But doing it like that is a little bit painful. So we can do let me show you something real quick. So this is right cluster. I'm mistyping something here. All right. So now you will see my email address. Feel free to write me something about VCluster. So what I'm doing now, what I'm showing you is since we've listed all those V clusters and you wouldn't have three you are really serving a lot of teams and tenants you would typically have quite a lot of those, right? So we have people that have thousands of virtual clusters. There are also customers to be fair that have thousands of actual clusters. So the cost saving here is pretty clear. So what I'm doing now, I am deploying our management solution which is consisting of a web UI and an operator that enables us to manage virtual clusters in a very easy way. Since I have two more minutes left, I just wanted to show you this before we move to the questions. This will, as we all know, on this Wi-Fi take a little longer, so apologies for that. But as it's doing, we can go back here and just to recap how VCluster solves various use cases. So we've seen dev test environments. We can provision virtual clusters extremely quickly. VCluster</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=1520" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:20</a> itself comes up in seconds if you pull all the images. Of course, tenant isolation. We talked extensively about how tenant isolation works. Independent versioning. This is really important for me and I think for all SRE because people don't really think about it. I have whatever version of engineext ingress controller but we think about it deeply and vcluster enables this that one team can have this version another team different version. This applies also to kubernetes. There are reasons why our data science team cannot migrate to new version of Kubernetes and we can keep them on an older one for a while with VCluster while advancing other teams with an upgrade schedule and the security boundaries. This is like the core component like everything here we can say is it zero trust is it not zero trust and you can move the slider back and forth. All right. So that's all for the talk itself. But let's see if our cluster Oh, it's still running. So I don't think we have enough time to show you how it looks. But you can visit our web page or the docs and you will see like a really nice web UI with how you can manage virtual clusters at scale. So I think we are right on time. So I'd be happy to take any questions.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=1600" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:40</a> &gt;&gt; Two questions actually. So the first one should be easier to answer. You mentioned that you have version you can have different versions of Kubernetes running in vlcluster compared to the host cluster. How does this affect the syncing if the CR versions are incompatible between Kubernetes versions? I guess it just won't work. &gt;&gt; So the only thing that you really care about is port version because the only real thing that is running on the host cluster is that Vcaster synchronizes the port down to the host cluster. But everything else is just an entry in the data store. So you can have completely different versions and you can have like completely if you talk about CRDs you say we have a CRD that is installed on vcluster. So esto let's say installed on vcluster those cds are completely separate from the cds on the host cluster.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=1650" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">27:30</a> &gt;&gt; But if I want to sync them they should be compatible right because otherwise I couldn't sync them to the host cluster. &gt;&gt; If you want to sync them absolutely yes. So if you really have a scenario where you want to share the services then it's you wouldn't install them. So vcluster wouldn't have those by default. They would just be synced up from the host cluster. So you wouldn't have a version problem there either. &gt;&gt; Yeah. The second question is more around nodes since you mentioned you have this real node sharing in the production example. How does workload scheduling across nodes work from a virtual cluster since you mentioned the virtual cluster is contained to a single pod like how do I schedule on other nodes in this case? &gt;&gt; Absolutely. So I think this is a little helpful here. Not this horrible table but the general idea. So let's hope that this has some kind of this picture. I was missing it. Okay. So here the way it works you start with shared nodes. The first few cluster starts with shared nodes. Not sure what go away. So shared nodes there's no everything schedules whatever it wants.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=1709" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">28:29</a> Another quite interesting one is dedicated nodes meaning that you have an option to label it's paints and toleration tolerations to label vclusters themselves so that they can schedule only on the nodes with those labels. So that's using labels. You can also have completely dedicated nodes for tenants. So literally separate node pools. We call this private nodes. And in the in between you can also have something which we called virtual nodes. This uses a standalone product called V node. And what it does it essentially uses a shim over run C that inside each node creates like a virtual node pool.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=1756" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">29:16</a> So there's various use cases and kind of ways how you can schedule it up to a point where you have completely dedicated nodes like isolated physically isolated nodes and we are also working on exciting feature where you can have those nodes spanning across distributed networks. So you can have one node from your home lab server, one note running on your toaster, whatever everything would work. Okay, one more. &gt;&gt; The question I have is I think it's a really great approach for the especially for the development team and things like that. But I have a question around how much is that going to affect then the cost or the over under the underlying cost then of the whole clusters itself that you're adding these virtual clusters to. Is there a potential then to have an explosion of resource cost in the whole cluster?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=1807" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">30:07</a> &gt;&gt; So this is actually it's a good question. So we think about it as reverse. So the if you have multiple host clusters, so you deal with 10 EKS clusters, hundreds, right? Then you already pay like extremely high cost for the EKS itself. So when we work with our customers, we often go through this exercise of converting certain host clusters into virtual cluster because virtual cluster is a pot. So it's 200 megabytes or something, right? Running on your host cluster. So suddenly you eliminate the whole class of costs that is connected to having multiple host clusters right. So you can come from 10 EKS clusters maybe to three and you convert certain let's say if team A has dedicated EKS cluster you convert them to using VCluster itself and this is significantly cheaper the cost of the P it's just a pod right so the cost is if you want to run additional pod this will be like 200 300 I don't remember exactly the memory footprint there of a pod but that's it that's just a pod so there's no inherent additional cost for really good question.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/sfGyBZmNxqk?t=1874" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">31:14</a> &gt;&gt; All right. Yeah, I think it is time for the break. So, more questions around the coffee. We take a 30 minutes break for the coffee and then resume in all three screens with separate trucks. Thank you. &gt;&gt; Thank you guys.</p></div></details>
+</div><!--//card-->
+          <div class="card-footer text-muted">
+            <ul class="social-list list-inline mb-0">
+              <li class="list-inline-item"><a  href="https://twitter.com/Piotr1215"><i class="fab fa-twitter fa-fw"></i></a></li>
+              
+            </ul><!--//social-list-->
+          </div>
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>In this session, we'll explore how to implement flexible multitenancy in Kubernetes using <strong>vCluster</strong>. You'll learn how to design platforms that can adapt to different isolation requirements, resource sharing needs, and trust models within a single cluster.</p>
+<p><strong>We'll explore:</strong></p>
+<ul>
+<li>
+<p><strong>Multitenancy Spectrum</strong><br />
+  Understanding the three dimensions of multitenancy:  </p>
+</li>
+<li>
+<p><em>Isolation levels</em>: physical / logical / none  </p>
+</li>
+<li><em>Resource sharing</em>: dedicated / pooled / shared  </li>
+<li>
+<p><em>Trust boundaries</em>: zero / partial / full  </p>
+</li>
+<li>
+<p><strong>Flexibility in Practice</strong><br />
+  How to mix and match different multitenancy models for different teams and workloads.</p>
+</li>
+<li>
+<p><strong>vCluster Deep Dive</strong><br />
+  How virtual clusters enable this flexibility while maintaining strong isolation boundaries.</p>
+</li>
+<li>
+<p><strong>Real-World Scenarios</strong><br />
+  Live demo showing how to implement different multitenancy patterns based on actual use cases.</p>
+</li>
+</ul>
+<p><strong>Key Takeaways</strong></p>
+<ul>
+<li>Understanding the multitenancy conceptual framework and its three core dimensions  </li>
+<li>Practical patterns for implementing flexible isolation strategies  </li>
+<li>How to choose the right multitenancy model for different team requirements  </li>
+<li>Hands-on experience with vCluster for creating adaptable multitenant environments</li>
+</ul>
+<p><strong>Why This Talk Matters</strong></p>
+<p>Most Kubernetes multitenancy discussions focus on a single approach — either namespace isolation or full cluster isolation. Real-world platforms need <strong>flexibility</strong> to accommodate different teams with varying security, resource, and trust requirements. This talk shows how to build platforms that can adapt to these diverse needs without compromising on security or operational efficiency.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p>An active contributor to OpenSource projects on GitHub, blogger and content creator, focusing on practical, scalable solutions in cloud-native environments. DevOps and Platform Engineering practitioner and advocate. Visit: cloudrumble.net</p></p>
+              </div>
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/sfGyBZmNxqk?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/sfGyBZmNxqk/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/sfGyBZmNxqk" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://cast.ai/" target="_blank"><img src="../sponsors/cast_ai.png?v=6e5e2f419c" style="--trim:37%" alt="CAST AI"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://imply.io/" target="_blank"><img src="../sponsors/imply.webp?v=32ce340e5b" style="--trim:33%" alt="Imply"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://komodor.com/" target="_blank"><img src="../sponsors/komodor.webp?v=09f3074d57" style="--trim:29%" alt="Komodor"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.shipfox.io/" target="_blank"><img src="../sponsors/shipfox.webp?v=4ebd14a416" style="--trim:37%" alt="Shipfox"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Danilo Poccia & Luca Lanziani: You can't retrofit self-healing: designing applications AI agents can operate | SREday London 2026 Q3</title>
+	<link rel="canonical" href="https://sreday.com/2026-london-q3/Danilo_Poccia__Luca_Lanziani_Nearform_You_cant_retrofit_selfhealing_designing_applications_AI_agents">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Danilo Poccia &amp; Luca Lanziani: You can&#x27;t retrofit self-healing: designing applications AI agents can operate | SREday London">
+	<meta property="og:description" content="Agentic AI and AI SRE is everywhere in demos; but production-grade, self-healing operations are rare, because an agent can only remediate what your systems let it understand. This talk argues that...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2026-london-q3/Danilo_Poccia__Luca_Lanziani_Nearform_You_cant_retrofit_selfhealing_designing_applications_AI_agents">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/ffa23ca939dc5361.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/ffa23ca939dc5361.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Danilo Poccia &amp; Luca Lanziani: You can&#x27;t retrofit self-healing: designing applications AI agents can operate | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Danilo Poccia &amp; Luca Lanziani: You can&#x27;t retrofit self-healing: designing applications AI agents can operate | SREday London">
+	<meta name="twitter:description" content="Agentic AI and AI SRE is everywhere in demos; but production-grade, self-healing operations are rare, because an agent can only remediate what your systems let it understand. This talk argues that...">
+	<meta name="twitter:image" content="https://sreday.com/og/ffa23ca939dc5361.jpg">
+	<meta name="twitter:image:alt" content="Danilo Poccia &amp; Luca Lanziani: You can&#x27;t retrofit self-healing: designing applications AI agents can operate | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Agentic AI and AI SRE is everywhere in demos; but production-grade, self-healing operations are rare, because an agent can only remediate what your systems let it understand. This talk argues that...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "You can't retrofit self-healing: designing applications AI agents can operate",
+ "description": "Agentic AI and AI SRE is everywhere in demos; but production-grade, self-healing operations are rare, because an agent can only remediate what your systems let it understand. This talk argues that reliable self-healing starts at design time, with AI-native engineering: build applications that emit the right signals (meaningful SLIs, structured events, rich context) so AI agents can detect, diagnose, and safely remediate issues on their own. Drawing on real-world experience delivering production systems in complex, regulated environments, we’ll cover: How to instrument for autonomy rather than dashboards, How to keep agents inside guardrails with auditability and human oversight built in from day one How self-healing translates into measurable outcomes: less toil, lower operational cost, and higher reliability. Attendees will leave with a practical approach to designing signal-rich applications and introducing safe, production-grade AI-driven self-healing into their own platforms.",
+ "thumbnailUrl": [
+  "https://sreday.com/2026-london-q3/teasers/Danilo%20Poccia%20%26%20Luca%20Lanziani.png",
+  "https://i.ytimg.com/vi/jDYarA37qtY/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/jDYarA37qtY",
+ "url": "https://sreday.com/2026-london-q3/Danilo_Poccia__Luca_Lanziani_Nearform_You_cant_retrofit_selfhealing_designing_applications_AI_agents.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2026-10-29T09:00:00+01:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2026-london-q3/#event",
+  "name": "SREday London 2026 Q3",
+  "url": "https://sreday.com/2026-london-q3/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Everyman Canary Wharf, Level -2, Upper Bank St, Crossrail Pl, Canary Wharf Estate, London E14 5AR, UK",
+    "addressCountry": "United Kingdom"
+   }
+  },
+  "startDate": "2026-09-24T09:30:00+01:00",
+  "endDate": "2026-09-24T17:00:00+01:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Danilo Poccia",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Nearform"
+   },
+   "sameAs": "https://www.linkedin.com/in/dpoccia/"
+  },
+  {
+   "@type": "Person",
+   "name": "Luca Lanziani",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Nearform"
+   },
+   "sameAs": "https://www.linkedin.com/in/lucalanziani/?skipRedirect=true"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday London 2026 Q3"
+ ],
+ "transcript": "Now, we-ha-welcome everyone. I'm Luca. Danilo. Hi, nice to meet you. And we are from Nearform. Nearform is a consultancy company, and as part of our job, we work on other's people production system. Mostly large system, mostly older than everyone would like. And today's talk is a warning on the fact that you cannot just retrofit your application to the new SRE agents that everyone is talking about. And hopefully, in the next 23 minutes, we're gonna tell you why and how. Okay? So stay with us. First exercise, please hands up if you have an agent that is solving your issue in production, please. One hand and now let's do the second part. Keep your hands up if that sys-- that agent fixed something in production for you last month without human interaction. No hands up. You? You have one? So, okay, so we have one person in here, but we have a total of two people that have something that fixes something in production. So the-- we have fifty percent of a chance that someone has dealt with this month. But again, the whole talk is based on this difference, right? We talking about-- We are talking about those systems, but w- many people don't have those systems. In fact, in our own experience… Wow, that got bright. On the hundreds of people that we work, engineering teams that we work with, less than one percent, less than one in a hundred had an agent in production that was fixing things for them, right? And this is our experience, obviously. I'm pretty sure they are out there. The situation is different, but based on what we see, this is the number that we have. And everyone do has seen the demo, right? Everyone has seen the YouTube demo where there is an agent, the alerts fire, the agent reads the log, checks the code, opens a PR, and two minutes later, without human interaction, the system work again, right? The alert is down. The, the graph is flat. Fantastic. It works. In reality, what we have seen is that the models are getting better. Now, in twenty twenty-four, two years ago, Meta ran an analysis, and it discovered that the agents were able to find the root cause and place it on, let's say, on the top five root cause a little bit more than forty percent of the time. At the same time, Microsoft ran a si- a similar experiment on a year of incident, and the accuracy was a little bit higher, around seventy percent. Yeah. This year, we got more advanced on that, and we can see that on more than three hundred Kubernetes clusters that were analyzed, the agents were able to identify the root cause between ninety-one percent and, ninety-nine percent of the time, but were only able to f- apply the right fix between forty and sixty percent of the time. There is still a gap there. And what's the reason? The reason is that obviously it's easy to find an issue. It's not that easy to solve that issue. Okay? So the demo is not lying to you. What the demo is time-- lying about is the environment on which those agents work, and your environment is not the demo environment, unfortunately or fortunately. There is also another thing. Observability is not operability. I don't know if you know the concept about observability and controllability. Observability is the ability of, understand what the system is doing based on their outputs. Controllability is, is the ability to influence the system or the behavior of the system based on the inputs. Now, all those two things until now were designed for humans. Although, if we want to make the demo happen and work, also the agent needs to do two things, right? They need to be able to observe the system, and they need to be able to control the system. So up to now, observability was built to help humans, us, find the needle in the haystack. From now on, we should be able to design observability that it doesn't have the haystack, right? We shouldn't have a haystack. The reason is that the agent cannot just consume tokens looking for signals. We should be able to give the information to the agent itself, so reduce the, the time that it has to spend looking for those things. So we're gonna look at four, five things today, right? I'm not gonna read all of them. Those are there. Let's just move on because we lost a little bit of time from the start. But again, we're gonna talk about each one of those, and we start from the automation gap Yeah. So what we found is that most, agentic SRE that are actually used by people are actually very good chat windows. So what we see is that they are sometimes, just, human intervention. So there is a trigger in an existing systems, and the human has some manual or sometimes automatic way to pass this information to a, an AI agent that is, that's a chat interface. And that starts now the process, and the agent is still useful to f- diagnose the problem if it's connected to the right sources. but this is not reducing the, the, especially the time to noticing the issue. That is time that is wasted, for reducing the resolution time. to have something autonomous, you should have now, the alert as a trigger that connects to the agent. The agent starts the process of looking at what's the, the difference that maybe caused this, this issue, is look at the, at the timeline, and maybe propose also a fix that goes to a human for human approval. And as you said, even in this scenario, I didn't plan for ev-everything automatic. I still expect a human approval at the last step to, to, to approve the, the change in production. actually, we, we have self-healing systems in production for, for years now. So if you used a load balancer from a cloud provider or if you use Kubernetes, you know that you can set up something like a specification of what the system should have, should do, and then you can have the actual current state. And normally, these systems have some kind of controller. Now, this is control theory one oh one, again, after the Kalman slides before, where you compare now the status of the system with the specification, and then you can implement a transition of states to bring the system back into this desired state. This is something we have with load balancer, with Kubernetes, but it's normally, something relatively basic, where the actions are restart a node, restart a pod, or maybe you add a node or a pod to increase scalability. what we're talking here now is to use the new capabilities from AI to move this deterministic approach based normally on rules into something that is not deterministic and can go, for example, in analyzing the, the code, and, and finding the root cause across quite different sources. actually, building the full demo that Luca mentioned on building the full loop is not complicated by itself. Currently, it's relatively easy to connect an agent to data sources. So if I take now an agent and I connect it to a trigger from my observability platform, I connect the, the, the code repo, I connect my CI, and delivery system. The agent, in theory, is, is able to have all the information, do everything, and deploy in production. But we're not doing that because there is a hard part. for example, not every alarm is a real incident, so you need some stage of triage before, and maybe you're starting to see that maybe it's not a single agent. Maybe we should think of a pipeline or a workflow. And then you need to take decisions like, do we want to fix or maybe it's better to mitigate, the problem? should I disable a service or, or, or, or find the code or the configuration that broke it? if things happen during the night, I want the agent to deploy the fix or maybe just apply a mitigation. And also, can I trust my CI to deploy in the middle of the night with or without human supervision? Am I able to roll back to a previous state? And interesting, you know, if the-- maybe I do everything, there is the deployment, then there is a problem, and my CI rollbacks and the initial alert comes back. Instead of an agentic loop, I'm creating an infinite failure loop that repeats itself. So it-- the hard part is not building, but making it work. And also the agents, if we want the agents to work in this context, and please don't look at the context like the context that we know the agentic AI, right? I actually mean the context about your environment, where, where the agent is working, right? What it's doing. The-- As I said, observability is made for eyes. It's made for our eyes. And as humans, we are able to extract a lot of information from very high-level signals simply because we know the system, right? Right now, we are okay to get a P99 because that's enough for us. We look at that, and we extrapolate. We infer what that means. Agents cannot do that with the right amount of information. It's similar for logs, right? For the logs, right now we're using more structured logs, right? If you, if you're using OpenTelemetry, for instance, it's quite normal to have JSON-formatted logs. Until a few years ago, let's say, we had logs that looked like that, right? User Y failed to log into an error X. And again, that was enough for us because we know the code, we know where the error was, and we are able to understand why we got the error, or at least we get-- we tr-- we're able to piece pieces together, right? The last thing is we know the topology. We know what we're working with, right? We know which service is before the one we're working with. We know which service is after that. So if something breaks, we are able to understand more or less, right, where the problem may be. We know if there is a monorepo. We know if there are multiple repos. In fact, in this environment, it's been proven by ClickHouse that humans are faster than agent to solve problems at the moment. Why? Because agents have to run multiple queries between six and twenty-seven queries, and by the time they're finished querying the system, the humans has already closed the, the problem. So we have a, we have an issue with the system itself. So what's actually needed to run the analysis here? So first of all, we need to explain what's actually running to the agent. We need to, mm, the agent to be able to understand what's running in production, which commit is live, which version of the code, because it, it's useless if the agent looks at production, finds a problem, and then is, is working with a newer version of the code that is in, not even in dev yet. And then we need to explain to the agent what changed, right? Was there a previous version? Did we run some migration? Is there something else that's changed that may have caused the problem? But also which layer the problem is. Is this a coding problem? Is this an infrastructure problem? Was there a migration that ran? Is this a configuration problem? So all, again, all this information are in our, in our heads because we work with the system. Agent has no idea And then we definitely know that the models are getting better. We have seen it, right? Just last week a new-- two new models were released. The models are getting better. What is not getting better is their knowledge of your environment. If you drop one of those crazy smart models into your system, they're not gonna know what i- what is there, right? They have no idea. So while creating the loop, it's fast, integration is fast. Connect an MCP, give it a CLI, easy, right? Giving them all the knowledge about your system is not that easy, and the budget goes from one week to multiple weeks, if not months Another experiment, right? Microsoft. Microsoft tried to deploy their SRE agent in production, and they didn't trust the agents. So what was the solution for them? It was to split the agents into multiple agents, segregate them, give them limited access, and they created more than hundred tools to limit what they could do. Also, the prompts were very prescriptive. They gave the prompts to the agent to say, \"Okay, you do this, and then you do that.\" It became a script, not a prompt. They limited the agent. The agent weren't reasoning. The agent were just executing. So they weren't, they weren't smart, right? They were just going through the checklist, and so they weren't effective. So what changed is that Microsoft gave them, they g-gave them access to the file system, allowed them to use grep, find, and some shell, and then make decisions autonomously, and they improved the solution, the, the, the effectiveness of thirty percent. Not just that, they reduced the amount of tools that they had to build from more than hundred to five tools, so even less things to maintain. So give the information to the agent. They are smart enough to figure it out. But how do we know if the agents are figuring out things? And how do we know if those agents understand the system? Just talk to them. Just talk to them. Every now and then ask the agents, right? \"What do you think about this? How does the system work? If I give you this error, how would you remediate to the error?\" See, if you think that the reason is going the right direction, then you give the agent the right type of information. If not, you have to fix your documentation. You have to fix the information that you provide to the agents. The agents knows the what. He doesn't know the why. In the code, you may have a retry of three, but the code doesn't say why it's three. So what we're telling you is that you should write down your institutional knowledge, and that you should keep it alive because it's gonna change. Writing documentation has never been more important than now Let's now have a better look at the application. Now, the application is the part that emits the most in- useful information for an observability system, but it's also the part that is more difficult to retrofit if you need to change it And there's actually quite a few things that you can do. And when we went through this, actually realized the good things is that what's good engineering in the last twenty years is also good engineering for an agentic world. These things didn't change too much. So is your application able to store, and persist the state and roll back i-i-if, if something happens? Now, this can be done in different ways. Idempotency, a capacity to roll back, and don't think only about the, the internal state of the application. So this is important because if something happens and the agent decides to restart an application, what happens to the data in flight? So idempotency, you know, the idea of architectures like, event sourcing, that always helps, in these cases. But think also of the operational interface of your application. So what can the agent do on your application? Can it restart? Can it suspend it? This kind of operation also should be exposed using a, a, a very well-designed and transparent interface. So for example, if you use a REST interface for the operational side of your application, like you use a POST to maybe restart the application, you use a GET to get information from an application. This means that if your agent is connected through a gateway to the tools, you can just inspect the protocol on the wire to understand if the permissions of the agents are correct, because it's doing a GET, this is a read operation, this is allowed. This is a POST, this is a write operation, this is, this is not allowed for this agent. If you don't put this information in the protocol, then you need to inspect the payload of the operation, and this becomes much more complex, difficult to maintain, and error-prone, because as things evolve, you may need to change the syntax, and maybe old data will contradict, what, what is, the agent is doing. also, you need to think, and y- if you were in the previous talk in this room, w-we probably saw something like that, that the agent needs probably disposable environments where he can run test and understand. If you only make the agent talk to the CI, it's a very slow loop. the feedback loop is too slow, because if there's an error in the fix, it will get minutes, probably because it has a feedback. So giving it access to a disposable environment is definitely something important. You need something that allows the, the agent to test the application, so a very limited access to, to the dataset. but security is quite critical, and that's why there's a lot of discussion around this, sandbox environments. And this is becoming, one of my favorite benchmarks on AI now, the Federal Bench. It's a satirical benchmark, but the data is real, and it's probably the slide that I need to update more often in this deck. and this is in a number of attempts from an AI agent, from one of the main frontier models to, to have an impact on a, on a third party. So if your sandbox is not well-designed, if your operational is not well-designed and easy to understand and block, this is something that, that needs to be ca- cared for. Also, if you look at the events, as Luca said before, connecting events is something that comes natural to us, but we need to be sure that the syntax that we give to the agent, works. So if you get an out-of-memory error, how can you connect that out-of-memory error to, to a, an event, maybe, a peak of traffic that happened twenty minutes ago? maybe these were even different systems, so how can the agent can identify, correlate, and, and, and, and take an action on this? Sometimes agents are very sensible to syntax, so experiment with different syntaxes. and also, w- w- in case of error, you can also change your system to propose the fix in the error, because that's experience you have. So if the pricing system failed, you can also pass a fallback option that maybe use the cached values, as, as a fallback. If you list these options to the agent, the agent can understand that these options and use these that are minimal risk compared to other actions that the agent can, can undertake by itself. and As usual, th-there's good signals and bad signals that you can get. And a very good signal for understanding if a system works are high-level service level indicators. so for example, if you have a, an e-commerce platform, the number of orders per minute, the or- the number of payments per minute, that's a very good indicator that things are working. Now that the whole architecture is working, people can search product, buy them, pay for them. If this number goes down or even if it goes up unexpectedly, something strange needs, to be investigated. And also on the other side, the health check. That's very important because each component should have their own health check. Now we talk about the, the, the Kubernetes approach there. and, and this is, together with the, the service level indicators are the two main indicators c- can tell to an agent, \"Should I act? Did what I did work? where should I act?\" Because, looking at the components and the dependencies, the health check can, can give this information. interesting, there was this research by UC Berkeley and, and IBM research that, look into a, a SRE agent, activities. And what they noticed is that the strongest predictor of, of failure for an agent was when the agent was trying to declare its success autonomously. And this is something that needs to be cared for. So it cannot be the agent, the only witness to what they did. So you need to think that the, the, the monitoring o- and deciding success should be, something deterministic outside of the agentic loop that looks into the a- alert has been cleared, the service level indicators are, are, are back on track, and this stable situation lasts for a certain number of minutes that you decide. Then if this deterministic, monitoring app, works, then you can declare that the incident has been solved. Never let the agent decide their own success because they are obsessed with goals, and they will try to do it even if this, their success is not your success. Okay, we have five minutes to do the second part of the presentation. Easy. So process responsibility and guardrails. We've spoken about what, about-- you need to u"
+}</script>
+	
+
+<meta name="build" content="53da837efe1d">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low hx-long" data-brand="sreday" data-city="london" data-3d="on" style="--e1:19.49;--e2:12.92">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/london/0.webp?v=5b655fd49e" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/london/1.webp?v=2696767e7d" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/london/2.webp?v=2387e2ba94" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/london/3.webp?v=5cc4947dc5" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/london/4.webp?v=bf0cd62b0a" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/london/5.webp?v=52c286546b" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday London: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">Everyman Canary Wharf,</span> <span class="hx-at">London, UK</span></p>
+		<p class="hx-sub">September 24 2026</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/london/london.bin?v=00a20195dd"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Day</dt><dd>1</dd></div>
+			<div><dt>Speakers</dt><dd>31</dd></div>
+			<div><dt>Tracks</dt><dd>3</dd></div>
+			<div><dt>Attendees</dt><dd>220</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PLLqIwpl2bIio" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title is-mid text-center mb-4">You can't retrofit self-healing: designing applications AI agents can operate</h1>
+    <p class="talk-line aeo-hidden">Talk by Danilo Poccia & Luca Lanziani (Nearform) at SREday London 2026 Q3, September 24, 2026, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Danilo Poccia & Luca Lanziani.webp?v=d85696b739" class="card-img-top rounded-0" alt="Danilo Poccia & Luca Lanziani"><a class="spk-li spk-li-left" target="_blank" rel="noopener" href="https://www.linkedin.com/in/dpoccia/" aria-label="Danilo Poccia & Luca Lanziani on LinkedIn"><i class="fab fa-linkedin-in"></i></a><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/lucalanziani/?skipRedirect=true" aria-label="Danilo Poccia & Luca Lanziani on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Danilo Poccia & Luca Lanziani</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Nearform</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> Now, we-ha-welcome everyone. I'm Luca. Danilo. Hi, nice to meet you. And we are from Nearform. Nearform is a consultancy company, and as part of our job, we work on other's people production system. Mostly large system, mostly older than everyone would like. And today's talk is a warning on the fact that you cannot just retrofit your application to the new SRE agents that everyone is talking about. And hopefully, in the next 23 minutes, we're gonna tell you why and how. Okay? So stay with us. First exercise, please hands up if you have an agent that is solving your issue in production, please. One hand and now let's do the second part. Keep your hands up if that sys-- that agent fixed something in production for you last month without human interaction.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=46" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:46</a> No hands up. You? You have one? So, okay, so we have one person in here, but we have a total of two people that have something that fixes something in production. So the-- we have fifty percent of a chance that someone has dealt with this month. But again, the whole talk is based on this difference, right? We talking about-- We are talking about those systems, but w- many people don't have those systems. In fact, in our own experience… Wow, that got bright. On the hundreds of people that we work, engineering teams that we work with, less than one percent, less than one in a hundred had an agent in production that was fixing things for them, right? And this is our experience, obviously. I'm pretty sure they are out there. The situation is different, but based on what we see, this is the number that we have. And everyone do has seen the demo, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=91" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:31</a> Everyone has seen the YouTube demo where there is an agent, the alerts fire, the agent reads the log, checks the code, opens a PR, and two minutes later, without human interaction, the system work again, right? The alert is down. The, the graph is flat. Fantastic. It works. In reality, what we have seen is that the models are getting better. Now, in twenty twenty-four, two years ago, Meta ran an analysis, and it discovered that the agents were able to find the root cause and place it on, let's say, on the top five root cause a little bit more than forty percent of the time. At the same time, Microsoft ran a si- a similar experiment on a year of incident, and the accuracy was a little bit higher, around seventy percent. Yeah. This year, we got more advanced on that, and we can see that on more than three hundred Kubernetes clusters that were analyzed, the agents were able to identify the root cause between ninety-one percent and, ninety-nine percent of the time, but were only able to f- apply the right fix between forty and sixty percent of the time.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=150" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:30</a> There is still a gap there. And what's the reason? The reason is that obviously it's easy to find an issue. It's not that easy to solve that issue. Okay? So the demo is not lying to you. What the demo is time-- lying about is the environment on which those agents work, and your environment is not the demo environment, unfortunately or fortunately. There is also another thing. Observability is not operability. I don't know if you know the concept about observability and controllability. Observability is the ability of, understand what the system is doing based on their outputs. Controllability is, is the ability to influence the system or the behavior of the system based on the inputs. Now, all those two things until now were designed for humans. Although, if we want to make the demo happen and work, also the agent needs to do two things, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=199" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:19</a> They need to be able to observe the system, and they need to be able to control the system. So up to now, observability was built to help humans, us, find the needle in the haystack. From now on, we should be able to design observability that it doesn't have the haystack, right? We shouldn't have a haystack. The reason is that the agent cannot just consume tokens looking for signals. We should be able to give the information to the agent itself, so reduce the, the time that it has to spend looking for those things. So we're gonna look at four, five things today, right? I'm not gonna read all of them. Those are there. Let's just move on because we lost a little bit of time from the start. But again, we're gonna talk about each one of those, and we start from the automation gap Yeah.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=247" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:07</a> So what we found is that most, agentic SRE that are actually used by people are actually very good chat windows. So what we see is that they are sometimes, just, human intervention. So there is a trigger in an existing systems, and the human has some manual or sometimes automatic way to pass this information to a, an AI agent that is, that's a chat interface. And that starts now the process, and the agent is still useful to f- diagnose the problem if it's connected to the right sources. but this is not reducing the, the, especially the time to noticing the issue. That is time that is wasted, for reducing the resolution time. to have something autonomous, you should have now, the alert as a trigger that connects to the agent.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=290" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:50</a> The agent starts the process of looking at what's the, the difference that maybe caused this, this issue, is look at the, at the timeline, and maybe propose also a fix that goes to a human for human approval. And as you said, even in this scenario, I didn't plan for ev-everything automatic. I still expect a human approval at the last step to, to, to approve the, the change in production. actually, we, we have self-healing systems in production for, for years now. So if you used a load balancer from a cloud provider or if you use Kubernetes, you know that you can set up something like a specification of what the system should have, should do, and then you can have the actual current state. And normally, these systems have some kind of controller. Now, this is control theory one oh one, again, after the Kalman slides before, where you compare now the status of the system with the specification, and then you can implement a transition of states to bring the system back into this desired state.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=345" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:45</a> This is something we have with load balancer, with Kubernetes, but it's normally, something relatively basic, where the actions are restart a node, restart a pod, or maybe you add a node or a pod to increase scalability. what we're talking here now is to use the new capabilities from AI to move this deterministic approach based normally on rules into something that is not deterministic and can go, for example, in analyzing the, the code, and, and finding the root cause across quite different sources. actually, building the full demo that Luca mentioned on building the full loop is not complicated by itself. Currently, it's relatively easy to connect an agent to data sources. So if I take now an agent and I connect it to a trigger from my observability platform, I connect the, the, the code repo, I connect my CI, and delivery system.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=393" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:33</a> The agent, in theory, is, is able to have all the information, do everything, and deploy in production. But we're not doing that because there is a hard part. for example, not every alarm is a real incident, so you need some stage of triage before, and maybe you're starting to see that maybe it's not a single agent. Maybe we should think of a pipeline or a workflow. And then you need to take decisions like, do we want to fix or maybe it's better to mitigate, the problem? should I disable a service or, or, or, or find the code or the configuration that broke it? if things happen during the night, I want the agent to deploy the fix or maybe just apply a mitigation. And also, can I trust my CI to deploy in the middle of the night with or without human supervision?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=439" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:19</a> Am I able to roll back to a previous state? And interesting, you know, if the-- maybe I do everything, there is the deployment, then there is a problem, and my CI rollbacks and the initial alert comes back. Instead of an agentic loop, I'm creating an infinite failure loop that repeats itself. So it-- the hard part is not building, but making it work. And also the agents, if we want the agents to work in this context, and please don't look at the context like the context that we know the agentic AI, right? I actually mean the context about your environment, where, where the agent is working, right? What it's doing. The-- As I said, observability is made for eyes. It's made for our eyes. And as humans, we are able to extract a lot of information from very high-level signals simply because we know the system, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=483" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:03</a> Right now, we are okay to get a P99 because that's enough for us. We look at that, and we extrapolate. We infer what that means. Agents cannot do that with the right amount of information. It's similar for logs, right? For the logs, right now we're using more structured logs, right? If you, if you're using OpenTelemetry, for instance, it's quite normal to have JSON-formatted logs. Until a few years ago, let's say, we had logs that looked like that, right? User Y failed to log into an error X. And again, that was enough for us because we know the code, we know where the error was, and we are able to understand why we got the error, or at least we get-- we tr-- we're able to piece pieces together, right? The last thing is we know the topology. We know what we're working with, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=527" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:47</a> We know which service is before the one we're working with. We know which service is after that. So if something breaks, we are able to understand more or less, right, where the problem may be. We know if there is a monorepo. We know if there are multiple repos. In fact, in this environment, it's been proven by ClickHouse that humans are faster than agent to solve problems at the moment. Why? Because agents have to run multiple queries between six and twenty-seven queries, and by the time they're finished querying the system, the humans has already closed the, the problem. So we have a, we have an issue with the system itself. So what's actually needed to run the analysis here? So first of all, we need to explain what's actually running to the agent. We need to, mm, the agent to be able to understand what's running in production, which commit is live, which version of the code, because it, it's useless if the agent looks at production, finds a problem, and then is, is working with a newer version of the code that is in, not even in dev yet.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=582" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:42</a> And then we need to explain to the agent what changed, right? Was there a previous version? Did we run some migration? Is there something else that's changed that may have caused the problem? But also which layer the problem is. Is this a coding problem? Is this an infrastructure problem? Was there a migration that ran? Is this a configuration problem? So all, again, all this information are in our, in our heads because we work with the system. Agent has no idea And then we definitely know that the models are getting better. We have seen it, right? Just last week a new-- two new models were released. The models are getting better. What is not getting better is their knowledge of your environment. If you drop one of those crazy smart models into your system, they're not gonna know what i- what is there, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=626" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:26</a> They have no idea. So while creating the loop, it's fast, integration is fast. Connect an MCP, give it a CLI, easy, right? Giving them all the knowledge about your system is not that easy, and the budget goes from one week to multiple weeks, if not months Another experiment, right? Microsoft. Microsoft tried to deploy their SRE agent in production, and they didn't trust the agents. So what was the solution for them? It was to split the agents into multiple agents, segregate them, give them limited access, and they created more than hundred tools to limit what they could do. Also, the prompts were very prescriptive. They gave the prompts to the agent to say, "Okay, you do this, and then you do that."</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=670" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:10</a> It became a script, not a prompt. They limited the agent. The agent weren't reasoning. The agent were just executing. So they weren't, they weren't smart, right? They were just going through the checklist, and so they weren't effective. So what changed is that Microsoft gave them, they g-gave them access to the file system, allowed them to use grep, find, and some shell, and then make decisions autonomously, and they improved the solution, the, the, the effectiveness of thirty percent. Not just that, they reduced the amount of tools that they had to build from more than hundred to five tools, so even less things to maintain. So give the information to the agent. They are smart enough to figure it out. But how do we know if the agents are figuring out things?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=713" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:53</a> And how do we know if those agents understand the system? Just talk to them. Just talk to them. Every now and then ask the agents, right? "What do you think about this? How does the system work? If I give you this error, how would you remediate to the error?" See, if you think that the reason is going the right direction, then you give the agent the right type of information. If not, you have to fix your documentation. You have to fix the information that you provide to the agents. The agents knows the what. He doesn't know the why. In the code, you may have a retry of three, but the code doesn't say why it's three. So what we're telling you is that you should write down your institutional knowledge, and that you should keep it alive because it's gonna change.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=758" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:38</a> Writing documentation has never been more important than now Let's now have a better look at the application. Now, the application is the part that emits the most in- useful information for an observability system, but it's also the part that is more difficult to retrofit if you need to change it And there's actually quite a few things that you can do. And when we went through this, actually realized the good things is that what's good engineering in the last twenty years is also good engineering for an agentic world. These things didn't change too much. So is your application able to store, and persist the state and roll back i-i-if, if something happens? Now, this can be done in different ways. Idempotency, a capacity to roll back, and don't think only about the, the internal state of the application.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=803" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:23</a> So this is important because if something happens and the agent decides to restart an application, what happens to the data in flight? So idempotency, you know, the idea of architectures like, event sourcing, that always helps, in these cases. But think also of the operational interface of your application. So what can the agent do on your application? Can it restart? Can it suspend it? This kind of operation also should be exposed using a, a, a very well-designed and transparent interface. So for example, if you use a REST interface for the operational side of your application, like you use a POST to maybe restart the application, you use a GET to get information from an application. This means that if your agent is connected through a gateway to the tools, you can just inspect the protocol on the wire to understand if the permissions of the agents are correct, because it's doing a GET, this is a read operation, this is allowed.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=856" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:16</a> This is a POST, this is a write operation, this is, this is not allowed for this agent. If you don't put this information in the protocol, then you need to inspect the payload of the operation, and this becomes much more complex, difficult to maintain, and error-prone, because as things evolve, you may need to change the syntax, and maybe old data will contradict, what, what is, the agent is doing. also, you need to think, and y- if you were in the previous talk in this room, w-we probably saw something like that, that the agent needs probably disposable environments where he can run test and understand. If you only make the agent talk to the CI, it's a very slow loop. the feedback loop is too slow, because if there's an error in the fix, it will get minutes, probably because it has a feedback. So giving it access to a disposable environment is definitely something important.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=903" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:03</a> You need something that allows the, the agent to test the application, so a very limited access to, to the dataset. but security is quite critical, and that's why there's a lot of discussion around this, sandbox environments. And this is becoming, one of my favorite benchmarks on AI now, the Federal Bench. It's a satirical benchmark, but the data is real, and it's probably the slide that I need to update more often in this deck. and this is in a number of attempts from an AI agent, from one of the main frontier models to, to have an impact on a, on a third party. So if your sandbox is not well-designed, if your operational is not well-designed and easy to understand and block, this is something that, that needs to be ca- cared for. Also, if you look at the events, as Luca said before, connecting events is something that comes natural to us, but we need to be sure that the syntax that we give to the agent, works.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=954" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:54</a> So if you get an out-of-memory error, how can you connect that out-of-memory error to, to a, an event, maybe, a peak of traffic that happened twenty minutes ago? maybe these were even different systems, so how can the agent can identify, correlate, and, and, and, and take an action on this? Sometimes agents are very sensible to syntax, so experiment with different syntaxes. and also, w- w- in case of error, you can also change your system to propose the fix in the error, because that's experience you have. So if the pricing system failed, you can also pass a fallback option that maybe use the cached values, as, as a fallback. If you list these options to the agent, the agent can understand that these options and use these that are minimal risk compared to other actions that the agent can, can undertake by itself.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=1002" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:42</a> and As usual, th-there's good signals and bad signals that you can get. And a very good signal for understanding if a system works are high-level service level indicators. so for example, if you have a, an e-commerce platform, the number of orders per minute, the or- the number of payments per minute, that's a very good indicator that things are working. Now that the whole architecture is working, people can search product, buy them, pay for them. If this number goes down or even if it goes up unexpectedly, something strange needs, to be investigated. And also on the other side, the health check. That's very important because each component should have their own health check. Now we talk about the, the, the Kubernetes approach there. and, and this is, together with the, the service level indicators are the two main indicators c- can tell to an agent, "Should I act?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=1047" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:27</a> Did what I did work? where should I act?" Because, looking at the components and the dependencies, the health check can, can give this information. interesting, there was this research by UC Berkeley and, and IBM research that, look into a, a SRE agent, activities. And what they noticed is that the strongest predictor of, of failure for an agent was when the agent was trying to declare its success autonomously. And this is something that needs to be cared for. So it cannot be the agent, the only witness to what they did. So you need to think that the, the, the monitoring o- and deciding success should be, something deterministic outside of the agentic loop that looks into the a- alert has been cleared, the service level indicators are, are, are back on track, and this stable situation lasts for a certain number of minutes that you decide.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=1096" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:16</a> Then if this deterministic, monitoring app, works, then you can declare that the incident has been solved. Never let the agent decide their own success because they are obsessed with goals, and they will try to do it even if this, their success is not your success. Okay, we have five minutes to do the second part of the presentation. Easy. So process responsibility and guardrails. We've spoken about what, about-- you need to understand about the application. We've spoken about the application itself. What about your organization? As I said, agents don't know anything about your operational model. They have no idea how you operate. They don't have any idea of the fact that they have to open a ticket, how they work, their release pipeline works, and so on. You have to tell them. You have two options. Either you tell them or you change your approaches.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=1139" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:59</a> Changing your approaches take ages because you work in a complex company, so better write down what you do right now and then maybe eventually adapt. Again, should the agent investigator als- should the agent that does the investigation also be the one that does the fixes? The reason is that you may have a lot of process, and all the process may not fit into a single agent. So what do you do? Depends. It depends. That's the answer. So sometime you want an agent that does debugging production and has limited access or read-only access, and then the agent in dev can do spawn up a ephemeral environment, implement, release, whatever. I'm gonna move faster. The other thing is, do you give the access to everything, or do you control the access to the information, right? So you have, you have two, double-edged sword there. The first one is receive everything.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=1181" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:41</a> If you give everything to the clie-- to the agents, it's gonna get confused. Too much stuff. You're gonna use too old a context, and this time we talk about the context of the AI. So the idea is that you want to be a-- to give the agent the ability to reach into everything, but not everything, right? The right thing. So give the agent tools, and the tool-- the agent can go and find the information. If you give it all the information, it's gonna… The agent is gonna die under all that information. So the question is then, how many agents do you need, and how do we split the agents? You have two layers there. Either you cut by scope, right? So you decide e-each unit or organiz-organization is gonna have its own agent with its own process and understanding of their little bubble they live in, or you cut by layers. So one in production, one in dev.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=1226" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:26</a> Those two are not mutually exclusive. Depending on your organization, you can mix and merge the two, right? Do whatever works for you. We have two minutes and thirty seconds, so let's keep going. There is no zero to one hundred. You're not gonna make it happen in one day, right? So you have to work on all these six dimensions. And the only one that I'm gonna mention right now, because we are late, is gonna be guardrails. So put the right guardrails because those agents, you have seen it, you have seen it in the slide, right? They're gonna go crazy. They're gonna try to escape. They're gonna try to do something that is-- we're not supposed to do. And so what do you do? You write test. No, sorry. You write evals, right? The evals are the one for the agents. Evals are the one that are gonna ensure where something change or process change or the model change, the agent stays under control. It verifies that g-given an input, the right output is produced.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=1273" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:13</a> Does it make sense? He opened us. Yeah, and some decisions cannot be taken at project level or even at department level. They are for the whole organization, and that's governance. So you should be able to ask now, which models can we use? Now, this is a, a, a supply chain question. and also where do-does inference run? many cloud providers run inference in the US even if you are in a different region, if you use no global endpoints. So you need to think now my logs, my code, my IP, where should it run? Sometimes for compliance, you might need to use your own hardware for running also the models. And also, in-- what internal and external APIs can my agent call? what should be denied by default?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=1315" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:55</a> should I have something to control that? We'll see that. And then finally, cost. Cost can be a, a, a huge impact with frontier models. So you should have some kind of tree structure where you can allocate budget at different levels, at departments, teams, and individual agents, and have a way to introduce a kill switch that can either, notify or stop access if you reach, a limit. So in, in the deployment side, we see two components that are becoming very important for agentic architectures like this. model router, that is the, the way to handle, models, from-- connect them to the application and let also, all the traces be shared and stored at, at this level. And this also simplifies switching models, as Luca mentioned before. And an MCP gateway that allows to control access to, to, to int-- internal and external APIs, again, with log and identity.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=1365" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:45</a> You can do things, advanced here. For example, depending on the identity of the agent, you can ya-- give access to a tool only with specific parameters. So maybe I can spawn, an environ-- a sandbox only with maximum two CPUs. Another agent can spawn eight CPUs because it has more, more capability. These two capabilities allows you to manage this environment, the agentic environment better. And then you need to classify the action. So some of the actions will be, something deterministic. So this is code, and probably with test you can let this run by its own. Others will be replayable, so something that you can cache because the result is not deterministic, but depends only on the input. some content is bounded, so you need to run it every time, so maybe this needs to be checked and something needs to be gated, needs a human approval, especially at the beginning.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=1413" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:33</a> So if you classify your actions in this way, makes it much easier to take the right course of action, when you're, when you're on the, on the course of, of solving something quick. We're almost done. So the ladder, where are you on this ladder? So how do you start? You start from the laptop. Everyone has an agent in their laptop right now, I'm pretty sure, right? So you can use that agent, connect the agent to production, connect the agent to dev. You are the ruler in there, so you decide what to do. There is an alert, you ask the agent, "Go and look and tell me what's happening." Then you start going up. You trigger the agent directly when there is a, there is an alert, but you don't make it do anything. You just give a report to you. Advising is gonna tell you potentially how to solve the error, but you're gonna solve the error. Once you're there, you trust it, you have the eval, everything is working as you expect, you go one up, and you go do the patching.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=1458" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:18</a> So it's gonna write the code for you, but you're still the one that, approves the patching. And then you reach nirvana- … where you have the self-healing system, right? Everything works. Great, we are at the demo. And that's it. There's, there's actually another level up there. There is? There is, yes. It's, it's self-improving. So if you think of all the traces that your agents will collect, now all the actions, all the monitoring, all the corrections, this is an invaluable asset that you have. So you can run monthly with another agent that can learn from what work, what not, using something like episodic memory to look for episodes, patterns that repeats and creates positive or negative impact in your self-healing architecture, and create content that can be fed back to create a self-improving loop.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=1503" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:03</a> So this is the way to self-improve, the, the agentic architecture. this is some homeworks- … so not spent half with this. So if you want to take a picture, it's a good way to start. Unfortunately, me and Luca will also be in the picture. You can remove us with AI software. It's very easy now. We don't have time to go all over this because we ran out of time- And, and there is already the next video … and yeah, if you, if you want, no. So the whole point of the presentation is that self-healing is not something that you buy, it's something that you build. You have to build your system to self-heal itself, and who's better than someone that has done it multiple times to help you with that? So Nearform is here to help if you need us, so reach out to us after the, the call, the talk, right? And we can talk about this. Yeah.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/jDYarA37qtY?t=1543" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:43</a> Thank you very much. That was it.</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>Agentic AI and AI SRE is everywhere in demos; but production-grade, self-healing operations are rare, because an agent can only remediate what your systems let it understand.
+This talk argues that reliable self-healing starts at design time, with AI-native engineering: build applications that emit the right signals (meaningful SLIs, structured events, rich context) so AI agents can detect, diagnose, and safely remediate issues on their own.
+Drawing on real-world experience delivering production systems in complex, regulated environments, we’ll cover:
+How to instrument for autonomy rather than dashboards,
+How to keep agents inside guardrails with auditability and human oversight built in from day one
+How self-healing translates into measurable outcomes: less toil, lower operational cost, and higher reliability.
+Attendees will leave with a practical approach to designing signal-rich applications and introducing safe, production-grade AI-driven self-healing into their own platforms.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p>Luca Lanziani is Head of DevOps and Platform Engineering at Nearform, where he helps engineering teams use AI in development in ways that actually improve delivery; not just how fast code gets written. His work sits at the intersection of AI Engineering, Platform Engineering, and software delivery, with a focus on the full path from intent to production: specs, agent workflows, review, testing, deployment, and clear ownership once software is live. Luca builds his AI Engineering work on a deep platform and DevOps background: workflows, review systems, automation, and accountability, so AI-assisted development holds up in real organizations, not just demos.
+Deepak is the Global Head of Consulting at Nearform. He’s a technology transformation leader who specialises in delivering large-scale platforms and solutions across data, AI, cloud and modern engineering practices. He’s helped deliver complex change at enterprise scale for some of the world's largest brands, lately with key focus on AI Native Engineering and AI SRE.</p></p>
+              </div>
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/jDYarA37qtY?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/jDYarA37qtY/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/jDYarA37qtY" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.cockroachlabs.com/" target="_blank"><img src="../sponsors/cockroachlabs.png?v=ebc28c02d0" style="--trim:41%" alt="Cockroach Labs"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://imply.io/" target="_blank"><img src="../sponsors/imply.webp?v=32ce340e5b" style="--trim:33%" alt="Imply"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://goteleport.com/" target="_blank"><img src="../sponsors/teleport.png?v=9393778bfc" style="--trim:36%" alt="Teleport"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.xurrent.com/" target="_blank"><img src="../sponsors/xurrent.webp?v=090d39f196" style="--trim:38%" alt="Xurrent"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://reliaburger.com/" target="_blank"><img src="../sponsors/reliaburger.webp?v=6b7d053a1c" style="--trim:7%" alt="Reliaburger"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

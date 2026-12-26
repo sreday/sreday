@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Shahram Anver: Agentic Learning Patterns for SRE | SREday NYC 2026 Q2</title>
+	<link rel="canonical" href="https://sreday.com/2026-nyc-q2/Shahram_Anver_Cleric_Agentic_Learning_Patterns_for_SRE">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Shahram Anver: Agentic Learning Patterns for SRE | SREday NYC">
+	<meta property="og:description" content="Most AI agents in production process each incident from scratch. No memory of what worked last time, no feedback loops, no adaptation. Stateless tools pretending to be smart. At Cleric, we build an...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2026-nyc-q2/Shahram_Anver_Cleric_Agentic_Learning_Patterns_for_SRE">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/888918bfcc602288.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/888918bfcc602288.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Shahram Anver: Agentic Learning Patterns for SRE | SREday NYC">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Shahram Anver: Agentic Learning Patterns for SRE | SREday NYC">
+	<meta name="twitter:description" content="Most AI agents in production process each incident from scratch. No memory of what worked last time, no feedback loops, no adaptation. Stateless tools pretending to be smart. At Cleric, we build an...">
+	<meta name="twitter:image" content="https://sreday.com/og/888918bfcc602288.jpg">
+	<meta name="twitter:image:alt" content="Shahram Anver: Agentic Learning Patterns for SRE | SREday NYC">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Most AI agents in production process each incident from scratch. No memory of what worked last time, no feedback loops, no adaptation. Stateless tools pretending to be smart. At Cleric, we build an...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Agentic Learning Patterns for SRE",
+ "description": "Most AI agents in production process each incident from scratch. No memory of what worked last time, no feedback loops, no adaptation. Stateless tools pretending to be smart. At Cleric, we build an autonomous AI SRE. Getting the agent to diagnose incidents was the easy part. Getting it to retain and apply what it learned from previous ones is where the real engineering problems lie. When one engineer figures out that an OOM spike is always the Redis sidecar, the agent should know that too. And it should know it across teams, across services, across time. We built a three-layer operational memory architecture — semantic, episodic, and procedural — that enables the agent to retain context across investigations and to improve over time. Semantic memory captures what the agent knows about infrastructure and relationships. Episodic memory records specific investigations and their outcomes. Procedural memory encodes the patterns that worked and when to apply them. But captured knowledge decays. The runbook from six months ago references a service that has since been decomposed into three microservices. The fix that worked in Q3 causes a different failure in Q1 because traffic patterns shifted. This talk covers how we detect and handle staleness, the feedback loops that update agent behavior based on resolution outcomes, and what we've learned about building agents that actually get better at their job over time.",
+ "thumbnailUrl": [
+  "https://sreday.com/2026-nyc-q2/teasers/Shahram%20Anver.png",
+  "https://i.ytimg.com/vi/ckpyCOzX2B0/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/ckpyCOzX2B0",
+ "url": "https://sreday.com/2026-nyc-q2/Shahram_Anver_Cleric_Agentic_Learning_Patterns_for_SRE.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2026-07-11T09:00:00-05:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2026-nyc-q2/#event",
+  "name": "SREday NYC 2026 Q2",
+  "url": "https://sreday.com/2026-nyc-q2/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Datadog",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "NYC",
+    "streetAddress": "Datadog, New York Times Bldg, 620 8th Ave, New York, NY 10018, USA",
+    "addressCountry": "United States"
+   }
+  },
+  "startDate": "2026-06-06T09:00:00-05:00",
+  "endDate": "2026-06-06T16:00:00-05:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Shahram Anver",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Cleric"
+   },
+   "sameAs": "https://www.linkedin.com/in/shahramanver/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday NYC 2026 Q2"
+ ],
+ "transcript": "Hey everybody, thanks for coming down. I have a quick question. How many of you here are building agents? Like at least on the SR side. Okay, sweet. And I'm guessing everyone here are SRE, right? Or Okay, my pitch to you today is that I think just thinking about S agents as simple on call things that look at alerts and produce diagnosis is thinking a little bit too making a little bit too minimal. I'd rather you think about this as a new form of automation because to me what's really inspiring about S is we're trying to force any operational problem into a software engineering problem. And so to me this is like a new form of automation is what gets me really excited. You can get two things out of this. I'm going to go through all of the lessons we learned at Cleric to actually build some of this agent tech learning. And if you're building your agents, feel free to steal as many ideas as you can. If you get stuck, come talk to us. But I've tried to make this a little bit more developer focused through it. Okay. First thing is like we are building an S agent and I think it's maybe just talk about like from our philosophy. I I'm a lot more excited about fixing small issues before they become big ones. I don't I disagree with a lot of the focus on like just incidents all the time, right? Because my whole thing is that the whole reason why we do reagent things like that is because humans we have very limited bandwidth. So you have to focus on the most important thing. This goes out the door with an agent. You can throw it on anything. So why design a system around something that's no longer constraint. Right? So let's start with something we get we used to get wrong a lot. Right? I think it's very instructive. Okay. So I've intentionally simplified this but assume that there's an alert that is occurring because there's a consumer like spiked really high cleric jumps on it starts investigating right so what do you expect a good SR agent to do so the first thing is you want to make sure it's observed that alert and made the right conclusion that okay this looks bad I need to jump on it so say let's say a cleric does that then you want to know okay consumer likes gone up is checking the right topic there's a bunch of things that you want to know that it's checking the right systems to get the right answer. Right? So it does that great and then it concludes saying okay this is really bad we need to scale up the consumers because the consumer lag has gone up and so we got to do something about it. Now imagine that this is in a company where every day at 2 p.m. the data warehouse team runs a crown job and it's constant every day the same alert comes. So you're an SR. You're looking at the agent coming back to you and you're like, \"Okay, this is tough. Of course, we've ignored this forever. Why are you so excited telling me that I got to go fix it?\" So in this case to me, in this case, an agent like Cleric, yeah, you did everything right until the end and you told me something which made me lose trust. And so my big thing here with S agents is that the AI agent building part has actually gotten really easy, right? You can hook it up over a weekend. The thing that I put to you is that the model of view environment is the hard part now, right? Like why didn't it know that every day at 2 p.m. there's a crown job that's running and this has this effect on the learn. Hey, you should just ignore it, right? So to me problem that's now happened is not just on the SR side. We're victim to all of the other issues that are happening around the SDLC, right? So for me if you think about production changes they've actually accelerated now they're we've been hearing the word machine speed a lot and I've see this a lot right more people are landing PRs if you have continuous deployment then they're actually getting merged much faster this third one is probably requires its own talk which is if you're running agents in production they're going to screw up in all kinds of new ways which are like again like a much harder thing to look at so I think just the pace of change is increasing right So I think that if you just think take take coding agents they're to be more and more responsible for code that's landing in prod right so now that's it's a little bit of a scary situation where I think more and more you're going to have less understanding of the code that's in prod rights are getting merged obviously much faster the thing that's not getting automated is investigation right so you're merging everything in you can't keep up but then how do you deal with investigation So I try to think about the different phases that we've gone through in an industry way back when you probably have a thousand line bash file. I thought Omari previously did a great job there talking about just how much what happens when this person leaves right and then you screwed this is what happened when someone wrote a 2009 line bash file and that's what operations was. Then I think we evolved to actually make infrastructure more declarative, right? So then you move to Kubernetes. The YAML is a source of truth. You've got a controller. It's doing good thing. But then that's just investigation. The problem is that diagnosis and invest that's just infrastructure. Problem with investigation is that diagnosis all this knowledge like hey at 2 p.m. this crunch job happens. You can't hype that anymore, right? that's just in people's heads, right? And so to me, the cool thing with SR agent should be how does it absorb that context so that you can even automate investigations and diagnosis, right? Okay. So when you think about building agents, obviously the LLM is thing that dominates the architecture. So what when what you do know is that the public knowledge is now the flow. So Anthropic, OpenAI, Gemini, they're spending billions and billions of dollars trying to scoop up as much knowledge as you get. So whatever agent you're building, you might find that you need to add a little bit of public knowledge to make it work. So for instance, the new release of Kubernetes, maybe it's not in the model weights yet. So you need to add some context there. But that's not where you want to focus. As I said, the world knowledge is not it's much more like what's in the team. So I like to think about like how do you actually get that context? What does that burn knowledge look like? So we've got three types which I like to introduce a concept called operational memory. So the first one is semantic right. So what are the facts about this environment? How do I soal this? So imagine like what are the services? Who are the own who owns them? Things like that. The second one is episodic. We talked about as we all know like production estate, right? So when you're looking at past investigations, what did we learn from that? a really good SR, a really good production engineer. That's what you're doing. If you've been on the job three, four, five years, you've built an incredible amount of past investigation state in your head and that's what makes you really good at your job, right? And lastly, there's some procedural stuff that you just know, right? Oh, if this happens to the X happens to the service, we hit this end to know what the health is like. And that's how we do it. So sometimes you encode that in runbooks, but that's like the procedure understand. Now the question is, okay, how do you actually absorb this? A way that I like to think about this and it's pretty easy to remember is can we model getting this knowledge the same way a engineer and they join a new company they learn right so if you think about yourself as a new engineer just think back to your first day right how did you learn probably did three things you got access you got your laptop you got your credentials you started doing hopefully safe operations you started reading the docs you went to the whatever cloud provider you looked to the code and you build some like thing of what's going you already know engineering. You're not learning everything from scratch. You're just like tuning your weights almost like to see what's going on there, right? The second one you're doing is probably you're doing one-on- ones with your teammates. You might try to see, okay, who's good at what and you probably talk to them, try to understand what they know and you might ask them questions, they'll ask you questions. So, you're learning there. Number one and number two is pretty much like an onboarding thing. We all do it probably in the first few weeks. I think the much more interesting piece is number three which is as you're working all of the knowledge that you're getting hopefully you're putting them in documentation probably not and it's gathering in your head so then that's what we're trying to scoop up do what we call operational memory okay so now let's go through each one okay if you think about the first thing I said which is doing the mapping right think about the impact it'll have on this agency investigation so imagine take that crunch job problem that we had by consumer lag went up, right? I have a service called event processor. Imagine an agent that doesn't have any context. It probably has to look at maybe there's 120 different services it needs to search, right? And it's going to go really wide and try to get as much knowledge as it can. Imagine that you already did the homework. You already know through the mapping that the event processor is in which cluster, all that stuff. So now to your agent instead of 120 endpoints, you can look at just four. Right now this seems pretty obvious in terms of a latency improvement because I'm checking a few things. But the hidden more subtle point is that agents get distracted really easily. And so even if you built a really good agent and it looked at all 120 somehow really fast might find something that's an error in something else and get super distracted by that go chasing its own tail like so just limiting the scope of the investigation through this search is actually really helpful from an accuracy point of view. The second one that's useful is that you want to record corrections from humans as what I call a scope rule. So imagine it says consumer lag is climbing we need to scale the consumers from 4 to 8 right and then a human says hey don't scale we have a daily analytics backfill job so don't worry about it but it's a really bad thing if the agent is like oh okay anything happens at 2 p.m. All good. But that is like the first. So what you want is to scope that feedback right to okay this only applies to this context. Then that's when I need to ignore it. If not I should I should actually think it's a problem. So thank you to scope rule. So we talked about like how unscoped rules can be dangerous. The the second piece which I have found more and more interesting is that as our agent and I'm sure you're probably seeing the same thing has been getting better and better humans have actually turned out to be wrong the feedback they've given the agent. So, we've had a few times where cleric might say something like, \"Hey, no action needed. Lag will up in 15 minutes.\" And then we get like a one out of five rating saying, \"You're wrong. We need to fix this.\" And then we've had a few times 15 20 minutes later we get a five out of five rating saying, \"Actually, you're right. Well done.\" Which is scary to me for two reasons. One is for the obvious one. It's noisy. But the second one is what happens when we got a rating and people forgot to come back and update it. It could be both, right? We could have gotten a five out of five. It was actually really bad. It could be a one out of five. It was actually really good. So again, like depending on the domain, you got to think about it. But for us, my advice is you have to not focus too much on a single instance of feedback. You have to keep a good window to look at different feedback and try to weight it. You can't fully depend on just one thing. The other piece which is like the third part which is learning from your own learning from the agent's own work is the best advice I can give you is just because you did something last week and you'll probably tell this to all your junior sres does not mean if you saw something similar this week that's the same reason. You should not do that. The mean is actually very dangerous. So what you want is to make the agent take what it found last week as a hypothesis. Right? So for instance, if you said that there's a crown job 2 p.m., the agent should not just blindly say, \"Oh, there's a crown job, so I'm good.\" To take it as a hypothesis and check, did this crown job run? Oh, it did. Okay, then I think I can say it's fine. Right? So treat as a hypothesis to go verify rather than just saying it's okay. The more advanced thing which I'll put a little bit of time on we can get into questions later is the best signal that you can do and we started working on this and it's working really well is you can't trust most signals. The one thing that you can trust hopefully is you build an independent verification agent. So you make your investigation agent do a thing create a PR and after some time you create a completely independent agent to and check did this PR that I propose and got merged or whatever change did it actually fix the symptom or not. So it's almost like a adversarial kind of relationship and that's what read that from that is when you can get trusted signals to learn into your operational memory. The one of the tricky things which I'm sure maybe it will come up when we get into questions if you're curious is that memory just like with humans it faiths right it decays just because you remember something today does not mean it's valid next week so you need techniques to think about okay when should I forget it so I'll give you a really simple example if you do a full mapping of all the services and for months you have not seen an occurrence of a certain service probably a sign that it's deprecated. It's gone, right? So then you should have some systems to go and check are we actually into that or not. So you're constantly using your verification agent and investigation agent to go and check is the memory still accurate, right? So you can't actually fully trust it. But then the more you're doing that, then the more likely that your operational memory is actually staying up to date. At the end of the day like whatever system that you're building any a any agent you need to have some definition of success that tells you that you're on the right track. So if you think about memory the thing which I look upon is you get to a high quality conclusion or recommendation significantly less time. If you invert it means that you're doing memory wrong. Right? If I learned the wrong things, now I've distracted the agent a lot. I might spend 18 minutes instead of 90 seconds. So this is something which is important to keep tracking and obviously this is an aggregate but like in each stance of investigation you might see that you've actually made a mistake and so that's the thing which you need as a feedback loop to know that the operational memory is actually correct. Okay. So I'll talk through some of the architectural changes we did which hopefully is helpful to you. The first one is like with memory we made it like free text so we just saved it. Obviously that didn't work for the reasons I talked about. So then we started scoping it. The next one is we actually had the investigation agent rating its own work. That's actually a good step. If you don't do that do it helped a lot. So a simple example was like before you start the investigation it creates its own definition of what good looks like and at the end it tries to see did I do all the things I thought. So when you're doing coding, you probably create a plan and then you do it the same technique. But for as I mentioned, it was not as good as getting a completely separate agent to do that verification. And then the third thing is we talked about adding verification. So we stopped trusting all of the different memories that were collected. We try to put it through this verification. >> But this first column is a good start to building your own agent to at least start with. So then you'll see the problems that that that'll come up. then you can get into something a little bit more advanced. >> Okay. So what does this all mean for us from a platform engineering side of things right as an S sur I think what gets really interesting is that today as a is the thing that you don't want to be is the team responsible for on call that doesn't make any sense right our goal is to make customer happy through reliability and you want to actually you're bit you're ideally you're more of a consultant you're telling product engineers how to run things how to look up their incidents things like that but the reality is it doesn't really happen. You can write lots of talks, you can do trainings, things like that. It rarely actually does it actually get applied. Where I think S agents get really interesting is if you can teach the agent all of the right best practices through this memory, something that you can configure, this agent becomes like a little version of you in every team. You are now sending out forward deployed engineers to every product team. And so then when they have a complaint and something's not working, fixing the agent almost through memory and then you're improving it. That to me is like the next way of scaling S and that's what I'm personally really excited about. Okay, that's it. I try to go through things really quickly so we can spend some time on questions and I can go through any of these slides. But if you guys are thinking about applying SR agents, come give us a try.ai. Thank you."
+}</script>
+	
+
+<meta name="build" content="cabab57d7a63">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low" data-brand="sreday" data-city="nyc" data-3d="on" style="--e1:12.37;--e2:7.16">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/nyc/0.webp?v=f0a0e2149c" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/nyc/1.webp?v=98f9191aef" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/nyc/2.webp?v=b3a55d7559" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/nyc/3.webp?v=1fdb89f833" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/nyc/4.webp?v=69a5f6568b" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/nyc/5.webp?v=8cad3774af" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday NYC: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">Datadog,</span> <span class="hx-at">New York, US</span></p>
+		<p class="hx-sub">June 6 2026</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/nyc/nyc.bin?v=250dcdbac5"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Day</dt><dd>1</dd></div>
+			<div><dt>Speakers</dt><dd>20</dd></div>
+			<div><dt>Tracks</dt><dd>2</dd></div>
+			<div><dt>Attendees</dt><dd>140</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/watch_videos?video_ids=Y0M-ZmEj2Xs,dgigx6gzgiE,FjxuNSAbbI4,x2B9i1ro7vs,7mQARzycKs0,39dGL6HOLE8,-SUfAqa_5L0,gKu2Vzb2E-0,UsJHK2O5ZKs,ryH-szYeO5Q,uNTxSEXpt4A,NCzd1D1k-bk,1EjMzJHhp_c,ckpyCOzX2B0&title=SREday%20NYC%202026%20Q2" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title text-center mb-4">Agentic Learning Patterns for SRE</h1>
+    <p class="talk-line aeo-hidden">Talk by Shahram Anver (Cleric) at SREday NYC 2026 Q2, June 6, 2026, NYC.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Shahram Anver.webp?v=91fea79cc7" class="card-img-top rounded-0" alt="Shahram Anver"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/shahramanver/" aria-label="Shahram Anver on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Shahram Anver</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Cleric</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/ckpyCOzX2B0?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> Hey everybody, thanks for coming down. I have a quick question. How many of you here are building agents? Like at least on the SR side. Okay, sweet. And I'm guessing everyone here are SRE, right? Or Okay, my pitch to you today is that I think just thinking about S agents as simple on call things that look at alerts and produce diagnosis is thinking a little bit too making a little bit too minimal. I'd rather you think about this as a new form of automation because to me what's really inspiring about S is we're trying to force any operational problem into a software engineering problem. And so to me this is like a new form of automation is what gets me really excited. You can get two things out of this. I'm going to go through all of the lessons we learned at Cleric to actually build some of this agent tech learning. And if you're building your agents, feel free to steal as many ideas as you can. If you get stuck, come talk to us. But I've tried to make this a little bit more developer focused through it. Okay. First thing is like we are building an S agent and I think it's maybe just talk about like from our philosophy. I I'm a lot more excited about fixing small issues before they become big ones. I don't I disagree with a lot of the focus on like just incidents all the time, right? Because my whole thing is that the whole reason why we do reagent things like that is because humans we have very limited bandwidth. So you have to focus on the most important thing. This goes out the door with an agent. You can throw it on anything. So why design a system around something that's no longer constraint.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/ckpyCOzX2B0?t=90" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:30</a> Right? So let's start with something we get we used to get wrong a lot. Right? I think it's very instructive. Okay. So I've intentionally simplified this but assume that there's an alert that is occurring because there's a consumer like spiked really high cleric jumps on it starts investigating right so what do you expect a good SR agent to do so the first thing is you want to make sure it's observed that alert and made the right conclusion that okay this looks bad I need to jump on it so say let's say a cleric does that then you want to know okay consumer likes gone up is checking the right topic there's a bunch of things that you want to know that it's checking the right systems to get the right answer. Right? So it does that great and then it concludes saying okay this is really bad we need to scale up the consumers because the consumer lag has gone up and so we got to do something about it. Now imagine that this is in a company where every day at 2 p.m. the data warehouse team runs a crown job and it's constant every day the same alert comes. So you're an SR.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/ckpyCOzX2B0?t=156" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:36</a> You're looking at the agent coming back to you and you're like, "Okay, this is tough. Of course, we've ignored this forever. Why are you so excited telling me that I got to go fix it?" So in this case to me, in this case, an agent like Cleric, yeah, you did everything right until the end and you told me something which made me lose trust. And so my big thing here with S agents is that the AI agent building part has actually gotten really easy, right? You can hook it up over a weekend. The thing that I put to you is that the model of view environment is the hard part now, right? Like why didn't it know that every day at 2 p.m. there's a crown job that's running and this has this effect on the learn. Hey, you should just ignore it, right? So to me problem that's now happened is not just on the SR side.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/ckpyCOzX2B0?t=204" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:24</a> We're victim to all of the other issues that are happening around the SDLC, right? So for me if you think about production changes they've actually accelerated now they're we've been hearing the word machine speed a lot and I've see this a lot right more people are landing PRs if you have continuous deployment then they're actually getting merged much faster this third one is probably requires its own talk which is if you're running agents in production they're going to screw up in all kinds of new ways which are like again like a much harder thing to look at so I think just the pace of change is increasing right So I think that if you just think take take coding agents they're to be more and more responsible for code that's landing in prod right so now that's it's a little bit of a scary situation where I think more and more you're going to have less understanding of the code that's in prod rights are getting merged obviously much faster the thing that's not getting automated is investigation right so you're merging everything in you can't keep up but then how do you deal with investigation So I try to think about the different phases that we've gone through in an industry way back when you probably have a thousand line bash file. I thought Omari previously did a great job there talking about just how much what happens when this person leaves right and then you screwed this is what happened when someone wrote a 2009 line bash file and that's what operations was. Then I think we evolved to actually make infrastructure more declarative, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/ckpyCOzX2B0?t=293" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:53</a> So then you move to Kubernetes. The YAML is a source of truth. You've got a controller. It's doing good thing. But then that's just investigation. The problem is that diagnosis and invest that's just infrastructure. Problem with investigation is that diagnosis all this knowledge like hey at 2 p.m. this crunch job happens. You can't hype that anymore, right? that's just in people's heads, right? And so to me, the cool thing with SR agent should be how does it absorb that context so that you can even automate investigations and diagnosis, right? Okay. So when you think about building agents, obviously the LLM is thing that dominates the architecture. So what when what you do know is that the public knowledge is now the flow. So Anthropic, OpenAI, Gemini, they're spending billions and billions of dollars trying to scoop up as much knowledge as you get. So whatever agent you're building, you might find that you need to add a little bit of public knowledge to make it work. So for instance, the new release of Kubernetes, maybe it's not in the model weights yet.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/ckpyCOzX2B0?t=359" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:59</a> So you need to add some context there. But that's not where you want to focus. As I said, the world knowledge is not it's much more like what's in the team. So I like to think about like how do you actually get that context? What does that burn knowledge look like? So we've got three types which I like to introduce a concept called operational memory. So the first one is semantic right. So what are the facts about this environment? How do I soal this? So imagine like what are the services? Who are the own who owns them? Things like that. The second one is episodic. We talked about as we all know like production estate, right? So when you're looking at past investigations, what did we learn from that? a really good SR, a really good production engineer. That's what you're doing. If you've been on the job three, four, five years, you've built an incredible amount of past investigation state in your head and that's what makes you really good at your job, right? And lastly, there's some procedural stuff that you just know, right? Oh, if this happens to the X happens to the service, we hit this end to know what the health is like. And that's how we do it. So sometimes you encode that in runbooks, but that's like the procedure understand. Now the question is, okay, how do you actually absorb this? A way that I like to think about this and it's pretty easy to remember is can we model getting this knowledge the same way a engineer and they join a new company they learn right so if you think about yourself as a new engineer just think back to your first day right how did you learn probably did three things you got access you got your laptop you got your credentials you started doing hopefully safe operations</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/ckpyCOzX2B0?t=452" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:32</a> you started reading the docs you went to the whatever cloud provider you looked to the code and you build some like thing of what's going you already know engineering. You're not learning everything from scratch. You're just like tuning your weights almost like to see what's going on there, right? The second one you're doing is probably you're doing one-on- ones with your teammates. You might try to see, okay, who's good at what and you probably talk to them, try to understand what they know and you might ask them questions, they'll ask you questions. So, you're learning there. Number one and number two is pretty much like an onboarding thing. We all do it probably in the first few weeks. I think the much more interesting piece is number three which is as you're working all of the knowledge that you're getting hopefully you're putting them in documentation probably not and it's gathering in your head so then that's what we're trying to scoop up do what we call operational memory okay so now let's go through each one okay if you think about the first thing I said which is doing the mapping right think about the impact it'll have on this agency investigation so imagine take that crunch job problem that we had by consumer lag went up, right? I have a service called event processor. Imagine an agent that doesn't have any context.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/ckpyCOzX2B0?t=520" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:40</a> It probably has to look at maybe there's 120 different services it needs to search, right? And it's going to go really wide and try to get as much knowledge as it can. Imagine that you already did the homework. You already know through the mapping that the event processor is in which cluster, all that stuff. So now to your agent instead of 120 endpoints, you can look at just four. Right now this seems pretty obvious in terms of a latency improvement because I'm checking a few things. But the hidden more subtle point is that agents get distracted really easily. And so even if you built a really good agent and it looked at all 120 somehow really fast might find something that's an error in something else and get super distracted by that go chasing its own tail like so just limiting the scope of the investigation through this search is actually really helpful from an accuracy point of view.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/ckpyCOzX2B0?t=578" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:38</a> The second one that's useful is that you want to record corrections from humans as what I call a scope rule. So imagine it says consumer lag is climbing we need to scale the consumers from 4 to 8 right and then a human says hey don't scale we have a daily analytics backfill job so don't worry about it but it's a really bad thing if the agent is like oh okay anything happens at 2 p.m. All good. But that is like the first. So what you want is to scope that feedback right to okay this only applies to this context. Then that's when I need to ignore it. If not I should I should actually think it's a problem. So thank you to scope rule. So we talked about like how unscoped rules can be dangerous.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/ckpyCOzX2B0?t=625" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:25</a> The the second piece which I have found more and more interesting is that as our agent and I'm sure you're probably seeing the same thing has been getting better and better humans have actually turned out to be wrong the feedback they've given the agent. So, we've had a few times where cleric might say something like, "Hey, no action needed. Lag will up in 15 minutes." And then we get like a one out of five rating saying, "You're wrong. We need to fix this." And then we've had a few times 15 20 minutes later we get a five out of five rating saying, "Actually, you're right. Well done." Which is scary to me for two reasons. One is for the obvious one. It's noisy. But the second one is what happens when we got a rating and people forgot to come back and update it. It could be both, right? We could have gotten a five out of five. It was actually really bad. It could be a one out of five. It was actually really good. So again, like depending on the domain, you got to think about it. But for us, my advice is you have to not focus too much on a single instance of feedback. You have to keep a good window to look at different feedback and try to weight it. You can't fully depend on just one thing. The other piece which is like the third part which is learning from your own learning from the agent's own work is the best advice I can give you is just because you did something last week and you'll probably tell this to all your junior sres does not mean if you saw something similar this week that's the same reason. You should not do that. The mean is actually very dangerous. So what you want is to make the agent take what it found last week as a hypothesis.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/ckpyCOzX2B0?t=719" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:59</a> Right? So for instance, if you said that there's a crown job 2 p.m., the agent should not just blindly say, "Oh, there's a crown job, so I'm good." To take it as a hypothesis and check, did this crown job run? Oh, it did. Okay, then I think I can say it's fine. Right? So treat as a hypothesis to go verify rather than just saying it's okay. The more advanced thing which I'll put a little bit of time on we can get into questions later is the best signal that you can do and we started working on this and it's working really well is you can't trust most signals. The one thing that you can trust hopefully is you build an independent verification agent.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/ckpyCOzX2B0?t=762" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:42</a> So you make your investigation agent do a thing create a PR and after some time you create a completely independent agent to and check did this PR that I propose and got merged or whatever change did it actually fix the symptom or not. So it's almost like a adversarial kind of relationship and that's what read that from that is when you can get trusted signals to learn into your operational memory. The one of the tricky things which I'm sure maybe it will come up when we get into questions if you're curious is that memory just like with humans it faiths right it decays just because you remember something today does not mean it's valid next week so you need techniques to think about okay when should I forget it so I'll give you a really simple example if you do a full mapping of all the services and for months you have not seen an occurrence of a certain service probably a sign that it's deprecated. It's gone, right? So then you should have some systems to go and check are we actually into that or not.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/ckpyCOzX2B0?t=827" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:47</a> So you're constantly using your verification agent and investigation agent to go and check is the memory still accurate, right? So you can't actually fully trust it. But then the more you're doing that, then the more likely that your operational memory is actually staying up to date. At the end of the day like whatever system that you're building any a any agent you need to have some definition of success that tells you that you're on the right track. So if you think about memory the thing which I look upon is you get to a high quality conclusion or recommendation significantly less time. If you invert it means that you're doing memory wrong. Right? If I learned the wrong things, now I've distracted the agent a lot. I might spend 18 minutes instead of 90 seconds. So this is something which is important to keep tracking and obviously this is an aggregate but like in each stance of investigation you might see that you've actually made a mistake and so that's the thing which you need as a feedback loop to know that the operational memory is actually correct.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/ckpyCOzX2B0?t=890" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:50</a> Okay. So I'll talk through some of the architectural changes we did which hopefully is helpful to you. The first one is like with memory we made it like free text so we just saved it. Obviously that didn't work for the reasons I talked about. So then we started scoping it. The next one is we actually had the investigation agent rating its own work. That's actually a good step. If you don't do that do it helped a lot. So a simple example was like before you start the investigation it creates its own definition of what good looks like and at the end it tries to see did I do all the things I thought. So when you're doing coding, you probably create a plan and then you do it the same technique. But for as I mentioned, it was not as good as getting a completely separate agent to do that verification. And then the third thing is we talked about adding verification. So we stopped trusting all of the different memories that were collected. We try to put it through this verification.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/ckpyCOzX2B0?t=945" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:45</a> &gt;&gt; But this first column is a good start to building your own agent to at least start with. So then you'll see the problems that that that'll come up. then you can get into something a little bit more advanced. &gt;&gt; Okay. So what does this all mean for us from a platform engineering side of things right as an S sur I think what gets really interesting is that today as a is the thing that you don't want to be is the team responsible for on call that doesn't make any sense right our goal is to make customer happy through reliability and you want to actually you're bit you're ideally you're more of a consultant you're telling product engineers how to run things how to look up their incidents things like that but the reality is it doesn't really happen.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/ckpyCOzX2B0?t=987" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:27</a> You can write lots of talks, you can do trainings, things like that. It rarely actually does it actually get applied. Where I think S agents get really interesting is if you can teach the agent all of the right best practices through this memory, something that you can configure, this agent becomes like a little version of you in every team. You are now sending out forward deployed engineers to every product team. And so then when they have a complaint and something's not working, fixing the agent almost through memory and then you're improving it. That to me is like the next way of scaling S and that's what I'm personally really excited about. Okay, that's it. I try to go through things really quickly so we can spend some time on questions and I can go through any of these slides. But if you guys are thinking about applying SR agents, come give us a try.ai.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/ckpyCOzX2B0?t=1037" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:17</a> Thank you.</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>Most AI agents in production process each incident from scratch. No memory of what worked last time, no feedback loops, no adaptation. Stateless tools pretending to be smart. At Cleric, we build an autonomous AI SRE. Getting the agent to diagnose incidents was the easy part. Getting it to retain and apply what it learned from previous ones is where the real engineering problems lie. When one engineer figures out that an OOM spike is always the Redis sidecar, the agent should know that too. And it should know it across teams, across services, across time. We built a three-layer operational memory architecture — semantic, episodic, and procedural — that enables the agent to retain context across investigations and to improve over time. Semantic memory captures what the agent knows about infrastructure and relationships. Episodic memory records specific investigations and their outcomes. Procedural memory encodes the patterns that worked and when to apply them. But captured knowledge decays. The runbook from six months ago references a service that has since been decomposed into three microservices. The fix that worked in Q3 causes a different failure in Q1 because traffic patterns shifted. This talk covers how we detect and handle staleness, the feedback loops that update agent behavior based on resolution outcomes, and what we've learned about building agents that actually get better at their job over time.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p>Shahram Anver is the Co-Founder and CEO of Cleric, where he's building an autonomous AI SRE that investigates and resolves production incidents 24/7. Before Cleric, Shahram led engineering for MLOps, container deployment, and FinOps platforms at Gojek, Southeast Asia's largest super-app, managing infrastructure handling millions of daily transactions across hundreds of microservices. He previously built TripAdvisor's first ML automated bidding system, scaling it to manage tens of millions in annual ad spend, and co-founded DataCue, an ML-driven e-commerce personalization platform.</p></p>
+              </div>
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/ckpyCOzX2B0?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/ckpyCOzX2B0/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/ckpyCOzX2B0" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.datadoghq.com/" target="_blank"><img src="../sponsors/datadog.webp?v=ba2e2ba3de" style="--trim:20%" alt="Datadog"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://antimetal.com/" target="_blank"><img src="../sponsors/antimetal.png?v=6b62ab43c6" style="--trim:35%" alt="Antimetal"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.stackgen.com/" target="_blank"><img src="../sponsors/stackgen.png?v=add6ba5fb6" style="--trim:37%" alt="StackGen"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.stigian.com/" target="_blank"><img src="../sponsors/stigian.webp?v=7a3397ccf9" style="--trim:34%" alt="Stigian"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show/" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://devitjobs.com/jobs/DevOps/all/all" target="_blank"><img src="../sponsors/DevIT-usa.webp?v=0ab237b83a" style="--trim:25%" alt="DevIT"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://ksug.ai/?ref=sre" target="_blank"><img src="../sponsors/ksug.ai.webp?v=33e0d40f65" style="--trim:29%" alt="KSUG.AI"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US" checked><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK"><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Aaron Hunter: My Kids Couldn't Spell "Because" So I Built an App That Couldn't Afford to Fail | SREday Austin 2026 Q2</title>
+	<link rel="canonical" href="https://sreday.com/2026-austin-q2/Aaron_Hunter_AWS_My_Kids_Couldnt_Spell_Because_So_I_Built_an_App_That_Couldnt_Afford_to_Fail">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Aaron Hunter: My Kids Couldn&#x27;t Spell">
+	<meta property="og:description" content="My kids brought home spelling lists every week, but memorizing words wasn&#x27;t improving their legibility or accuracy. So I built Bee Hunter... an app that uses computer vision to evaluate handwriting...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2026-austin-q2/Aaron_Hunter_AWS_My_Kids_Couldnt_Spell_Because_So_I_Built_an_App_That_Couldnt_Afford_to_Fail">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/5441a4686a74131f.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/5441a4686a74131f.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Aaron Hunter: My Kids Couldn&#x27;t Spell">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Aaron Hunter: My Kids Couldn&#x27;t Spell">
+	<meta name="twitter:description" content="My kids brought home spelling lists every week, but memorizing words wasn&#x27;t improving their legibility or accuracy. So I built Bee Hunter... an app that uses computer vision to evaluate handwriting...">
+	<meta name="twitter:image" content="https://sreday.com/og/5441a4686a74131f.jpg">
+	<meta name="twitter:image:alt" content="Aaron Hunter: My Kids Couldn&#x27;t Spell">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="My kids brought home spelling lists every week, but memorizing words wasn't improving their legibility or accuracy. So I built Bee Hunter... an app that uses computer vision to evaluate handwriting...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "My Kids Couldn't Spell \"Because\" So I Built an App That Couldn't Afford to Fail",
+ "description": "My kids brought home spelling lists every week, but memorizing words wasn't improving their legibility or accuracy. So I built Bee Hunter... an app that uses computer vision to evaluate handwriting directly from a photo and provide real-time feedback. Building it meant applying the same reliability thinking used in production systems, but with a very different user base. When your users are in elementary school, you can't afford high latency or an outage. Here's what I learned designing for reliability when your error budget is a kid's attention span: * Why a spelling app taught me more about feedback loop latency than most production systems I've run * The observability patterns that helped me understand what was actually degrading the experience * What it looks like to define an SLO when your user can't file a ticket... they just quit * The edge cases I had to engineer around: varying lighting, backwards letters, kitchen table chaos I'll walk through the architecture decisions and the tradeoffs I made to keep it reliable under real-world conditions. You'll see what a reliability mindset looks like in practice... and how the lessons translate directly back to the systems you're running today. Sometimes the best reliability engineering happens outside the datacenter, with your kids by your side.",
+ "thumbnailUrl": [
+  "https://sreday.com/2026-austin-q2/teasers/Aaron%20Hunter.png",
+  "https://i.ytimg.com/vi/Pyy_J6ZIgDg/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/Pyy_J6ZIgDg",
+ "url": "https://sreday.com/2026-austin-q2/Aaron_Hunter_AWS_My_Kids_Couldnt_Spell_Because_So_I_Built_an_App_That_Couldnt_Afford_to_Fail.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2026-06-15T09:00:00-05:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2026-austin-q2/#event",
+  "name": "SREday Austin 2026 Q2",
+  "url": "https://sreday.com/2026-austin-q2/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "The Sunset Room",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Austin",
+    "streetAddress": "The Sunset Room, 310 E 3rd St, Austin, TX 78701, USA",
+    "addressCountry": "United States"
+   }
+  },
+  "startDate": "2026-05-11T10:00:00-05:00",
+  "endDate": "2026-05-11T17:00:00-05:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Aaron Hunter",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "AWS"
+   },
+   "sameAs": "https://www.linkedin.com/in/aaronshunter/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday Austin 2026 Q2"
+ ],
+ "transcript": "This session is about how my kids could install the word because. It seems troubling. It seems tough. It seems interesting. It seems huh nap now. B E C U S E is how you spell because they spell it repeatedly repeatedly repeatedly. It's hard to stick without having some kind of feedback loop, feedback mechanism. and being an S sur which I'll be transparent I'm not is something that you hopefully relate to. So reliability lessons from the most demanding users I've ever had my kids. My name is Aaron Hunter. I'm a principal developer advocate at AWS and welcome to SR day in Austin 2026. The backstory. Every single week, the kids were sent home with week with weekly spelling list, a piece of paper in their red folder. And the teachers would send us an email that has a newsletter and a link to that same spelling list. Here we can see there are 10 regular words and five challenge words. The math is already done for us. Each regular word is worth 10 points, a score of up to 100, and each challenge word is worth one point, a score of up to 105. the goal at 105 for week over week over week. You practice it every single day with your parents. Hopefully you have people to support you as children and you get that 105 every single week. Being a kid and raised with extreme ADHD and memory retention problems, I also resonated with my 9-year-old who has the same problem, extreme ADHD and retention issues. So, I'm an engineer. I build things. And I built a I built Bee Hunter. Before I dig deeper into Bee Hunter and show you what it is and all the things, you're probably thinking, \"What is Bee Hunter?\" I'm going to answer that. All right. I almost I'm going to answer that first. This is not about just building an app. This is why a spelling app taught me more about feedback. Not just dimensional feedback and observability feedback, but being there present with the people, with your users type feedback, seeing the signals and hearing the signals and the groans and moans and complaints and I don't want to do this, Dad. I want to play Roblox. That's also feedback. The observability patterns that help me what it looks like to define that SLO when you're working with users who cannot submit and the edge cases I had to get around like lighting and backward letters and kitchen table chaos because we're doing this in our home. A lot of you are might be working from home and you do it in your home. You're working in your homes and you have kitchen table your users have the same type of things. So again my who am I? My name is Aaron Duner, principal developer advocate at AWS. Full transparency, I did use KO to build this app I'm about to show you as well, the Amazon product, but I'm not here I am not here to talk about that. I'm located in Frisco, Texas, just north. It's a 40-minute flight. I know that because I did it this morning. A lot of storms yesterday prevented me from driving down. And outside of work, I play Marvel Rival. Quest hands here plays Marvel Rival. You want to stack the what? I'm a one trick. My rivals all lane. The what? Who do I mean? I would say clogging, dagger, invis, Loki, uh what? I just hit legendary on Wanda. I know. Don't autoimot over here. Okay, I'm working on Punisher. All right. But I did hit Celestial. I hit celestial every single season for the past four seasons. And that's a picture of me looking at what looks like a GitHub. It's actually sealing tiles, but it's way healthier than my GitHub repo. All right, so there's that. Now, I promised you I'd tell you what's bee hunter. You're probably thinking, \"What is Bee Hunter? You've told us all about this app, but what is it?\" No, we're not out here trying to get a swarm of bees off a tree. We are here to figure out a spelling bee app. The name bee hunter actually is resembling the conversation that I had with my kids while we were sitting on a couch because I was like instead of doing this over and over again of me asking them the word and them repeating the word, spelling it letter by letter, me asking them or telling them the word and them writing it down letter by letter. I said, \"How do I guys this or scale it if it went past my kids?\" How do you want what do you want to name this app? Oh, it's for spelling be. Oh, okay. Dad, our last name is Hunter. Bee Hunter sounds fun and cool. And this is the app we came up with. It's a mobile first web app that uses computer vision to evaluate handwriting directly from a photo. They can be a screenshot from their iPad. That's actually how it started. It could be a photo of a piece of paper that they write. Now, I'm going to show you. I had to send my 11-year-old away from me for a second because his handwriting was so bad. I was like, \"You do this again.\" But first, I'm going to take a picture of that. So, he did actually go back and wrote it again. But giving them real-time feedback on spelling and legibility. I told you I can't stop. You take a self take a picture. You're gonna get a selfie. Anyone here seen How I Met Your Mother? Barney's desk, right? Just goes perfect photos every single time. But when your users are in elementary, they don't file thick. They don't tell you about these issues. They don't write Slack messages. They don't open a GitHub issue. They don't what what do they do? They complain. Let's say they're at an elementary school. Will they use the app? So that's called what? Quitting. They quit. They stop. They don't care. They want to dab. They want to go to Roblox. Dad, this sucks. I don't want to do it. I want to go to Roblox. So the real problem here, we can see it on the on this image, is not how to build a spelling app. It's how to identify chaos and engage and teach and have them learn and have them remember these. Listen, these words, how to spell them, how to win these spelling me competitions if they want to. And you can see here on on this image, can you see the image back the person all the way in the back that decides to come up here? I'm not calling you out. I'm just Can you see this? Like, can you see it's okay? Here, I'll zoom in for you. How about that? Yeah. Okay. I was thinking of you. I knew someone was going to stay back there. So, ciao salv. I don't even know what this says, but you know what? The app probably could try again. >> Bonjero and boneta burp pabing Pac-Man. No lie, this is Roblox brain rod. They He didn't even want to do it. He just started writing Roblox names. I'm done with how do you increase the engagement? You give them some kind of feedback. You give them something they actually can see that they actually want to continue doing. But let's talk about the architecture first. How I built and then I'm going to show you the differences and how I actually retain their attention. This is a super highlevel diagram of the architecture. I want you to know that there's some serverless happening. There's some actually every single thing here is already serverless. There's that. But there's Lambda functions and API gateway involved to do more stuff. the user the website. They click a button to upload a photo. That photo goes into an S3 bucket. That S3 bucket then host holds that photo for up to a week. And I'll talk about that in just a minute here. This third middle icon, does this have a laser pointer? Thank you for this. This third middle icon, who here knows what that might be? give you a hint. Everything's up here. So, we have the user, we have S3, we have extract. Okay. And then what? This is bedrock. And then we have Dynamo DB. So, what happens is this user uploads to S3. The photo is then processed. Lambda's up here hiding. Don't worry. This photo's uploaded by S3 or to S3. Lambda is going to kick off Textract. Textract gets that photo and then does some stuff with it. It maps every single word to a lat to latitude, longitude, XY coordinates on the image and then Claude using Bedrock. Claude can then take that because text track is it's good at identifying where things are in the image. It's good at trying to identify the exact text, but it does it way too black and white, way too ones and zeros. It is exact. There's no fuzziness to it. There's absolutely zero fuzziness with text. But Claude is fuzzy. Claude can fill in the gap. If it says because B C U S E, it is just wrong. It says does not identify word in a list of word. Whereas Claude can say I think that's supposed to be because it's within a threshold that I've set within my code saying if it's within a threshold or tolerance of 80%. I want you to count this as the word but still count it as incorrect. And then all of that is stored in Dynamo DB. Why did I just click that? I have a clicker. So text track. Hello text track gives you precise bounding boxes. It will take that entire list of words that's written on the piece of paper and it'll say here's ruler but here's ruler. This is the image from text and claude can take that image and the identified word and map it back. Why do I keep doing that? Map it back to ruler and say detected fuller because why the lettering is not Text track sees fuller, claude sees ruler, and both to show and provide the full feedback loop to the user. Here's an example. Like I mentioned, the fuzzy match similarity of 80% is considered correct match, but it's still incorrect if the word's incorrect itself. Couple edge cases because not everything is perfect. It's not exactly identical. Sunshine right here. They made a mistake and it tried to correct it. So they scratched out the U. I think they did a S and scratched out the H and did the U. They looked at and it still picked it up and said that it was close. Whatever this is right here, would you say boyo? Yeah, it kind of goes at a slant. Do you think Claude can detect this and say this is actually a word? because it goes across these two different lines. Yeah. What about paper? This line is struck through. Does Claude understand this is a word online paper and that this the student or learner did not strike through it to get rid of it? It can't because it can see the entire image and it knows the user didn't strike through it. So, multiple kids handwriting styles, different types of drifting between lines, pencil versus pen versus marker, wildly different contrast. They can work with all of that. So, the result here when you're using this app, it looks just like this. We have 95% success and it says here's 10 points. 10 points. It's a regular word and here's 10 points. But we have some feedback around the legibility. Clear letters. Try to make your B taller. See this? Can you see this from the back? I'm going ask you one more time. Can you see? Is that better? All right. Cool. Cool. Cool. Okay. I thought about you. I was planning I worked on this. So, here we can see there's 10 points, 90% legibility, excellent spacing, and letter formation with exclamation point because LLMs and AI is always hyperenthusiastic about us, right? You're absolutely right. Which, by the way, I've taught I have a steering dock in my Kuro that says no capping bet. I've taught it to be a Gen Z tech bro. All right. So, here we have 10 points for a meter, 90% legibility. The feedback is down there. But we have something else, which is what did I just do? We have something else, which is clear letters. Try to make your B number taller than the other letters. Good work. Make your L taller and straighter. These are recommendations from teachers when they're providing feedback to students. And I actually asked our teachers, hey, if you were to look at this, what would be some recommendations to help improve this? And let's say, for example, if you wanted to expand the app and make it even better, you could have a teacher portal with a teachers to provide feedback and make some recommendations, make everything all smarter. Yeah. Do you want to see it? Cool. The demo time. What we have here is Bee Hunter. And in a few moments, I'm going to ask you to pull your phones out and do it and all that. Get a pen and paper or just do it from your phone, screenshot it, all that kind of stuff. But here we have the emojis, by the way. B and the target. I didn't have a an arrow, so I just did the targeted hunter. But here we can do a no weekly test, weekly, the general analysis only. So if you just want to analyze your handwriting for legibility as a 9year-old or an 11 year old, you can do that. And here's an image which we can look at it right here. River meter paper. Hey, look paper. That looks very similar. Strike through. Let's go ahead and check. It gives you a warning. Do you want to continue without the weekly test without the week or the grade? Yeah, continue anyway. And this is the feedback that actually really caught my kids and got them to sit here because they're like, \"Oh, it's doing stuff.\" Before it wouldn't show them. It's doing stuff. Okay, Claude is now analyzing the handwriting, providing enough feedback. It says 14 seconds total. Typically, it takes about 21 seconds or less. Now, I'm seeing a bug. Not going to lie, there should be an image right here. I got to fix that. But there also should be some feedback around the legibility. Got to fix that. Bugs happen all the time. Live demos, am I right? Let's go ahead and pick a week, though. So, this is last week's list for third grade. I'm gonna run and analyze this again. It tells us because ideally the parent is pulling us up. The parent is like the one who's uploading it, right? But now let's see how river meter paper permit tiger hermit number over ladder ruler scores and himself person swerve mercy and germ also scores. And while we're waiting for this, I want to call out a couple things here at the very bottom. When you're building apps, it is really helpful to have the version, the last time you made a major change to that version. So, I have the date. I'm going to scroll down so we can see that a little better. And then also, this is one thing that I don't see a lot of app developers do, which is expose a session ID. So, this is my unique session ID from based on my cookies for in one hour. So, if I ever need to troubleshoot or debug something, that session ID is now in my database. So I can go back and I have all my logs happening in that database. That one session ID is actually helped me troubleshoot so many issues with my app. Who here does this? You do all this. You have your version exposed. The date you get to see part. What about the session? This might Yeah, some people they'll do like the version as like the date full UTC time. That's also very common. But this is a very unique random session ID that is just a random token. Actually, I'll break it down for you a little more. It's Oh my gosh. Do it again. It's session underscore. This is the the actual epoch time which is everyone here know what epoch is and if you don't so epoch is basically the date from like January 1st 1970 until today in milliseconds. Yeah. And then just some random characters to give it like full uniqueness. All this does is very small percent where I'm going to have multiple users with the same exact epoch. And to randomize that even further and give me a true unique, it's a random unique back here. So the likelihood of anyone ever having the same like more than one person ever having that same session ID is really rare. Just scaling out production systems do that for your logs. Oh, I actually don't need a clicker. There we go. So we ran this thing. Yeah. And now we can see there's 95% accuracy over river number meter germ swerve get all the way back down to here later is scored correctly person is correct. We're getting some feedback trying to make your letters more evenly spaced. It's trying to help you and help the student read and write better. I was talking to someone earlier and we talked about speed reading and how speed reading the first and last letter of a word can be correct but you can jumble the words in between the letters in between. So even though but because could be spelled or misspelled. It's the overall accuracy and the intention of trying to teach someone something. And here's that image again. And here's how I can manage the words as an administrator in my app. And this is where I'm going actually add just a random third grade. This is where I'm going to give each of you this homework right now. Okay. Little activity. I'm going to add s and day. And let's see what grade I pick. Third grade. You're more than third grade. I'm going to put you as fifth grader. Okay. And then Austin. The bigger word. It's more challenging. I'm going make it a challenge work for you. I'm going to save that week. Probably errored out. Yep. Let me refresh. Do that again. Fifth grade. That's all right. Day Austin challenge word and save the week. Okay. So, what that just did is it created a new entry in my database. If I refresh this page here, we'll see we have a new one for fifth grade. And I'm upload this photo. It's going to say S day challenge Austin. It's going to show that there's nothing here. I expect that. But what I want each of you to do is test my app. So the words incorrect. So S day and Austin. S sur day are your regular words valued at 10 points each and Austin is your challenge word valued at one point. So your goal is to hit 21 point and you can see here that in the app it identified I had three words in my list. Two regular words and one challenge word and zero percentage. So my challenge for you is do that. Test the app. You got 10 out of 20. Yeah, you got Which one did you get wrong? You got Austin wrong. You're in the city. If you need some help, where's the SE day sticker? Can I get one of those? Wait, hold on. Look at your badge. Oh, it's not even on there. That's all right. Who got 100? Yeah. All right. I'm going to give you a keychain. Okay. So, you got a keychain. You got a keychain. I told you you got to interact with me and I'll give you chain. That's the admin panel. I can also manage and delete things. And within the admin panel, this one I'm going to show you something first. Not that it's my email. Great. Please don't email me personally. So this is a quality control report. This will not show anything personal from anything that you've done. I'm not storing anything personal from anything that you've done. But here we can see the feedback. I can also delete these responses. I can see S day Austin. I don't know who did this. I don't want you to raise your hand. I can see SR date Austin and I can see over here. So words found six something happened there. Words found three weekly match three words found three SRD Austin. So you're all doing awesome. The students can't see this but the teachers and parents would be able to see this. That way they can start managing their own kids reports to figure that out. But that's high level the app itself. The feedback loop latency showing them this is the same thing in the production systems. You want to show your users what's happening. How many times have you scrolled a page or loaded a page does nothing and you move on to your refresh all the time. Show them what's happening. Defining SLAs's without tickets. Let's go back a few slides. Actually, when your users are in elementary school or not, they don't file tickets. When your users are in elementary school or not, they don't write Slack messages. When your users are in elementary school or not, they don't always open a GitHub issue. They quit. So, from a site reliability engineering standpoint, you don't always have these metrics, these dashboards, these signals built out. I was talking to someone this morning on the airplane. Actually, he was a pilot. He was flying next or he was sitting in the seat next to me. Fun fact, he was a pilot getting into the cockpit to fly that same plane back to DFW. So, that was cool. Talk to him. He uses an app and he was like, \"Yeah, when it's a soccer app, whenever we have matches, the time zone is in the local time for the user, not the local time for the matc"
+}</script>
+	
+
+<meta name="build" content="14891f888f21">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low" data-brand="sreday" data-city="austin" data-3d="on" style="--e1:10.29;--e2:6.24">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/austin/0.webp?v=5ec539df95" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/austin/1.webp?v=34e067ad17" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/austin/2.webp?v=1a68f70d8f" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/austin/3.webp?v=1723a97123" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/austin/4.webp?v=4c5625d7db" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/austin/5.webp?v=5734f65d30" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday Austin: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">Austin,</span> <span class="hx-at">Texas, USA</span></p>
+		<p class="hx-sub">May 11 2026</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/austin/austin.bin?v=21dfb1db4f"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Day</dt><dd>1</dd></div>
+			<div><dt>Speakers</dt><dd>13</dd></div>
+			<div><dt>Track</dt><dd>1</dd></div>
+			<div><dt>Attendees</dt><dd>60</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PLLOT_X_KTyPE" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title is-mid text-center mb-4">My Kids Couldn't Spell "Because" So I Built an App That Couldn't Afford to Fail</h1>
+    <p class="talk-line aeo-hidden">Talk by Aaron Hunter (AWS) at SREday Austin 2026 Q2, May 11, 2026, Austin.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Aaron Hunter.webp?v=171e40327a" class="card-img-top rounded-0" alt="Aaron Hunter"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/aaronshunter/" aria-label="Aaron Hunter on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Aaron Hunter</h5>
+            <div class="card-text mb-3">
+              <div class="meta">AWS</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> This session is about how my kids could install the word because. It seems troubling. It seems tough. It seems interesting. It seems huh nap now. B E C U S E is how you spell because they spell it repeatedly repeatedly repeatedly. It's hard to stick without having some kind of feedback loop, feedback mechanism. and being an S sur which I'll be transparent I'm not is something that you hopefully relate to. So reliability lessons from the most demanding users I've ever had my kids. My name is Aaron Hunter. I'm a principal developer advocate at AWS and welcome to SR day in Austin 2026.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=46" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:46</a> The backstory. Every single week, the kids were sent home with week with weekly spelling list, a piece of paper in their red folder. And the teachers would send us an email that has a newsletter and a link to that same spelling list. Here we can see there are 10 regular words and five challenge words. The math is already done for us. Each regular word is worth 10 points, a score of up to 100, and each challenge word is worth one point, a score of up to 105. the goal at 105 for week over week over week. You practice it every single day with your parents. Hopefully you have people to support you as children and you get that 105 every single week.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=92" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:32</a> Being a kid and raised with extreme ADHD and memory retention problems, I also resonated with my 9-year-old who has the same problem, extreme ADHD and retention issues. So, I'm an engineer. I build things. And I built a I built Bee Hunter. Before I dig deeper into Bee Hunter and show you what it is and all the things, you're probably thinking, "What is Bee Hunter?" I'm going to answer that. All right. I almost I'm going to answer that first. This is not about just building an app. This is why a spelling app taught me more about feedback. Not just dimensional feedback and observability feedback, but being there present with the people, with your users type feedback, seeing the signals and hearing the signals and the groans and moans and complaints and I don't want to do this, Dad. I want to play Roblox.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=150" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:30</a> That's also feedback. The observability patterns that help me what it looks like to define that SLO when you're working with users who cannot submit and the edge cases I had to get around like lighting and backward letters and kitchen table chaos because we're doing this in our home. A lot of you are might be working from home and you do it in your home. You're working in your homes and you have kitchen table your users have the same type of things. So again my who am I? My name is Aaron Duner, principal developer advocate at AWS. Full transparency, I did use KO to build this app I'm about to show you as well, the Amazon product, but I'm not here I am not here to talk about that. I'm located in Frisco, Texas, just north.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=201" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:21</a> It's a 40-minute flight. I know that because I did it this morning. A lot of storms yesterday prevented me from driving down. And outside of work, I play Marvel Rival. Quest hands here plays Marvel Rival. You want to stack the what? I'm a one trick. My rivals all lane. The what? Who do I mean? I would say clogging, dagger, invis, Loki, uh what? I just hit legendary on Wanda. I know. Don't autoimot over here. Okay, I'm working on Punisher. All right. But I did hit Celestial. I hit celestial every single season for the past four seasons.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=245" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:05</a> And that's a picture of me looking at what looks like a GitHub. It's actually sealing tiles, but it's way healthier than my GitHub repo. All right, so there's that. Now, I promised you I'd tell you what's bee hunter. You're probably thinking, "What is Bee Hunter? You've told us all about this app, but what is it?" No, we're not out here trying to get a swarm of bees off a tree. We are here to figure out a spelling bee app. The name bee hunter actually is resembling the conversation that I had with my kids while we were sitting on a couch because I was like instead of doing this over and over again of me asking them the word and them repeating the word, spelling it letter by letter, me asking them or telling them the word and them writing it down letter by letter. I said, "How do I guys this or scale it if it went past my kids?"</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=301" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:01</a> How do you want what do you want to name this app? Oh, it's for spelling be. Oh, okay. Dad, our last name is Hunter. Bee Hunter sounds fun and cool. And this is the app we came up with. It's a mobile first web app that uses computer vision to evaluate handwriting directly from a photo. They can be a screenshot from their iPad. That's actually how it started. It could be a photo of a piece of paper that they write. Now, I'm going to show you. I had to send my 11-year-old away from me for a second because his handwriting was so bad. I was like, "You do this again." But first, I'm going to take a picture of that. So, he did actually go back and wrote it again. But giving them real-time feedback on spelling and legibility. I told you I can't stop. You take a self take a picture. You're gonna get a selfie.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=347" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:47</a> Anyone here seen How I Met Your Mother? Barney's desk, right? Just goes perfect photos every single time. But when your users are in elementary, they don't file thick. They don't tell you about these issues. They don't write Slack messages. They don't open a GitHub issue. They don't what what do they do? They complain. Let's say they're at an elementary school. Will they use the app? So that's called what? Quitting. They quit. They stop. They don't care. They want to dab. They want to go to Roblox. Dad, this sucks. I don't want to do it. I want to go to Roblox. So the real problem here, we can see it on the on this image, is not how to build a spelling app. It's how to identify chaos and engage and teach and have them learn and have them remember these. Listen, these words, how to spell them, how to win these spelling me competitions if they want to. And you can see here on on this image, can you see the image back the person all the way in the back that decides to come up here? I'm not calling you out. I'm just Can you see this?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=424" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:04</a> Like, can you see it's okay? Here, I'll zoom in for you. How about that? Yeah. Okay. I was thinking of you. I knew someone was going to stay back there. So, ciao salv. I don't even know what this says, but you know what? The app probably could try again. &gt;&gt; Bonjero and boneta burp pabing Pac-Man. No lie, this is Roblox brain rod. They He didn't even want to do it. He just started writing Roblox names. I'm done with how do you increase the engagement? You give them some kind of feedback. You give them something they actually can see that they actually want to continue doing. But let's talk about the architecture first. How I built and then I'm going to show you the differences and how I actually retain their attention. This is a super highlevel diagram of the architecture. I want you to know that there's some serverless happening. There's some actually every single thing here is already serverless. There's that. But there's Lambda functions and API gateway involved to do more stuff.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=490" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:10</a> the user the website. They click a button to upload a photo. That photo goes into an S3 bucket. That S3 bucket then host holds that photo for up to a week. And I'll talk about that in just a minute here. This third middle icon, does this have a laser pointer? Thank you for this. This third middle icon, who here knows what that might be? give you a hint. Everything's up here. So, we have the user, we have S3, we have extract. Okay. And then what? This is bedrock. And then we have Dynamo DB.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=535" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:55</a> So, what happens is this user uploads to S3. The photo is then processed. Lambda's up here hiding. Don't worry. This photo's uploaded by S3 or to S3. Lambda is going to kick off Textract. Textract gets that photo and then does some stuff with it. It maps every single word to a lat to latitude, longitude, XY coordinates on the image and then Claude using Bedrock. Claude can then take that because text track is it's good at identifying where things are in the image. It's good at trying to identify the exact text, but it does it way too black and white, way too ones and zeros. It is exact. There's no fuzziness to it. There's absolutely zero fuzziness with text.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=586" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:46</a> But Claude is fuzzy. Claude can fill in the gap. If it says because B C U S E, it is just wrong. It says does not identify word in a list of word. Whereas Claude can say I think that's supposed to be because it's within a threshold that I've set within my code saying if it's within a threshold or tolerance of 80%. I want you to count this as the word but still count it as incorrect. And then all of that is stored in Dynamo DB. Why did I just click that? I have a clicker. So text track. Hello text track gives you precise bounding boxes.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=631" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:31</a> It will take that entire list of words that's written on the piece of paper and it'll say here's ruler but here's ruler. This is the image from text and claude can take that image and the identified word and map it back. Why do I keep doing that? Map it back to ruler and say detected fuller because why the lettering is not Text track sees fuller, claude sees ruler, and both to show and provide the full feedback loop to the user. Here's an example. Like I mentioned, the fuzzy match similarity of 80% is considered correct match, but it's still incorrect if the word's incorrect itself.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=674" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:14</a> Couple edge cases because not everything is perfect. It's not exactly identical. Sunshine right here. They made a mistake and it tried to correct it. So they scratched out the U. I think they did a S and scratched out the H and did the U. They looked at and it still picked it up and said that it was close. Whatever this is right here, would you say boyo? Yeah, it kind of goes at a slant. Do you think Claude can detect this and say this is actually a word? because it goes across these two different lines. Yeah.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=717" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:57</a> What about paper? This line is struck through. Does Claude understand this is a word online paper and that this the student or learner did not strike through it to get rid of it? It can't because it can see the entire image and it knows the user didn't strike through it. So, multiple kids handwriting styles, different types of drifting between lines, pencil versus pen versus marker, wildly different contrast. They can work with all of that. So, the result here when you're using this app, it looks just like this. We have 95% success and it says here's 10 points. 10 points. It's a regular word and here's 10 points. But we have some feedback around the legibility. Clear letters.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=761" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:41</a> Try to make your B taller. See this? Can you see this from the back? I'm going ask you one more time. Can you see? Is that better? All right. Cool. Cool. Cool. Okay. I thought about you. I was planning I worked on this. So, here we can see there's 10 points, 90% legibility, excellent spacing, and letter formation with exclamation point because LLMs and AI is always hyperenthusiastic about us, right? You're absolutely right. Which, by the way, I've taught I have a steering dock in my Kuro that says no capping bet. I've taught it to be a Gen Z tech bro. All right. So, here we have 10 points for a meter, 90% legibility. The feedback is down there. But we have something else, which is what did I just do?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=810" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:30</a> We have something else, which is clear letters. Try to make your B number taller than the other letters. Good work. Make your L taller and straighter. These are recommendations from teachers when they're providing feedback to students. And I actually asked our teachers, hey, if you were to look at this, what would be some recommendations to help improve this? And let's say, for example, if you wanted to expand the app and make it even better, you could have a teacher portal with a teachers to provide feedback and make some recommendations, make everything all smarter. Yeah. Do you want to see it? Cool. The demo time. What we have here is Bee Hunter. And in a few moments, I'm going to ask you to pull your phones out and do it and all that. Get a pen and paper or just do it from your phone, screenshot it, all that kind of stuff. But here we have the emojis, by the way. B and the target. I didn't have a an arrow, so I just did the targeted hunter. But here we can do a no weekly test, weekly, the general analysis only. So if you just want to analyze your handwriting for legibility as a 9year-old or an 11 year old, you can do that. And here's an image which we can look at it right here. River meter paper. Hey, look paper. That looks very similar. Strike through. Let's go ahead and check.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=884" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:44</a> It gives you a warning. Do you want to continue without the weekly test without the week or the grade? Yeah, continue anyway. And this is the feedback that actually really caught my kids and got them to sit here because they're like, "Oh, it's doing stuff." Before it wouldn't show them. It's doing stuff. Okay, Claude is now analyzing the handwriting, providing enough feedback. It says 14 seconds total. Typically, it takes about 21 seconds or less. Now, I'm seeing a bug. Not going to lie, there should be an image right here. I got to fix that. But there also should be some feedback around the legibility. Got to fix that. Bugs happen all the time. Live demos, am I right? Let's go ahead and pick a week, though. So, this is last week's list for third grade. I'm gonna run and analyze this again. It tells us because ideally the parent is pulling us up. The parent is like the one who's uploading it, right? But now let's see how river meter paper permit tiger hermit number over ladder ruler scores and himself person swerve mercy and germ also scores.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=951" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:51</a> And while we're waiting for this, I want to call out a couple things here at the very bottom. When you're building apps, it is really helpful to have the version, the last time you made a major change to that version. So, I have the date. I'm going to scroll down so we can see that a little better. And then also, this is one thing that I don't see a lot of app developers do, which is expose a session ID. So, this is my unique session ID from based on my cookies for in one hour. So, if I ever need to troubleshoot or debug something, that session ID is now in my database. So I can go back and I have all my logs happening in that database. That one session ID is actually helped me troubleshoot so many issues with my app. Who here does this?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=995" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:35</a> You do all this. You have your version exposed. The date you get to see part. What about the session? This might Yeah, some people they'll do like the version as like the date full UTC time. That's also very common. But this is a very unique random session ID that is just a random token. Actually, I'll break it down for you a little more. It's Oh my gosh. Do it again. It's session underscore. This is the the actual epoch time which is everyone here know what epoch is and if you don't so epoch is basically the date from like January 1st 1970 until today in milliseconds. Yeah. And then just some random characters to give it like full uniqueness. All this does is very small percent where I'm going to have multiple users with the same exact epoch. And to randomize that even further and give me a true unique, it's a random unique back here. So the likelihood of anyone ever having the same like more than one person ever having that same session ID is really rare. Just scaling out production systems do that for your logs. Oh, I actually don't need a clicker. There we go. So we ran this thing. Yeah. And now we can see there's 95% accuracy over river number meter germ swerve get all the way back down to here later is scored correctly person is correct. We're getting some feedback</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=1089" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:09</a> trying to make your letters more evenly spaced. It's trying to help you and help the student read and write better. I was talking to someone earlier and we talked about speed reading and how speed reading the first and last letter of a word can be correct but you can jumble the words in between the letters in between. So even though but because could be spelled or misspelled. It's the overall accuracy and the intention of trying to teach someone something. And here's that image again. And here's how I can manage the words as an administrator in my app. And this is where I'm going actually add just a random third grade. This is where I'm going to give each of you this homework right now. Okay. Little activity. I'm going to add s and day.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=1144" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:04</a> And let's see what grade I pick. Third grade. You're more than third grade. I'm going to put you as fifth grader. Okay. And then Austin. The bigger word. It's more challenging. I'm going make it a challenge work for you. I'm going to save that week. Probably errored out. Yep. Let me refresh. Do that again. Fifth grade. That's all right. Day Austin challenge word and save the week. Okay. So, what that just did is it created a new entry in my database. If I refresh this page here, we'll see we have a new one for fifth grade.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=1187" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:47</a> And I'm upload this photo. It's going to say S day challenge Austin. It's going to show that there's nothing here. I expect that. But what I want each of you to do is test my app. So the words incorrect. So S day and Austin. S sur day are your regular words valued at 10 points each and Austin is your challenge word valued at one point. So your goal is to hit 21 point and you can see here that in the app it identified I had three words in my list. Two regular words and one challenge word and zero percentage.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=1230" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:30</a> So my challenge for you is do that. Test the app. You got 10 out of 20. Yeah, you got Which one did you get wrong? You got Austin wrong. You're in the city. If you need some help, where's the SE day sticker? Can I get one of those? Wait, hold on. Look at your badge. Oh, it's not even on there. That's all right. Who got 100? Yeah. All right. I'm going to give you a keychain. Okay. So, you got a keychain. You got a keychain. I told you you got to interact with me and I'll give you chain. That's the admin panel. I can also manage and delete things. And within the admin panel, this one I'm going to show you something first. Not that it's my email. Great. Please don't email me personally. So this is a quality control report. This will not show anything personal from anything that you've done. I'm not storing anything personal from anything that you've done. But here we can see the feedback. I can also delete these responses. I can see S day Austin. I don't know who did this. I don't want you to raise your hand. I can see SR date Austin and I can see over here. So words found six something happened there. Words found three weekly match three words found three SRD Austin. So you're all doing awesome. The students can't see this but the teachers and parents would be able to see this. That way they can start managing their own kids reports to figure that out. But that's high level the app itself. The feedback loop latency showing them this is the same thing in the production</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=1323" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:03</a> systems. You want to show your users what's happening. How many times have you scrolled a page or loaded a page does nothing and you move on to your refresh all the time. Show them what's happening. Defining SLAs's without tickets. Let's go back a few slides. Actually, when your users are in elementary school or not, they don't file tickets. When your users are in elementary school or not, they don't write Slack messages. When your users are in elementary school or not, they don't always open a GitHub issue. They quit. So, from a site reliability engineering standpoint, you don't always have these metrics, these dashboards, these signals built out. I was talking to someone this morning on the airplane. Actually, he was a pilot. He was flying next or he was sitting in the seat next to me. Fun fact, he was a pilot getting into the cockpit to fly that same plane back to DFW. So, that was cool. Talk to him. He uses an app and he was like, "Yeah, when it's a soccer app, whenever we have matches, the time zone is in the local time for the user, not the local time for the match." And when I asked him that, I said, "How is that a problem?"</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=1401" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:21</a> It's because they get confused. if they're traveling from New York to Dallas and matches in Dallas and they think, "Oh, I got to get there early or they so they get there too early or they miss the game." I was like, "How many times has that affected your team?" He was like, "A lot." I said, "Have you pulled the app about that?" He said, "No, I didn't know you could. Didn't even think about that." When your users get frustrated, they quit. They'll stop using it. They get frustrated, they stop. So, how do you help them with that? By having some kind of a signal. My users, my kids, wait, no bee hunter. Yes, Roblox.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=1446" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:06</a> Literally started writing ping bada bing on paper just because they were thinking about Roblox. They didn't want to play. So, when you can't ask questions, you need to have these metrics. Yes. ideally in your own dashboards in your own systems and get these logs. We were talking earlier about observability and even using like data dog for example and if you don't know about the problems that are being had or what needs to be monitored, you won't build it out. You won't be able to. So you do your best and the error budget analogy of the classic S sur is how much unreliability you're allowed before users notice. And the error budget is in this case the attention span. Speaking of attention span, at least one of you in in the audience is falling asleep by now. One bad experience, a slow load, a wrong result, a missing image burns trust and budget because trust is budget. Two bad experiences, the kid hands a phone back and goes to watch TV or play roadblocks.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=1507" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:07</a> And real failure modes that I've actually experienced either building this app or having supported customers building apps. Who here has ever heard of the infinite loop bug? Who here has done the infinite loop bug without realizing it? Quick embarrassing moment story for my my my time. I have created an S3 issue. I won't mention how big it is, but where my bill rapidly started going up. This is maybe 10 years ago because I had a function that was watching my S3 bucket for every single upload. And then it also would create a new version in the same. So yeah, if you have an image and you want to have a thumbnail of that image, you're storing in the same bucket and you have undefined prefix for that bucket. When you upload the image, Lambda creates a a thumbnail and then it sees that as a new image and then creates a thumbnail. It sees it as a new image and creates a thumbnail.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=1566" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:06</a> Hello, please don't do that. Please be aware of those null bounding boxes as well. So Claude corrected the spelling text store the the original but they never connected. I had that issue actually building this app out the delete marker problem. S3 life life cycle policies were created. They created delete markers that blocked image access. It happened too early, too fast, too soon. Just little things like these you wouldn't think are like big problems, but they're big problems to your users. And the overall cost to run this is about 5 cents. So each of you that uploaded stuff cost me five cents. Thank you. I'm gonna I'm g to you later. Okay, cool. But it's not a budget concern.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=1609" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:49</a> It's a sustainability concern. Sure, it cost me 5 cents for each of you to do that. But let's say I scale this out enterprisegrade and scale it out even more. Oops. Let's do this. At scale, 500 users would cost me $690 a month. But that's fine because ideally you're you have some kind of ads or you have some kind of sponsorship or you have some kind of package or partnership with the the school district. It's not a cost issue. It's a fact that if your users don't want to use it because it doesn't work, they're not going to use it. Now, when we're thinking about the overall production systems, I promised you like how does this relate back to enterprise and prod? Yeah, the feedback loop latency is a real concern.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=1656" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">27:36</a> How do you get that feedback when your users can't tell you? What's your service level objective? And those proxies or those SLOs's need proxies when users can't tell you something is wrong. So at AWS, we have services like Cloudatch to help you identify that. There's partners like Data Dog to help you identify some of that. Use something. Use what works best for you. But help your users by showing them what's happening whenever you can. Help yourself by collecting that whenever you can. And personally, I love to treat behavior over tickets as a priority. Actually, Jeff Bezos has a famous quote internally, maybe externally also, but when the customer argues with the data, the customer is right. And to give you another example of that, when I was in support at AWS, I was a quality assurance engineer and I would look at every single complaint ticket. Every single one. When like you get the how is your service, thumbs up, thumbs down, five star, one star, whatever. I would read every single one and the comments. I did that for a month. I saw a trend. I saw a pattern. Out of over 5,000 comments in a month, three of them said blank chat window.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=1738" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">28:58</a> When you open a chat for support and it pops up and you you start chatting with the support agent, three of them, three customers took the time to comment. Blank chat window out of 5,000 feedback. Behavior over tickets. The behavior was they took the time to submit something. I read it. I looked into it. It turns out over the course of a year over a 100,000 customers were impacted, but we didn't have the signals in place and we started building out those signals and less than a week later we had the right signals. We started seeing the overall impact of it was a Java race condition when a customer let me go back actually to hit this right here.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=1782" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">29:42</a> session epoch random characters. That actually would have fixed it. That simple thing would have fixed that Java race condition. The likelihood of two exact two customers got the exact chat window at the exact same time. That would have solved it right there. And that did solve it actually. So I thought you were clapping. I was a little too. So that's how production systems can learn from these little things. Build small stuff. Learn the small things. Those small things turn into big things for your enterprise grade systems. There's three things I want you to take back. Your error budget is defined by your user's patient.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=1827" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">30:27</a> I don't know what that number is. You should. Each customer base has a different tolerance to experience. When you go into a restaurant, what's your tolerance for poor service? It depends. When you go into McDonald's, what you're telling for poor service. If you go into a Michelin star restaurant, what you're tolerability that requires user input is incomplete. Observability. If you rely on user input, it's incomplete. The best way to stress test your reliability instincts is to apply them somewhere that gives you instant honest feedback. your best friends. Hopefully not your manager.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Pyy_J6ZIgDg?t=1872" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">31:12</a> My manager gives me honest feedback all the time and I love her for that. Sometimes it's too honest. I love you, Ally. Please don't fire me. The best reliability engine I've ever done happened outside the office. No cap. It happened with my kids by my side. I'll show them things. I'll work with them and they give me honest feedback. if they don't understand it, if it's not simple enough for a 5-year-old to use, probably too complex. I built this with Kira, like I mentioned, and I have one more key chain, by the way. But I do encourage you, and yes, we all survived the house of Hero together. I do encourage you to connect with me, ask questions. I'll hang out for a little bit. And thank you for coming</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>My kids brought home spelling lists every week, but memorizing words wasn't improving their legibility or accuracy. So I built Bee Hunter... an app that uses computer vision to evaluate handwriting directly from a photo and provide real-time feedback. Building it meant applying the same reliability thinking used in production systems, but with a very different user base. When your users are in elementary school, you can't afford high latency or an outage. Here's what I learned designing for reliability when your error budget is a kid's attention span:</p>
+<ul>
+<li>Why a spelling app taught me more about feedback loop latency than most production systems I've run</li>
+<li>The observability patterns that helped me understand what was actually degrading the experience</li>
+<li>What it looks like to define an SLO when your user can't file a ticket... they just quit</li>
+<li>The edge cases I had to engineer around: varying lighting, backwards letters, kitchen table chaos I'll walk through the architecture decisions and the tradeoffs I made to keep it reliable under real-world conditions. You'll see what a reliability mindset looks like in practice... and how the lessons translate directly back to the systems you're running today. Sometimes the best reliability engineering happens outside the datacenter, with your kids by your side.</li>
+</ul></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p>Aaron is a Principal Developer Advocate at AWS based in Frisco, TX. With over 15 years of experience spanning system administration, networking, and training, he brings more than a decade of cloud expertise to help Engineers, Developers, Builders, and tech enthusiasts master AWS technologies. His philosophy is simple: always be learning something new, and have fun while doing it! Aaron shares his knowledge through workshops, online courses, mentoring, and live streaming – making complex cloud concepts accessible and enjoyable. When he's not building in the cloud, you'll find him exploring craft beer scenes in new cities or teaming up with friends in Marvel Rivals on his PlayStation, because even superheroes need good teammates!</p></p>
+              </div>
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/Pyy_J6ZIgDg?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/Pyy_J6ZIgDg/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/Pyy_J6ZIgDg" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://imply.io/" target="_blank"><img src="../sponsors/imply.webp?v=32ce340e5b" style="--trim:33%" alt="Imply"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.stackgen.com/" target="_blank"><img src="../sponsors/stackgen.png?v=add6ba5fb6" style="--trim:37%" alt="StackGen"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.xurrent.com/" target="_blank"><img src="../sponsors/xurrent.webp?v=090d39f196" style="--trim:38%" alt="Xurrent"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://devitjobs.com/jobs/DevOps/all/all" target="_blank"><img src="../sponsors/DevIT-usa.webp?v=0ab237b83a" style="--trim:25%" alt="DevIT"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://ksug.ai/?ref=sre" target="_blank"><img src="../sponsors/ksug.ai.webp?v=33e0d40f65" style="--trim:29%" alt="KSUG.AI"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show/" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US" checked><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK"><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

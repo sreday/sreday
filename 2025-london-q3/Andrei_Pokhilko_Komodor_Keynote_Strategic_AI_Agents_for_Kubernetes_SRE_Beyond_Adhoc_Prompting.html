@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Andrei Pokhilko: Strategic AI Agents for Kubernetes SRE: Beyond Ad-hoc Prompting | SREday London 2025 Q3</title>
+	<link rel="canonical" href="https://sreday.com/2025-london-q3/Andrei_Pokhilko_Komodor_Keynote_Strategic_AI_Agents_for_Kubernetes_SRE_Beyond_Adhoc_Prompting">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Andrei Pokhilko: Strategic AI Agents for Kubernetes SRE: Beyond Ad-hoc Prompting | SREday London">
+	<meta property="og:description" content="While LLMs make AI agent creation seem simple, building reliable production solutions requires structured methodology. This talk shares key insights from my year-long project developing an AI-powered...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2025-london-q3/Andrei_Pokhilko_Komodor_Keynote_Strategic_AI_Agents_for_Kubernetes_SRE_Beyond_Adhoc_Prompting">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/06a4058ed1547461.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/06a4058ed1547461.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Andrei Pokhilko: Strategic AI Agents for Kubernetes SRE: Beyond Ad-hoc Prompting | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Andrei Pokhilko: Strategic AI Agents for Kubernetes SRE: Beyond Ad-hoc Prompting | SREday London">
+	<meta name="twitter:description" content="While LLMs make AI agent creation seem simple, building reliable production solutions requires structured methodology. This talk shares key insights from my year-long project developing an AI-powered...">
+	<meta name="twitter:image" content="https://sreday.com/og/06a4058ed1547461.jpg">
+	<meta name="twitter:image:alt" content="Andrei Pokhilko: Strategic AI Agents for Kubernetes SRE: Beyond Ad-hoc Prompting | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="While LLMs make AI agent creation seem simple, building reliable production solutions requires structured methodology. This talk shares key insights from my year-long project developing an AI-powered...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Strategic AI Agents for Kubernetes SRE: Beyond Ad-hoc Prompting",
+ "description": "While LLMs make AI agent creation seem simple, building reliable production solutions requires structured methodology. This talk shares key insights from my year-long project developing an AI-powered root cause analysis system for Kubernetes clusters. I'll present three strategies that transformed our approach from experimentation to predictable success: Automated Iterative Context Building: Building context progressively rather than overwhelming LLMs with data upfront Standardized Prompt Architecture: Creating structured templates that simplify implementation across use cases Optimized Data Presentation: Formatting data to significantly improve accuracy and reduce hallucinations I'll demonstrate these through our \"Kubernetes Deployment Failure Investigation\" system, where our LLM approach outperformed traditional coding by considering a wider range of factors. Attendees will gain practical frameworks for systematic LLM application development applicable within and beyond Kubernetes, with opportunities to share experiences in this rapidly evolving field.",
+ "thumbnailUrl": [
+  "https://sreday.com/2025-london-q3/teasers/Andrei%20Pokhilko.png",
+  "https://i.ytimg.com/vi/uSXbMGiDRLw/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/uSXbMGiDRLw",
+ "url": "https://sreday.com/2025-london-q3/Andrei_Pokhilko_Komodor_Keynote_Strategic_AI_Agents_for_Kubernetes_SRE_Beyond_Adhoc_Prompting.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2025-10-23T09:00:00+00:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2025-london-q3/#event",
+  "name": "SREday London 2025 Q3",
+  "url": "https://sreday.com/2025-london-q3/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Everyman Canary Wharf, Level -2, Upper Bank St, Crossrail Pl, London E14 5AR, UK",
+    "addressCountry": "United Kingdom"
+   }
+  },
+  "startDate": "2025-09-18T10:00:00+00:00",
+  "endDate": "2025-09-19T16:00:00+00:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Andrei Pokhilko",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Komodor"
+   },
+   "sameAs": "https://www.linkedin.com/in/andreypohilko/"
+  }
+ ],
+ "keywords": [
+  "platform",
+  "SREday",
+  "SREday London 2025 Q3"
+ ],
+ "transcript": "My name is Andre and I'm here to talk about strategic s sur S AI agents but it's not to be worried about how how I used or how I build my AIS agent. It's more about how you can build your AIS agent and how to do that. What is AISR? AISR is a hot topic. It's something that emerged recently and it is very popular. Everyone is doing AI SRRES. It's how you automate SR operations with Agentic AI. It sounds very familiar because we used to be automating S sur multiple times in the history already. The common themes that are used in AI is ISRE is problem discovery, how you detect the problems with AI. Root cause analysis, how you find the problem causes in your system with AI to analyze the row data to cover knowledge gap when you don't know how exactly to write that coupe codle command or piece of the YAML. These are the things that people use with AISR. It did not happen instantly. There is some history to it. It was starting around 2020 where MLOps was coming with traditional ML and as we already know MLOps did not really overtake the majority of everything. Not sure how it will be with AISR. Then it went into LLM early adoption era when we were all copy pasting into chat GPT. We still copy paste into chat GPT but something more organized happens around with the agents. Now it's the era of automated agentic s sur we are actively building it. We are actively using those and it seems that it is going into area of multi- aents interacting and actively fixing things. Not only suggesting but actually making decision in a fully automated fashions. There are some open source players in the area. There is case GPT very old one interesting CLI style direct connection to your Kubernetes cluster. this coupe codle AI that Google has brought as the plug-in into your coupe codle everything you see it's in CLI the kgent recently appeared also building the things around agentic s sur the common theme among them is that it's mostly direct access to kubernetes cluster CLI usage highly textheavy you type you read you type you read cloud vendors also coming up with their agentic solutions and common theme there is that the cloud providers they usually provide their it's like everything is limited to their universe they don't recognize that anything exists beyond it they only serve them just as an additional channel APM vendors they also want to participate in that and just like cloud providers they also tend to find solutions with what they have it's the way to interact with their data of APM metrics, the data that they collect, alerts and it feels like the sprawl of AI agents is everywhere. When I was preparing for this presentation in last like three days, I got at least two notifications in the channel where my company tracks the AISR because we track competition. It's like at least two new things discovered and each week it comes and comes varying from the promise of contact us we'll tell you more all the way to different solutions very obscure not many of them put everything real out there but the feeling it creates the vibe on the market that everyone wants to have something with AISR if you are a player of that area and I have a feeling that it happens because there the LLM has a big problem. It has a deceivingly ease deceiving ease of creating anything with it. You put the input, it puts meaningful output. That's great and it feels so easy. It's the next business idea of doing that. I personally very annoyed with the motion of chat interface is that thing you take the LLM, you just create the chat interface. Now my my application is AI ready. I can check the box. I can create the marketing gimmick out of it. I'm very annoyed by that because I really believe that you should invest into different use cases and interfaces not only the chat interface. And a lot of mistake by people coming into agentic AI is that they have a assumption that thing is infinitely intelligent. So they perceive it as the general AI and they start to interact with it with this assumption. No, it's just a complicated machinery and experts in LLMs, they would tell you that no, there's no intelligence. There's neural network. It's just slightly beyond our comprehension. How complex is it? But it's still more or less if else with the coefficients. My company has built our own flavor of AIS SR and we learned many interesting things along the way and I'm building that AIS surre found some cool insights and I instead of just showing you how that AIS functions I would like to share the insight of building it because what I really believe in is education. If the whole market will be doing things better tomorrow the AISR will become much better reality maybe less chatty less text reading and text writing and more value delivered. So these are my view on how you build AIS. First concept that I found the most beneficial for understanding it. Think of LLM having cognitive capacity just like the intelligence. It has some cognitive capacity like all of us. So it spends some part of that cognitive capacity to understand what is the input into it. It spends some part of that cognitive capacity to generate the output requested from it and then the remainder is for decision making and actually doing the intelligence. The clearest and the most direct take away from there is if you give a dumb task that could be done by normal old school programming, you spend that co cognitive capacity for something wrong, you spend it in vain. Don't do that. Take away everything deterministic out of it and only leave the intelligent complicated tasks for it. simple example and very for me it's I don't do it this way but for even among my colleagues I see that a lot people are lazy right so they take the CSV of Kubernetes operation something statistics give it the LLM and ask it to figure it out and please generate me also this huge nested JSON that I that my web UI would be showing right away I don't want to spend time coding that and transforming it, you are the smart one. So, LLM does that and you can make it work for your particular case. What happens with it is it's not scalable. If you want to make that case working for many examples of inputs and outputs, you would see that the percent of hallucination and mistakes is huge. What do you do instead? This is where we are slightly jumping forward, but for the illustration, what do you do instead? speak with plain language to it because it was trained on the plain language primarily. CSV is not the input to LLM. It's somewhere through the inputs. It somewhere gets that CSV. It gets JSON. But the primary source of the input to LLM is plain language. Transform your inputs into the plain language. It would make much it would spend much less cognitive capacity understanding that then make it generate outputs in the plain language and it would be making much more meaningful conclusions if you ask to generate in plain English and then when it did all of that then ask it to look back and transform it into JSON and then it would do just that. it would look back and transform the information. It would not hallucinate trying at the same time generate complicated JSON make sense of CSV and God only knows what happens to those coefficients in the LLM doing so. If we take a step back and now go through this pro process in a more organized fashion how S sur agent or any LLM agent is built is built in a simple fashion. There is this loop of enriching the context. Context is a precious thing because that's the input to LLM and it's driven by system prompt given to it, input messages given to it, the data sources that you give to enrich the content context in an automated fashion and some output you expect from it. Now let's look into some of these pieces in detail. First, it's the system prompt. Again, humans are lazy. So most of the system prompts I saw is you are s sur you are doing this that's it the context has been set the system prompt is a critical thing LLM pays a lot of attention into it so if you invest into it it would work much more better the formula that we figured for RTM anytime we create the system prompt we put into it these components the role explain which role it has to impersonate because it was trained on the whole internet and you don't want it to be considering itself even at slightest chance to be a teacher of the dance classes of bal you you want it to be really narrow so be clear at the role impersonation then the circumstances can be different it's an S sur agent right but S sur can be firefighting s sur can be strategically looking at the infra s sur can be troubleshooting the pod s sur can be figuring out optimal configuration the circumstances differ so you need to clarify that and it also helps the LLM to focus this is all about focusing LLM so it forgets about dance classes it forgets about Australian tribes it thinks about S sur the goal you should clearly explain it where it needs to get otherwise if you're ambiguous it will be getting to the random places again you can through the chat you can make it to give you a result in one place but if we are talking about automating something for many people in many different situations you need predictability and control which LLM do not have by their nature you need you you have to make it so the goal should be clear what it is expected to do what it is doing provide specific examples it's great to give it example of how the result looks like because again the ambiguity is huge. It's been trained on all of the craziness of the internet and limitations. Sometimes it's easier than explaining that it should be like this and also like this and also like this instead of all of those long explanations. It's easier to explain that you do not do that. You do not use coupe cuddle to generate me the example commands because I don't have coupube cuddle at my hand. I don't have direct access to kubernetes but I have something else or you say do you do not use helm because I don't have helm any kind of limitation really helps it to stop producing garbage because llm likes to produce the garbage stay within public domain it connects to the system prompt a lot and we had our own story of having this problem is if you bring it custom concepts something innovative not existing in the internet it would most likely be confused used hallucinate and you will not get desired result. You have to translate what you have either explain it elaborately or translate it and stay within public domain. For example, in our case, we had the custom events the deployment events that we create in the Kubernetes cluster. So when we started to feed this data assuming it would understand it's an event, it's a deployment event. No, it started to really confuse and mix things. we had to change the presentation instead of custom events and to really think of its own well displayed well explained now the deterministic part of the agent there is this assumption that you just take LLM put inputs into it and that's it no actually the most beneficial thing that you would do to your S sur agent is surround it with deterministic circumstances instead of giving it very free things instead of asking it to discover the problem, you need to put it into circumstances. For example, instead of giving it a cluster and saying here's your cluster, it has a problem you and find it please like many open source players do. Instead of that, you say here's the pod in this specific nameace and it has the problem and I claim that. Now your goal is to find the root cause of that problem. It's much more directive, much more strong statement instead of find the problem. You say the problem is there. I detected it through some other ways through my monitoring system. Now we talk about that much more narrow space and LLM outperforms others when you give it such circumstances. Finding those use cases is hard. Finding those specific places is hard. In our company, we use it for logs analysis. It's very clear situation when there is the log please help me understand it that's it there's a pod surrounding it all of it root cause analysis of particular failures in the system we have those deterministically detected and now LLM analyzes that and then we also use it to recommend some smarter ways of best practice violations inputs again naive guys all around the market say which inputs we'll just pass the text message of the user and that's it. This is my input. No, another half of the guys on the market starts to put everything they have into the inputs. Here's my full YAML of the thing. Here are the logs for the last 24 hours. Here are the all of the surrounding things. And LLMs are such a tricky beast. When you give it not enough context, it starts to not enough inputs. It starts to hallucinate inputs. In one of the early versions of this cloud AI that we built, we had a problem when you are giving very small pod that is broken and has no diagnostic information. What LLM was outputting, it was saying, \"Oh, I see there's no this pod existing and there's small diagnostic information.\" But let's repeat the exercise with the existing pod and it was generating the inputs of non-existing pod for itself and continuing the conversation by itself with itself because why not it's such such an incomplete input. What work works the best for us is that if you set that context, if you created for LLM the impression of a very clear goal, then the only thing you need is just small minimum to spark its intelligence. It is smart enough to do right after it. In our case, when you want to root cause analysis of something, the thing that is enough as an input is just the problematic pod is this name and this name space. That's it. It already knows it's NS surre. It already knows that it's doing root cause analysis. It knows what's the tools to use. It goes forward and does the thing better than some additional explanation. Which algorithms should we use in that agent? So one of the things that I see experimented on the market and we also experimented that early is the approaches the vision of LLM. You remember those pictures? There is the Kubernetes troubleshooting chart coming popular on LinkedIn where you have this really nicely looking guide of how you troubleshoot things and find the root causes, right? And we tried that doesn't really work and when it works slowly because instead of being smart and jumping from left side to the right side in one hop, it has to go through all of the excessive things. No, humans do not work like that. Smart S sur jumps through this chart effectively, efficiently and quickly. So doesn't work. We tried in multiple variants with even more complex and smart diagrams. What you can actually do good to direct LLM into the the right algorithm is really nudge it. Let's imagine the deployment is broken. Here's the describe of it. The human comes and says let's say system prompt explained that it's unnecessary. The LLM says okay I see that the status is crash loop back off. So let me see the logs of the container. And the tooling mechanism brings the container logs. And then LLM says okay in the logs I see the message about missing the file. Let's see the config map. And it brings the config map. And then it continues like that until it finds the root cause and gives you the result. Looks good. Yes. But this is fake. This was not generated. This like one step in this case was not done by LLM. It was deterministically injected to show how LLM should behave have. And this is how you nudge it into right direction and show like it's like you told me that you would be explaining it. So it would start in the next message. It would be keeping the style because it assumes it this is how it behaved and it would be keeping the style and doing it. So instead of system prompt showing elaborately how it needs to be have you can lead by example you can inject a history and that works great outputs we already showed that you need to only output deterministic JSON's complicated data when it's ready from the reasoning perspective the intermediate results they may be if you make LLM through a gentic loops to the intermediate chat contains too much information of it it can lead to loss of the focus and it le going somewhere else. If each of the message enforces and reinforces the goal and keeps the goal, it keeps the focus and reaches the desired result much more in a guaranteed fashion. LLMs will always confuse the structured outputs generated JSONs and we have to have those to have the APIs on top of the LLMs. So what we learned is that it's hard to expect to it's hard to restart all process from the beginning. It's much better to ask LLM to correct itself, keep the result and spend 10 minute 10 seconds instead of more minutes and tools and data sources. The best thing you can do is parallel data quering. It's saves a lot of time because the modern agents they need a lot of data to do their decision- making and the parallel data quering is the great saver. It's it can h the time you spend in loops and most of the time LLM can say all of the information that it needs ahead of the loops would save you a lot of time. You have to clean the information that you give to LLM because the context window is such a small thing. You will need to decide who to sacrifice in those YAML. For example, if you take YAML of the of some resource, you could find Kubernetes last applied manifest or something. It puts everything that was fed as an input there. You can find the managed fields something. So don't be lazy. You'll have to do the cleanups on your data and also the presentation of that data into human understandable form. So LLM makes sense of it and doesn't lose the focus. What we actually did and this is about the tools interesting story is that we did not use the LLM native tool calling the API tools none of those concepts initially. What we did in the beginning is we created the sudo CLI tool. So we gave LLM impression that it has some custom CLI tool and it could call it to get the data. it that tool was called load yaml pod namespace name of the pod worked nicely. The universe of it was quite small with that tool but sometimes it did not work well because it assumed in five iterations it felt like it has coupube cuddle and started to assume coupe cuddle that it that we did not offer to it. The later version we also felt the limitation with parameters. We created pseudo DB API impression for LLM so it could use some sort of strange API to call with more flexibility in parameters and more paths to be used again worked great and then recently we wanted to finally migrate these custom things into standard bedrock tool calling where there's J there's JSON and concept of tools in the API and we used framework called Agno it's an open source with that and guess what the old pseudo tools outperformed it. It was smarter and much much better when the tool calling was integral part of the chat. So we in the middle of that experiment we sat and said what do we do? Do we keep the old one which we it was painful to develop because we had to reinvent the wheel. So what do we do? And we had to put special effort to overcome that problem. But that's the lesson learned for us that if you put things into main chat and not on the side regarding tool calling it gets much much more strength that than leaving it to that implicit API because the tool calling is really implicit the declaration of the tools implicit and on the side in the API and it could be much stronger if you make it part of the main chat. going to production. I could tell the whole separate talk about what does it mean to take the agent and then get it into production. I will just list here these bullet points. There's a lot of interesting stories behind all of them. You need to think of API layer and scaling those. How do you run that at scale and in parallel? how you store those the sessions the outputs so the user comes a"
+}</script>
+	
+
+<meta name="build" content="2a003e6d4ae2">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low" data-brand="sreday" data-city="london" data-3d="on" style="--e1:6.24;--e2:4.42">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/london/0.webp?v=5b655fd49e" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/london/1.webp?v=2696767e7d" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/london/2.webp?v=2387e2ba94" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/london/3.webp?v=5cc4947dc5" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/london/4.webp?v=bf0cd62b0a" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/london/5.webp?v=52c286546b" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday London: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">London,</span> <span class="hx-at">UK</span></p>
+		<p class="hx-sub">September 18-19 2025</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/london/london.bin?v=00a20195dd"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Days</dt><dd>2</dd></div>
+			<div><dt>Speakers</dt><dd>47</dd></div>
+			<div><dt>Tracks</dt><dd>6</dd></div>
+			<div><dt>Attendees</dt><dd>160</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK6wZkT1zU4ivGSlF6Xg5rDW" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title is-mid text-center mb-4"><span class="kn-pill">Keynote</span>Strategic AI Agents for Kubernetes SRE: Beyond Ad-hoc Prompting</h1>
+    <p class="talk-line aeo-hidden">Talk by Andrei Pokhilko (Komodor) at SREday London 2025 Q3, September 18-19, 2025, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Andrei Pokhilko.webp?v=e6cf7a6387" class="card-img-top rounded-0" alt="Andrei Pokhilko"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/andreypohilko/" aria-label="Andrei Pokhilko on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Andrei Pokhilko</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Komodor</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> My name is Andre and I'm here to talk about strategic s sur S AI agents but it's not to be worried about how how I used or how I build my AIS agent. It's more about how you can build your AIS agent and how to do that. What is AISR? AISR is a hot topic. It's something that emerged recently and it is very popular. Everyone is doing AI SRRES. It's how you automate SR operations with Agentic AI. It sounds very familiar because we used to be automating S sur multiple times in the history already. The common themes that are used in AI is ISRE is problem discovery, how you detect the problems with AI. Root cause analysis, how you find the problem causes in your system with AI to analyze the row data to cover knowledge gap when you don't know how exactly to write that coupe codle command or piece of the YAML. These are the things that people use with AISR. It did not happen instantly. There is some history to it. It was starting around 2020 where MLOps was coming with traditional ML and as we already know MLOps did not really overtake the majority of everything. Not sure how it will be with AISR. Then it went into LLM early adoption era when we were all copy pasting into chat GPT. We still copy</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=95" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:35</a> paste into chat GPT but something more organized happens around with the agents. Now it's the era of automated agentic s sur we are actively building it. We are actively using those and it seems that it is going into area of multi- aents interacting and actively fixing things. Not only suggesting but actually making decision in a fully automated fashions. There are some open source players in the area. There is case GPT very old one interesting CLI style direct connection to your Kubernetes cluster. this coupe codle AI that Google has brought as the plug-in into your coupe codle everything you see it's in CLI the kgent recently appeared also building the things around agentic s sur the common theme among them is that it's mostly direct access to kubernetes cluster CLI usage highly textheavy you type you read you type you read cloud vendors also coming up with their agentic solutions and common theme there is that the cloud providers they usually provide their it's like everything is limited to their universe they don't recognize that anything exists beyond it they only serve them just as an additional channel APM vendors they also want to participate in that and just like cloud providers they also tend to find solutions with what they have it's the way to interact with</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=190" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:10</a> their data of APM metrics, the data that they collect, alerts and it feels like the sprawl of AI agents is everywhere. When I was preparing for this presentation in last like three days, I got at least two notifications in the channel where my company tracks the AISR because we track competition. It's like at least two new things discovered and each week it comes and comes varying from the promise of contact us we'll tell you more all the way to different solutions very obscure not many of them put everything real out there but the feeling it creates the vibe on the market that everyone wants to have something with AISR if you are a player of that area and I have a feeling that it happens because there the LLM has a big problem. It has a deceivingly ease deceiving ease of creating anything with it. You put the input, it puts meaningful output. That's great and it feels so easy. It's the next business idea of doing that. I personally very annoyed with the motion of chat interface is that thing you take the LLM, you just create the chat interface.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=273" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:33</a> Now my my application is AI ready. I can check the box. I can create the marketing gimmick out of it. I'm very annoyed by that because I really believe that you should invest into different use cases and interfaces not only the chat interface. And a lot of mistake by people coming into agentic AI is that they have a assumption that thing is infinitely intelligent. So they perceive it as the general AI and they start to interact with it with this assumption. No, it's just a complicated machinery and experts in LLMs, they would tell you that no, there's no intelligence. There's neural network. It's just slightly beyond our comprehension. How complex is it? But it's still more or less if else with the coefficients. My company has built our own flavor of AIS SR and we learned many interesting things along the way and I'm building that AIS surre found some cool insights and I instead of just showing you how that AIS functions I would like to share the insight of building it because what I really believe in is education. If the whole market will be doing things better tomorrow the AISR will become much better reality maybe less chatty less text reading and text writing and more value delivered. So these are my view on how you build AIS. First concept that I</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=368" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:08</a> found the most beneficial for understanding it. Think of LLM having cognitive capacity just like the intelligence. It has some cognitive capacity like all of us. So it spends some part of that cognitive capacity to understand what is the input into it. It spends some part of that cognitive capacity to generate the output requested from it and then the remainder is for decision making and actually doing the intelligence. The clearest and the most direct take away from there is if you give a dumb task that could be done by normal old school programming, you spend that co cognitive capacity for something wrong, you spend it in vain.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=414" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:54</a> Don't do that. Take away everything deterministic out of it and only leave the intelligent complicated tasks for it. simple example and very for me it's I don't do it this way but for even among my colleagues I see that a lot people are lazy right so they take the CSV of Kubernetes operation something statistics give it the LLM and ask it to figure it out and please generate me also this huge nested JSON that I that my web UI would be showing right away I don't want to spend time coding that and transforming it, you are the smart one. So, LLM does that and you can make it work for your particular case. What happens with it is it's not scalable. If you want to make that case working for many examples of inputs and outputs, you would see that the percent of hallucination and mistakes is huge. What do you do instead? This is where we are slightly jumping forward, but for the illustration, what do you do instead?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=475" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:55</a> speak with plain language to it because it was trained on the plain language primarily. CSV is not the input to LLM. It's somewhere through the inputs. It somewhere gets that CSV. It gets JSON. But the primary source of the input to LLM is plain language. Transform your inputs into the plain language. It would make much it would spend much less cognitive capacity understanding that then make it generate outputs in the plain language and it would be making much more meaningful conclusions if you ask to generate in plain English and then when it did all of that then ask it to look back and transform it into JSON and then it would do just that. it would look back and transform the information.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=525" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:45</a> It would not hallucinate trying at the same time generate complicated JSON make sense of CSV and God only knows what happens to those coefficients in the LLM doing so. If we take a step back and now go through this pro process in a more organized fashion how S sur agent or any LLM agent is built is built in a simple fashion. There is this loop of enriching the context. Context is a precious thing because that's the input to LLM and it's driven by system prompt given to it, input messages given to it, the data sources that you give to enrich the content context in an automated fashion and some output you expect from it. Now let's look into some of these pieces in detail. First, it's the system prompt.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=576" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:36</a> Again, humans are lazy. So most of the system prompts I saw is you are s sur you are doing this that's it the context has been set the system prompt is a critical thing LLM pays a lot of attention into it so if you invest into it it would work much more better the formula that we figured for RTM anytime we create the system prompt we put into it these components the role explain which role it has to impersonate because it was trained on the whole internet and you don't want it to be considering itself even at slightest chance to be a teacher of the dance classes of bal you you want it to be really narrow so be clear at the role impersonation then the circumstances can be different it's an S sur agent right but S sur can be firefighting s sur can be strategically looking at the infra s sur can be troubleshooting the pod s sur can be figuring out optimal configuration the circumstances differ so you need to clarify that and it also helps the LLM to focus this is all about focusing LLM so it forgets about dance classes it forgets about Australian tribes it thinks about S sur the goal you should clearly explain it where it needs to get otherwise if you're ambiguous it will be getting to the random places again you</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=670" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:10</a> can through the chat you can make it to give you a result in one place but if we are talking about automating something for many people in many different situations you need predictability and control which LLM do not have by their nature you need you you have to make it so the goal should be clear what it is expected to do what it is doing provide specific examples it's great to give it example of how the result looks like because again the ambiguity is huge. It's been trained on all of the craziness of the internet and limitations. Sometimes it's easier than explaining that it should be like this and also like this and also like this instead of all of those long explanations. It's easier to explain that you do not do that. You do not use coupe cuddle to generate me the example commands because I don't have coupube cuddle at my hand. I don't have direct access to kubernetes but I have something else or you say do you do not use helm because I don't have helm any kind of limitation really helps it to stop producing garbage because llm likes to produce the garbage stay within public domain it connects to the system prompt a lot and we had our own story of having this problem is if you bring it custom concepts something innovative not existing in the internet it would most likely be confused used hallucinate and you will not get desired result. You have to translate what you have either explain it elaborately or translate it and stay within public domain. For example, in our case, we had the custom</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=763" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:43</a> events the deployment events that we create in the Kubernetes cluster. So when we started to feed this data assuming it would understand it's an event, it's a deployment event. No, it started to really confuse and mix things. we had to change the presentation instead of custom events and to really think of its own well displayed well explained now the deterministic part of the agent there is this assumption that you just take LLM put inputs into it and that's it no actually the most beneficial thing that you would do to your S sur agent is surround it with deterministic circumstances instead of giving it very free things instead of asking it to discover the problem, you need to put it into circumstances. For example, instead of giving it a cluster and saying here's your cluster, it has a problem you and find it please like many open source players do. Instead of that, you say here's the pod in this specific nameace and it has the problem and I claim that.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=830" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:50</a> Now your goal is to find the root cause of that problem. It's much more directive, much more strong statement instead of find the problem. You say the problem is there. I detected it through some other ways through my monitoring system. Now we talk about that much more narrow space and LLM outperforms others when you give it such circumstances. Finding those use cases is hard. Finding those specific places is hard. In our company, we use it for logs analysis. It's very clear situation when there is the log please help me understand it that's it there's a pod surrounding it all of it root cause analysis of particular failures in the system we have those deterministically detected and now LLM analyzes that and then we also use it to recommend some smarter ways of best practice violations inputs again naive guys all around the market say which inputs we'll just pass the text message of the user and that's it. This is my input. No, another half of the guys on the market starts to put everything they have into the inputs.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=904" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:04</a> Here's my full YAML of the thing. Here are the logs for the last 24 hours. Here are the all of the surrounding things. And LLMs are such a tricky beast. When you give it not enough context, it starts to not enough inputs. It starts to hallucinate inputs. In one of the early versions of this cloud AI that we built, we had a problem when you are giving very small pod that is broken and has no diagnostic information. What LLM was outputting, it was saying, "Oh, I see there's no this pod existing and there's small diagnostic information." But let's repeat the exercise with the existing pod and it was generating the inputs of non-existing pod for itself and continuing the conversation by itself with itself because why not it's such such an incomplete input. What work works the best for us is that if you set that context, if you created for LLM the impression of a very clear goal, then the only thing you need is just small minimum to spark its intelligence. It is smart enough to do right after it. In our case, when you want to root cause analysis of something, the thing that is enough as an input is just the problematic pod is this name and this name space. That's it. It already knows it's NS surre. It already knows that it's doing root cause analysis. It knows what's the tools to use. It goes forward and does the thing better than some</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=999" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:39</a> additional explanation. Which algorithms should we use in that agent? So one of the things that I see experimented on the market and we also experimented that early is the approaches the vision of LLM. You remember those pictures? There is the Kubernetes troubleshooting chart coming popular on LinkedIn where you have this really nicely looking guide of how you troubleshoot things and find the root causes, right? And we tried that doesn't really work and when it works slowly because instead of being smart and jumping from left side to the right side in one hop, it has to go through all of the excessive things. No, humans do not work like that. Smart S sur jumps through this chart effectively, efficiently and quickly. So doesn't work. We tried in multiple variants with even more complex and smart diagrams.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=1054" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:34</a> What you can actually do good to direct LLM into the the right algorithm is really nudge it. Let's imagine the deployment is broken. Here's the describe of it. The human comes and says let's say system prompt explained that it's unnecessary. The LLM says okay I see that the status is crash loop back off. So let me see the logs of the container. And the tooling mechanism brings the container logs. And then LLM says okay in the logs I see the message about missing the file. Let's see the config map. And it brings the config map. And then it continues like that until it finds the root cause and gives you the result. Looks good. Yes. But this is fake. This was not generated.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=1099" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:19</a> This like one step in this case was not done by LLM. It was deterministically injected to show how LLM should behave have. And this is how you nudge it into right direction and show like it's like you told me that you would be explaining it. So it would start in the next message. It would be keeping the style because it assumes it this is how it behaved and it would be keeping the style and doing it. So instead of system prompt showing elaborately how it needs to be have you can lead by example you can inject a history and that works great outputs we already showed that you need to only output deterministic JSON's complicated data when it's ready from the reasoning perspective the intermediate results they may be if you make LLM through a gentic loops to the intermediate chat contains too much information of it it can lead to loss of the focus and it le going somewhere else. If each of the message enforces and reinforces the goal and keeps the goal, it keeps the focus and reaches the desired result much more in a guaranteed fashion. LLMs will always confuse the structured outputs generated JSONs and we have to have those to have the APIs on top of the LLMs. So what we learned is that it's hard to expect to it's hard to restart all process from the beginning. It's much better to ask LLM to correct itself, keep the result and</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=1193" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:53</a> spend 10 minute 10 seconds instead of more minutes and tools and data sources. The best thing you can do is parallel data quering. It's saves a lot of time because the modern agents they need a lot of data to do their decision- making and the parallel data quering is the great saver. It's it can h the time you spend in loops and most of the time LLM can say all of the information that it needs ahead of the loops would save you a lot of time. You have to clean the information that you give to LLM because the context window is such a small thing. You will need to decide who to sacrifice in those YAML. For example, if you take YAML of the of some resource, you could find Kubernetes last applied manifest or something. It puts everything that was fed as an input there. You can find the managed fields something. So don't be lazy. You'll have to do the cleanups on your data and also the presentation of that data into human understandable form. So LLM makes sense of it and doesn't lose the focus. What we actually did and this is about the tools interesting story is that we did not use the LLM native tool calling the API tools none of those concepts initially. What we did in the beginning is we created the sudo CLI tool. So we gave LLM impression that it has some custom CLI tool and it could call it to get the data. it that tool was called</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=1287" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:27</a> load yaml pod namespace name of the pod worked nicely. The universe of it was quite small with that tool but sometimes it did not work well because it assumed in five iterations it felt like it has coupube cuddle and started to assume coupe cuddle that it that we did not offer to it. The later version we also felt the limitation with parameters. We created pseudo DB API impression for LLM so it could use some sort of strange API to call with more flexibility in parameters and more paths to be used again worked great and then recently we wanted to finally migrate these custom things into standard bedrock tool calling where there's J there's JSON and concept of tools in the API and we used framework called Agno it's an open source with that and guess what the old pseudo tools outperformed it. It was smarter and much much better when the tool calling was integral part of the chat. So we in the middle of that experiment we sat and said what do we do? Do we keep the old one which we it was painful to develop because we had to reinvent the wheel. So what do we do?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=1366" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:46</a> And we had to put special effort to overcome that problem. But that's the lesson learned for us that if you put things into main chat and not on the side regarding tool calling it gets much much more strength that than leaving it to that implicit API because the tool calling is really implicit the declaration of the tools implicit and on the side in the API and it could be much stronger if you make it part of the main chat. going to production. I could tell the whole separate talk about what does it mean to take the agent and then get it into production. I will just list here these bullet points. There's a lot of interesting stories behind all of them. You need to think of API layer and scaling those. How do you run that at scale and in parallel? how you store those the sessions the outputs so the user comes and sees results tomorrow that happened yesterday the user interface and UX how you present that not the chat I'm talking about deterministically happening things not the chat experience chat experience is already solved and it's answered the root cause analysis results for example how do you see those how do you authenticate your users and make sure that they do not see the data that they not supposed to use. You need to create the process when LLM do not have access and do not try to troubleshoot from the perspective that user would not be able to reproduce or</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=1459" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:19</a> you need to hide all of the intermediary steps from the user otherwise you have the security leak. You need to monitor your system because the latency is jumping with LMS. You need to troubleshoot, go back and recognize the problems and do all of that. And you need to gather the feedback and people are not willing to get to give you any feedback because they are lazy. They don't even want to put the thumbs up, thumbs down button. You need to be creative to understand it worked or not. Whole separate story. I'm sorry, but I would like to spend time on other things. Now we completed it. We deployed it. It works. It looks good. How to make it great? So we created the very narrow use case clear problem statement a lot of relevant data got into the context LM has explained the observations and concluded on the root cause of the problem let's say how to make it better any suggestions &gt;&gt; that's good and advanced but my point is different now it's time for chat because LLM would be making mistakes it can be outputting the results though those results of it in a confusing way for a particular person. So now it's time for chat to shine. So the chat now becomes very different experience and although I dislike the chat experience in these circumstances it's really great because the human do not have to type a lot now it needs to only clarify the things and</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=1552" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:52</a> continue troubleshooting maybe for the deeper things. what you say is much more advanced and much more on top of what we talk it's great but my point is smaller and more particular but this is important you when you solve the particular use case with your LLM agent if you don't let the open ending to continue into the chat for human it would be incomplete for people they need to have the way to continue and clarify and simplify try and maybe get it to steer it to some other side. How much time do I have? None. Let's sacrifice the lunch. Keeping the momentum now when you develop that thing once the problem is you want it to evolve and each all iteration you want to make sure you do the progress and LLMs are non-deterministic. You want to make a change to system prom that would affect everyone and everything. How do you make sure that it's better and not worse?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=1614" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:54</a> There is separate set of strategies for that one. You can just look at the results. You can put internal lab run it many times and look at the results as a human. Your brain is much better than LLM. So you will quickly figure out a pattern. It's expensive but if you don't have any big production environment, you'll have to rely on your human brain. Works fine. Second thing, comparison. When you as human when you look at one thing and one apple and I ask you to qualify it on the scale one to five and then I remove it and I put the second apple and I ask it to qualify. You will give five stars to both. But when I give you both at once and I ask to say which one is better, you can tell which one is better. So the experience of comparing it is much better analysis strategy. And we have our CTO who does that public comparison to competitors versions of LLMs in his LinkedIn a lot.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=1676" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">27:56</a> And we've been doing that for over a year and it's very insightful to see how different versions of Amazon Llama Cloud Chad GPT behave on the same task and same circumstances and compare them say side by side. Another strategy backto-back testing run everything twice at the same time in parallel and change the algorithm the system prompt and then you can see that the sideby-side comparison who's better and quickly figure out well by looking over over time who is better more advanced strategy employ LLM to do the scoring and comparison they can do that again as a human If you give it two things at once, it would be much better than just giving one thing and ask to evaluate because it evaluates everything roughly the same. Another important thing, if you give it guidance on evaluation, it would be producing numbers in a much better fashion. And this is the screenshot of revision 14.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=1741" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">29:01</a> This is how many iterations and it lasted for two months it took me to make the Agno version of LLM agent of ours to beat the old one with embedded tool calling. So 14 iterations and we finally got three% better and we got this evaluation. It's really custom to our case but it's a tool that saves a lot of time. You can really experiment. You change it, you put experiment out, in two days you see the results, it builds the the report for you. You can even drill down into individual tool calling and see that some tools it's like listing resources more in old version but the YAML are what is it something that's had to cut the screenshot that parallel tool calling the new the old version of built-in tool calling into chat was perfect at parallel tool calling. You can see that on these like graph here. It was the peak was here. The new version was much more one at a time and spending so much time and I had to do special efforts to even reach this state because it was disobedient and it is still a problem and the old ones somehow it's such a magical scaling of parallel tool calling but we still went the Agno way because we need to scale the team. Another strategy injected FE failures benchmark.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=1829" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">30:29</a> If you can have if you can create a set of failures fake failures that you can use as reproducible set of test cases for your let's say root cause analysis is much much better because because can you can have some sort of a test bed and compare results in a much more predict predictable fashion. We don't need to wait for long for two days to accumulate the statistics from productions. That's the served really well for us. Finally, this is something that I wanted to say in the beginning, but you saw many screenshots of things we have in our system, but this is not production. This is internal lab. So we really invested to create a separate application of our own that creates the place where you go and by click of a button you have a problem injected into the Kubernetes cluster if you want the troubleshooting session if you want the chat session if you want anything that you do you can continue asking LLM on particular root cause analysis session to ask why didn't you go and look at the logs of that particular pod what was the the reasoning and Then you decide how you change system prompt to avoid that for example. So really invest into it. It's we had it from the very beginning.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=1907" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">31:47</a> That's the most valuable thing that helped us to reach the state where we are as of today. To summarize AISR is a great enabler. I have a feeling that there is a bubble around that inflates and when it pops or deflates will be at a funny sta stage. But the AIS will persist because it gives the real value proven by our customers. Naive approaches only chat interface, a lot of text typing, a lot of text reading, the results will be there. They will be mediocre. If you want superior results, use deterministic context, much more focus for LLM and all of the smart things that I showed you that you can use. invest into your internal development of AI lab and you will feel much more comfortable and in control when you are building your AI S sur and the great new things will be ahead of us with these improvements.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/uSXbMGiDRLw?t=1969" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">32:49</a> Thank you. Thank you very much.</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>While LLMs make AI agent creation seem simple, building reliable production solutions requires structured methodology. This talk shares key insights from my year-long project developing an AI-powered root cause analysis system for Kubernetes clusters. I'll present three strategies that transformed our approach from experimentation to predictable success: Automated Iterative Context Building: Building context progressively rather than overwhelming LLMs with data upfront Standardized Prompt Architecture: Creating structured templates that simplify implementation across use cases Optimized Data Presentation: Formatting data to significantly improve accuracy and reduce hallucinations I'll demonstrate these through our "Kubernetes Deployment Failure Investigation" system, where our LLM approach outperformed traditional coding by considering a wider range of factors. Attendees will gain practical frameworks for systematic LLM application development applicable within and beyond Kubernetes, with opportunities to share experiences in this rapidly evolving field.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p>Andrey is the Open Source Dev Leader at <a href="https://komodor.com/">Komodor</a>, a startup building the next-gen troubleshooting platform for Kubernetes. With over 20 years of experience in the dev space, Andrey is known as the founder of JMeter-Plugins.org, an open source project which he led to its undisputed status as the premier source of JMeter plugins in the world. Heâs also an avid speaker who loves talking about Open Source (could you have guessed?!), performance testing, all things automation, and his favorite programming languages Python, Golang and Java. Prior to Komodor, Andrey was the Co-founder of Up9 and before that the Open Source Evangelist at BlazeMeter.com.</p></p>
+              </div>
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/uSXbMGiDRLw?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/uSXbMGiDRLw/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/uSXbMGiDRLw" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://cast.ai/" target="_blank"><img src="../sponsors/cast_ai.png?v=6e5e2f419c" style="--trim:37%" alt="CAST AI"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://imply.io/" target="_blank"><img src="../sponsors/imply.webp?v=32ce340e5b" style="--trim:33%" alt="Imply"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://komodor.com/" target="_blank"><img src="../sponsors/komodor.webp?v=09f3074d57" style="--trim:29%" alt="Komodor"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.shipfox.io/" target="_blank"><img src="../sponsors/shipfox.webp?v=4ebd14a416" style="--trim:37%" alt="Shipfox"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

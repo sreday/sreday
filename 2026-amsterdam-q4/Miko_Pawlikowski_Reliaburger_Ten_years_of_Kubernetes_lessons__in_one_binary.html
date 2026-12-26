@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Miko Pawlikowski: Ten years of Kubernetes lessons, in one binary | SREday Amsterdam 2026 Q4</title>
+	<link rel="canonical" href="https://sreday.com/2026-amsterdam-q4/Miko_Pawlikowski_Reliaburger_Ten_years_of_Kubernetes_lessons__in_one_binary">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Miko Pawlikowski: Ten years of Kubernetes lessons, in one binary | SREday Amsterdam">
+	<meta property="og:description" content="Before your first container hits production on Kubernetes you install a distro, a CNI, an ingress, cert-manager, Prometheus, Grafana, Loki, ArgoCD and Harbor. None of them is your app. 57% of...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2026-amsterdam-q4/Miko_Pawlikowski_Reliaburger_Ten_years_of_Kubernetes_lessons__in_one_binary">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/ef0e2adc7e8c05da.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/ef0e2adc7e8c05da.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Miko Pawlikowski: Ten years of Kubernetes lessons, in one binary | SREday Amsterdam">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Miko Pawlikowski: Ten years of Kubernetes lessons, in one binary | SREday Amsterdam">
+	<meta name="twitter:description" content="Before your first container hits production on Kubernetes you install a distro, a CNI, an ingress, cert-manager, Prometheus, Grafana, Loki, ArgoCD and Harbor. None of them is your app. 57% of...">
+	<meta name="twitter:image" content="https://sreday.com/og/ef0e2adc7e8c05da.jpg">
+	<meta name="twitter:image:alt" content="Miko Pawlikowski: Ten years of Kubernetes lessons, in one binary | SREday Amsterdam">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Before your first container hits production on Kubernetes you install a distro, a CNI, an ingress, cert-manager, Prometheus, Grafana, Loki, ArgoCD and Harbor. None of them is your app. 57% of...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Ten years of Kubernetes lessons, in one binary",
+ "description": "Before your first container hits production on Kubernetes you install a distro, a CNI, an ingress, cert-manager, Prometheus, Grafana, Loki, ArgoCD and Harbor. None of them is your app. 57% of Kubernetes users run more than 11 separate components, the control plane is a pet that needs restoring from backup at 3am, and \"why can't A talk to B?\" sends you through DNS, Endpoints, kube-proxy, iptables, CNI logs and NetworkPolicy. I have been evaluating, running and being paged for Kubernetes since 1.0 in late 2015, and I kept notes. This year I stopped complaining and built the thing: Reliaburger, a container orchestrator in Rust that ships scheduling, gossip membership, Raft, eBPF service discovery, ingress, mTLS, an image registry, metrics, logs, GitOps and chaos testing in one binary, driven by TOML. An app with health checks, ingress and autoscaling is twelve lines. There is no overlay network, no CNI and no kube-proxy: a name, a virtual IP and about 390 lines of C in the kernel. The talk covers the four scars and what Reliaburger does about each: apps instead of pods, a control plane that is elected rather than installed, SWIM gossip on one slide, and one connection from web to redis step by step. It also covers what it cost to build with Claude and Codex (200 hours and about a thousand pounds for roughly 220k lines of Rust), the rules that kept the models from doubling the codebase every week, the design we got wrong, and what Reliaburger deliberately does not do. Then a live demo, if the demo gods allow. It is 0.2.0, free and Apache 2.0. Download it, break it, tell me.",
+ "thumbnailUrl": [
+  "https://sreday.com/2026-amsterdam-q4/teasers/Miko%20Pawlikowski.png",
+  "https://i.ytimg.com/vi/1xmbI5dEnJs/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/1xmbI5dEnJs",
+ "url": "https://sreday.com/2026-amsterdam-q4/Miko_Pawlikowski_Reliaburger_Ten_years_of_Kubernetes_lessons__in_one_binary.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2026-12-07T09:00:00+01:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2026-amsterdam-q4/#event",
+  "name": "SREday Amsterdam 2026 Q4",
+  "url": "https://sreday.com/2026-amsterdam-q4/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "ING Cedar - Hosting Sponsor",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Amsterdam",
+    "streetAddress": "ING Cedar, Bijlmerdreef 106, 1102 CT Amsterdam, Netherlands",
+    "addressCountry": "Netherlands"
+   }
+  },
+  "startDate": "2026-11-02T09:15:00+01:00",
+  "endDate": "2026-11-02T17:00:00+01:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Miko Pawlikowski",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Reliaburger"
+   },
+   "sameAs": "https://www.linkedin.com/in/mikolajpawlikowski/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday Amsterdam 2026 Q4"
+ ],
+ "transcript": "All right. Good morning, everybody. how is, how is the day going so far? Good? Good morning. Good morning. How is everybody doing? Okay. Not enough coffee. this is the last keynote session, right? so we're going to take a break afterwards. Don't worry about it. My name is Miko. this is my little brother. we spoke to you before. a little show of hands. So who is here working in SRE-related role? Okay, so that's probably two-thirds. What about platform? What about both at the same time? Okay, so maybe easier. Who is not in a platform or SRE engineering? Are you product? Yeah. Product. Here? Vulnerability. Vulnerability, okay. Observability, I guess could be- Observability. Yeah, you're, you're platform in my eyes. in the same thing. So this, is gonna be a little bit weird. Hopefully, you guys like burgers. I'm here to talk to you about our latest project. This is an open source initiative that has currently one and a half contributors. you can get involved later. and it's basically been a little bit of a, focus for me for the last sort of nine to 12 months, and I wanted to share with you and, you know, figure out what you are thinking. Why does the burger exist? this is because my life has been way more complicated than it needed to be since roughly 2015. for those of you who are not, like, on a fully managed platform and are managing your own Kubernetes… Show of hands, who's managing their own Kubernetes? Okay, so about, like, 25%. is everybody else just managing, paying someone to do it, or has another team that does it for them? First one or the second? Fir-fir- paying someone to do it? Okay. For those of you who made poor life choices and, and, just like me, ended up running Kubernetes, there is a lot of layers, and the complexity creeps on, and it just, does something to your brain, right? It starts easy enough. You install Ubuntu, you install the packages, to, to get your kubelet running. Immediately, you realize, oh, actually, I need a CNI as well, so you have to make a choice. Do I go with something like Flannel or do I need Cilium because I need the features, and I add another 2,000 lines of YAML just to dis, dis- install the thing. Then I want to access my thing, so I need an ingress. Which ingress do I choose? Do I d- go Traefik? Do I… I can't use NGINX anymore because it's been deprecated. before I can even use it, I need something that's going to generate certificates for me, so I go install Cert Manager. before I know, it's been weeks or maybe months. Then I need metrics, right? So I go and install maybe Prometheus, maybe Thanos, something like that. I need Grafana, maybe Loki. How do I even manage all of that? How do my clients, deploy apps? I install Argo CD. And before I know it, life is very complicated, and I haven't even deployed a real app yet because I can only access Docker Hub at the moment, so I need, like, image registry. Maybe I do Harbor, maybe I install Artifactory. It's a lot, right? Is anybody feeling the same way too about that? Yeah, there, yeah. Tired faces, a, a little depressed. welcome to, to, to this world. So in this sort of half an hour that we've got together, I want to do, g- go with you through these four steps. One is the problem I'm trying to boil down to, like, the four f- four worst things about my life, and share with you publicly. Then the prescription, what better can look like. what gen AI actually does to the thing that turns it into… from something that would be nice to have to something that actually exists today, and we can all contribute to that. And then how to get involved and how to get started. But before that, who is this guy? Well, other than my clearly charming smile, why would you listen to me, right? so I mentioned 2015. 2015 was, a fateful year for me because, I started on a new project where I was at Bloomberg. We're building a platform for quants. They wanted to deploy a function, write a Python function, and they didn't want to do any of the deployment and managing logs, metrics, any of that. So we needed a runtime, and back then, there was this brand-new thing called Kubernetes. I was unlucky enough that literally down the street from the office, I saw a poster for the first KubeCon in, in London, in March 2016. We evaluated that, and on the right is what my life started being soon afterwards. fast-forward 10 plus years later and, I've run a bunch of teams doing a lot of weird things with platforms, running Kubernetes as a service, doing my fair share of upgrades that turn into outages and, you know, I've got night- nightmares in YAML. Anybody nightmares in YAML? There you go. Death by YAML. So, I also wrote a book on chaos engineering, you might have seen it, by Manning. if you are into this chaos engineering kind of stuff and testing, do come talk to me about it. I can go all day. So, Kubernetes: The Bad Parts. no, that, that, that's a inside joke. Do you remember the JavaScript: The Good Parts book? Yeah, this is roughly the same. So, I mentioned all the things that you need to do to make a cluster even happen t- in the first place, right? But that's not stopping there. to deploy a Hello World, you basically need, like, a dozen things that are now living in your brain. They all have their YAML descriptors. They all have the YAML indentation to deal with. In a deployment, that creates a replica set that has a pod. Pods are immutable, they just disappear when you do things. you need a service, you need endpoints, you need all kinds of things just to make a simple thing happen, which is the learning curve, scar number one. Scar m- scar number two is going deeper, because all of this happens before you even installed any third-party thing, any CRD anything, right? Then turns out that a vanilla Kubernetes doesn't do anything other than CNI that's lacking. you still need a whole bunch of things on top of that, and as you go down… is this big enough to see? as you go down, you know, your beard grows longer, your, your, your, your waistline expands, and, you slowly get, more and more depressed, right? people bring up… Is there anybody who hasn't seen the CNCF landscape lately? Yeah, well, it looks like this. and people use it as an example to show how alive the Kubernetes ecosystem is, and that's true. But also, at the same time, it's true that it's just ridiculous. Like, if you need to do anything, you have to make so many choices, and there are so many, you know, lovely vendors, who do things, that you need to do. But the mental burden of all of that, and the amount of learning curve that you have to, start with is, is, is just getting worse and worse every year. So that's scar number two. Scar number three, my personal pet peeve is the, the, control plane. The fact that we're talking about running everything as cattle, and then we have pets for the actual Kubernetes cluster. if you're running on bare metal, you always have to choose whether you sacrifice boxes to just run the control plane, or whether you run payloads on them, which kind of defeats the purpose of having isolated, pets in the first place. So more on that later. Just keep in mind, scar number three. And scar number four is the archeology. Every time something breaks, I need to go… I need to make a mental map of all the things that might be involved, and then I have to check them one by one. These are independent, subsystems that have their own life cycle, their own tooling, their own everything. Hello. and… Sorry It's always network, right? There you go, the guy knows it. but if on rare occasion it's not DNS, it can be NFV, right? And your mileage, mileage will vary because maybe you don't have kube-proxy, maybe you're using, Cilium, you might not be using iptables at all, the CNI logs might be somewhere that you don't have access, and stuff like that. It's just a lot. So before I can answer what-- why A can't talk to B, I need to do a whole bunch of troubleshooting archeology and, you know, it gets sad, you know, in the evenings, at night. So, I've spent probably a good decade whining about that at various conferences. you know, it's good to have your own conference, your, your kind of hostage audience. but it would also be good to do something about that, right? So I spent a long time thinking about what better would look like, and I came up with a, with a few ideas that we're basically trying out with Reliaburger now to see, how this could behave and what your life could be like if the implementation wasn't a bottleneck anymore, and now the ideas are the bottlenecks. This is what Reliaburger tries to be like. It's one binary… Well, it was the initial slogan because initially Relish and Bun, Relish is the CLI and Bun is the agent, were a single binary. Now it's two binaries, but, it's still a few. Batteries included. And we've got all of the subsystems here that I'm gonna talk briefly about, one by one Are part of bun. So we've got the mustard, meat. Yes, all, everything is named after burgers. this is to make you hungry. the gossip and scheduler. Gossip is, a way of knowing… for each node of, in the cluster to know, about the state of every other node in the cluster. I'll talk about this briefly. This is following the SWIM, paper. Anybody hasn't read the SWIM paper? Okay. Anybody has read about the SWIM paper? Okay, two, two hands. Okay, so we'll cover that in a second. But we've got everything. Onion does the service discovery. Wrapper is the built-in ingress. Sesame, does the certificates. Pickle is a built, built-in, in image registry that you can push things into. Mayo and Ketchup aggregate metrics and logs using Parquet files right out of the box. lettuce.gitops does GitOps, and Brioche is a web dashboard. So all the things that I mentioned initially are built into the same, package, so that you get the 80% of the experience of the 20% of the, complexity. What does that look like in practice? we came up with a new, basically heavily Kubernetes inspired, removing all the things that we didn't like about it. So instead of YAML, we do TOML because it's all written in Rust, and it's sacrilege to not do TOML in Rust. And also because, by doing TOML, you remove the most annoying thing about doing YAML, which is how much indentation did I have? So this is a Hello World, in, in, Reliaburger in TOML, built-in. So we've got an image with a few replicas exposing a port that has limits, and required memory. It does health checks, it has an ingress, and it auto-scales, and all you need to do is, basically deploy this. For the scar number three, these are the three layers, and I think this is one of the few actually smart ideas in here. it's, Reliaburger is using Raft, just like etcd. And the problem with Raft is that it, doesn't really scale beyond, like, maybe five or seven nodes. So Re-Reliaburger has two layers of, reaching the consensus. We've got the Raft council that defaults to three to seven nodes, and defaults to seven if you have enough. That does the usual leader election and every change to state goes through that, just like in etcd. But, in order to scale beyond, you know, just a few nodes, we're using a gossip, which is impla-i-implementation of SWIM, to basically spread out the knowledge and the decisions that Raft does in a log N time between the nodes, which allows us to basically design the whole thing to work with up to ten thousand nodes and converge very quickly. and then on top of that, the reporting doesn't go through, the same channel. Mustard Gossip relies on the fact that, the info-- the, the packets are small, and they run through UDP. I-I'm gonna talk about this in a second. but the reporting on what is actually running goes independently of that, with much more detail. So we've got like the three layers of reporting, the, the Raft council, and the SWIM protocol, to kind of cover all of the use cases where, the, the needs are different. a brief SWIM thing. It's really nice because it's one of those papers that you can read and then look smart at the Christmas dinner, and actually, like, three pages. So the way it works is that you… every node just picks a, a random other node to ping, and, on a configurable timeout. So we pick default, half a second, and then every node picks every other node. If, they get a ping back, all good, everybody's alive. If they don't, the smart thing about SWIM is that it introduces the extra ask. It c- takes three other random nodes and asks, \"Hey, from your point of view, is that node alive or not?\" If it gets responses from them, then great. That means that some route somewhere didn't work, but the node is alive. However, if it doesn't, it puts it in suspect mode, and there's a timeout, to object, where the node can reply to a message, from other nodes, saying, \"Hey, I'm not suspect. I'm alive.\" so you fix the state, and if it doesn't, then it's dead. So it can be explained to, you know, a, a golden retriever. it's quite, quite simple, and the nice property is the log of N, rounds, to, converge the entire cluster. So log of, ten thousand for, for, for a big cluster, the maximum that we're designing for. another property, I was complaining about the, the, control plane being a pet. They're no longer pets. every node can become a part of the council. the council is stable so that once it's elected, it doesn't change. But if a node goes down and it doesn't come back quickly enough, you lost it, a regular worker can be, proposed to be part of the council, and then it can be e- elected l- leader as well. So basically, if in the middle of the night you get, a page and you no- lo-lost some part of your node, as long as you don't lose quorum, you'll be able to automatically recover. So the, the control plane is no longer, treated any different from everybody else. I hate the CNI as you may have picked up. So another, idea that we introduced in, Burger, and this fixes the scar number four, where it's always DNS, but when it's not, it's, it's bad. There's no CNI. So, we picked ideas from both the original Borg, and Kubernetes and kind of mixed them up a little bit. We're using eBPF to basically implement, transparent, Routing from the point of view of the application with just two hooks. So the way it works is, if I am, an application and I want to talk to, let's say, my Redis database, I go and I do the normal DNS resolution, which is captured by Reliaburger and resolves to a made-up IP, in the localhost range. And then the other hook, is when you connect to it, instead of connecting to the actual, you know, to this made-up IP which wouldn't work, it does the eBPF, mapping to one of the healthy backends. So Reliaburger keeps track of all the healthy backends for Redis, and it updates in real time on every node a map, in eBPF that, then is used to basically give that connection transparently. So from the point of view of the application, it's using this fake address. But under the hood, it's actually routed to one of the nodes that runs it, and we do the host port mapping on the node as well. So it just gets like a random, port from a range on the node, and it gets routed, independently. And this also gives us the, opportunity to do both the firewalling in case the namespace shouldn't be allowed to talk to, ports in the other namespace, as well as injecting defaults. So this has built-in chaos engineering Where you can say things, okay, every time I talk to Redis now, I would like to see what happens if that gets ever slow. For example, inject three hundred milliseconds latency. Very random example that you can see, on the, reliaburger.com demo, on the, on the website. So it does the reco- discovery, firewalling, and all the chaos tooling with basically three hundred lines of, eBPF C, at the same time. And gets rid of the most annoying to troubleshoot thing, which is the CNI. There is a whole lot of other things, but I only got about ten minutes left. So the two things I wanted to highlight is that because of the fact that everything's built into the same thing, we can implement things like Relish What the Fuck, which basically takes an immediate look at the entire cluster and points out anything that looks dodgy. If there is an app that can't talk to something else, if CPU is out of whack, if, you know, any of the components are not responding, you get a single pane of glass view right of, right off the bat. And the Relish Trace is, the equivalent, s- specifically designed to answer that question, A can't talk to B, tell me what happened without any extra tooling. you basically give it an app and you say, \"Can I talk to that other app with dash dash to?\" And it goes through the entire stack for you, in a couple of seconds. So it checks the DNS that that route is working. Then it resolves the, the virtual IPs that I mentioned, looks up the map on the nodes to verify that everything is seen as healthy. checks the firewall state, checks for any active faults in case, you know, you're doing any chaos engineering, automatically and you forgot, it will, point it out. And then at the end, it does a real TCP probe between them to, to prove that it worked or not. And you get that out of the box, for free. What it doesn't do, and this is by design because it was in- it would introduce an awful lot of complexity, there's no CRDs, there's no operators, there's no Helm. there we go. With TOML, you kind of don't really need Helm, for most part anyway. There's no service mesh. At the moment, there are no distributed volumes, so all the apps that you want to run, if they are stateful, they're going to have to run in a high availability frame where if one of them loses the state, it can be recovered from other copies. there's no overlay network, it doesn't run on Windows, and there's no IPv6 at the moment. if you need IPv6, come talk to me. what exists today? so we are at, version 0.2 prototype. 0.1 landed in September, and this was basically the MVP. But it's a fat MVP. So you can get a new cluster under five minutes. it go- does the auto-updates as well, a bit like your iPhone app. it has the oper- it has the fu- functionality to do the au- updates automatically and roll back if they break. it can run the stateless apps, with the, with the caveat of not having any distributed storage, and it has the built-in metrics, logs, and chaos engineering right into it. So you start the app, and you get all the toolings right out of the box. last month, last month, yes, October, we, worked on the jobs. So one of the annoying things about Kubernetes is that jobs are pretty heavy. So if you need to do something that does, you know, like hundreds, thousands of jobs a day, you typically need to go and install another tool that's gonna have another laye- layer of abstraction on top of that. Reliaburger comes with a very lightweight, way of doing a lot of jobs, quickly. It's, the 2 billion comes basically from, the test cluster that you get, when you install it with three VMs on your MacBook. But the point is basically that it's, reaching roughly 30, 40% of the maximum, number of processes that you could start in the VMs. So the overhead of scheduling is quite low, and you can do a lot of them. So you don't have to kind of choose between do I run apps or do I run batch jobs, as long as you can express them In a way that can be batched, it can do a lot of them. and then the next one coming up this month is skipping the OS install and shipping directly netbootable images that you can go from bare metal or VM directly into a cluster, with upgrading, the OS layer as well, so that the CVEs that, seem to be coming, left and right now, have fewer things to hit for you. and you don't have to upgrade your Ubuntu underneath all the time. So this is that. And then for, rest of the year, we'll be shipping running KVM VMs that are gonna be scheduled exactly the same way that containers are for the use cases where you need to have an app that, you know, is fully isolated, live migrati"
+}</script>
+	
+
+<meta name="build" content="5f32a19cf8ce">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low hx-long" data-brand="sreday" data-city="amsterdam" data-3d="on" style="--e1:19.04;--e2:12.92">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/amsterdam/0.webp?v=4af5b93678" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/amsterdam/1.webp?v=340dff8dcf" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/amsterdam/2.webp?v=4e501948e7" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/amsterdam/3.webp?v=f7b864e814" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/amsterdam/4.webp?v=23e17c63b0" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/amsterdam/5.webp?v=921885e142" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday Amsterdam: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">ING Cedar,</span> <span class="hx-at">Amsterdam, Netherlands</span></p>
+		<p class="hx-sub">November 2 2026</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/amsterdam/amsterdam.bin?v=9231f2c9a5"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Day</dt><dd>1</dd></div>
+			<div><dt>Speakers</dt><dd>42</dd></div>
+			<div><dt>Tracks</dt><dd>4</dd></div>
+			<div><dt>Attendees</dt><dd>450</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PLDFWDhImfPPg" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title text-center mb-4"><span class="kn-pill">Keynote</span>Ten years of Kubernetes lessons, in one binary</h1>
+    <p class="talk-line aeo-hidden">Talk by Miko Pawlikowski (Reliaburger) at SREday Amsterdam 2026 Q4, November 2, 2026, Amsterdam.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Miko Pawlikowski.webp?v=d21b70c96a" class="card-img-top rounded-0" alt="Miko Pawlikowski"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/mikolajpawlikowski/" aria-label="Miko Pawlikowski on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Miko Pawlikowski</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Reliaburger</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> All right. Good morning, everybody. how is, how is the day going so far? Good? Good morning. Good morning. How is everybody doing? Okay. Not enough coffee. this is the last keynote session, right? so we're going to take a break afterwards. Don't worry about it. My name is Miko. this is my little brother. we spoke to you before. a little show of hands. So who is here working in SRE-related role? Okay, so that's probably two-thirds. What about platform? What about both at the same time? Okay, so maybe easier. Who is not in a platform or SRE engineering? Are you product? Yeah.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=41" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:41</a> Product. Here? Vulnerability. Vulnerability, okay. Observability, I guess could be- Observability. Yeah, you're, you're platform in my eyes. in the same thing. So this, is gonna be a little bit weird. Hopefully, you guys like burgers. I'm here to talk to you about our latest project. This is an open source initiative that has currently one and a half contributors. you can get involved later. and it's basically been a little bit of a, focus for me for the last sort of nine to 12 months, and I wanted to share with you and, you know, figure out what you are thinking. Why does the burger exist? this is because my life has been way more complicated than it needed to be since roughly 2015.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=85" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:25</a> for those of you who are not, like, on a fully managed platform and are managing your own Kubernetes… Show of hands, who's managing their own Kubernetes? Okay, so about, like, 25%. is everybody else just managing, paying someone to do it, or has another team that does it for them? First one or the second? Fir-fir- paying someone to do it? Okay. For those of you who made poor life choices and, and, just like me, ended up running Kubernetes, there is a lot of layers, and the complexity creeps on, and it just, does something to your brain, right? It starts easy enough. You install Ubuntu, you install the packages, to, to get your kubelet running. Immediately, you realize, oh, actually, I need a CNI as well, so you have to make a choice.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=129" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:09</a> Do I go with something like Flannel or do I need Cilium because I need the features, and I add another 2,000 lines of YAML just to dis, dis- install the thing. Then I want to access my thing, so I need an ingress. Which ingress do I choose? Do I d- go Traefik? Do I… I can't use NGINX anymore because it's been deprecated. before I can even use it, I need something that's going to generate certificates for me, so I go install Cert Manager. before I know, it's been weeks or maybe months. Then I need metrics, right? So I go and install maybe Prometheus, maybe Thanos, something like that. I need Grafana, maybe Loki. How do I even manage all of that? How do my clients, deploy apps? I install Argo CD. And before I know it, life is very complicated, and I haven't even deployed a real app yet because I can only access Docker Hub at the moment, so I need, like, image registry.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=179" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:59</a> Maybe I do Harbor, maybe I install Artifactory. It's a lot, right? Is anybody feeling the same way too about that? Yeah, there, yeah. Tired faces, a, a little depressed. welcome to, to, to this world. So in this sort of half an hour that we've got together, I want to do, g- go with you through these four steps. One is the problem I'm trying to boil down to, like, the four f- four worst things about my life, and share with you publicly. Then the prescription, what better can look like. what gen AI actually does to the thing that turns it into… from something that would be nice to have to something that actually exists today, and we can all contribute to that.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=222" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:42</a> And then how to get involved and how to get started. But before that, who is this guy? Well, other than my clearly charming smile, why would you listen to me, right? so I mentioned 2015. 2015 was, a fateful year for me because, I started on a new project where I was at Bloomberg. We're building a platform for quants. They wanted to deploy a function, write a Python function, and they didn't want to do any of the deployment and managing logs, metrics, any of that. So we needed a runtime, and back then, there was this brand-new thing called Kubernetes. I was unlucky enough that literally down the street from the office, I saw a poster for the first KubeCon in, in London, in March 2016. We evaluated that, and on the right is what my life started being soon afterwards.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=269" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:29</a> fast-forward 10 plus years later and, I've run a bunch of teams doing a lot of weird things with platforms, running Kubernetes as a service, doing my fair share of upgrades that turn into outages and, you know, I've got night- nightmares in YAML. Anybody nightmares in YAML? There you go. Death by YAML. So, I also wrote a book on chaos engineering, you might have seen it, by Manning. if you are into this chaos engineering kind of stuff and testing, do come talk to me about it. I can go all day. So, Kubernetes: The Bad Parts. no, that, that, that's a inside joke. Do you remember the JavaScript: The Good Parts book? Yeah, this is roughly the same. So, I mentioned all the things that you need to do to make a cluster even happen t- in the first place, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=316" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:16</a> But that's not stopping there. to deploy a Hello World, you basically need, like, a dozen things that are now living in your brain. They all have their YAML descriptors. They all have the YAML indentation to deal with. In a deployment, that creates a replica set that has a pod. Pods are immutable, they just disappear when you do things. you need a service, you need endpoints, you need all kinds of things just to make a simple thing happen, which is the learning curve, scar number one. Scar m- scar number two is going deeper, because all of this happens before you even installed any third-party thing, any CRD anything, right? Then turns out that a vanilla Kubernetes doesn't do anything other than CNI that's lacking.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=359" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">5:59</a> you still need a whole bunch of things on top of that, and as you go down… is this big enough to see? as you go down, you know, your beard grows longer, your, your, your, your waistline expands, and, you slowly get, more and more depressed, right? people bring up… Is there anybody who hasn't seen the CNCF landscape lately? Yeah, well, it looks like this. and people use it as an example to show how alive the Kubernetes ecosystem is, and that's true. But also, at the same time, it's true that it's just ridiculous. Like, if you need to do anything, you have to make so many choices, and there are so many, you know, lovely vendors, who do things, that you need to do. But the mental burden of all of that, and the amount of learning curve that you have to, start with is, is, is just getting worse and worse every year.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=410" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:50</a> So that's scar number two. Scar number three, my personal pet peeve is the, the, control plane. The fact that we're talking about running everything as cattle, and then we have pets for the actual Kubernetes cluster. if you're running on bare metal, you always have to choose whether you sacrifice boxes to just run the control plane, or whether you run payloads on them, which kind of defeats the purpose of having isolated, pets in the first place. So more on that later. Just keep in mind, scar number three. And scar number four is the archeology. Every time something breaks, I need to go… I need to make a mental map of all the things that might be involved, and then I have to check them one by one.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=453" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:33</a> These are independent, subsystems that have their own life cycle, their own tooling, their own everything. Hello. and… Sorry It's always network, right? There you go, the guy knows it. but if on rare occasion it's not DNS, it can be NFV, right? And your mileage, mileage will vary because maybe you don't have kube-proxy, maybe you're using, Cilium, you might not be using iptables at all, the CNI logs might be somewhere that you don't have access, and stuff like that. It's just a lot. So before I can answer what-- why A can't talk to B, I need to do a whole bunch of troubleshooting archeology and, you know, it gets sad, you know, in the evenings, at night.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=496" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:16</a> So, I've spent probably a good decade whining about that at various conferences. you know, it's good to have your own conference, your, your kind of hostage audience. but it would also be good to do something about that, right? So I spent a long time thinking about what better would look like, and I came up with a, with a few ideas that we're basically trying out with Reliaburger now to see, how this could behave and what your life could be like if the implementation wasn't a bottleneck anymore, and now the ideas are the bottlenecks. This is what Reliaburger tries to be like. It's one binary… Well, it was the initial slogan because initially Relish and Bun, Relish is the CLI and Bun is the agent, were a single binary.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=541" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:01</a> Now it's two binaries, but, it's still a few. Batteries included. And we've got all of the subsystems here that I'm gonna talk briefly about, one by one Are part of bun. So we've got the mustard, meat. Yes, all, everything is named after burgers. this is to make you hungry. the gossip and scheduler. Gossip is, a way of knowing… for each node of, in the cluster to know, about the state of every other node in the cluster. I'll talk about this briefly. This is following the SWIM, paper. Anybody hasn't read the SWIM paper? Okay. Anybody has read about the SWIM paper? Okay, two, two hands. Okay, so we'll cover that in a second. But we've got everything.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=584" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:44</a> Onion does the service discovery. Wrapper is the built-in ingress. Sesame, does the certificates. Pickle is a built, built-in, in image registry that you can push things into. Mayo and Ketchup aggregate metrics and logs using Parquet files right out of the box. lettuce.gitops does GitOps, and Brioche is a web dashboard. So all the things that I mentioned initially are built into the same, package, so that you get the 80% of the experience of the 20% of the, complexity. What does that look like in practice? we came up with a new, basically heavily Kubernetes inspired, removing all the things that we didn't like about it. So instead of YAML, we do TOML because it's all written in Rust, and it's sacrilege to not do TOML in Rust.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=628" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:28</a> And also because, by doing TOML, you remove the most annoying thing about doing YAML, which is how much indentation did I have? So this is a Hello World, in, in, Reliaburger in TOML, built-in. So we've got an image with a few replicas exposing a port that has limits, and required memory. It does health checks, it has an ingress, and it auto-scales, and all you need to do is, basically deploy this. For the scar number three, these are the three layers, and I think this is one of the few actually smart ideas in here. it's, Reliaburger is using Raft, just like etcd. And the problem with Raft is that it, doesn't really scale beyond, like, maybe five or seven nodes.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=672" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:12</a> So Re-Reliaburger has two layers of, reaching the consensus. We've got the Raft council that defaults to three to seven nodes, and defaults to seven if you have enough. That does the usual leader election and every change to state goes through that, just like in etcd. But, in order to scale beyond, you know, just a few nodes, we're using a gossip, which is impla-i-implementation of SWIM, to basically spread out the knowledge and the decisions that Raft does in a log N time between the nodes, which allows us to basically design the whole thing to work with up to ten thousand nodes and converge very quickly. and then on top of that, the reporting doesn't go through, the same channel.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=718" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:58</a> Mustard Gossip relies on the fact that, the info-- the, the packets are small, and they run through UDP. I-I'm gonna talk about this in a second. but the reporting on what is actually running goes independently of that, with much more detail. So we've got like the three layers of reporting, the, the Raft council, and the SWIM protocol, to kind of cover all of the use cases where, the, the needs are different. a brief SWIM thing. It's really nice because it's one of those papers that you can read and then look smart at the Christmas dinner, and actually, like, three pages. So the way it works is that you… every node just picks a, a random other node to ping, and, on a configurable timeout.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=761" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:41</a> So we pick default, half a second, and then every node picks every other node. If, they get a ping back, all good, everybody's alive. If they don't, the smart thing about SWIM is that it introduces the extra ask. It c- takes three other random nodes and asks, "Hey, from your point of view, is that node alive or not?" If it gets responses from them, then great. That means that some route somewhere didn't work, but the node is alive. However, if it doesn't, it puts it in suspect mode, and there's a timeout, to object, where the node can reply to a message, from other nodes, saying, "Hey, I'm not suspect. I'm alive." so you fix the state, and if it doesn't, then it's dead. So it can be explained to, you know, a, a golden retriever.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=806" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:26</a> it's quite, quite simple, and the nice property is the log of N, rounds, to, converge the entire cluster. So log of, ten thousand for, for, for a big cluster, the maximum that we're designing for. another property, I was complaining about the, the, control plane being a pet. They're no longer pets. every node can become a part of the council. the council is stable so that once it's elected, it doesn't change. But if a node goes down and it doesn't come back quickly enough, you lost it, a regular worker can be, proposed to be part of the council, and then it can be e- elected l- leader as well. So basically, if in the middle of the night you get, a page and you no- lo-lost some part of your node, as long as you don't lose quorum, you'll be able to automatically recover.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=858" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:18</a> So the, the control plane is no longer, treated any different from everybody else. I hate the CNI as you may have picked up. So another, idea that we introduced in, Burger, and this fixes the scar number four, where it's always DNS, but when it's not, it's, it's bad. There's no CNI. So, we picked ideas from both the original Borg, and Kubernetes and kind of mixed them up a little bit. We're using eBPF to basically implement, transparent, Routing from the point of view of the application with just two hooks. So the way it works is, if I am, an application and I want to talk to, let's say, my Redis database, I go and I do the normal DNS resolution, which is captured by Reliaburger and resolves to a made-up IP, in the localhost range.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=910" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:10</a> And then the other hook, is when you connect to it, instead of connecting to the actual, you know, to this made-up IP which wouldn't work, it does the eBPF, mapping to one of the healthy backends. So Reliaburger keeps track of all the healthy backends for Redis, and it updates in real time on every node a map, in eBPF that, then is used to basically give that connection transparently. So from the point of view of the application, it's using this fake address. But under the hood, it's actually routed to one of the nodes that runs it, and we do the host port mapping on the node as well. So it just gets like a random, port from a range on the node, and it gets routed, independently.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=956" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:56</a> And this also gives us the, opportunity to do both the firewalling in case the namespace shouldn't be allowed to talk to, ports in the other namespace, as well as injecting defaults. So this has built-in chaos engineering Where you can say things, okay, every time I talk to Redis now, I would like to see what happens if that gets ever slow. For example, inject three hundred milliseconds latency. Very random example that you can see, on the, reliaburger.com demo, on the, on the website. So it does the reco- discovery, firewalling, and all the chaos tooling with basically three hundred lines of, eBPF C, at the same time. And gets rid of the most annoying to troubleshoot thing, which is the CNI. There is a whole lot of other things, but I only got about ten minutes left.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=1003" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:43</a> So the two things I wanted to highlight is that because of the fact that everything's built into the same thing, we can implement things like Relish What the Fuck, which basically takes an immediate look at the entire cluster and points out anything that looks dodgy. If there is an app that can't talk to something else, if CPU is out of whack, if, you know, any of the components are not responding, you get a single pane of glass view right of, right off the bat. And the Relish Trace is, the equivalent, s- specifically designed to answer that question, A can't talk to B, tell me what happened without any extra tooling. you basically give it an app and you say, "Can I talk to that other app with dash dash to?"</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=1047" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:27</a> And it goes through the entire stack for you, in a couple of seconds. So it checks the DNS that that route is working. Then it resolves the, the virtual IPs that I mentioned, looks up the map on the nodes to verify that everything is seen as healthy. checks the firewall state, checks for any active faults in case, you know, you're doing any chaos engineering, automatically and you forgot, it will, point it out. And then at the end, it does a real TCP probe between them to, to prove that it worked or not. And you get that out of the box, for free. What it doesn't do, and this is by design because it was in- it would introduce an awful lot of complexity, there's no CRDs, there's no operators, there's no Helm. there we go.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=1090" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:10</a> With TOML, you kind of don't really need Helm, for most part anyway. There's no service mesh. At the moment, there are no distributed volumes, so all the apps that you want to run, if they are stateful, they're going to have to run in a high availability frame where if one of them loses the state, it can be recovered from other copies. there's no overlay network, it doesn't run on Windows, and there's no IPv6 at the moment. if you need IPv6, come talk to me. what exists today? so we are at, version 0.2 prototype. 0.1 landed in September, and this was basically the MVP. But it's a fat MVP. So you can get a new cluster under five minutes. it go- does the auto-updates as well, a bit like your iPhone app.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=1134" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:54</a> it has the oper- it has the fu- functionality to do the au- updates automatically and roll back if they break. it can run the stateless apps, with the, with the caveat of not having any distributed storage, and it has the built-in metrics, logs, and chaos engineering right into it. So you start the app, and you get all the toolings right out of the box. last month, last month, yes, October, we, worked on the jobs. So one of the annoying things about Kubernetes is that jobs are pretty heavy. So if you need to do something that does, you know, like hundreds, thousands of jobs a day, you typically need to go and install another tool that's gonna have another laye- layer of abstraction on top of that. Reliaburger comes with a very lightweight, way of doing a lot of jobs, quickly.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=1180" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:40</a> It's, the 2 billion comes basically from, the test cluster that you get, when you install it with three VMs on your MacBook. But the point is basically that it's, reaching roughly 30, 40% of the maximum, number of processes that you could start in the VMs. So the overhead of scheduling is quite low, and you can do a lot of them. So you don't have to kind of choose between do I run apps or do I run batch jobs, as long as you can express them In a way that can be batched, it can do a lot of them. and then the next one coming up this month is skipping the OS install and shipping directly netbootable images that you can go from bare metal or VM directly into a cluster, with upgrading, the OS layer as well, so that the CVEs that, seem to be coming, left and right now, have fewer things to hit for you.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=1232" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:32</a> and you don't have to upgrade your Ubuntu underneath all the time. So this is that. And then for, rest of the year, we'll be shipping running KVM VMs that are gonna be scheduled exactly the same way that containers are for the use cases where you need to have an app that, you know, is fully isolated, live migrations when a live app can be moved onto a different host, and, GPU scheduling and a bunch of goodies for serving and training LLMs because, you know, that's all we're doing right now. I wanted to talk a little bit about Claude, my imaginary friend, because this is really what made a difference. I've been thinking about it for best part of ten years and but, it was just completely unrealistic to implement something like this, by, you know, one or two people.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=1278" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:18</a> So I went through basically this this year. January, February, March, we were iterating on the design. So I got all my colleagues and all my virtual friends from Claude, from Anthropic rather, to help out with the design. April to September was when the models, in my opinion, started getting so good that you could, focus, your sh- shift your focus to the testing almost entirely. And September is when Opus 5.5 landed, and it's basically been running since twenty-four seven, because, the harness for testing has been in place and, it doesn't run out of quota that quickly, right? So I went through, I think… Does this ring a bell?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=1321" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:01</a> Has everybody gone through r- roughly the same mental work when you first try to review everything and you realize that you're the bottleneck very quickly? Then you start scanning things, then you realize, okay, this is not sustainable. So you start looking mainly at the test and iterating on the test, and then you just focus on the end-to-end because, you know, you're human. Does anybody relate to that? Okay, three guys. Okay, everybody else is still reviewing everything, right? Okay. Yeah, I thought so. so reviewing got tiring. I think this is basically my, my, my biggest takeaway from, from this year. It hasn't settled, and I expect this is going to be something that we just have to learn to live with.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=1363" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:43</a> my brain doesn't like reviewing the code in these frequencies, and I, I don't know if I w- will ever adapt. So a few things that I think are worth taking away. Lessons. One is that now that the implementation has gotten so much cheaper, there's really no excuse for you to not spend the majority of your time on the iterating on the design, right? I think this is like everybody kind of discovers this in- independently, but it is a mental leap. It feels shit to not do the implementation and the, the, the, the nice bits yourself, but I think this is the only way, around it. Obviously, you know, everybody wants, Opus implement GT, GTA 6 and make no mistakes, and makes for great demos. But from my, what I observed, the, the strong engineers who really know what they're doing, and they can actually focus the 90% of the time on what is being built and focus a little bit less on how the implementation works as long as the testing is in place well, that seems to be working very well.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=1420" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:40</a> So, when people say testing, I think for a lot of people that means like unit testing, maybe property testing. This is a lot of text, so I- I'll go quickly so that you don't have enough time to read it. But the point I'm trying to make here, and I, I'm gonna put the slides in the chat afterwards, is that you can- Now reasonably go much further down the stack, down the rabbit hole of what kind of testing you can do in a unit of time, right? The things that we now have to take for granted, like unit tests, you know, LLM is very good at writing a lot of useless unit tests, so the, the challenge really is to pick those up. But, you know, doc tests, obviously the linting coverage, stuff like that, dependency flag checks, all of this is now something that Claude just does in a loop and, and does a pretty good job of it.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=1467" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:27</a> But then you can focus on all the other things, right? So in the case of Reliaburger, we've got a lot of interesting things that need to happen on actual, you know, live things, you know. You've got the Linux runtime, we've got the crash re-recovery when we just kill things, the multi-node clusters that actually are a part of the CI now. The soft upgrade that I mentioned, needs to work is to, needs to roll back and, adding that to just the test coverage means that you catch, catch it much, much earlier. The benchmarks, all of that good stuff, right? And then you go further. You can go and you can finally do the fuzzing that you heard about and maybe don't have time to actually go and do, right? You can do, you know, for, for Reliaburger, we do all kinds of power cuts to prove that if mid-upgrade you lose power, it either rolls back or, or recovers.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=1515" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:15</a> We can do simulated hollow nodes when we can, we don't have, you know, actual budget for this so to, to… in order to prove that it works with a couple thousand nodes, you can do that kind of stuff. this also comes with the test suites built in, so you just need reli- Relish test-- chaos, and it runs a suite of chaos tests, killing all kinds of things, partitioning, et cetera, et cetera. And, I think my favorite like final stage so far that we've got to is the soaking, because once it all passes and it all looks green, there's still plenty of stuff that can go wrong and that is harder to detect. So for example, for the releases here, we run eight-hour and twenty-four-hour soaks of the release candidate. And then we've got a harness that tracks how much memory is being used to see whether it's trending up.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=1562" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:02</a> there's a lot of load running through that. Whether there's like, you know, more subtle things that will bite you, but are very hard to, to catch with all, you know, with, kind of earlier, earlier in the stack. So moving on from that, the final rule, fight the complexity creep. I think this is one-- like, my main gripe now is that it's very easy now to say yes to complexity, and it's probably the hardest bit to push, push back on, right? Just like a new hotshot grad used to introduce all kinds of things. this is still something that actively needs to be managed. But if you do, you can do very well. So shout out to Rust ecosystem. the vast majority of things we didn't have to write. the, the libs are amazing.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=1604" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:44</a> You know, Rust, Raft itself is, is just off the shelf. We did have to write a few other things. the SWIM protocol we wrote because, we needed custom behavior, to optimize things, but it's a very small implementation. The scheduler, the eBPF program, and basically all the glue of all of that together is really what is, Reliaburger today. It's about two hundred thousand lines of Rust, unfortunately. trying to find ways to reduce that and then another two hundred thousand lines of testing, which is even harder to reduce now that they do exist. What did it cost? it all ran on Claude subscription, on my personal laptop for the first nine months, which is just kind of ridiculous, how much value, you can get of that and serves to illustrate that this is really, I think, the world that we live in now.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=1649" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">27:29</a> That this is the cheap part now. Knowing what to build and what to not, not to build and how to steer it is the expensive one. And we do live in this weird, unique world where, you know, the bottlenecks moved and then, do you guys know this guy, the Ruby on Rail guy? He made the news last, last month being very, very interesting on stage. But, his point really was that he designed Ruby on Rails to be nice to the developer. It no longer really matters. Now Rust is the best, language to use for that kind of stuff because the LLMs do very well with it, and you are going to be looking at it less and less. So the more feedback, the compiler can give you, the better. if you haven't watched that, it, it's funny.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=1693" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">28:13</a> The guy gets really intense, and it kind of divided Reddit into two camps of those who say this is the gospel and those who don't. For more old school people, this is, the latest from Linus basically, I think for people who say AI tooling, you shouldn't be doing that, it's not real work, it's not real coding, just send them that. I think it covers that. It's a very weird transition, and it's very easy to kind of just run away with it and, and let it do whatever. But I think with the right harness and the right tooling, we are in a really amazing new world here. So if you would like to… If this piqued your interest, and this is, like, up your lane, and maybe you hate Kubernetes, there is a workshop that I'll be doing at 2:00, which is basically, come, let's install it on a laptop.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/1xmbI5dEnJs?t=1741" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">29:01</a> Let's kick the tires, see what it's like, and get some feedback from you. So I'll see you there. We'll be making, this is a, a burger, that's made of microservices, partly to ridicule the microservices, you know, over-engineered bits, but partly because I didn't realize Claude could find, you know, like, such a nice representation in the command line. So we'll be doing that. It's all on GitHub, so go to reliaburger.com, have a look. And this is only to run together class 25 minutes in three VMs that you can later check. my name is Miko and Mark, you're gonna see us talk about this. This is open source. We're not selling anything. Right now we're just trying to see whether we can do better than what we've done with Kubernetes and, come and help us with that. Thank you.</p></div></details>
+</div><!--//card-->
+          <div class="card-footer text-muted">
+            <ul class="social-list list-inline mb-0">
+              <li class="list-inline-item"><a  href="https://twitter.com/@mikopawlikowski"><i class="fab fa-twitter fa-fw"></i></a></li>
+              
+            </ul><!--//social-list-->
+          </div>
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>Before your first container hits production on Kubernetes you install a distro, a CNI, an ingress, cert-manager, Prometheus, Grafana, Loki, ArgoCD and Harbor. None of them is your app. 57% of Kubernetes users run more than 11 separate components, the control plane is a pet that needs restoring from backup at 3am, and "why can't A talk to B?" sends you through DNS, Endpoints, kube-proxy, iptables, CNI logs and NetworkPolicy.</p>
+<p>I have been evaluating, running and being paged for Kubernetes since 1.0 in late 2015, and I kept notes. This year I stopped complaining and built the thing: Reliaburger, a container orchestrator in Rust that ships scheduling, gossip membership, Raft, eBPF service discovery, ingress, mTLS, an image registry, metrics, logs, GitOps and chaos testing in one binary, driven by TOML. An app with health checks, ingress and autoscaling is twelve lines. There is no overlay network, no CNI and no kube-proxy: a name, a virtual IP and about 390 lines of C in the kernel.</p>
+<p>The talk covers the four scars and what Reliaburger does about each: apps instead of pods, a control plane that is elected rather than installed, SWIM gossip on one slide, and one connection from web to redis step by step. It also covers what it cost to build with Claude and Codex (200 hours and about a thousand pounds for roughly 220k lines of Rust), the rules that kept the models from doubling the codebase every week, the design we got wrong, and what Reliaburger deliberately does not do. Then a live demo, if the demo gods allow.</p>
+<p>It is 0.2.0, free and Apache 2.0. Download it, break it, tell me.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p><a href="https://www.linkedin.com/in/mikolajpawlikowski/">Miko Pawlikowski</a> has been running platform teams on top of Kubernetes since version 1.0, and has the scars to show for it. He is the author of <a href="https://www.manning.com/books/chaos-engineering">Chaos Engineering</a> (Manning) and of <a href="https://reliaburger.com/">Reliaburger</a>, a batteries-included container orchestrator written in Rust, along with the book <a href="https://github.com/reliaburger/reliaburger/tree/main/docs/book">Building Reliaburger</a> that documents how every subsystem was designed and built.</p></p>
+              </div>
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/1xmbI5dEnJs?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/1xmbI5dEnJs/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/1xmbI5dEnJs" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.ing.com/" target="_blank"><img src="../sponsors/ing.webp?v=1da170d645" style="--trim:35%" alt="ING"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://coralogix.com/" target="_blank"><img src="../sponsors/coralogix.webp?v=e823fcd01e" style="--trim:25%" alt="Coralogix"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://imply.io/" target="_blank"><img src="../sponsors/imply.webp?v=32ce340e5b" style="--trim:33%" alt="Imply"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://reliaburger.com/" target="_blank"><img src="../sponsors/reliaburger.webp?v=6b7d053a1c" style="--trim:7%" alt="Reliaburger"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.meetup.com/amsterdam-java-user-group/" target="_blank"><img src="../sponsors/jug-amsterdam.webp?v=5b6252af77" style="--trim:14%" alt="JUG Amsterdam"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK"><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU" checked><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

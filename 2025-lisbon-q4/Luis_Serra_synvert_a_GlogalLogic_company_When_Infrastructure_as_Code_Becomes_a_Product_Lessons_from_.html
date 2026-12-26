@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Luis Serra: When Infrastructure as Code Becomes a Product: Lessons from the Trenches | SREday Lisbon 2025 Q4</title>
+	<link rel="canonical" href="https://sreday.com/2025-lisbon-q4/Luis_Serra_synvert_a_GlogalLogic_company_When_Infrastructure_as_Code_Becomes_a_Product_Lessons_from_">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Luis Serra: When Infrastructure as Code Becomes a Product: Lessons from the Trenches | SREday Lisbon">
+	<meta property="og:description" content="Over the past two years, I’ve been part of building and maintaining a platform where Infrastructure as Code isn’t just a tool — it is the product. Along this journey, we’ve faced a unique set of...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2025-lisbon-q4/Luis_Serra_synvert_a_GlogalLogic_company_When_Infrastructure_as_Code_Becomes_a_Product_Lessons_from_">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/b0327f18843d6e54.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/b0327f18843d6e54.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Luis Serra: When Infrastructure as Code Becomes a Product: Lessons from the Trenches | SREday Lisbon">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Luis Serra: When Infrastructure as Code Becomes a Product: Lessons from the Trenches | SREday Lisbon">
+	<meta name="twitter:description" content="Over the past two years, I’ve been part of building and maintaining a platform where Infrastructure as Code isn’t just a tool — it is the product. Along this journey, we’ve faced a unique set of...">
+	<meta name="twitter:image" content="https://sreday.com/og/b0327f18843d6e54.jpg">
+	<meta name="twitter:image:alt" content="Luis Serra: When Infrastructure as Code Becomes a Product: Lessons from the Trenches | SREday Lisbon">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Over the past two years, I’ve been part of building and maintaining a platform where Infrastructure as Code isn’t just a tool — it is the product. Along this journey, we’ve faced a unique set of...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "When Infrastructure as Code Becomes a Product: Lessons from the Trenches",
+ "description": "Over the past two years, I’ve been part of building and maintaining a platform where Infrastructure as Code isn’t just a tool — it is the product. Along this journey, we’ve faced a unique set of challenges that go far beyond writing Terraform modules or defining cloud resources. This talk explores what happens when the abstractions created for scalability and flexibility begin to clash with user experience. From bridging the knowledge gap between the underlying technology and end users, to managing the complexity that comes with more configuration options, I’ll share what worked, what didn’t, and the lessons learned. We’ll also dive into one of the hardest aspects of maintaining large IaC systems: testing. How do you ensure reliability when every configuration combination can generate a different infrastructure outcome? And how can we build meaningful observability that focuses not only on infrastructure health, but also on giving users actionable insights to optimize performance and control costs? If you’re building or scaling a product powered by IaC, this talk provides a candid look at the trade-offs, challenges, and strategies to make your platform both powerful and user-friendly.",
+ "thumbnailUrl": [
+  "https://sreday.com/2025-lisbon-q4/teasers/Luis%20Serra.png",
+  "https://i.ytimg.com/vi/EBU1MXuB9wU/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/EBU1MXuB9wU",
+ "url": "https://sreday.com/2025-lisbon-q4/Luis_Serra_synvert_a_GlogalLogic_company_When_Infrastructure_as_Code_Becomes_a_Product_Lessons_from_.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2026-01-01T09:00:00+00:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2025-lisbon-q4/#event",
+  "name": "SREday Lisbon 2025 Q4",
+  "url": "https://sreday.com/2025-lisbon-q4/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "PagerDuty",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Lisbon",
+    "streetAddress": "PagerDuty, Alcântara, 1300-299 Lisbon, Portugal",
+    "addressCountry": "Portugal"
+   }
+  },
+  "startDate": "2025-11-27T09:30:00+00:00",
+  "endDate": "2025-11-27T16:00:00+00:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Luis Serra",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "synvert, a GlogalLogic company"
+   },
+   "sameAs": "https://www.linkedin.com/in/luis-fd-serra/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday Lisbon 2025 Q4"
+ ],
+ "transcript": "Thank you. I will try to make it as short as possible. I'm hungry as well. So let's do it. What I'm going to talk with you about today for the last two and a half years I have been working on a work on a project sorry. And basically we trust on data dog to be on data dog sorry on terraform to be our product at the end. Who ever thought about this that a module on Terraform can just be your own product? No one. Two, three, four. Come on. Just one more. Five. That's it. Okay. So, if you are delivering modules especially internally to our teams, you can look into them as products and they have their own challenges and to be honest with you, this talk is only I will just talk bad things about that. Okay. So, I will talk against my own work. But yeah, those are the lessons. Who am I? My name is Lucer. I'm a senior DevOps engineer at Sinver. I'm based in Liia. very easy to explain now that I'm in Portugal. Usually is very hard to do it. So let's do it. I want to keep it short the agenda for this meeting. So I'm going to do a little intro introduction or brief introduction about the product. So what is it? And then I'm going to cover these five challenges. So the knowledge gap, the growing complexity, the challenging testing optimization focus sorry and how we sell a solution or how difficult is then to sell a solution. Disclaimer there is no AI sorry but of course the title and the abstract was generated by AI. So it already fooled you. So what is a product? Okay, I've been working for a big car manufacturer. Okay. And we have a lot of teams and each one of those team has the very different requirements in terms of CI/CD setups. Okay. I'm talking about teams that are working or developing the infotainment of the car. Okay. infotainment on autonomous driving, climate control, ignition, battery management system and yeah, you can imagine all the pieces of software that you have in a car and each one of them has its own requirements, specific tools to work with this hardware or that controller. Okay. And we understood from the beginning that having just one team dealing with the CI/CD setups wasn't the best option. So when I see when I say CI/CD setups basically is GitLab runners. Okay, in this case and it was very clear for us that we if we want to empower the teams to be able to set up their own runners quickly and uniformally across all teams but at the same time at the same time having the opportunity to manage or to customize as they want we created this product okay that in in it's internal product but used by a lot of teams I will give you some numbers so it's a cloud-based solution so we trust on the AWS to provide does CI/CD setups at scale abstracts infrastructure when I you may ask but yeah Terraform is a infrastructure as code yes in but abstracts the majority of the infrastructure okay so they don't know where the runner is they don't know which account they are using they don't need to deal with VPC subnets connections EC elastic container services and all the other stuff it's flexible they are able to configure it as they wish as based on their demand and of course it's config configurable on their side that is the most important thing so at the end this is what we are delivering just let me quote this just a module okay I think it's visible for everyone yes even in the back so basically is a module where they just define some tags okay the name of the runner where they want to register to a group or to a project so in GitHub is like organization repres repository which executor type Linux or Windows which machines they want to use and some other configurations like how many jobs run per is and we are talking about so just another disclaimer we are talking about container rise and non-containerized workloads okay so it's not always containers here is sometimes is like heavy machines okay and they can control all these configurations on this module and for them it's okay it works okay so every time that they need a new runner with different configuration like a more powerful machine windows based one they just copy paste this adapt what they need and it's applied and it's been quite heavily used so we have now onboarded we already on boarded 55 around 55 teams okay they are spread across 50 different accounts we have 1.5 million jobs on average being executed on our renders every single month and we are talking about 1 million euros on cloud costs per month. Okay, if they request all the demand that they have configured at the moment, we are talking about I'm saying about because yeah when I took this screenshot this was the numbers but meanwhile new teams were on boarded, new renders were created but we are talking about a huge number of CPUs and memory. So what is the problems now? So if the teams are using and if they are happy what is the problem? The first one that we already did. So this is this product is already two and a half years old. Okay, almost three. And in the beginning we when we start to on import some of the teams we were able to control what was the knowledge on the team side. So they were at least aware how terraform works, how infrastructure as code works. But it's not true any longer. The teams evolved, the teams change and their setup are always changing. Okay? And you don't have it's not able we are not able to control the the skill set of everyone on their teams and we face this issue at the moment on one side we have who built the platform of the product. So me and my colleagues from the runners team as we call them we have the skills align we know how AWS works terraform works pecker works at least the bare minimal of course we have the creator's mind we have the full context of all the inputs how the logic works if they select NVME instance what should do but then we have the those other side those who actually use it the people that just go there copy paste the module and they want to have runners. That's it. Okay. And there is a gap, a clear gap on this set of skills. Okay. And if on our side the skills are quite strong or at least strong enough to work with it, as soon as we go into the team's directions, yeah, that knowledge just vanished. Okay. And at the end, this is what we have. So just a summary. So on our side we try to do that modular as possible. We try to support multicloud. We think that they will read the documentation but no what happens is like they are asking this why are there five variables just to get one VM or I just want to deploy one region or docs. Yeah of course I will just copy paste the module that is using that is being used and works and that's it. The second issue growing [clears throat] complexity making one module abstract and configurable as possible is very cool. I agree with you but it grows the complexity in terms of logic when you are trying to accommodate different use cases especially in terms of infrastructure the complexity of it grows. So when we are working on the product, okay, on the fleeting runners product is the name of it. We want to add as much features as possible, right? Because we know that there is different demands on all different teams and we think that along the way they will use it properly, right? They will update their runners. they will start to use new features, new inputs, new optimizations. But at the end, what we have is a reality check that they will not do it. They have a very configuration that they did one month, one year ago that works and they will replicate it over and over and over again just checking and just changing like tags and the type of instance and that's it. And I know that over the time you can increase the amount of features. Okay, the complexity can decrease some part of the times because you you evaluate this feature is not needed so I can remove it or there is another way to do it and perhaps I can refactor that part of the module and the complexity should be should increase but along the time so over the time sorry it will always follow the this curve. So many features bring means more complexity and then this is what we have. We once added a variable to support a very specific edge case for one team that another and before long our module has 60 inputs. This is what has happening so far and then what they will do the new users is yeah just copy the example and hope it works. Another problem when we are using infrastructure as codes as a product testing it it's quite hard you might you might say ah but you have so many tools you have you can l your module you can run unit tests yes we can but it's challenging because if you are increasing the amount of inputs of a module you are al also increasing the different use case or different scenarios Okay. So you need to test you you want to test or you will need to test all those different inputs if max of instance is one but then I can set like instance of 10. So all these different inputs and all the different behaviors based on the input value lead into different scenarios and we need to test them. It's expensive. So we are talking about infrastructure on the cloud and it can be quite expensive. So when I say expensive is for example on our module currently we have different operating systems. So we have Linux we are we support Linux and we support Windows both of them with two versions. If if the user select instance with NVME attached to it there is a different logic for it. So we mount that disk and we ensure that the GitLab runner uses it for performance purpose. So all these tests must be covered and at the end we are just deploying infrastructure on a cloud provider running our tests and of course then deleting everything but at the end it's expensive because the amount of scenarios amount the test suite is also growing. Life is different from test. So usually our test environments are ephemeral environments right we don't have anything. We spin up everything. We run our tests and then we destroy and the test just pass. But with what we have on the client side is not that what we have on the client side is a living infrastructure that will just perform a roll out on top of it. Right? If there is a new version of our module and there is we already got that there is there are some there are some issues here and there that we are not able to catch only or we are only able to catch sorry if we do this like we deploy an entire infrastructure using our latest module version and then we just roll out to for the new version because there are some issues like duplicated names that you might not get when you we are just deploying everything from scratch. and hidden problems. This comes from when we open our configuration as much as possible. I will give one example here. I think it's the best way to describe it. Like I said, if our users select an instance with NVME disk attached to it, we ensure that disk is mounted and is used. Okay. But there was a client that he wanted to he they were selecting an instance with four NVME discs and they were formatting all of them something like that from then mounting all of them as one disc using right zero okay and we didn't know that okay and we didn't know that so when a instance was being provisioned we have on our user script we are waiting for some service to become live and they weren't we are like what the hell is going on? Why these L checks are not working? Because the client under the hood they created MI with a Linux service to basically just stop this management stopped they stopped the docker engine also and they were doing their crazy stuff there and our script was like okay why is docker not running what the hell is going on so there is hidden problems that you will never be able to reproduce all of them because there is some open configurations on the user side that we will not be able to reproduce or accommodate on our test suite. And now optim optimization focus and I think this is the most s part of this talk who already heard listen something like this one terabyte one terab you can increase it right you can say you can be more polite and you can say 200 gigabytes of memory ah should be enough right who already did that come on no one said that ah come on you don't over provision of course that you will overpro because you don't want a call from pager at the middle of the night. You don't want and when you let your users or when you provide the capability of your users to accommodate infrastructure or to deploy infrastructure they will overprovision for sure. Okay. So we cannot delivery deliver them observability on a common way. Okay. because just delivering them metrics, logs and costs, they will never look into it. Okay, they will overprovision just for security purpose. They don't want to be messed. They will look into these graphs and say, \"Ah, yeah, it's fine. It's green. It's slow. I don't want I for me it's okay if my teams commit something. If and if the pipelines run, that's great for me. But s sur is not just re rev re sorry my English is no good re reliability what I said it's not good today it's also to make sure that our systems are working but with a fair price just had a talk about phob so what we need to do and in this case we are trusting on data dog it's not on spot yet but we are getting there so we are aggregating logs, metrics and costs. All right. And we are working our observability tool in a way to deliver not metrics and data to our users but opportunities. Okay. What they want to see is not a graph like how how much CPU consumption or memory consumption is that particular machine having but is what they want is this proper actions on their runners like this runner that you select the runner three improve the selected instance type because you select an instance with 200 GB of memory and like the last during the last one month all the pipelines that run on it spend like 10% So why are you using such a powerful machine? You know why? Because they just copy a module. They reproduce. They update the text and that's it. They didn't even take care of the instance that was selected there. So they want opportunity opportunities not CPU usage and that data another future. So you may ask okay so if you have so many problems what will be the future? So it's a product with just problems. No. So nowadays we are infrastructure as close-based solution, right? So we expose Terraform to them is when we on board a team, this is what they get. It's a repository with some Terraform that they can apply and we need to abstract it as soon as possible and we need to go into a product based solution. Now it's not defined yet. It could be like with a platform developer platform configuration file UI a whatever. Okay. What we need to do is the same way that nowadays terraform is abstracting AWS. Okay. The majority of AWS effort or infrastructure management ECS VPC and autoscaling groups auto templates all of that we need to take a step further and abstract the terraform part also. And now it's the now this is the current problem that that we have. We are talking about a big corporation okay a big enterprise and in big enterprises you need to sell this okay so good ideas are not just good you need to convince the people that decides that they are good and they will work and if they work they will be promoted. This is the life right? We can spend we can build the dream or sell the dream for this platform. So we can spend weeks abstracting terraform creating a very nice platform where they don't see nothing but yeah try to freaking push this into a massive enterprise. It's not just technical benefits that you need to talk about is also how you help people to grow on their career. And then when you convince them you will need will start the relay race. So it's I don't know if this is the right translation. Once you convince them you will need to start knocking at some doors architectural review with system architects. Then security wants a meeting to see if it's secure and what now is being exposed. Now finance will ask you like okay why it cost 3 cents an hour and then someone comes to you and say ah yeah but there was already a tool that I used in the company 10 years ago and then it's a pitch here there politics lot of politics okay and at the same point you spend more time selling the actual idea that they're just implementing and abstracting and fixing the problem to your clients and Then at the end, this is I know that now I'm getting off the track of SRE and I'm already getting it to management and yeah, whatever. You can make the coolest thing in the world. Okay, but if no one's approve it, it's just an idea stuck in a pull request request. I don't want to I want to include everyone from GitHub to GitLab. And then you will realize that just building a platform or a product is 50% code and 50% of what? AI. No diplomacy or bureaucracy. Okay. Especially in big corporations. And now you may ask but man why are you talking about this management Does it make any sense? Yeah it does because it also affects the gap that I talked in the beginning. It also affects the gap between the creators and users. We are not just fighting complexity in the codebase. We are fighting complexity in organization as well. Okay. So as a summary, I'm about to finish. This is just a summary about what I have been talking about. Validate use infrastructure as code to your idea. This works. It was very quick to iterate our product using infrastructure as code. We didn't start like creating a platform with a back end and no infrastructure is cool. Just terraform it work. clients are using. There are a lot of jobs being executed there. Guide end users. Create volates in front up front. Create templates. We already know that not all of them will have the same knowledge as you think. So we can guide them as as much as possible. Once you approve your idea and once you say that okay this is a valuable thing for my enterprise or for my company, abstract it as soon as possible. And this is where we are at the moment. Okay. So thinking how we will abstract terraform or infrastructure code but in this case sell it. Yeah, prepare yourself if you we are talking about not just a big company. It's harder on a big company but even in a smaller company will just say to your boss, yeah, this is what you want. You don't know but trust me this is what you want and then enjoy the ride. Basically share your thoughts, share your learnings. This is basically what I'm doing here in front of you today. Okay, as every single good presentation, it start it ends with a QR code of course. Okay, what is there? I don't know. probably seen invert my social media. I don't have Tinder because if I had it was there but yeah feel free to ask me anything. Do we have do we have to ask one question? >> One question. >> Yes. I was expecting that QR code like to be regrow or something for her. >> Okay. It was the first person. So you get the question. >> It's me again. So my question is quite simple. So you have around 60 inputs, right? We have more that's this is just an example. Yeah. >> Yeah. So the suggestion in ter in in a kind of a question why not using AI >> that's a good >> do automate those the right questions to generate inputs >> your customers because >> okay I understand it's too many inputs the customers don't know how things work they don't know what they need and that kind of stuff but if you generate the script do the right question for the customers collect the metrics you have about the customers and automate that configuration for the customer. So you mix the best of the world. >> Yeah. So for sure uh the solution that will be developed it must be it must have AI in front of it for sure. >> That's already our conversation with the stakeholders or who decide this not stakeholders but who decides this. So we have a very good commentation right what what is the purpose of an input most probably and I'm saying most probably because yeah th"
+}</script>
+	
+
+<meta name="build" content="b571f9da938b">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low" data-brand="sreday" data-city="lisbon" data-3d="on" style="--e1:15.01;--e2:8.79">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/lisbon/0.webp?v=8dae09f0d5" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/lisbon/1.webp?v=b89ce98b99" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/lisbon/2.webp?v=045d8f7391" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/lisbon/3.webp?v=260c2456d2" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/lisbon/4.webp?v=30edb40294" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/lisbon/5.webp?v=6ab751693e" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday Lisbon: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">PagerDuty,</span> <span class="hx-at">Lisbon, Portugal</span></p>
+		<p class="hx-sub">November 27 2025</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/lisbon/lisbon.bin?v=ee6a01869a"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Day</dt><dd>1</dd></div>
+			<div><dt>Speakers</dt><dd>14</dd></div>
+			<div><dt>Track</dt><dd>1</dd></div>
+			<div><dt>Attendees</dt><dd>70</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK5JNve8AhlTkKU_9rTsq-Of" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title is-mid text-center mb-4">When Infrastructure as Code Becomes a Product: Lessons from the Trenches</h1>
+    <p class="talk-line aeo-hidden">Talk by Luis Serra (synvert, a GlogalLogic company) at SREday Lisbon 2025 Q4, November 27, 2025, Lisbon.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Luis Serra.webp?v=b707a34917" class="card-img-top rounded-0" alt="Luis Serra"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/luis-fd-serra/" aria-label="Luis Serra on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Luis Serra</h5>
+            <div class="card-text mb-3">
+              <div class="meta">synvert, a GlogalLogic company</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> Thank you. I will try to make it as short as possible. I'm hungry as well. So let's do it. What I'm going to talk with you about today for the last two and a half years I have been working on a work on a project sorry. And basically we trust on data dog to be on data dog sorry on terraform to be our product at the end. Who ever thought about this that a module on Terraform can just be your own product? No one. Two, three, four. Come on. Just one more. Five. That's it. Okay. So, if you are delivering modules especially internally to our teams, you can look into them as products and they have their own challenges and to be honest with you, this talk is only I will just talk bad things about that. Okay. So, I will talk against my own work. But yeah, those are the lessons. Who am I? My name is Lucer. I'm a senior DevOps engineer at Sinver. I'm based in Liia. very easy to explain now that I'm in Portugal.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=60" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:00</a> Usually is very hard to do it. So let's do it. I want to keep it short the agenda for this meeting. So I'm going to do a little intro introduction or brief introduction about the product. So what is it? And then I'm going to cover these five challenges. So the knowledge gap, the growing complexity, the challenging testing optimization focus sorry and how we sell a solution or how difficult is then to sell a solution. Disclaimer there is no AI sorry but of course the title and the abstract was generated by AI. So it already fooled you. So what is a product? Okay, I've been working for a big car manufacturer.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=104" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:44</a> Okay. And we have a lot of teams and each one of those team has the very different requirements in terms of CI/CD setups. Okay. I'm talking about teams that are working or developing the infotainment of the car. Okay. infotainment on autonomous driving, climate control, ignition, battery management system and yeah, you can imagine all the pieces of software that you have in a car and each one of them has its own requirements, specific tools to work with this hardware or that controller. Okay. And we understood from the beginning that having just one team dealing with the CI/CD setups wasn't the best option. So when I see when I say CI/CD setups basically is GitLab runners. Okay, in this case and it was very clear for us that we if we want to empower the teams to be able to set up their own runners quickly and uniformally across all teams but at the same time at the same time having the opportunity to manage or to customize as they want we created this product okay that in in it's internal product but used by a lot of teams I will give you some numbers so it's a cloud-based solution so we trust on the AWS to provide does CI/CD setups at scale abstracts infrastructure when I you may ask but yeah Terraform is a infrastructure as code yes in but abstracts the majority of the infrastructure okay so they don't know where the runner is they don't know which account they are using they don't</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=197" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:17</a> need to deal with VPC subnets connections EC elastic container services and all the other stuff it's flexible they are able to configure it as they wish as based on their demand and of course it's config configurable on their side that is the most important thing so at the end this is what we are delivering just let me quote this just a module okay I think it's visible for everyone yes even in the back so basically is a module where they just define some tags okay the name of the runner where they want to register to a group or to a project so in GitHub is like organization repres repository which executor type Linux or Windows which machines they want to use and some other configurations like how many jobs run per is and we are talking about so just another disclaimer we are talking about container rise and non-containerized workloads okay so it's not always containers here is sometimes is like heavy machines okay and they can control all these configurations on this module and for them it's okay it works okay so every time that they need a new runner with different configuration like a more powerful machine windows based one they just copy paste this adapt what they need and it's applied and it's been quite heavily used so we have now onboarded we already on boarded 55 around 55 teams okay they are spread across 50 different accounts we have 1.5 million jobs on average being executed</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=289" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:49</a> on our renders every single month and we are talking about 1 million euros on cloud costs per month. Okay, if they request all the demand that they have configured at the moment, we are talking about I'm saying about because yeah when I took this screenshot this was the numbers but meanwhile new teams were on boarded, new renders were created but we are talking about a huge number of CPUs and memory. So what is the problems now? So if the teams are using and if they are happy what is the problem? The first one that we already did. So this is this product is already two and a half years old. Okay, almost three. And in the beginning we when we start to on import some of the teams we were able to control what was the knowledge on the team side. So they were at least aware how terraform works, how infrastructure as code works. But it's not true any longer. The teams evolved, the teams change and their setup are always changing. Okay? And you don't have it's not able we are not able to control the the skill set of everyone on their teams and we face this issue at the moment on one side we have who built the platform of the product. So me and my colleagues from the runners team as we call them we have the skills align we know how AWS works terraform works pecker works at least the bare minimal of course we have the creator's mind we have the full context of all the inputs how the logic works if they select NVME instance what should do but then we have</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=384" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:24</a> the those other side those who actually use it the people that just go there copy paste the module and they want to have runners. That's it. Okay. And there is a gap, a clear gap on this set of skills. Okay. And if on our side the skills are quite strong or at least strong enough to work with it, as soon as we go into the team's directions, yeah, that knowledge just vanished. Okay. And at the end, this is what we have. So just a summary. So on our side we try to do that modular as possible. We try to support multicloud. We think that they will read the documentation but no what happens is like they are asking this why are there five variables just to get one VM or I just want to deploy one region or docs. Yeah of course I will just copy paste the module that is using that is being used and works and that's it.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=449" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:29</a> The second issue growing [clears throat] complexity making one module abstract and configurable as possible is very cool. I agree with you but it grows the complexity in terms of logic when you are trying to accommodate different use cases especially in terms of infrastructure the complexity of it grows. So when we are working on the product, okay, on the fleeting runners product is the name of it. We want to add as much features as possible, right? Because we know that there is different demands on all different teams and we think that along the way they will use it properly, right? They will update their runners. they will start to use new features, new inputs, new optimizations. But at the end, what we have is a reality check that they will not do it. They have a very configuration that they did one month, one year ago that works and they will replicate it over and over and over again just checking and just changing like tags and the type of instance and that's it.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=522" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:42</a> And I know that over the time you can increase the amount of features. Okay, the complexity can decrease some part of the times because you you evaluate this feature is not needed so I can remove it or there is another way to do it and perhaps I can refactor that part of the module and the complexity should be should increase but along the time so over the time sorry it will always follow the this curve. So many features bring means more complexity and then this is what we have. We once added a variable to support a very specific edge case for one team that another and before long our module has 60 inputs. This is what has happening so far and then what they will do the new users is yeah just copy the example and hope it works.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=577" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:37</a> Another problem when we are using infrastructure as codes as a product testing it it's quite hard you might you might say ah but you have so many tools you have you can l your module you can run unit tests yes we can but it's challenging because if you are increasing the amount of inputs of a module you are al also increasing the different use case or different scenarios Okay. So you need to test you you want to test or you will need to test all those different inputs if max of instance is one but then I can set like instance of 10. So all these different inputs and all the different behaviors based on the input value lead into different scenarios and we need to test them.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=629" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:29</a> It's expensive. So we are talking about infrastructure on the cloud and it can be quite expensive. So when I say expensive is for example on our module currently we have different operating systems. So we have Linux we are we support Linux and we support Windows both of them with two versions. If if the user select instance with NVME attached to it there is a different logic for it. So we mount that disk and we ensure that the GitLab runner uses it for performance purpose. So all these tests must be covered and at the end we are just deploying infrastructure on a cloud provider running our tests and of course then deleting everything but at the end it's expensive because the amount of scenarios amount the test suite is also growing.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=676" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:16</a> Life is different from test. So usually our test environments are ephemeral environments right we don't have anything. We spin up everything. We run our tests and then we destroy and the test just pass. But with what we have on the client side is not that what we have on the client side is a living infrastructure that will just perform a roll out on top of it. Right? If there is a new version of our module and there is we already got that there is there are some there are some issues here and there that we are not able to catch only or we are only able to catch sorry if we do this like we deploy an entire infrastructure using our latest module version and then we just roll out to for the new version because there are some issues like duplicated names that you might not get when you we are just deploying everything from scratch.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=729" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:09</a> and hidden problems. This comes from when we open our configuration as much as possible. I will give one example here. I think it's the best way to describe it. Like I said, if our users select an instance with NVME disk attached to it, we ensure that disk is mounted and is used. Okay. But there was a client that he wanted to he they were selecting an instance with four NVME discs and they were formatting all of them something like that from then mounting all of them as one disc using right zero okay and we didn't know that okay and we didn't know that so when a instance was being provisioned we have on our user script we are waiting for some service to become live and they weren't we are like what the hell is going on? Why these L checks are not working? Because the client under the hood they created MI with a Linux service to basically just stop this management stopped they stopped the docker engine also and they were doing their crazy stuff there and our script was like okay why is docker not running what the hell is going on so there is hidden problems that you will never be able to reproduce all of them because there is some open configurations on the user side that we will not be able to reproduce or accommodate on our test suite.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=812" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:32</a> And now optim optimization focus and I think this is the most s part of this talk who already heard listen something like this one terabyte one terab you can increase it right you can say you can be more polite and you can say 200 gigabytes of memory ah should be enough right who already did that come on no one said that ah come on you don't over provision of course that you will overpro because you don't want a call from pager at the middle of the night. You don't want and when you let your users or when you provide the capability of your users to accommodate infrastructure or to deploy infrastructure they will overprovision for sure. Okay. So we cannot delivery deliver them observability on a common way. Okay. because just delivering them metrics, logs and costs, they will never look into it. Okay, they will overprovision just for security purpose.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=877" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:37</a> They don't want to be messed. They will look into these graphs and say, "Ah, yeah, it's fine. It's green. It's slow. I don't want I for me it's okay if my teams commit something. If and if the pipelines run, that's great for me. But s sur is not just re rev re sorry my English is no good re reliability what I said it's not good today it's also to make sure that our systems are working but with a fair price just had a talk about phob so what we need to do and in this case we are trusting on data dog it's not on spot yet but we are getting there so we are aggregating logs, metrics and costs. All right. And we are working our observability tool in a way to deliver not metrics and data to our users but opportunities. Okay. What they want to see is not a graph like how how much CPU consumption or memory consumption is that particular machine having but is what they want is this proper actions on their runners like this runner that you select the runner three improve the selected instance type because you select an instance with 200 GB of memory and like the last during the last one month all the pipelines that run on it spend like 10% So why are you using such a powerful machine? You know why?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=971" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:11</a> Because they just copy a module. They reproduce. They update the text and that's it. They didn't even take care of the instance that was selected there. So they want opportunity opportunities not CPU usage and that data another future. So you may ask okay so if you have so many problems what will be the future? So it's a product with just problems. No. So nowadays we are infrastructure as close-based solution, right? So we expose Terraform to them is when we on board a team, this is what they get. It's a repository with some Terraform that they can apply and we need to abstract it as soon as possible and we need to go into a product based solution. Now it's not defined yet. It could be like with a platform developer platform configuration file UI a whatever. Okay. What we need to do is the same way that nowadays terraform is abstracting AWS. Okay. The majority of AWS effort or infrastructure management ECS VPC and autoscaling groups auto templates all of that we need to take a step further and abstract the terraform part also.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=1048" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:28</a> And now it's the now this is the current problem that that we have. We are talking about a big corporation okay a big enterprise and in big enterprises you need to sell this okay so good ideas are not just good you need to convince the people that decides that they are good and they will work and if they work they will be promoted. This is the life right? We can spend we can build the dream or sell the dream for this platform. So we can spend weeks abstracting terraform creating a very nice platform where they don't see nothing but yeah try to freaking push this into a massive enterprise. It's not just technical benefits that you need to talk about is also how you help people to grow on their career.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=1104" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:24</a> And then when you convince them you will need will start the relay race. So it's I don't know if this is the right translation. Once you convince them you will need to start knocking at some doors architectural review with system architects. Then security wants a meeting to see if it's secure and what now is being exposed. Now finance will ask you like okay why it cost 3 cents an hour and then someone comes to you and say ah yeah but there was already a tool that I used in the company 10 years ago and then it's a pitch here there politics lot of politics okay and at the same point you spend more time selling the actual idea that they're just implementing and abstracting and fixing the problem to your clients and Then at the end, this is I know that now I'm getting off the track of SRE and I'm already getting it to management and yeah, whatever. You can make the coolest thing in the world. Okay, but if no one's approve it, it's just an idea stuck in a pull request request. I don't want to I want to include everyone from GitHub to GitLab. And then you will realize that just building a platform or a product is 50% code and 50% of what?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=1187" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:47</a> AI. No diplomacy or bureaucracy. Okay. Especially in big corporations. And now you may ask but man why are you talking about this management Does it make any sense? Yeah it does because it also affects the gap that I talked in the beginning. It also affects the gap between the creators and users. We are not just fighting complexity in the codebase. We are fighting complexity in organization as well. Okay. So as a summary, I'm about to finish. This is just a summary about what I have been talking about. Validate use infrastructure as code to your idea. This works. It was very quick to iterate our product using infrastructure as code. We didn't start like creating a platform with a back end and no infrastructure is cool. Just terraform it work. clients are using. There are a lot of jobs being executed there. Guide end users. Create volates in front up front. Create templates. We already know that not all of them will have the same knowledge as you think. So we can guide them as as much as possible.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=1261" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:01</a> Once you approve your idea and once you say that okay this is a valuable thing for my enterprise or for my company, abstract it as soon as possible. And this is where we are at the moment. Okay. So thinking how we will abstract terraform or infrastructure code but in this case sell it. Yeah, prepare yourself if you we are talking about not just a big company. It's harder on a big company but even in a smaller company will just say to your boss, yeah, this is what you want. You don't know but trust me this is what you want and then enjoy the ride. Basically share your thoughts, share your learnings. This is basically what I'm doing here in front of you today. Okay, as every single good presentation, it start it ends with a QR code of course. Okay, what is there? I don't know. probably seen invert my social media. I don't have Tinder because if I had it was there but yeah feel free to ask me anything. Do we have do we have to ask one question?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=1319" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:59</a> &gt;&gt; One question. &gt;&gt; Yes. I was expecting that QR code like to be regrow or something for her. &gt;&gt; Okay. It was the first person. So you get the question. &gt;&gt; It's me again. So my question is quite simple. So you have around 60 inputs, right? We have more that's this is just an example. Yeah. &gt;&gt; Yeah. So the suggestion in ter in in a kind of a question why not using AI &gt;&gt; that's a good &gt;&gt; do automate those the right questions to generate inputs &gt;&gt; your customers because &gt;&gt; okay I understand it's too many inputs the customers don't know how things work they don't know what they need and that kind of stuff but if you generate the script do the right question for the customers collect the metrics you have about the customers and automate that configuration for the customer. So you mix the best of the world.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=1378" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:58</a> &gt;&gt; Yeah. So for sure uh the solution that will be developed it must be it must have AI in front of it for sure. &gt;&gt; That's already our conversation with the stakeholders or who decide this not stakeholders but who decides this. So we have a very good commentation right what what is the purpose of an input most probably and I'm saying most probably because yeah this is a team decision we are still deciding what will be done AI will be there in front of it just digesting all the documentation that we have and on a very human way I need a runner for this to do this and that and automatically generating the configuration for them. Yeah, but we also want to we want to go in even further. We don't want to generate just them the configuration that they can just copy paste. That might be the first step.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/EBU1MXuB9wU?t=1430" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:50</a> Okay, we want to take a step further is this is I want a runner with these characteristics. It will apply and they don't need even need to see Terraform at the end. Crazy.</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>Over the past two years, I’ve been part of building and maintaining a platform where Infrastructure as Code isn’t just a tool — it is the product. Along this journey, we’ve faced a unique set of challenges that go far beyond writing Terraform modules or defining cloud resources.
+This talk explores what happens when the abstractions created for scalability and flexibility begin to clash with user experience. From bridging the knowledge gap between the underlying technology and end users, to managing the complexity that comes with more configuration options, I’ll share what worked, what didn’t, and the lessons learned.
+We’ll also dive into one of the hardest aspects of maintaining large IaC systems: testing. How do you ensure reliability when every configuration combination can generate a different infrastructure outcome? And how can we build meaningful observability that focuses not only on infrastructure health, but also on giving users actionable insights to optimize performance and control costs?
+If you’re building or scaling a product powered by IaC, this talk provides a candid look at the trade-offs, challenges, and strategies to make your platform both powerful and user-friendly.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p>Luis is passionate about the Cloud-Native ecosystem, with Kubernetes playing a central role in all the projects he has worked on. He continuously hones his skills in this area, exploring the CNCF landscape for innovative technologies that solve real-world challenges.
+Outside of work, Luis is committed to knowledge sharing. He has published several articles and is an active participant in multiple discussion groups, contributing to the wider DevOps community.</p></p>
+              </div>
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/EBU1MXuB9wU?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/EBU1MXuB9wU/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/EBU1MXuB9wU" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://careers.pagerduty.com/portugal" target="_blank"><img src="../sponsors/pagerduty.webp?v=6e224b8aea" style="--trim:37%" alt="PagerDuty"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.ilert.com/" target="_blank"><img src="../sponsors/ilert.webp?v=f21b5960c8" style="--trim:35%" alt="iLert"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://community.cncf.io/cloud-native-lisbon/" target="_blank"><img src="../sponsors/cloud native lisbon.webp?v=59d3d00a44" style="--trim:38%" alt="Cloud Native Lisbon"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.meetup.com/leiria-tech-talks/" target="_blank"><img src="../sponsors/leiria tech talks.webp?v=dd9541ee86" style="--trim:27%" alt="Leiria Tech Talks"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.meetup.com/devops-braga/" target="_blank"><img src="../sponsors/devops braga.webp?v=fc37a4fe9f" style="--trim:21%" alt="DevOps Braga"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.meetup.com/aws-porto-user-group/" target="_blank"><img src="../sponsors/aws porto.webp?v=7a7acec005" style="--trim:11%" alt="AWS Porto User Group"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://xgeeks.com/" target="_blank"><img src="../sponsors/synvert xgeeks.webp?v=b25f285dc8" style="--trim:31%" alt="synvert xgeeks"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.meetup.com/viseu-tech-talks/" target="_blank"><img src="../sponsors/viseu tech talks.webp?v=73e2ec217d" style="--trim:22%" alt="Viseu Tech Talks"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://community.cncf.io/cloud-native-porto/" target="_blank"><img src="../sponsors/cloud native porto.webp?v=aa71e0860c" style="--trim:6%" alt="Cloud Native Porto"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://community.cncf.io/events/details/cncf-kcd-porto-presents-kcd-porto-2025/" target="_blank"><img src="../sponsors/kcd porto.webp?v=b44ae934ad" style="--trim:15%" alt="KCD Porto"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.meetup.com/devops-lisbon/" target="_blank"><img src="../sponsors/devops lisbon.webp?v=5f477d6418" style="--trim:29%" alt="DevOps Lisbon"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.meetup.com/lisbon-genai-community/" target="_blank"><img src="../sponsors/lisbon genai community.webp?v=6658cb81c6" style="--trim:31%" alt="Lisbon GenAI Community"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK"><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU" checked><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

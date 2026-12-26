@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Leonid Yankulin: SLOs that Delight: Mastering Multi-Service SLO Calculations | SREday Redmond 2025 Q2</title>
+	<link rel="canonical" href="https://sreday.com/2025-redmond-q2/Leonid_Yankulin_Google_SLOs_that_Delight_Mastering_MultiService_SLO_Calculations">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Leonid Yankulin: SLOs that Delight: Mastering Multi-Service SLO Calculations | SREday Redmond">
+	<meta property="og:description" content="This talk is for DevOps and SRE engineers who are looking to optimize the number of SLOs in their system and find methods to manage a large number of various SLIs for their complex, multi-level...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2025-redmond-q2/Leonid_Yankulin_Google_SLOs_that_Delight_Mastering_MultiService_SLO_Calculations">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/939a5ba97fc8ff18.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/939a5ba97fc8ff18.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Leonid Yankulin: SLOs that Delight: Mastering Multi-Service SLO Calculations | SREday Redmond">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Leonid Yankulin: SLOs that Delight: Mastering Multi-Service SLO Calculations | SREday Redmond">
+	<meta name="twitter:description" content="This talk is for DevOps and SRE engineers who are looking to optimize the number of SLOs in their system and find methods to manage a large number of various SLIs for their complex, multi-level...">
+	<meta name="twitter:image" content="https://sreday.com/og/939a5ba97fc8ff18.jpg">
+	<meta name="twitter:image:alt" content="Leonid Yankulin: SLOs that Delight: Mastering Multi-Service SLO Calculations | SREday Redmond">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="This talk is for DevOps and SRE engineers who are looking to optimize the number of SLOs in their system and find methods to manage a large number of various SLIs for their complex, multi-level...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "SLOs that Delight: Mastering Multi-Service SLO Calculations",
+ "description": "This talk is for DevOps and SRE engineers who are looking to optimize the number of SLOs in their system and find methods to manage a large number of various SLIs for their complex, multi-level service architecture. The talk covers practical methods for calculating SLOs based on multiple SLIs and dependencies, including the reliability of third-party service providers and unknowns. Attendees are expected to be familiar with basic SRE principles and terminology. The talk includes some probability math. Overwhelmed by the complexity of managing SLOs across your microservices architecture? This talk provides DevOps and SRE engineers with actionable strategies for defining, calculating, and optimizing SLOs in systems with a large number of SLIs. We’ll explore practical techniques for: - SLO Targets: Right-guessing and improving your SLO goals. - SLO Optimization: Right-sizing the number of SLOs to ensure effective monitoring without unnecessary overhead. - SLO Composition: Mastering aggregation and other methods to derive meaningful SLOs from diverse SLIs. - Dependency Management: Incorporating the reliability of third-party services and unknowns into your SLO calculations. The talk will include some probability math to illustrate key concepts.",
+ "thumbnailUrl": [
+  "https://sreday.com/2025-redmond-q2/teasers/Leonid%20Yankulin.png",
+  "https://i.ytimg.com/vi/-xpr5dQPMNM/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/-xpr5dQPMNM",
+ "url": "https://sreday.com/2025-redmond-q2/Leonid_Yankulin_Google_SLOs_that_Delight_Mastering_MultiService_SLO_Calculations.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2025-05-19T09:00:00-08:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2025-redmond-q2/#event",
+  "name": "SREday Redmond 2025 Q2",
+  "url": "https://sreday.com/2025-redmond-q2/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Microsoft Reactor Redmond",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Redmond",
+    "streetAddress": "3709 157th Ave NE, Redmond, WA 98052, USA",
+    "addressCountry": "United States"
+   }
+  },
+  "startDate": "2025-04-14T10:00:00-08:00",
+  "endDate": "2025-04-14T16:00:00-08:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Leonid Yankulin",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Google"
+   },
+   "sameAs": "https://www.linkedin.com/in/minherz/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday Redmond 2025 Q2"
+ ],
+ "transcript": "Hello. This was supposed to be the last session. So I prepared a long rant about how good to see that everyone hold until the last moment. But okay. Anyway, I am glad that most of the people are still here. This is a s day, but most of the talks missed to talk about SLO except for the previous one. So my talk will be about SLO and I will do my best to leave some time at the end for the questions. I will be talking mostly about calculating SLO for systems with multiple dependencies. I will start with a very quick math refresh about probability not more than 2 minutes I promise. And at the end if we will have time I will speak about defining and calculating SLO for standalone systems. Before moving forward a couple of words about me. You can guess from the picture I worked for Google as a developer relation engineer for last three years. Before that I worked sometime in professional services. My main domain of focus in this role is the helping cloud developers and operators to improve their obser observability of their infrastructure and the workloads. So I'm not directly s but somehow related. I don't know if you read any books about SRA. There are three basic principles SRA defines. I'd like just to repeat briefly the second and the third one because in my opinion they directly influence how you work and with your SLO. So the second principle speaks about our monitoring does not define reliability our users do and by the users of course it doesn't mean human beings only our systems often behave as a users to other system other systems and behind this principle the main idea is that we need to meet our users expectations we don't need to strive to the perfection. Keep it simple. Keep your SLO as low as possible. Actually, it will save you much more time and money on development. The third principle says greater reliability requires greater alignment. It sounds a little cryptic at least to me. The however the idea here is that each time we try to increase our SLO each time we try to increase reliability of our systems to jump from 29ths to 3 9ths from 4 9ths to 5 9ths we are forced to increase a complexity of our system which again comes with a cost and at some point it may meet invisible demands especially if we speak about legacy For example, moving if we speak about availability, moving from 4 9ths to 5 9ths effectively means that for the 30 days, we need to decrease our downtime from 5 minutes to 26 seconds. Think about it for we spoke about some automations in the previous sessions but generally this time includes a time you need to identify there is a problem and even if the mitigation strategy for your system is a simple restart which takes I don't know ideally five 10 seconds maximum which is already pretty on the age of reality how many times you can do it during 26 seconds for 30 days. Such system impossible to implement with human interaction. You need to automate everything. People who try to implement automation in DevOps probably can to the complexity of the task and somehow I missed very important slide here. Did I? Okay. Interesting. So I wanted to address the topic of 100% goal. We actually in the famous ebook there is a statement saying that relability of 100% of zero down time does not exist. I wanted to brag about one service that I'm know for sure has a sale of 100%. But again I was told that working in Google means to be humble. So no spoiler that it is Google service. Okay. Now it's a law. I already said this law multiple times and I will continue using this term. When we speak about the solo, we basically mean a number measured in percentage in percents and this number effectively means a threshold which should not be crossed by our SLI which is a kind of uh metric which is calculated from other metrics for those of you who are not very familiar with the terminology. And usually we measure this SLO along the period of time. However, SLO does almost never speaks about time. We use the time when we speak about error budgets. It is another interesting topic but not for today. And when we speak about calculating SLO, it is basically means we need to somehow guess or otherwise identify this threshold. And most of the reference materials speak about how you do it for this particular system or this particular service. They're speaking about using some inspirational SLO. They speaking about using the previous data and other stuff. However, the truth is that our system don't live in vacuum. We always have multiple dependencies and without much of surprises, dependencies influence our final SLO calculation. And now it is a time for probability math. The popular example six-sided dice with sides numbered from one to six. I'm not going to challenge you. It is like past lunchtime. Probability to roll one of these numbers is 16. And if we for example say that rolling one means the outage then probability to have our system working is 56 or 0.8300 which is already below 90% SLO. Now it is all good but what about having four systems or dices and make sure that all four are good and don't experience outage. It means to roll four dices. Now probability says that such an event even this different dice is independent one from another. If we need to calculate all these events happening together, we need to multiply five, six, four times and now we get the probability that is health from the probability of the single dice rolling. What if we have more sides in our dice like 10 sides or what if each dice has different number of sides? No matter how more dices we roll, we always get the probability that is less than the probability of rolling a single dice. Now with the software the situation is much worse than with the dice. Software is much more complicated. With that software system have capabilities that dice doesn't that dice doesn't. For example, we have multiple different architectures and topologies. So let's see what happens. Let's take a classical example of serial dependencies. Ser service A depends on service B depends on service C. Once the transaction gets to service C, it runs back along the stack. So what happens if each of our services have a probability hello of three 9ths? So the dice math that we just saw basically says we just multiply these probabilities and we get combine SLO of 2.7 99% and 7/10 of percent. That is already less than SLO of the service A. We spoke about it previously. However, what happens if we increase underlying probability? Oh, again stuck with this underlying SLO or all. So service A we will stay with three 9ths and we will increase other service SLO by nine each. As you can see, we still get SLO to combine SLO less than three 9ths. Okay, let's change the architecture. Let's assume we have some mysterious service Z that calls all three services in parallel and then combines the results. Should it improve our actually not because the fact is that we still have to have all three results all together. And this is a very common pattern when we have n requests for n services and then we produce the result. This architecture has an improved latency solo because of parallelism and only in the case service V needs to invoke all these three services more or less equal number of times. However, it doesn't help with availability SLO in most of the use cases. If we have soft dependencies when a service is not nec is not necessarily required to receive a response or your user doesn't much care about part of the data. In this case this architecture can improve this situation in general. As an example consider you have multiple microservices that provide information about user profile to the web front. probably if a micros service that responds with a user avatar that fails will not cause your much harm to your user journey. So your SLI probably will not count this as a failure. However, in majority of the cases you will see that realism doesn't help much to improve your solo. Now you will ask what happens if we just replicate our service. What if we have three independent copies of the same service and then at we need that at least one of them will work and for this obviously we will need some kind of retrying mechanism of load balancer type or similar that is able to repeat the requests if necessary. Now in this case the math changes. So following original example from the dice math we can say that our SLO is one which is 100%. Minus a probability of the failure in all replicas. So in our case it is for three 9ths we will have 1 minus 1,000 in the power of three which is how many it is nine 9ths I feel like we are almost near 100% here so let's move to the reasonably achievable SLO per service 80% it is obviously much easier than having three 9ths. Still the math shows that we get three 9ths. Oh sorry 5 9ths as a law. It is wonderful result. The problem is solved or is it? Unfortunately, this ideal situation happens when we ignore the real setups when we have many services that we usually tend to miss and that we don't control or somehow can improve. Cloud providers, we use all infrastructure. It is fantastic. We have wonderful SLAs. However, they are not perfect. We have network. When our users, end users right now try to connect to our back ends which run our wonderful application. They have to go through the all mobile provider, network provider, some cable at the bottom of the ocean, then network provider again, then cloud provider. They don't give you usually four or five zeros. They often even not able to give you even two zeros or two nines of hey I say some strange numbers no one respond everything is alive not sleepy okay it comes before uh topic that we are already discussed today such as problems that we do by ourselves we make mess with the configur ations. We make mistake during deployment. We are taking shortcuts and don't test software enough. We have to do some emergency deployments which have to be rolled back which in turn have to be rolled back after they fail and they have to be rolled back again. All this like most of the companies and customers I has been working with they have a problem with analyzing and learning on their own mistakes. We can have wonderful tool sets causing testing load testing whatever and processes but when postmortem analysis isn't done well or when instead of finding the root cause the mitigation is accepted as a solution we have the same result. Our solo is influenced by all these things. Still we can leverage the two approaches of the parallel and sterile invocation and come with a several different architectures that can help us with SLO calculations and I still have some time. So the first one is multistack model. It is a classical approach when you have your stack and you simply multiply it. You can replicate it in a different geographical location. This is the standard approach that most of the cloud providers suggest. Roll it on the west coast, roll it on the east coast, have it deployed in west Europe and you are protected against zonal failures and it should guarantee you all those. However, at the end of the day, it is still a a serial dependency. So you have to walk your full stack. anything fails you get your SLO under the SLO of any of your services how good they are. Additionally, this is not most cheap solution obviously you can improve the usage through using health checks and load balancing between the stacks. However, there is a better solution. the mesh model you still have your stacks but in your stack each next level can communicate with any other level. It benefits from the replication. It improves resilience in case of the part partial failures allowing you to have to utilize components when not the full stack is out not the region or zonal outage. It scales much better and it provides you support with additional features for example draining and spilling. However, it is tremendously more expensive for obvious reasons. It is not possible to implement on some with some cloud providers. Do we have people from Amazon? Do you does anyone work with Amazon? Okay. So like I worked with all three cloud providers and on some of them and with a couple of less famous one and I have to say that sometimes implement a specific networking topology can be a serious challenge. It is still doable but it requires much more complex solutions and mesh is all about connectivity and as I already said it is very expensive. Additionally, additional challenge of the mesh is basically a learning path when you bring new engineers to explain them the complexity of the solution and dependency between all the elements is much harder. However, five lines who doesn't want it and who wants it has to remember the third principles of SR. Now, so when you hit the point when you can't reach the desired SLO or when you hit the point when you see contradiction between the SLOs that you calculated, first thing to do will be to go and recalculate it remembering about your dependencies. The next step would be to decide about your uh architectural strategy. You have to use par listening and replication to improve your SLO where it is possible. The mo the main point or the main advantage sorry about parallelism as I showed in one of the previous slides is that you can use less reliable components to create more reliable infrastructure. Of course, you can use some mitigations to resolve the problem with the components and systems that you depend on but you can't control. failure domains, graceful degradation, regional versus zonal replication, all those tools provided or by cloud providers or we have a lot of third party products that give you this functionality. The two models that architectural models that I showed to you, they are not limited. There are more. I am not going to speak about Megalit and YOLO here, but if you're interested, please come to me later. I'll be glad to to speak about it. However, the major takeaway about creating or selecting the architecture to help you with reaching your SLO is as you see on the screen, you can build more reliable system on top of the less reliable system. And a simple example from the day-to-day life is a RAID five or six. If you have it at home or used it, this is a great example. The QR code on this slide is pointing on a YouTube talk that my colleague made about now a year and a half or two ago. It is fully focused on implementing meshlike architectures. You're welcome to scan the code and watch the video if you're interested. We How many time we have? Almost none. Is it including question time? Okay, cool. Then I want to talk a little bit about defining SLO for the standalone service. As I previously mentioned, standalone SLO is helpful before you start before your dependencies start behaving under but you still need to begin with something, right? When you start a service, you have basically two situations. You start from scratch. You don't have code. You don't you never run your service in production yet. or you already have something you may have logs you may have metrics you may have even some incidents with your service. So the first and if you consider how I define SLO or even if it is a good time to define SLO the rule of thumb is very simple. The worst possible SLO that you can think about it is much better than no SLO at all. Establish the framework, define your metrics, maybe even define alerts if you are not afraid to be walk at night or complain about it and move forward from there. You can always begin to iterate and improve your SLO with the time when you have more data. Now when you start with a from scratch, you don't have previous data to guess and you don't want to put a ridiculous solo like 10% or even 50. Consider the second principle. Your reliability is defined by users. You can and you should consider business requirements but be humble. Remember your limits. Remember that there are people who have to implement this service in a way that it can support your SLO. You don't want to constantly fall under define about your critical journeys and pick the number. You made a mistake. It is okay. You can always reiterate if your service is running already. Look on the metrics that you can use for your SLI for your service level indicator and just pick a reasonable SLO that currently your service stands behind and remember the SR principles perfect is the enemy of good. Now how many actually solo one's service needs 1 2 5 10 any guesses anyone who has a service with a solo can share the number okay thank you it was exactly the topic of the previous slide okay you don't remember don't know or afraid to say that you have too So there's no right answer to this question. However, basically the rule of thumb says and theory also says that we need to what is okay I can shut up at any moment I want. Okay thank you. So anyway the rule of thumb and all theory book says that you need to have a solo per each sli. We can start with this and then the first question is how we define how many SLI we need right we just replaced one term with another so there are two basic approaches that I am familiar with one is to use golden signals anyone doesn't know what golden signals are everyone knows So golden signals is a fancy word for basic monitoring metrics that is a number of errors that can be easily converted to availability latency saturation which basically means the usage. So consider I don't know CPU consumption for saturation. And there was a fourth one that I don't remember and I didn't put it in my notes. So I will have to look it up. And another approach is to use so-called SLI menu. SLI menu is a term that originally was brought from one of the three books and it describes three main types of the user journeys. The first one the first type is the transactions aka request response. However, it can be adapted to messageddriven transactions. The second type is data processing which includes metrics such as data freshness, data completeness and so on and storage. Of course, it is not carved in stone. You can come with your own SLI metrics. I would argue that the good approach would be to not to use golden signals and go with the sal menu. The reason for this is that to meet user understanding and expectations about reliability, we need basically to be as close to the user as possible. Majority of the signals and other metrics including golden signals, they show you the potential cause of the problem, they don't show you these symptoms. And as strangely as it can sound, to meet with the user understanding and perception of your system, you need to track signals. Oh, sorry, not signals. You need to track symptoms because this is what your user actually experience. Now basically two additional parameters that can influence the number of SLOs's is how many critical user journeys you identify. You start with one usually it is availability and then you can move forward. The average recommendation is to keep the number of user journeys between one and three or four. And then there is actually your readiness coincident recovery. It is a huge topic. I just will mention that if you don't know what to do with your SLO valuation maybe you it's not a good time to track it because except for the additional signals additional noise it doesn't create anything start with one SLO that you know how to handle move forward what else okay there is a lot of things about how to measure SLI let's skip it the Main thing to take away about this is perfect is the enemy of good. Imperfect SLO is much better than no SLO at all. And on this moment I will stop speaking and we'll be happy to hear if you anyone have any questions. Thank you. All right. Questions for Leonid. Thanks. So I have a question specifically about how do you calculate the SO for some background we are pretty small company and our infra team works very closely with our service team and so now we have like kind of two sides of a ways to calculate so one way is to calcul"
+}</script>
+	
+
+<meta name="build" content="5c15d5bd8214">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low" data-brand="sreday" data-city="seattle" data-3d="on" style="--e1:9.89;--e2:5.23">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/seattle/0.webp?v=a52a8b2e69" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/seattle/1.webp?v=48c98bf088" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/seattle/2.webp?v=79d8bc59a3" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/seattle/3.webp?v=a61c5d7ba2" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/seattle/4.webp?v=503b80aed0" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/seattle/5.webp?v=cd81503d56" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday Redmond: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">Redmond,</span> <span class="hx-at">WA, USA</span></p>
+		<p class="hx-sub">April 14 2025</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/seattle/seattle.bin?v=5522f7f11c"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Day</dt><dd>1</dd></div>
+			<div><dt>Speakers</dt><dd>7</dd></div>
+			<div><dt>Track</dt><dd>1</dd></div>
+			<div><dt>Attendees</dt><dd>100</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK5wvm9D7PvOc8CQtvh2_Kyj" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title is-mid text-center mb-4">SLOs that Delight: Mastering Multi-Service SLO Calculations</h1>
+    <p class="talk-line aeo-hidden">Talk by Leonid Yankulin (Google) at SREday Redmond 2025 Q2, April 14, 2025, Redmond.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Leonid Yankulin.webp?v=8d448a102c" class="card-img-top rounded-0" alt="Leonid Yankulin"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/minherz/" aria-label="Leonid Yankulin on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Leonid Yankulin</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Google</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=1" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:01</a> Hello. This was supposed to be the last session. So I prepared a long rant about how good to see that everyone hold until the last moment. But okay. Anyway, I am glad that most of the people are still here. This is a s day, but most of the talks missed to talk about SLO except for the previous one. So my talk will be about SLO and I will do my best to leave some time at the end for the questions. I will be talking mostly about calculating SLO for systems with multiple dependencies. I will start with a very quick math refresh about probability not more than 2 minutes I promise. And at the end if we will have time I will speak about defining and calculating SLO for standalone systems. Before moving forward a couple of words about me. You can guess from the picture I worked for Google as a developer relation engineer for last three years. Before that I worked sometime in professional services. My main domain of focus in this role is the helping cloud developers and operators to improve their obser observability of their</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=94" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:34</a> infrastructure and the workloads. So I'm not directly s but somehow related. I don't know if you read any books about SRA. There are three basic principles SRA defines. I'd like just to repeat briefly the second and the third one because in my opinion they directly influence how you work and with your SLO. So the second principle speaks about our monitoring does not define reliability our users do and by the users of course it doesn't mean human beings only our systems often behave as a users to other system other systems and behind this principle the main idea is that we need to meet our users expectations we don't need to strive to the perfection. Keep it simple. Keep your SLO as low as possible. Actually, it will save you much more time and money on development. The third principle says greater reliability requires greater alignment. It sounds a little cryptic at least to me. The however the idea here is that each time we try to increase our SLO each time we try to increase reliability of our systems to jump from</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=188" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:08</a> 29ths to 3 9ths from 4 9ths to 5 9ths we are forced to increase a complexity of our system which again comes with a cost and at some point it may meet invisible demands especially if we speak about legacy For example, moving if we speak about availability, moving from 4 9ths to 5 9ths effectively means that for the 30 days, we need to decrease our downtime from 5 minutes to 26 seconds. Think about it for we spoke about some automations in the previous sessions but generally this time includes a time you need to identify there is a problem and even if the mitigation strategy for your system is a simple restart which takes I don't know ideally five 10 seconds maximum which is already pretty on the age of reality how many times you can do it during 26 seconds for 30 days. Such system impossible to implement with human interaction. You need to automate everything. People who try to implement automation in DevOps probably can to the complexity of the task and somehow I missed very important slide here. Did I? Okay.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=284" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:44</a> Interesting. So I wanted to address the topic of 100% goal. We actually in the famous ebook there is a statement saying that relability of 100% of zero down time does not exist. I wanted to brag about one service that I'm know for sure has a sale of 100%. But again I was told that working in Google means to be humble. So no spoiler that it is Google service. Okay. Now it's a law. I already said this law multiple times and I will continue using this term. When we speak about the solo, we basically mean a number measured in percentage in percents and this number effectively means a threshold which should not be crossed by our SLI which is a kind of uh metric which is calculated from other metrics for those of you who are not very familiar with the terminology. And usually we measure this SLO along the period of time. However, SLO does almost never speaks about time.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=361" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:01</a> We use the time when we speak about error budgets. It is another interesting topic but not for today. And when we speak about calculating SLO, it is basically means we need to somehow guess or otherwise identify this threshold. And most of the reference materials speak about how you do it for this particular system or this particular service. They're speaking about using some inspirational SLO. They speaking about using the previous data and other stuff. However, the truth is that our system don't live in vacuum. We always have multiple dependencies and without much of surprises, dependencies influence our final SLO calculation. And now it is a time for probability math. The popular example six-sided dice with sides numbered from one to six. I'm not going to challenge you. It is like past lunchtime. Probability to roll one of these numbers is 16. And if we for example say that rolling one means the outage then probability to have our system working is 56 or 0.8300 which is already below 90% SLO.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=453" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:33</a> Now it is all good but what about having four systems or dices and make sure that all four are good and don't experience outage. It means to roll four dices. Now probability says that such an event even this different dice is independent one from another. If we need to calculate all these events happening together, we need to multiply five, six, four times and now we get the probability that is health from the probability of the single dice rolling. What if we have more sides in our dice like 10 sides or what if each dice has different number of sides? No matter how more dices we roll, we always get the probability that is less than the probability of rolling a single dice. Now with the software the situation is much worse than with the dice. Software is much more complicated.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=528" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:48</a> With that software system have capabilities that dice doesn't that dice doesn't. For example, we have multiple different architectures and topologies. So let's see what happens. Let's take a classical example of serial dependencies. Ser service A depends on service B depends on service C. Once the transaction gets to service C, it runs back along the stack. So what happens if each of our services have a probability hello of three 9ths? So the dice math that we just saw basically says we just multiply these probabilities and we get combine SLO of 2.7 99% and 7/10 of percent. That is already less than SLO of the service A.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=590" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:50</a> We spoke about it previously. However, what happens if we increase underlying probability? Oh, again stuck with this underlying SLO or all. So service A we will stay with three 9ths and we will increase other service SLO by nine each. As you can see, we still get SLO to combine SLO less than three 9ths. Okay, let's change the architecture. Let's assume we have some mysterious service Z that calls all three services in parallel and then combines the results. Should it improve our actually not because the fact is that we still have to have all three results all together. And this is a very common pattern when we have n requests for n services and then we produce the result.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=663" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:03</a> This architecture has an improved latency solo because of parallelism and only in the case service V needs to invoke all these three services more or less equal number of times. However, it doesn't help with availability SLO in most of the use cases. If we have soft dependencies when a service is not nec is not necessarily required to receive a response or your user doesn't much care about part of the data. In this case this architecture can improve this situation in general. As an example consider you have multiple microservices that provide information about user profile to the web front.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=716" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:56</a> probably if a micros service that responds with a user avatar that fails will not cause your much harm to your user journey. So your SLI probably will not count this as a failure. However, in majority of the cases you will see that realism doesn't help much to improve your solo. Now you will ask what happens if we just replicate our service. What if we have three independent copies of the same service and then at we need that at least one of them will work and for this obviously we will need some kind of retrying mechanism of load balancer type or similar that is able to repeat the requests if necessary.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=772" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:52</a> Now in this case the math changes. So following original example from the dice math we can say that our SLO is one which is 100%. Minus a probability of the failure in all replicas. So in our case it is for three 9ths we will have 1 minus 1,000 in the power of three which is how many it is nine 9ths I feel like we are almost near 100% here so let's move to the reasonably achievable SLO per service 80% it is obviously much easier than having three 9ths. Still the math shows that we get three 9ths. Oh sorry 5 9ths as a law. It is wonderful result. The problem is solved or is it?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=841" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:01</a> Unfortunately, this ideal situation happens when we ignore the real setups when we have many services that we usually tend to miss and that we don't control or somehow can improve. Cloud providers, we use all infrastructure. It is fantastic. We have wonderful SLAs. However, they are not perfect. We have network. When our users, end users right now try to connect to our back ends which run our wonderful application. They have to go through the all mobile provider, network provider, some cable at the bottom of the ocean, then network provider again, then cloud provider. They don't give you usually four or five zeros. They often even not able to give you even two zeros or two nines of hey I say some strange numbers no one respond everything is alive not sleepy okay it comes before uh topic that we are already discussed today such as problems that we do by ourselves we make mess with the configur ations. We make mistake during deployment. We are taking shortcuts and don't test software enough. We have to</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=938" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:38</a> do some emergency deployments which have to be rolled back which in turn have to be rolled back after they fail and they have to be rolled back again. All this like most of the companies and customers I has been working with they have a problem with analyzing and learning on their own mistakes. We can have wonderful tool sets causing testing load testing whatever and processes but when postmortem analysis isn't done well or when instead of finding the root cause the mitigation is accepted as a solution we have the same result. Our solo is influenced by all these things. Still we can leverage the two approaches of the parallel and sterile invocation and come with a several different architectures that can help us with SLO calculations and I still have some time.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=1002" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:42</a> So the first one is multistack model. It is a classical approach when you have your stack and you simply multiply it. You can replicate it in a different geographical location. This is the standard approach that most of the cloud providers suggest. Roll it on the west coast, roll it on the east coast, have it deployed in west Europe and you are protected against zonal failures and it should guarantee you all those. However, at the end of the day, it is still a a serial dependency. So you have to walk your full stack. anything fails you get your SLO under the SLO of any of your services how good they are. Additionally, this is not most cheap solution obviously you can improve the usage through using health checks and load balancing between the stacks. However, there is a better solution.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=1076" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:56</a> the mesh model you still have your stacks but in your stack each next level can communicate with any other level. It benefits from the replication. It improves resilience in case of the part partial failures allowing you to have to utilize components when not the full stack is out not the region or zonal outage. It scales much better and it provides you support with additional features for example draining and spilling. However, it is tremendously more expensive for obvious reasons. It is not possible to implement on some with some cloud providers. Do we have people from Amazon?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=1134" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:54</a> Do you does anyone work with Amazon? Okay. So like I worked with all three cloud providers and on some of them and with a couple of less famous one and I have to say that sometimes implement a specific networking topology can be a serious challenge. It is still doable but it requires much more complex solutions and mesh is all about connectivity and as I already said it is very expensive. Additionally, additional challenge of the mesh is basically a learning path when you bring new engineers to explain them the complexity of the solution and dependency between all the elements is much harder.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=1192" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:52</a> However, five lines who doesn't want it and who wants it has to remember the third principles of SR. Now, so when you hit the point when you can't reach the desired SLO or when you hit the point when you see contradiction between the SLOs that you calculated, first thing to do will be to go and recalculate it remembering about your dependencies. The next step would be to decide about your uh architectural strategy. You have to use par listening and replication to improve your SLO where it is possible.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=1251" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:51</a> The mo the main point or the main advantage sorry about parallelism as I showed in one of the previous slides is that you can use less reliable components to create more reliable infrastructure. Of course, you can use some mitigations to resolve the problem with the components and systems that you depend on but you can't control. failure domains, graceful degradation, regional versus zonal replication, all those tools provided or by cloud providers or we have a lot of third party products that give you this functionality. The two models that architectural models that I showed to you, they are not limited. There are more. I am not going to speak about Megalit and YOLO here, but if you're interested, please come to me later.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=1308" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:48</a> I'll be glad to to speak about it. However, the major takeaway about creating or selecting the architecture to help you with reaching your SLO is as you see on the screen, you can build more reliable system on top of the less reliable system. And a simple example from the day-to-day life is a RAID five or six. If you have it at home or used it, this is a great example. The QR code on this slide is pointing on a YouTube talk that my colleague made about now a year and a half or two ago. It is fully focused on implementing meshlike architectures.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=1361" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:41</a> You're welcome to scan the code and watch the video if you're interested. We How many time we have? Almost none. Is it including question time? Okay, cool. Then I want to talk a little bit about defining SLO for the standalone service. As I previously mentioned, standalone SLO is helpful before you start before your dependencies start behaving under but you still need to begin with something, right? When you start a service, you have basically two situations. You start from scratch. You don't have code. You don't you never run your service in production yet. or you already have something you may have logs you may have metrics you may have even some incidents with your service.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=1426" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:46</a> So the first and if you consider how I define SLO or even if it is a good time to define SLO the rule of thumb is very simple. The worst possible SLO that you can think about it is much better than no SLO at all. Establish the framework, define your metrics, maybe even define alerts if you are not afraid to be walk at night or complain about it and move forward from there. You can always begin to iterate and improve your SLO with the time when you have more data. Now when you start with a from scratch, you don't have previous data to guess and you don't want to put a ridiculous solo like 10% or even 50.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=1483" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:43</a> Consider the second principle. Your reliability is defined by users. You can and you should consider business requirements but be humble. Remember your limits. Remember that there are people who have to implement this service in a way that it can support your SLO. You don't want to constantly fall under define about your critical journeys and pick the number. You made a mistake. It is okay. You can always reiterate if your service is running already. Look on the metrics that you can use for your SLI for your service level indicator and just pick a reasonable SLO that currently your service stands behind and remember the SR principles perfect is the enemy of good.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=1547" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:47</a> Now how many actually solo one's service needs 1 2 5 10 any guesses anyone who has a service with a solo can share the number okay thank you it was exactly the topic of the previous slide okay you don't remember don't know or afraid to say that you have too So there's no right answer to this question. However, basically the rule of thumb says and theory also says that we need to what is okay I can shut up at any moment I want. Okay thank you. So anyway the rule of thumb and all theory book says that you need to have a solo per each sli. We can start with this and then the first question is how we define how many SLI we need right we just replaced one term with another so there are two basic approaches that I am familiar with one is to use golden signals anyone doesn't know what golden signals are everyone knows So golden signals is a fancy word for basic monitoring metrics that is a number of errors that can be easily</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=1641" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">27:21</a> converted to availability latency saturation which basically means the usage. So consider I don't know CPU consumption for saturation. And there was a fourth one that I don't remember and I didn't put it in my notes. So I will have to look it up. And another approach is to use so-called SLI menu. SLI menu is a term that originally was brought from one of the three books and it describes three main types of the user journeys. The first one the first type is the transactions aka request response. However, it can be adapted to messageddriven transactions.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=1691" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">28:11</a> The second type is data processing which includes metrics such as data freshness, data completeness and so on and storage. Of course, it is not carved in stone. You can come with your own SLI metrics. I would argue that the good approach would be to not to use golden signals and go with the sal menu. The reason for this is that to meet user understanding and expectations about reliability, we need basically to be as close to the user as possible. Majority of the signals and other metrics including golden signals, they show you the potential cause of the problem, they don't show you these symptoms. And as strangely as it can sound, to meet with the user understanding and perception of your system, you need to track signals. Oh, sorry, not signals. You need to track symptoms because this is what your user actually experience.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=1766" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">29:26</a> Now basically two additional parameters that can influence the number of SLOs's is how many critical user journeys you identify. You start with one usually it is availability and then you can move forward. The average recommendation is to keep the number of user journeys between one and three or four. And then there is actually your readiness coincident recovery. It is a huge topic. I just will mention that if you don't know what to do with your SLO valuation maybe you it's not a good time to track it because except for the additional signals additional noise it doesn't create anything start with one SLO that you know how to handle move forward what else okay there is a lot of things about how to measure SLI let's skip it the Main thing to take away about this is perfect is the enemy of good. Imperfect SLO is much better than no SLO at all. And on this moment I will stop speaking and we'll be happy to hear if you anyone have any questions. Thank you. All right.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=1849" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">30:49</a> Questions for Leonid. Thanks. So I have a question specifically about how do you calculate the SO for some background we are pretty small company and our infra team works very closely with our service team and so now we have like kind of two sides of a ways to calculate so one way is to calculate only the server side requests which means if the request does not pass the load balancer or network we don't count as a failure on our service side at the same time the leadership seems like a it doesn't really reflect the real situation of our service availability and they were asking to take the use the load balancer matrix to calculate the SO but it seems like a not really follow the patterns but like each component should follow its own so I kind of want to know what's your opinion and what's your suggestion for a company size like us so the rule of thumb is we need to calculate the metrics and SLI SLO is as we said it is a threshold.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=1912" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">31:52</a> It is just an alerting mechanism more than actual tracking and we need to calculate it as close to the user as possible because at the end of the day if the user which can be a different system considers it unreliable like not good enough. It is how it actually observes the behavior at its own level. uh an example with a real human users is always simpler. So when I open my mobile application and try to log to my bank, I don't care that it is operational. If I press login and I look on animation, it never stops. I don't care if it is in my mobile phone in my mobile operator because some region of the network is out of function or because the back end for some reason can't access database. So if you measure it only on your back end you will see that everything is fine you are like you stand for your SLO however user will be frustrated.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=1981" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">33:01</a> So again depending on the topology depending on who what user is you can implement different ways to capture this metrics. So for the end user you have client side metrics in my application actually on my application on the mobile phone or I can use synthetic monitoring or synthetic props when there is application placed in some location that can simulate the actual user experience and they run once in a while and report this metrics. If for example you are tracking data freshness then again your user is actually one of the backend services and you can do it again through synthetic monitoring or capturing the actual experience of your production environment on the server. So depending on the your architecture and who the user is, you would like to measure it as close as possible to the user. In your question, measuring it on the load balancer on the back end, it probably not the best way to to track the user experience because there is a segment which you can't control the network and you can easily miss user experience on this part. However, it can be a wonderful separate talk about how much it cost to maintain a sur. Many cloud providers have out ofthebox managed metrics. So, no developers have to do</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=2076" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">34:36</a> nothing. They just get it by the fact that they run a workload on the cloud. It is very convenient and for example to to use them directly instead of implementing synthetic monitoring or adding some stuff into the code of the front- end application can be very fast track to again imperfect SLO compared to no SLO at all. Yeah, we do have like synthetics running every couple minutes. We were thinking about using it as SLI but it just feels like in general client side of data is not reliable to use as a signal to measure like reliability. I will be happy to take it like offline and I learn more why they perceive it as unreliable. Maybe you need to change your synthetic monitoring or maybe there's no other way except for adding the actual metrics to your front end application. So my experience with site downtime is that oftentimes it depends on whether you have somebody on call whether they can rejigger something in a couple minutes or two hours. How do you factor that into the overall reliability since that seems a little different than these more mathy metrics taken into account?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=2157" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">35:57</a> I didn't catch the question. you have people on call. Oh, I missed her. Yeah. So, in in practice, what it often comes down to is whether someone you have on call can respond in a couple minutes or two hours that at the end of the year you can make a calculation for the downtime or end of month. How do you factor that into your overall architecture so to speak or planning? So I hope I understood the question. I will try to repeat it. So the question is if the response time can be very long how it can be interpreted as an actual valid response instead of the failure to in availability is it correct so in general there is a difference between latency SLO and availability SLO so availability is care cares that the system is up and running. So if you have a user journey that makes it possible and valid to execute a certain operation, certain transaction during a long period of time or vice versa if you recognize that you</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=2250" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">37:30</a> have a problem but the problem is with latency, right? So once in a while your transaction takes much longer time than accepted for the users but you still want to see that from the availability perspective it is okay. I would first search and answer for the question if in this case user perceives your system as unavailable because from user perspective again they don't care if your application is running with the 10% of CPU consumption and waste of memory and storage if they don't get answer during 1 minute or even 15 seconds they may say from my perspective the system is not available so by Then depending on the user the same behavior will be observed as not available like violating your SLO for availability and not the latency. Make sense? Thank you. All right. Any one last question? Going once, going twice. Oh, there it is.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=2328" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">38:48</a> answer is called pizza. Out of curiosity for synthetic data, if you wanted to, could you actually use like A and B type testing where you can basically say this is what happened yesterday and we can basically throw that same data to to a different cluster or different region. Is that what for a lot of big customers doing? What is the usage of this data? Basically, if you just wanted to basically do if you had dev stage in prod and you wanted to basically see what yesterday's data were doing in prod to basically throw it somewhere else as far as like a new feature or something like that to make sure stuff doesn't break. If you're doing testing, I feel like we are speaking about something from the load testing or cast engineering again, right? If you got a big enough credit card, it's doable. But it's all about how much of a credit card like Peter mentioned, proactively doing something can be used to revalidate your SLO. For example, you start from I don't know your business pressures you and you pick SLO of three 9ths and now you you have to somehow figure out if you can even stand for three 9ths. So you can make use from the production data if your system allows. Import it in your staging environment. Use chaos engineering or even just load testing alone and see if it works. Assuming again that staging is very close or even identical to the production. And then you can bring proof to your business and say guys like you can push us but you will have to pay people on call all the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/-xpr5dQPMNM?t=2424" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">40:24</a> time because nothing good goes out of it. Thank you. Kingdom of Veratz.</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>This talk is for DevOps and SRE engineers who are looking to optimize the number of SLOs in their system and find methods to manage a large number of various SLIs for their complex, multi-level service architecture. The talk covers practical methods for calculating SLOs based on multiple SLIs and dependencies, including the reliability of third-party service providers and unknowns. Attendees are expected to be familiar with basic SRE principles and terminology. The talk includes some probability math.  </p>
+<p>Overwhelmed by the complexity of managing SLOs across your microservices architecture? This talk provides DevOps and SRE engineers with actionable strategies for defining, calculating, and optimizing SLOs in systems with a large number of SLIs.  </p>
+<p>We’ll explore practical techniques for:  </p>
+<ul>
+<li><strong>SLO Targets:</strong> Right-guessing and improving your SLO goals.  </li>
+<li><strong>SLO Optimization:</strong> Right-sizing the number of SLOs to ensure effective monitoring without unnecessary overhead.  </li>
+<li><strong>SLO Composition:</strong> Mastering aggregation and other methods to derive meaningful SLOs from diverse SLIs.  </li>
+<li><strong>Dependency Management:</strong> Incorporating the reliability of third-party services and unknowns into your SLO calculations.  </li>
+</ul>
+<p>The talk will include some probability math to illustrate key concepts.  </p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p>In my work at Google as a Developer Relations Engineer, I help cloud practitioners to solve a wide range of technical and architectural problems related to running workloads in Google Cloud and hybrid environments. Jump start to Google Cloud. Reach 99.99 SLO. Troubleshoot a problem in real time. Or, evaluate a security posture of your application. All these and many other problems that engineers and architects meet every day. Before Google, I worked in healthcare, interactive TV and gaming industries in many engineering roles including SWE, TL and Cloud Architect. In my free time I enjoy swimming, hiking and horseback riding.</p></p>
+              </div>
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/-xpr5dQPMNM?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/-xpr5dQPMNM/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/-xpr5dQPMNM" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.pomerium.com/" target="_blank"><img src="../sponsors/pomerium.webp?v=9bac83154b" style="--trim:40%" alt="Pomerium"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show/" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US" checked><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK"><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

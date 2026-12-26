@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Sarjeel Yusuf: Automation Best Practices for SRE and Security: Insights from Building a Workflow Automation Product | SREday London 2023</title>
+	<link rel="canonical" href="https://sreday.com/2023-london/Sarjeel_Yusuf_Datadog_Automation_Best_Practices_for_SRE_and_Security_Insights_from_Building_a_Workfl">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Sarjeel Yusuf: Automation Best Practices for SRE and Security: Insights from Building a Workflow Automation Product | SREday London">
+	<meta property="og:description" content="When building a workflow automation product, I noted different types of teams and organizations faced different issues with the automation they envisioned. Hence In this talk, I aim to outline best...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2023-london/Sarjeel_Yusuf_Datadog_Automation_Best_Practices_for_SRE_and_Security_Insights_from_Building_a_Workfl">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/cb898f1482fbcdda.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/cb898f1482fbcdda.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Sarjeel Yusuf: Automation Best Practices for SRE and Security: Insights from Building a Workflow Automation Product | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Sarjeel Yusuf: Automation Best Practices for SRE and Security: Insights from Building a Workflow Automation Product | SREday London">
+	<meta name="twitter:description" content="When building a workflow automation product, I noted different types of teams and organizations faced different issues with the automation they envisioned. Hence In this talk, I aim to outline best...">
+	<meta name="twitter:image" content="https://sreday.com/og/cb898f1482fbcdda.jpg">
+	<meta name="twitter:image:alt" content="Sarjeel Yusuf: Automation Best Practices for SRE and Security: Insights from Building a Workflow Automation Product | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="When building a workflow automation product, I noted different types of teams and organizations faced different issues with the automation they envisioned. Hence In this talk, I aim to outline best...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Automation Best Practices for SRE and Security: Insights from Building a Workflow Automation Product",
+ "description": "When building a workflow automation product, I noted different types of teams and organizations faced different issues with the automation they envisioned. Hence In this talk, I aim to outline best practices that can be distilled from all the ways seen that different teams were building automation.",
+ "thumbnailUrl": [
+  "https://sreday.com/2023-london/teasers/Sarjeel%20Yusuf.png",
+  "https://i.ytimg.com/vi/y4q7q1NNWo4/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/y4q7q1NNWo4",
+ "url": "https://sreday.com/2023-london/Sarjeel_Yusuf_Datadog_Automation_Best_Practices_for_SRE_and_Security_Insights_from_Building_a_Workfl.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2023-10-19T09:00:00+01:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2023-london/#event",
+  "name": "SREday London 2023",
+  "url": "https://sreday.com/2023-london/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Crossrail Place, Canary Wharf, E14 5AR, London, UK, Level -2",
+    "addressCountry": "UK"
+   }
+  },
+  "startDate": "2023-09-14T09:00:00+01:00",
+  "endDate": "2023-09-15"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Sarjeel Yusuf",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Datadog"
+   },
+   "sameAs": "https://www.linkedin.com/in/syedsarj/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday London 2023"
+ ],
+ "transcript": "hey folks uh I guess we are on time I know we were running behind a bit that's great yes we are on time now so hopefully I you know we will also end on time my my talk will end directly at time on time my name is Sergio Yusuf uh I'm a product manager at data dog working on a new product that uh we recently announced called workflow automation right and what I want to talk about today is I want to talk about the best practices of automation right I don't want to talk about I'm not here to talk about what we built but mainly what we learned in what we were building right and this is because you know my story starts when we were sorry the story starts when I joined uh day dog around a year and a half ago or almost two years ago and we decided that we wanted to build an automation product that helps our customers respond to the observability insights that we were already collecting so who's familiar with data dog right who's not familiar with their dog what I'm kidding uh well day dog for those for just a quick overview day dog is a monitoring tool you know you'll be your basic margin tool that collects metrics logs and traces and then gives you signals in the form of alerts or security signals indicating when something is going wrong right and we wanted to then build the The Next Step which is the workflow automation component right and as we were building this we wanted to Target different types of customers or different types of uh folks in in companies which was our Dev SRE and security personas and as we were building this what we realized um as many product managers realize in early in their career is that we're very bad at Building Products I'm not their dog product managers are very bad at Building Products right um and this is best encapsulated by something that a an amazing staff engineer on my team said you know when we were in the early days working with some early design Partners early adopters in building this product what he said was if Phil starring is his name and what he said was you know Sergio the things that we thought were important turned out not to be important and the thing that we didn't think were important turned out to be super important and today what I want to talk about is those things that were super important and we learned these lessons by talking to various customers from various different Industries with various team sizes working on you know various uh parts of the business so we spoke to security teams in small startups all to SRE teams in large Enterprise uh companies with more than 5 000 Engineers working on on keeping the lights on right uh we spoke to companies working in healthcare who were worried about compliancy in the US as a HIPAA compliance in the US and we spoke to a you know a small uh online kitchenware selling customer uh based in the UK right and what we realized is that there is not a single Silver Bullet in how somebody sets up automation but what there is is there is a series of best practices that somebody can Implement to make sure that your automation not only assures that you can respond to disruptions and security threats as soon as possible making sure that the customer impact that your customers don't see the impact uh or don't see Major Impact but also you can perform all of this automation at scale and with comfort right so from talking to all of these customers what we realized was that there were there were four major themes these themes were um you know we want to make sure that the automation is scalable we want to have workflows that scale that they're reusable we want to make sure that this automation is targeted it it gets you know that the right automation gets kicked off from the right point and immediately resolves the right resource uh or remediate the root cause basically we want to make sure that this automation is secure what we're building is essentially a robot to emulate an Ops person right just like any other Ops person that person need this robot now needs permissions to go out and perform those tasks to behave like a real individual like a real employee right and at the end of the day we also wanted to make sure that all of this automation was trackable that we could monitor that we could understand that this automation is running and it's not just we don't just build a script and throw it out in a black box and then forget about it right so if we start with the First theme reusable workflows right as I mentioned we needed these workflows to scale customers that we were speaking to needed their workflows to scale right they want to make sure that the different automation that different teams were going to implement with our product didn't create havoc and bring them away from standardization across the organization right they wanted to make sure that you know all of this automation was also something that could be shared across the organization so if a team identifies a way to automate a certain part of the process they could share that knowledge with their other team members right allowing this knowledge share uh capability was essential for a lot of the larger customers that we were speaking to right because at the end of the day you know we talk about how we want to standardize processes across the entire organization while maintaining flexibilities that each team can go about um and and be a bit more agile right so at the end so what we wanted was we needed workflows that could scale that could be modularized and shared and could be flexible enough that they can be adopted by different teams for similar yet different use cases similar yet different right it's kind of an oxymoron over there um so let me tell you a story of one of our uh customers so this is a workflow that one of our customers built with our product all right and what this workflow does it essentially gets automatically triggered from a monitor alert from an alert in-day dog indicating that one of their services is uh down is disrupted and what this automation does is that it gets contact context about that service from the alert and then it build it notifies the right person again we because in data we have all of that context of who owns what service so it notify the right person in slack and then it sends an event into eventbridge where their automation pipelines that are maintained in AWS are then kicked off and then it then it goes and checks whether the monitor is all right and if the monitor was okay it goes ahead and uh sends the message that oh this disruption has been um resolved now this is an example from one monitor right and we say that if the monitor is an alert State then kick off this uh workflow this pipeline basically and what they had they had tens of monitors similar to this and I wanted to reuse the same workflow in all of those different monitors right so what they did was they created a workflow that took variables and operated on variables and those variables were then passed from their alerting mechanism which in this case was the day dog monitor right and that's just one example of how you can build flexible or reusable workflows so you they built one pipeline that means one automation pipeline to maintain one resource to maintain but a resource that is then used across your observability uh you know across your monitoring and observability stack the next theme is targeted workflows to make sure that we are kicking off the right workflow from the right place and again this was smaller companies didn't really care about this because you see you have like one team you have two teams maybe and everybody's got all of that information their mind everybody's friends you know everybody goes out for a drink at the end of the day everybody knows what everybody else is working on however in larger companies you're probably building a lot of these scripts all right how do you know which script to run from where right so we need to make sure that uh so a lot of customers wanted to make sure that their that they know that they know which team owned which script they know that only the right scripts show up in the right signals that are pertinent to that specific team they want us to make sure that uh these Scripts are also constantly updated right it is you when you've built automation you wanted to you build automation with the goal that you want to reduce your mean time to resolve and remediate right in the meantime to respond basically and they wanted to make sure that okay if we have a workflow that we've built we know who owns this now now that we know who owns this we know who maintains this okay we know where this workflow is supposed to be kicked off from that's great another thing that I wanted to do was we they also wanted to make sure that we want to make sure they want to make sure that okay this workflow is constantly updated with the changing uh with the changes that we're making in our systems right so they also want uh so they also wanted to constantly think about this the automation that they're going to run to reduce the empty TR and they would include it in their game days so make sure to include if you have automation that's running make sure to always include that Automation and evaluate that automation game days and see how you can always improve that automation and then at the end of the day you always want to make sure that this automation is is uh that every intern that comes in every new hire that comes in every new member that comes in is always made aware of this automation because you don't want them to uh try to start responding to a signal that is already being responded to by an automated pipeline by an automated workflow right uh so you want to kind of reduce the confusion over there so just to give you an example we again we had a customer that both had a security team using day dog and an SRE team using datadoc and their security team was they had they just had one process that they wanted to automate they just wanted to make sure that they can block IPS right where the SRA team they oh we want to scale up Auto scaling groups we want to uh restart Services we want to perform some cubesatel commands all of that so they they had a bunch of uh automation that they were thinking about but the security team oh we only want to block IPS simple simple so what we decided to do was we decided to work with our security team to make sure that if there's a security responder that is going and looking at specific signals we immediately allow them to block to click on a button to kick off the block IP workflow directly and not make the security responder have to go through multiple workflows uh just to find the right workflow that I want to kick off right so again if you want to actually leverage Automation and get and reap the benefits don't make yours don't make your team members try to dig through multiple different automation scripts to click of the right one just put a link to it in the signal in your alert um right and make sure that everybody is aware of what automation exists and make sure that the ownership is clear laughs this is a theme that's also very important and this theme is a you know around security right automation with automation you can do a lot of powerful things you can essentially you know remediate disruptions or if you have bad automation you can take down your entire prod environment right who's ever written a script and to automate something it then has worried about you know taking down product yeah yes a lot of people in fact one of the previous companies that I worked in went through a major outage because they were running an automation script that wasn't that didn't work on a specific Edge case and then that edge case happened and uh and the company was basically down for like for uh I think three or four days it was actually a major outage it was a major uh company something that I know everybody here in this room a company that I know everybody here has used uh you know I can't say no but you can you can check out my LinkedIn to see where I worked for um but yeah uh automation is scary automation is dangerous and it can be you can you can try to test Automation and you can make sure that automation works but you also need to make sure that it doesn't fall in the wrong hands all right and it's not to run at the wrong time so this is where the concept of Access Control becomes very important and honestly when we were building work the workflow automation product in the early days we didn't even think about access control it was when financial institutions when healthcare companies and when small security companies based in Israel uh told us that they were not going to use this product unless it had access control that's when we started thinking about it okay for this product to be uh to to go ga we need to have some form of Access Control so when you're thinking about access control and you're thinking about how you give your automated scripts uh or who you give permission to run these automated scripts always make sure to think about okay if we didn't have this automated script who in the team could actually go out and run these tasks in the tools where we need to to perform these uh tasks actually right always think about how you are securing your credentials in the tool that you're using right because essentially if you're if you're writing a basic partial script or you're using a tool such as workflow automation at the end of the day you need to add your credentials to authorize that script that automation uh entity to go and perform the style so think about how you are providing these credentials are you providing them in the tool or are you making the tool or the script go out and fetch these credentials from a vault such as hashicorp think about how you manage your credentials right uh also make sure that you always audit the actions that are taken by the uh the workflow right make sure that if you're if you create an automated pipeline don't just put that automated pipeline in a black box and forget about it make sure that you're constantly auditing what actions are being taken and what changes are being made by the automated pipeline is this is especially essential if you are working in a in a company where you need to meet some compliancy regulations right because the auditor will come and the auditor will say okay who what is this you know ID or who is this ID that went and accessed these IM credentials in AWS right to access this database that had all of this pii information about your about your patients right so make sure you're always auditing this uh all of these actions right uh not only what the actions are doing but also who is triggering the ultimate the automated pipeline if it's being Auto triggered automatically or being triggered manually right and then always review the permissions that you're giving to your uh Auto um your automated pipelines and make sure that you know because if without automation maybe you could have gone in and you could have seen certain data right but now with this now what the the robot you know the what the what this automated pipeline is doing is that it's going out and it's also looking at data and it's collecting the data when you look at the data this data gets registered in your mind but when the automated pipeline goes out and you audit this information this data gets recorded somewhere then think about who gets to go and see those audit logs who gets to go see that history a lot of people actually forget about this but a lot of people forget that if you automate something you are actually leaving a trail of information somewhere in a history in a law in some history in some history log right of that automation so then you need to also think about okay is that information itself sensitive and then who gets to go and look at those historical logs of that automated pipeline so you know just to give you an another story so we were working with a uh with a uh with a large Bank basically right those are one of our early adopters and day dog does this data dog when we build products we work with a lot of early adopters right and this this bank was is one of those customers that we work with a lot on a lot of our products they're usually an early adopter for a lot of things so I so when I I remember when I went was going to that meeting I was like oh this is going to be very easy I'm just going to tell them about this new product and then we'll have one more design partner one more one more early adopter that I can go tell my you know my my boss about right and I go into that meeting and like you know like oh hey man like I know you've been working with us hey by the way this is a new product uh that we want to turn on for you and they're like wait no what are you doing you see datadog traditionally has always been that tool that reads a lot that reads your information so we always needed to just provide read-only permissions on our AWS IM roles but what you're now building Sergio that requires the right permissions and the way that your current Integrations are set up and the way that your current permission models are set up we are not comfortable in getting this product turned on I'm like Don't Damn okay we went back to the board we went back to uh I went back to my team I told him okay you know what this there's this concept that we kind of forgot about it's called security I think we should build it and then we built it and we what we actually did so like for example in the ultimate in the work in the workflow automation product we actually built the security part separate from the overall data dog security part just because of how more granular you want to have security and uh when you're automating things so for example you know with a lot of your Cloud provided you have the concept of identity access management uh and you have the concept of policies and the permissions that these policies uh that you that you associate with these policies so for example there's one SRE team that can read dynamodb tables and there's another team that can block IPS in AWS Warf for example right and so you need to make sure that you have you can uh authenticate different workflows with different policies and different IEM roles and then you can you need to also then make sure who gets to use these IM roles who gets to use these credentials in building their workflows right um don't just don't just make a one you know one IM policy to rule them all and put it into your automation product because it may be good when you trust when you trust the five other Engineers on your team but it could be a bit difficult uh to scale that as your business skills and finally I want to talk about the last um uh theme that we that we learned right when we're talking to our customers was uh Hey I want to treat my the way that I build automation similar to the way that I build any other service in my application right I want to monitor this automated pipeline the same way that I want to monitor my kubernetes cluster or for the same reasons right because automation essentially is very critical right and if your automation starts to fail and if you do not know that that automated pipeline that is supposed to restart a very important Service uh in when when a when an alert comes in is no longer working uh then that could create Havoc then then all of a sudden your automation that you are set up to reduce the the impact on your customers becomes the opposite and it actually prolongs the impact on you on on your customers because you just thought that that automated pipeline would solve the problems therefore you no longer need to set up an on-call and get and get woken up at 3am in the morning right uh so make sure that especially your critical workflow so again there's some automated processes about like for example generating reports yeah you don't maybe it works someday maybe "
+}</script>
+	
+
+<meta name="build" content="15d237ac3bb6">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low" data-brand="sreday" data-city="london" data-3d="on" style="--e1:6.24;--e2:4.42">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/london/0.webp?v=5b655fd49e" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/london/1.webp?v=2696767e7d" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/london/2.webp?v=2387e2ba94" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/london/3.webp?v=5cc4947dc5" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/london/4.webp?v=bf0cd62b0a" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/london/5.webp?v=52c286546b" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday London: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">London,</span> <span class="hx-at">UK</span></p>
+		<p class="hx-sub">September 14-15 2023</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/london/london.bin?v=00a20195dd"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Days</dt><dd>2</dd></div>
+			<div><dt>Speakers</dt><dd>52</dd></div>
+			<div><dt>Tracks</dt><dd>6</dd></div>
+			<div><dt>Attendees</dt><dd>250+</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK5LRi_slmoU6K8qwo-OubrW" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title is-long text-center mb-4">Automation Best Practices for SRE and Security: Insights from Building a Workflow Automation Product</h1>
+    <p class="talk-line aeo-hidden">Talk by Sarjeel Yusuf (Datadog) at SREday London 2023, September 14-15, 2023, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Sarjeel Yusuf.webp?v=5d8682a6d5" class="card-img-top rounded-0" alt="Sarjeel Yusuf"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/syedsarj/" aria-label="Sarjeel Yusuf on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Sarjeel Yusuf</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Datadog</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> hey folks uh I guess we are on time I know we were running behind a bit that's great yes we are on time now so hopefully I you know we will also end on time my my talk will end directly at time on time my name is Sergio Yusuf uh I'm a product manager at data dog working on a new product that uh we recently announced called workflow automation right and what I want to talk about today is I want to talk about the best practices of automation right I don't want to talk about I'm not here to talk about what we built but mainly what we learned in what we were building right and this is because you know my story starts when we were sorry the story starts when I joined uh day dog around a year and a half ago or almost two years ago and we decided that we wanted to build an automation product that helps our customers respond to the observability insights that we were already collecting so who's familiar with data dog right who's not familiar with their dog what I'm kidding uh well day dog for those for just a quick overview day dog is a monitoring tool you know you'll be your basic margin tool that collects metrics logs and traces and then gives you signals in the form of alerts or security signals indicating when something is going wrong</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=94" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:34</a> right and we wanted to then build the The Next Step which is the workflow automation component right and as we were building this we wanted to Target different types of customers or different types of uh folks in in companies which was our Dev SRE and security personas and as we were building this what we realized um as many product managers realize in early in their career is that we're very bad at Building Products I'm not their dog product managers are very bad at Building Products right um and this is best encapsulated by something that a an amazing staff engineer on my team said you know when we were in the early days working with some early design Partners early adopters in building this product what he said was if Phil starring is his name and what he said was you know Sergio the things that we thought were important turned out not to be important and the thing that we didn't think were important turned out to be super important and today what I want to talk about is those things that were super important and we learned these lessons by talking to various customers from various different Industries with various team sizes working on you know various uh parts of the business so we spoke to security teams in small startups all to SRE teams in large Enterprise uh companies with more than 5 000 Engineers working on on keeping the lights on right uh we spoke</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=188" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:08</a> to companies working in healthcare who were worried about compliancy in the US as a HIPAA compliance in the US and we spoke to a you know a small uh online kitchenware selling customer uh based in the UK right and what we realized is that there is not a single Silver Bullet in how somebody sets up automation but what there is is there is a series of best practices that somebody can Implement to make sure that your automation not only assures that you can respond to disruptions and security threats as soon as possible making sure that the customer impact that your customers don't see the impact uh or don't see Major Impact but also you can perform all of this automation at scale and with comfort right so from talking to all of these customers what we realized was that there were there were four major themes these themes were um you know we want to make sure that the automation is scalable we want to have workflows that scale that they're reusable we want to make sure that this automation is targeted it it gets you know that the right automation gets kicked off from the right point and immediately resolves the right resource uh or remediate the root cause basically we want to make sure that this</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=280" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:40</a> automation is secure what we're building is essentially a robot to emulate an Ops person right just like any other Ops person that person need this robot now needs permissions to go out and perform those tasks to behave like a real individual like a real employee right and at the end of the day we also wanted to make sure that all of this automation was trackable that we could monitor that we could understand that this automation is running and it's not just we don't just build a script and throw it out in a black box and then forget about it right so if we start with the First theme reusable workflows right as I mentioned we needed these workflows to scale customers that we were speaking to needed their workflows to scale right they want to make sure that the different automation that different teams were going to implement with our product didn't create havoc and bring them away from standardization across the organization right they wanted to make sure that you know all of this automation was also something that could be shared across the organization so if a team identifies a way to automate a certain part of the process they could share that knowledge with their other team members right allowing this knowledge</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=375" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:15</a> share uh capability was essential for a lot of the larger customers that we were speaking to right because at the end of the day you know we talk about how we want to standardize processes across the entire organization while maintaining flexibilities that each team can go about um and and be a bit more agile right so at the end so what we wanted was we needed workflows that could scale that could be modularized and shared and could be flexible enough that they can be adopted by different teams for similar yet different use cases similar yet different right it's kind of an oxymoron over there um so let me tell you a story of one of our uh customers so this is a workflow that one of our customers built with our product all right and what this workflow does it essentially gets automatically triggered from a monitor alert from an alert in-day dog indicating that one of their services is uh down is disrupted and what this automation does is that it gets contact context about that service from the alert and then it build it notifies the right person again we because in data we have all of that context of who owns what service so it notify the right person in slack and then it sends an event into eventbridge</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=468" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:48</a> where their automation pipelines that are maintained in AWS are then kicked off and then it then it goes and checks whether the monitor is all right and if the monitor was okay it goes ahead and uh sends the message that oh this disruption has been um resolved now this is an example from one monitor right and we say that if the monitor is an alert State then kick off this uh workflow this pipeline basically and what they had they had tens of monitors similar to this and I wanted to reuse the same workflow in all of those different monitors right so what they did was they created a workflow that took variables and operated on variables and those variables were then passed from their alerting mechanism which in this case was the day dog monitor right and that's just one example of how you can build flexible or reusable workflows so you they built one pipeline that means one automation pipeline to maintain one resource to maintain but a resource that is then used across your observability uh you know across your monitoring and observability stack the next theme is targeted workflows to make sure that we are kicking off the right workflow from the right place and again this was smaller companies didn't really care about this because you see you have like one team you have two teams maybe and everybody's got all of that information their mind everybody's friends you know everybody goes out for a drink at the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=560" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:20</a> end of the day everybody knows what everybody else is working on however in larger companies you're probably building a lot of these scripts all right how do you know which script to run from where right so we need to make sure that uh so a lot of customers wanted to make sure that their that they know that they know which team owned which script they know that only the right scripts show up in the right signals that are pertinent to that specific team they want us to make sure that uh these Scripts are also constantly updated right it is you when you've built automation you wanted to you build automation with the goal that you want to reduce your mean time to resolve and remediate right in the meantime to respond basically and they wanted to make sure that okay if we have a workflow that we've built we know who owns this now now that we know who owns this we know who maintains this okay we know where this workflow is supposed to be kicked off from that's great another thing that I wanted to do was we they also wanted to make sure that we want to make sure they want to make sure that okay this workflow is constantly updated with the changing uh with the changes that we're making in our systems right so they also want uh so they also wanted to constantly think about this the automation that they're going to run to reduce the empty TR and they would include it in their game days so make sure to include if you have automation</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=654" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:54</a> that's running make sure to always include that Automation and evaluate that automation game days and see how you can always improve that automation and then at the end of the day you always want to make sure that this automation is is uh that every intern that comes in every new hire that comes in every new member that comes in is always made aware of this automation because you don't want them to uh try to start responding to a signal that is already being responded to by an automated pipeline by an automated workflow right uh so you want to kind of reduce the confusion over there so just to give you an example we again we had a customer that both had a security team using day dog and an SRE team using datadoc and their security team was they had they just had one process that they wanted to automate they just wanted to make sure that they can block IPS right where the SRA team they oh we want to scale up Auto scaling groups we want to uh restart Services we want to perform some cubesatel commands all of that so they they had a bunch of uh automation that they were thinking about but the security team oh we only want to block IPS simple simple so what we decided to do was we decided to work with our security team to make sure that if there's a security responder that is going and looking at specific signals we immediately allow them to block to click on a button to kick off the block IP workflow directly and not make the security responder have to go through multiple workflows uh just to</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=750" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:30</a> find the right workflow that I want to kick off right so again if you want to actually leverage Automation and get and reap the benefits don't make yours don't make your team members try to dig through multiple different automation scripts to click of the right one just put a link to it in the signal in your alert um right and make sure that everybody is aware of what automation exists and make sure that the ownership is clear laughs this is a theme that's also very important and this theme is a you know around security right automation with automation you can do a lot of powerful things you can essentially you know remediate disruptions or if you have bad automation you can take down your entire prod environment right who's ever written a script and to automate something it then has worried about you know taking down product yeah yes a lot of people in fact one of the previous companies that I worked in went through a major outage because they were running an automation script that wasn't that didn't work on a specific Edge case and then that edge case happened and uh and the company was basically down for like for uh I think three or four days it was actually a major outage it was a major uh company something that I know everybody here in this room a company that I know everybody here has used uh you know I can't say no but you can you can check out my LinkedIn to see</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=844" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:04</a> where I worked for um but yeah uh automation is scary automation is dangerous and it can be you can you can try to test Automation and you can make sure that automation works but you also need to make sure that it doesn't fall in the wrong hands all right and it's not to run at the wrong time so this is where the concept of Access Control becomes very important and honestly when we were building work the workflow automation product in the early days we didn't even think about access control it was when financial institutions when healthcare companies and when small security companies based in Israel uh told us that they were not going to use this product unless it had access control that's when we started thinking about it okay for this product to be uh to to go ga we need to have some form of Access Control so when you're thinking about access control and you're thinking about how you give your automated scripts uh or who you give permission to run these automated scripts always make sure to think about okay if we didn't have this automated script who in the team could actually go out and run these tasks in the tools where we need to to perform these uh tasks actually right always think about how you are securing your credentials in the tool that you're using right because essentially if you're if you're writing a basic partial script or you're using a tool such as workflow automation at the end of the day you need to add your credentials to authorize that script that automation uh entity to go</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=938" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:38</a> and perform the style so think about how you are providing these credentials are you providing them in the tool or are you making the tool or the script go out and fetch these credentials from a vault such as hashicorp think about how you manage your credentials right uh also make sure that you always audit the actions that are taken by the uh the workflow right make sure that if you're if you create an automated pipeline don't just put that automated pipeline in a black box and forget about it make sure that you're constantly auditing what actions are being taken and what changes are being made by the automated pipeline is this is especially essential if you are working in a in a company where you need to meet some compliancy regulations right because the auditor will come and the auditor will say okay who what is this you know ID or who is this ID that went and accessed these IM credentials in AWS right to access this database that had all of this pii information about your about your patients right so make sure you're always auditing this uh all of these actions right uh not only what the actions are doing but also who is triggering the ultimate the automated pipeline if it's being Auto triggered automatically or being triggered manually right and then always review the permissions that you're giving to your uh Auto um your automated pipelines and make sure that you know because if without automation maybe you could have gone in and you could have</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=1031" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:11</a> seen certain data right but now with this now what the the robot you know the what the what this automated pipeline is doing is that it's going out and it's also looking at data and it's collecting the data when you look at the data this data gets registered in your mind but when the automated pipeline goes out and you audit this information this data gets recorded somewhere then think about who gets to go and see those audit logs who gets to go see that history a lot of people actually forget about this but a lot of people forget that if you automate something you are actually leaving a trail of information somewhere in a history in a law in some history in some history log right of that automation so then you need to also think about okay is that information itself sensitive and then who gets to go and look at those historical logs of that automated pipeline so you know just to give you an another story so we were working with a uh with a uh with a large Bank basically right those are one of our early adopters and day dog does this data dog when we build products we work with a lot of early adopters right and this this bank was is one of those customers that we work with a lot on a lot of our products they're usually an early adopter for a lot of things so I so when I I remember when I went was going to that meeting I was like oh this is going to be very easy I'm just going to tell them about this new product and then we'll have one more design partner one more one more early adopter that I can go tell my you know my my boss about right and I go into that meeting and like you know like oh hey man like I know you've been working with us hey by the way this is a new product uh that we want to turn on for</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=1124" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:44</a> you and they're like wait no what are you doing you see datadog traditionally has always been that tool that reads a lot that reads your information so we always needed to just provide read-only permissions on our AWS IM roles but what you're now building Sergio that requires the right permissions and the way that your current Integrations are set up and the way that your current permission models are set up we are not comfortable in getting this product turned on I'm like Don't Damn okay we went back to the board we went back to uh I went back to my team I told him okay you know what this there's this concept that we kind of forgot about it's called security I think we should build it and then we built it and we what we actually did so like for example in the ultimate in the work in the workflow automation product we actually built the security part separate from the overall data dog security part just because of how more granular you want to have security and uh when you're automating things so for example you know with a lot of your Cloud provided you have the concept of identity access management uh and you have the concept of policies and the permissions that these policies uh that you that you associate with these policies so for example there's one SRE team that can read dynamodb tables and there's another team that can block IPS in AWS Warf for example right and so you need to make sure that you have you can uh authenticate different workflows with different</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=1216" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:16</a> policies and different IEM roles and then you can you need to also then make sure who gets to use these IM roles who gets to use these credentials in building their workflows right um don't just don't just make a one you know one IM policy to rule them all and put it into your automation product because it may be good when you trust when you trust the five other Engineers on your team but it could be a bit difficult uh to scale that as your business skills and finally I want to talk about the last um uh theme that we that we learned right when we're talking to our customers was uh Hey I want to treat my the way that I build automation similar to the way that I build any other service in my application right I want to monitor this automated pipeline the same way that I want to monitor my kubernetes cluster or for the same reasons right because automation essentially is very critical right and if your automation starts to fail and if you do not know that that automated pipeline that is supposed to restart a very important Service uh in when when a when an alert comes in is no longer working uh then that could create Havoc then then all of a sudden your automation that you are set up to reduce the the impact on your customers</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=1311" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:51</a> becomes the opposite and it actually prolongs the impact on you on on your customers because you just thought that that automated pipeline would solve the problems therefore you no longer need to set up an on-call and get and get woken up at 3am in the morning right uh so make sure that especially your critical workflow so again there's some automated processes about like for example generating reports yeah you don't maybe it works someday maybe it doesn't work the other day is it is it Mission critical if it's not you don't need to worry about it but for the mission critical workflows the one that you're using for self-heating and auto remediation make sure that you monitor the health of those uh workflows are those workflows failing consecutively why if they are maybe that's maybe there's something wrong in that workflow right um send an alert get something to look at it right um you also want to make sure that um you want to perform Version Control on your workflow so as you're recalibrating your workflows uh maybe as as we mentioned you're having a game day you realize that you can improve your workflow um as you as you recalibrate your workflows and your pipeline and your automated pipelines make sure to have version controls of them so um and make sure to get them approved and reviewed again if you would change anything in your infrastructure you'll probably get that reviewed right make sure if you change anything in your automated pipeline you get that reviewed right um and you know and what that means is make sure you Autumn you manage your automation as code uh that you know um</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=1405" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:25</a> then you know you should also try to synchronize your maintenance windows so if you are you know let's say you you are performing some maintenance on a service that is that you have a workflow attached to if that service is supposed to go through maintenance then make sure that your workflow um doesn't get kicked off or triggered due to any you know faulty signal that is coming out of that uh service that's going under maintenance because if you may have you may actually have a whole chain of automation uh getting kicked off right so always make sure that you synchronize your Automation and your response to the maintenance Windows uh of your services and your monitors basically [Music] um for example you know again another story that I was that there was a customer that again a small customer this time but they were running a very important automation to uh block IPS and Signal science right and they had built this workflow and you'll get this is a security workflow right um they had built this workflow and they had actually you know you built this workflow and then you you know as you do with many things you forget about it you know like oh this is just supposed to work you just forget about it right what ended up happening was that due to some changes in the way that they were you know setting up their infrastructure that workflow started failing but they</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=1499" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:59</a> didn't know that it was failing until somebody decided to go create a new workflow and went into the pro into the workflow console and saw that oh the the first workflow that we have has a list of failed executions so how many times was somebody trying to attack Us and how many times did we think that we blocked that attack by blocking the AIP but we actually didn't that's pretty scary right um so yeah so always make sure that you try to monitor your workflows and because of that actually we then realize that oh we should actually provide this type of notification that your workflows are feeling natively right uh but if but again if you're using any other type of automation always make sure that you're aware that this automation exists and it's being monitored so thank you so much those are the four types of uh you know themes that we uh that we encountered as these as we were building this product and I hope that our lessons and the stories of these customers are lessons that you folks can learn and take back to your teams as useful set of your automation so thank you so much [Applause] yeah thank you that was a really interesting talk um my question is more about from this process um or the learnings um when he's building this product what was kind of the takeaway in terms of how you'll build products in the future was</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=1591" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:31</a> this I wouldn't say the failings but will the learning is more of a case of the sample size or the user research just wasn't efficient and I wasn't sufficient enough or is there more of an fundamental issue in product design and Building Products about assumptions because I've heard a similar story when Google was talking about building some of their products and to do around the health apps um yeah what the learnings in terms of on the high level Building Products yeah so all of these learnings are from our early design Partners right so this is before we daed the product right and this is actually like I personally believe and again I you know on the record I'm not saying this for datadog but I honestly believe that this is the right product management culture in the sense that you work with customers or early adopters to learn what these customers want what is an autoimmer because you know we had a idea of what is a perfect automation tool but again another staff engineer and you know staff Engineers have a lot of wisdom uh told me that uh perfect is the enemy of good we believed that in the beginning in the first six months of building this product that we believe we know what a perfect automation product looks like we showed it to the early adopters we showed it to those Banks we showed it to those Healthcare companies and they said no that's not this is not good right um so I believe that this is actually how products should be built we should open it up you should you should give</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=1684" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">28:04</a> your products to Early adopters learn from them and when you feel that this is that you've learned enough then ga ga it and that the the the when you GA that's that's up to how you evaluate what is good enough right and even then you have us you know you're going from a small sample size of early adopters of or early customers that you work with on a day-to-day basis to more General and wider audience right in that case you know and and also then pricing there now all of a sudden you've also introduced pricing so now that also affects the way people perceive your product and so the I would always say that again in datadog what we do is the first six months of JV again we we really learn from how customers start using the product with pricing uh model on top of that now okay thank you hi uh great talk by the way so my question is around the uh the data dog workflow automation product itself so uh I think this space is very crowded uh a lot of like players um and each of them like I I they could be like a very prescriptive way that how the automation should work or it could be very customized right I mean how you build the automation so what's the approach datadog has taken in terms of um making sure that I mean each and every use case has its own sort of like requirements automation requirements is it like quite flexible to integrate with other open source automation tools or it is like very prescriptive in the way the workflow should be built and automated right that's actually a very good</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=1777" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">29:37</a> question um so right now the product itself is not uh is not integratable with other with like it you cannot use it kind of like a standalone product right you can only trigger it you can only kick off a automation from a datadog signal that being said we are currently working on opening this to other uh to like you know like be a bit more flexible but the core of your question which is like should it should it be customizable as you want or should be prescriptive it's honestly a combination of both and this is actually where it depends if you are a security user or if you are a general SRE uh you know person person right so for example for SRE you you have set up your infrastructure that's probably very custom to your business and to your business culture right with security you know that you want to block and you want to block the attacker either through their IP or through their user credentials so when depending on the the process that you want to automate you can be very prescriptive or you could be very general we started off with a very more generic uh View and now what you'll notice as we keep on developing this product is we're kind of becoming more uh prescriptive and especially with AI generative AI coming out we know that we can we can kind of tell that okay this is your signal this is what the problem is okay let's try to recommend the way to solve it and this is not just data this is almost every tool that's out there does that's not doing this yeah okay sure thank you it helps yes on the back of that previous</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=1877" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">31:17</a> question you know like uh you know you mentioned that that is specific to data dog signals uh and in terms of you know what's been triggered is that you know can that extend to to to you know like to you know to you know to be multi-platform you know like to to sort of uh trigger things in different platforms uh that's the first question and the second one is uh do you have a is there a terraform provider for the automation part I was just quickly looking at datadog you know like uh you know telephone providers and I I just you know from a very first look I I didn't see the automation right one there's both of them are good questions so um your first question can we trigger pipelines and other platforms yes that is the goal right uh you have your Automation in various different uh platforms but those different platforms probably don't have the context of the disruption the day dog offer is offering right so you can what you can do is you can use the workflow product to collect all of those insights makes the right event and then send that event into the automation or provider that where you're where you want to kick off the pipeline so that is and we're constantly integrating we uh right we have over like 300 plus Integrations today right um and we're constantly expanding so if you have something in mind please let us know and we'll prioritize it right uh now coming to the terraform provider that is a very big priority for us as we said we just recently went generally available right uh with this product we just recently uh released it to the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/y4q7q1NNWo4?t=1969" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">32:49</a> whole world and uh now as now we're working on the telephone provider actually so it is hopefully uh if I come back next year and if we meet next year you'll see it yeah okay any other questions well then thank you so much folks</p></div></details>
+</div><!--//card-->
+          <div class="card-footer text-muted">
+            <ul class="social-list list-inline mb-0">
+              <li class="list-inline-item"><a  href="https://twitter.com/SarjeelY"><i class="fab fa-twitter fa-fw"></i></a></li>
+              
+            </ul><!--//social-list-->
+          </div>
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>When building a workflow automation product, I noted different types of teams and organizations faced different issues with the automation they envisioned. Hence In this talk, I aim to outline best practices that can be distilled from all the ways seen that different teams were building automation.</p></p>
+              </div>
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <p><p>SRE and Security teams face challenges in managing complex systems. Automation is an effective mechanism for response to disruptions and threats.
+However, when building a workflow automation product, I observed enterprise organizations set up unnecessary roadblocks, and smaller teams cutting corners to get immediate results.
+Hence in this session, I want to share my experience and interactions with customers across industries and growth stages and outline the best practices of automation that can be distilled from all these interactions.
+The best practices covered will include real-life examples of what some organizations are trying to do and how following the best practice helped their automation goal. Best practices covered: *Understand your processes (Inspired by an American E-medical startup)</p>
+<ul>
+<li>Does it require human decisions</li>
+<li>Does the process touch critical parts of the application</li>
+<li>What context is needed to confidently automate. * Enable smart automation and not more automation. (Inspired by the processes set up by a multi-national Brewery)</li>
+<li>Break down processes into reusable automation modules</li>
+<li>Distribute automation templates across teams</li>
+<li>Leverage context from applications as much as possible</li>
+<li>Automate directly from where you want to kick off automation (Inspired by an English kitchen hardware retailer)</li>
+<li>Integrate automation with your monitoring and alerting</li>
+<li>Perform decisions where the team works</li>
+<li>Leverage automation to gather more context than the average responder is aware of at the time of kicking off the automation. * Secure your automation (Inspired by an American airline company)</li>
+<li>Perform strict access controls</li>
+<li>Audit the actions taken by your workflow</li>
+<li>Review permission escalations and leaks of sensitive information. * Manage your automation as you would any other service (Inspired by a large Canadian consultancy group):</li>
+<li>Track the performance of all your automated workflows</li>
+<li>Make changes in an automated workflow configuration go through a review process</li>
+<li>Perform tests of each segment of the automation. * 5 example workflows illustrating the 5 best practices listed.</li>
+</ul></p>
+              </div>
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p>An engineer turned product manager and AWS Community Builder, exploring the next-gen DevOps Cloud Computing solutions to help facilitate advancements in how we build software. Sarjeel is passionate about all things Serverless and DevOps and often writes and speaks about how we can solve some of the crucial problems around increasing velocity and maintaining resiliency in cloud-based systems. Can be often found in cafes talking about the comedies of life while torturing his non-tech friends by relentlessly talking about the Cloud.</p></p>
+              </div>
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/y4q7q1NNWo4?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/y4q7q1NNWo4/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/y4q7q1NNWo4" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://oxfordknight.co.uk/" target="_blank"><img src="../sponsors/oxfordknight.png?v=6230aed1c6" style="--trim:19%" alt="Oxford Knight"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://rootly.com" target="_blank"><img src="../sponsors/rootly.webp?v=a91afa6882" style="--trim:38%" alt="Rootly"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.stormforge.io/?utm_medium=website&utm_source=conference-website&utm_campaign=2023-09_sreday" target="_blank"><img src="../sponsors/stormforge.webp?v=0dee792db5" style="--trim:24%" alt="StormForge"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://devitjobs.uk" target="_blank"><img src="../sponsors/devitjobs.webp?v=ba47fa7e9e" style="--trim:23%" alt="DevITjobs"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://qubit-labs.com/" target="_blank"><img src="../sponsors/qubit.webp?v=bbc777ff2c" style="--trim:30%" alt="Qubit Labs"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:mark@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:mark@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href=""><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

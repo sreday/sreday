@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Ondrej Babec & Jiri Novotny: Debezium Server - New CDC runtime on the horizon! | SREday London 2024</title>
+	<link rel="canonical" href="https://sreday.com/2024-london/Ondrej_Babec__Jiri_Novotny_Red_Hat_Debezium_Server__New_CDC_runtime_on_the_horizon">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Ondrej Babec &amp; Jiri Novotny: Debezium Server - New CDC runtime on the horizon! | SREday London">
+	<meta property="og:description" content="Discover Debezium: Real-time database change streaming made seamless. Say goodbye to vendor lock-in with the innovative Debezium Server. Learn about parallelization and Kubernetes deployment using...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2024-london/Ondrej_Babec__Jiri_Novotny_Red_Hat_Debezium_Server__New_CDC_runtime_on_the_horizon">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/4ed8a5abee29bb68.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/4ed8a5abee29bb68.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Ondrej Babec &amp; Jiri Novotny: Debezium Server - New CDC runtime on the horizon! | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Ondrej Babec &amp; Jiri Novotny: Debezium Server - New CDC runtime on the horizon! | SREday London">
+	<meta name="twitter:description" content="Discover Debezium: Real-time database change streaming made seamless. Say goodbye to vendor lock-in with the innovative Debezium Server. Learn about parallelization and Kubernetes deployment using...">
+	<meta name="twitter:image" content="https://sreday.com/og/4ed8a5abee29bb68.jpg">
+	<meta name="twitter:image:alt" content="Ondrej Babec &amp; Jiri Novotny: Debezium Server - New CDC runtime on the horizon! | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Discover Debezium: Real-time database change streaming made seamless. Say goodbye to vendor lock-in with the innovative Debezium Server. Learn about parallelization and Kubernetes deployment using...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Debezium Server - New CDC runtime on the horizon!",
+ "description": "Discover Debezium: Real-time database change streaming made seamless. Say goodbye to vendor lock-in with the innovative Debezium Server. Learn about parallelization and Kubernetes deployment using the Debezium Operator and supercharge your application performance.",
+ "thumbnailUrl": [
+  "https://sreday.com/2024-london/teasers/Ondrej%20Babec%20%26%20Jiri%20Novotny.png",
+  "https://i.ytimg.com/vi/Bz4QaR-0zWQ/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/Bz4QaR-0zWQ",
+ "url": "https://sreday.com/2024-london/Ondrej_Babec__Jiri_Novotny_Red_Hat_Debezium_Server__New_CDC_runtime_on_the_horizon.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2024-10-24T09:00:00+01:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2024-london/#event",
+  "name": "SREday London 2024",
+  "url": "https://sreday.com/2024-london/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Crossrail Place, Canary Wharf, E14 5AR, London, UK, Level -2",
+    "addressCountry": "UK"
+   }
+  },
+  "startDate": "2024-09-19T09:00:00+01:00",
+  "endDate": "2024-09-20"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Ondrej Babec",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Red Hat"
+   },
+   "sameAs": "https://www.linkedin.com/in/ondrej-babec/"
+  },
+  {
+   "@type": "Person",
+   "name": "Jiri Novotny",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Red Hat"
+   },
+   "sameAs": "https://www.linkedin.com/in/ji%C5%99%C3%AD-novotn%C3%BD-294915202/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday London 2024"
+ ],
+ "transcript": "good afternoon my name ISO me this is my colleague Andre babet and today we are diving into a topic that keeps your data as fresh as your morning coffee we're of course talking about CDC or change data capture and how theum and theum server utilizes the CDC so what is CDC we actually have two definitions because one is a formal one that's quite dry yeah it's process of recognizing changes in Source Data Systems and they delivered to Downstream consumers so I can take actions based on these changes dry but technical right then we have the human definition CDC allows you to subscribe to data changes in your database so whether it's insert delete update anything happens in your database you capture it that it happened let's go for a quick review how it works on the for on the start of the pipeline you have users that somehow work with the database they insert some new data they update something they delete something they drop some tables whatever you want the changes hit your database they got right written in transaction locks we'll get to them later no worries and then the magic happens in our case the buum somehow catches those changes processes them and sends these events to to some EV stream where the Downstream consumer or anything you want works with these changes and what's the magic Andre tell us please okay so if you are trying to implement CDC by yourself or you are simply trying to work with that there are basically two groups of CDC or two ways have to implement this there is not really strict definition by it but before have you guys ever work with CDC or do you have any idea how it's working or anything can you please raise your hand if hands up guys okay not many so we'll go through that there are basically two ways how to implement it the first one is poll based CDC which polling in this case means that you will regularly query the database with some period and you will add more and more informations to that to recognize what change it and not there's an example for that I will show you what's the catch for this the second way is to grab the grab the transaction Lo which is talk later and there is also like full based SL specific database mechanisms for example with Oro they have some propriatary solutions for that which you will have to then pull and it's much more complicated but let's go through the PO base mechanism I hope you like die hard because I was watching die hard when I created this example so you have very simple table just free columns the data type doesn't really matter but you have first name surname and you have some identification and now you want to do CDC on table like this so without any more information this will be really hard to recognize any change that can happen for example what would how would you recognize that name changed from the previous state you have no idea of last changes so you had time stamp logically you will add some more information so now if something change it will just modify the time stem but there is a catch what about the delet because the information now misses is not it's not here in the database H went missing you don't know when you don't know how you don't know anything about it so that's the first get with the PO pole based CDC if you are going to implement that by yourself but it's still there is still solution for that yeah you will simply break all the normal forms of the database and you will add another information and you would and you will stop deleting the rows so you will add something like flag for example when you will say this was created this was updated and so on so now everything is clear bright future ahead of us and now you can see I can see the change actually I know that there was an update the second row was deleted at some point we know the time stamp everything so that seems it's quite right and there is no problem problem at all with that that's still not quite right how can you satisfy the needs that you don't miss any changes at all like you can see that there was John mlan 2 or whatever number was on the previous slide now it's nine and do you know that there was not like five six 7 so at this point you will start to think about how can I choose the period of falling because it's quite problematic to select that and with the bigger or with at this case smaller pulling interval you will get more latency you will need more hardware and you will need everything there is I don't know if you guys are familiar with NIS Channel sampling theorem it describes exactly the same thing there is very simple I say dump description which I like very much it basically says that you need twice faster the actually the polling then you are doing the updates if you are changing the data each millisecond you would need to be faster than the millisecond which is not going to happen usually on these old data centers with Oracle R instances and this kind of stuff so that was the polling and now we will walk through walk you through the lock based CDC all right so it looks like pulling is not the perfect way to go don't worry guys we've got you covered we have another approach the log based CDC let's start with the first thing what are the logs we are talking about transaction logs which every database every modern database utilizes the transaction logs is a lock of all the changes that happen in the database in case you want backup in case you need to roll back transactions every database has it even though they sometimes name it differently not transaction logs but some bin locks it's all basically the same yeah so you have comprehensive history written in these locks every database has them that's great right thing so all we need to do is just check the locks check the locks get the changes from them perfect there is no no chance that any change is missed no nothing seps through the cracks if we have a mission critical reliability we need all the changes there is zero zero we cannot miss anything this is the correct approach and also so it's a lot more efficient or scalable against the pole-based approach so of course nothing is ever as green as we would like it so the first challenge we have log volume limitations if you want to track the Trad section records you need to store them somewhere and often this the trans if you have big databases the transaction records or the transaction looks are big you need a huge storage okay we can fix that no problem we'll just delete the old ones and renew them and then we get to the second problem circular transaction lock if you are not fast enough if you don't capture the changes as fast as they happen in the database sooner or later you'll lose the blocks that get deleted you have to work with this you have to set the retention time to be optimal you have to make sure that you capture the the capture the locks in time do you have guys any idea what what to do when this happens when we miss some luck go oh you yeah it is too late but there are some we can somehow handle this not optimally but there are some ways to we have to do sometimes this can happen let's talk if anyone wants to know we should do or what we do even though it's as I said not optimal we can talk after the presentation and now that we talked about the theory of CDC let's move on to the deum the tool that actually helps us to do the CDC theum is an open- Source platform used for change data capture it is open source has a huge community of five over 539 contributors so those are people who created the code not just the users they write the code so that's a huge Community it has a redhe head backing maintainers are paid by most of the maintainers are paid by redhead and it has Enterprise and it even gets if you want you can have Enterprise support for it bu a redhead and the most nice thing that we have is flexibility any industry standard database you name it the beum supports it read data from MySQL from mongodb SQL Server Oracle we can do it all no problem and okay so that's the buium project we can separate deum project into four pillars or four components first is the deum engine which is a code that runs the changes you can embed the code in your own Java application and just point it at the source and the events will be in your code you will have to handle them yourself the second and that's the most old that's the oldest and most trusted part or the component is the beum running in CFA conate does anyone know aach kfka all right nice so Apachi kfka provides Kafka connect for better integration the buium runs inside the Kafka connect and sends the changes straight to Kafka then we have the beum server and the museum operator the new stuff and we'll talk about that later and Andre now let's dive into the inner workings of the buium go on okay so you guys know aach the that's great because as Yi said the original deum connectors are all written as connectors for The kfka Connect which till now seems like a great idea bision was created like 12 hour 12 years ago or something like that or eight I don't know it's quite a long time and at that point kfka was the event streaming that you would go for now you have much more things you have pops up you have kesis you have even if you want you have these message Brokers that are kind ly fast enough like rabbit rocket and you name it there are multiple differences now it's little problematic and there is also one another thing that is problem with kka connect from architecture that we were fighting for years now if you look on the on this very simplified image of the architecture you can see that there is connector inside the Kafka connect there is some internal Kafka syn and the biggest problem is that this connector is just single thread thing and you cannot paralyze anything inside the connect you cannot spin up anything else you have just single thread and that is everything you are going to get so this might get problematic and this has some serious performance downgrades and if we talk about the Dum should be fast and you need your CDC to work as fast as possible so not lose on any logs and so on this might get the problem so as I said but theb server is relatively new thing where we redot all the architecture steps this is just very simple image but essentially the architecture of the division was separated into three different areas the first is the source which is effectively the whole connector that was these old bbum connectors run on K connect this is it but this does only the capturing of the events nothing more then there is a second group which is really important one when you do the processing of the events we still have to think about that if you capture these events these are usually just stly throws or if you want to be more technical it's B Bay but you need to transfer that to the string Ros and then you have to parse it to get some some readable format then you have some Transformations that user can provide that they want to get rid of this column and this column and essentially you are still still doing operations under the relatively big string literals and then of course you have to Ser serialize it back to something that can be sent to the EV this is very expensive these are very expensive operations that you can paralyze relatively easily even if you have to order them later if you have really big data this should help you potentially we don't have any performance T to be absolutely honest but we we think that will help to and the most important thing the syn threat is no longer Cav and locked you can supply whatever producer you want actually you can even write your own C doing like five lines of whatever that's the main difference between the Kafka connect and the buum server and now back to your let's wrap this up thank you Andre the beum server the new version of the beum it's a standalone application no longer runs inside the Kafka connect so we don't need the Apache Kafka St you don't need your own code you just take it out of the box or point it at The Source Point it at the Target it runs we have the performance focus on per performance focused architecture we try to paralyze the Transformations which should gain us the speed increase we were looking for we'll get back to you next year after some performance test or maybe not if they came back they came F WR yeah and then the last thing that's really important you can send the data anywhere you want yeah it's a lot of things are integrated out of the box and it's not that hard to write your own connection to the Target system all right we are at thear days I guess everyone at least touched on KU kuber nities and we will be no exception we wanted to us to get on same page about kubernetes they were like oh that's not easy that's an easy task let's ask CH GPT why not when our intellect fails CH GPT comes to rescue so we asked some basic prompt give us the overview of kubernetes if like we are junior programmers gave us three sentences the first one is all right the second two are little imprecise you don't need to read them just the first one open source platform that automates deployment scaling and management of containerized applications all right we brought up kubernetes we talked about theum now let's go Deploy theu on kubernetes often times deploying on kubernetes something is not that easy as it sounds but we got you covered we have the fourth component of the beum project and that is the beum operator so theum operator classic kubernetes operator you've heard about them automates deum server deployment lets you it's easily lets you easily set up and manage all the zum server instances declarative way for setting up configuration resources as it's standard as we see here everybody does that and and it handles all the updates and health checks there is some road map that what it could do potentially in the future but right now this is it all right now let's cut the talk let's move on to some practical showcasing Andre what have you got in store for us okay so I have really simple demo and I wasn't brave enough to do a live demo because of the kuber cluster so I have recorded it but essentially the demo is pretty pretty straightforward we have some simple postgress skill database we have red which is the new thing yeah and we have a theum server deployed by theum operator and I hope it will be visible it seems quite all right as I said there is some open shift cluster in the background you don't need to worry about that and as I said there is a red is deployed just a single pot not nothing fancy here there is s of the postgress SQL nothing fancy really simple deployment that you can find on read me redies kubernetes or container or whatever they have there's also first application that we have there for start this name database manipulation tool that's something that we have been developing as open source project for about an year basically allows exports on the HTP API which you can manipulate databases and read it through so you don't have to port forward everything and this kind of stuff so it's really nice can check out later but now let's look everything seems just check everything is completely clean ready is there are no no streams as you can see it's really fresh deployment so okay now we can deploy The Bu operator we have couple ways how to deploy the operator we are supporting all all yel Bund as Helm Helm is probably the easiest currently or at least is is less work for the to yeah so there is nothing fancy we have our charts then we just put in install on Helm and everything goes the smoothly the operator is returning qu so it's it's quite all right with speed it's not going but it's better than nothing so yeah once the operator is deployed then we can take a look on how actually the our server configuration looks like you can see that this is very simple I don't have any Transformations anything special on the database anything special on the sync side I have just address for the Ries that's it I have disabled all the authentication all the stuff that should be enabled in production so please don't use that example in production and just wanted to show you guys that this operator can also take the kubernetes secrets and expose them into for like authentication to the database and this kind of stuff which is pretty nice some operators don't actually do that and it's quite risky and there are some configuration but these are B basically just the default yeah and then the only thing what we have to do is just to apply the ammo and we can check if if can see that the buium server is is running or the operator has registered the CR now it will try to deploy the server it's already deployed and see it's doing something some magic is happening but it has nothing to stream because all the database is it's fresh it's clean then we can add some things you can see that we will add really simple just two colum two chrome table some device ID some temperature it doesn't really matter what data you put in because we can stream all the data types even the big ones the blobs and this kind of rerouting stuff and we'll just put that to the database through the DMT because I didn't want to open the psql and now we can check the radi cuz ready streams I don't know if you familiar with this guys because it's quite a new feature in red but essentially you will get something like this which is like intensely big description of the database schema and the actual data in the database you can always strip everything there or you can just reroute the schemas to the schema registry or something like that it really this is the default so you can add things you can actually customize what theb will send you in every aspect but you can see that there was a change there device id1 current temperature blah blah you can somewhere there is the operation that happened and this will basically go on on and it might stop if that fails or breaks but usually it don't so yeah and that's it I don't have any other things in the demo because I really didn't know what a the Ence will be there and how much time they will have for the demo so yeah that's it yeah there are the sources for the demo if you want to take a look this will take you to the GitHub not to some some sketchy page so it's all right I have even written a read me just like a half hour ago so yeah that's it ah sorry so do you guys have any questions thank you guys presentation I have a question on the Dum server and how you run multiple threats when the order is important uh do you expect the consumers to do the ordering or would you guarantee ordering when you push it to the sink okay so currently we are ordering all the events so you will get everything ordered we have to guarantee you eventual consistency but that's not eventually we are strongly consistent So currently we order everything but we were thinking about supporting unordered delivery if you want to use this event maybe for some later analytics or something like that you don't really care if you will do the ordering somewhere in the future yeah currently everything is ordered you don't have to worry about that thank you nice talk you showed us you capturing data from the buium but how do I use it what can I get as an output do you have the screenshot of that that was what I showed in the let me get back Oh I thought it was input this is is the event which this is the Kafka event format because we are still little bound to Kafka internally so this format is essentially kfka event and this is it you will essentially get one part which will uh describe the schema of the database that you are that you are capturing and then you will get the payload which are essentially these before after Fields factions and this kind of stuff if that answers the question I don't know what to do with this data I'm sorry we we had a qu nice demo on the last conference but the demo was for 20 minutes so it was not possible to d"
+}</script>
+	
+
+<meta name="build" content="9046501ec91b">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low" data-brand="sreday" data-city="london" data-3d="on" style="--e1:6.24;--e2:4.42">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/london/0.webp?v=5b655fd49e" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/london/1.webp?v=2696767e7d" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/london/2.webp?v=2387e2ba94" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/london/3.webp?v=5cc4947dc5" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/london/4.webp?v=bf0cd62b0a" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/london/5.webp?v=52c286546b" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday London: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">London,</span> <span class="hx-at">UK</span></p>
+		<p class="hx-sub">September 19-20 2024</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/london/london.bin?v=00a20195dd"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Days</dt><dd>2</dd></div>
+			<div><dt>Speakers</dt><dd>55</dd></div>
+			<div><dt>Tracks</dt><dd>6</dd></div>
+			<div><dt>Attendees</dt><dd>250+</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK6OBFSKr0ossbkyDfAMz_ix" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title text-center mb-4">Debezium Server - New CDC runtime on the horizon!</h1>
+    <p class="talk-line aeo-hidden">Talk by Ondrej Babec & Jiri Novotny (Red Hat) at SREday London 2024, September 19-20, 2024, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Ondrej Babec & Jiri Novotny.webp?v=25bd1050c6" class="card-img-top rounded-0" alt="Ondrej Babec & Jiri Novotny"><a class="spk-li spk-li-left" target="_blank" rel="noopener" href="https://www.linkedin.com/in/ondrej-babec/" aria-label="Ondrej Babec & Jiri Novotny on LinkedIn"><i class="fab fa-linkedin-in"></i></a><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/ji%C5%99%C3%AD-novotn%C3%BD-294915202/" aria-label="Ondrej Babec & Jiri Novotny on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Ondrej Babec & Jiri Novotny</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Red Hat</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/Bz4QaR-0zWQ?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> good afternoon my name ISO me this is my colleague Andre babet and today we are diving into a topic that keeps your data as fresh as your morning coffee we're of course talking about CDC or change data capture and how theum and theum server utilizes the CDC so what is CDC we actually have two definitions because one is a formal one that's quite dry yeah it's process of recognizing changes in Source Data Systems and they delivered to Downstream consumers so I can take actions based on these changes dry but technical right then we have the human definition CDC allows you to subscribe to data changes in your database so whether it's insert delete update anything happens in your database you capture it that it happened let's go for a quick review how it works on the for on the start of the pipeline you have users that somehow work with the database they insert some new data they update something they delete something they drop some tables whatever you want the changes hit your database they got right written in transaction locks we'll get to them later no worries and then the magic happens in our case the buum somehow catches those changes processes them and sends these events to to some EV stream where the Downstream consumer or anything you want works with these</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Bz4QaR-0zWQ?t=96" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:36</a> changes and what's the magic Andre tell us please okay so if you are trying to implement CDC by yourself or you are simply trying to work with that there are basically two groups of CDC or two ways have to implement this there is not really strict definition by it but before have you guys ever work with CDC or do you have any idea how it's working or anything can you please raise your hand if hands up guys okay not many so we'll go through that there are basically two ways how to implement it the first one is poll based CDC which polling in this case means that you will regularly query the database with some period and you will add more and more informations to that to recognize what change it and not there's an example for that I will show you what's the catch for this the second way is to grab the grab the transaction Lo which is talk later and there is also like full based SL specific database mechanisms for example with Oro they have some propriatary solutions for that which you will have to then pull and it's much more complicated but let's go through the PO base mechanism I hope you like die hard because I was watching die hard when I created this example so you have very simple table just free columns the data type doesn't really matter but you have first name surname and you have some identification and now you want to do CDC on table like this so without any more information this will be really</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Bz4QaR-0zWQ?t=188" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:08</a> hard to recognize any change that can happen for example what would how would you recognize that name changed from the previous state you have no idea of last changes so you had time stamp logically you will add some more information so now if something change it will just modify the time stem but there is a catch what about the delet because the information now misses is not it's not here in the database H went missing you don't know when you don't know how you don't know anything about it so that's the first get with the PO pole based CDC if you are going to implement that by yourself but it's still there is still solution for that yeah you will simply break all the normal forms of the database and you will add another information and you would and you will stop deleting the rows so you will add something like flag for example when you will say this was created this was updated and so on so now everything is clear bright future ahead of us and now you can see I can see the change actually I know that there was an update the second row was deleted at some point we know the time stamp everything so that seems it's quite right and there is no problem problem at all with that that's still not quite right how can you satisfy the needs that you don't miss any changes at all like you can see that there was John mlan 2 or whatever number</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Bz4QaR-0zWQ?t=281" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:41</a> was on the previous slide now it's nine and do you know that there was not like five six 7 so at this point you will start to think about how can I choose the period of falling because it's quite problematic to select that and with the bigger or with at this case smaller pulling interval you will get more latency you will need more hardware and you will need everything there is I don't know if you guys are familiar with NIS Channel sampling theorem it describes exactly the same thing there is very simple I say dump description which I like very much it basically says that you need twice faster the actually the polling then you are doing the updates if you are changing the data each millisecond you would need to be faster than the millisecond which is not going to happen usually on these old data centers with Oracle R instances and this kind of stuff so that was the polling and now we will walk through walk you through the lock based CDC all right so it looks like pulling is not the perfect way to go don't worry guys we've got you covered we have another approach the log based CDC let's start with the first thing what are the logs we are talking about transaction logs which every database every modern database utilizes the transaction logs is a lock of all the changes that happen in the database in case you want backup in case you need to roll back transactions every database has it even</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Bz4QaR-0zWQ?t=375" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:15</a> though they sometimes name it differently not transaction logs but some bin locks it's all basically the same yeah so you have comprehensive history written in these locks every database has them that's great right thing so all we need to do is just check the locks check the locks get the changes from them perfect there is no no chance that any change is missed no nothing seps through the cracks if we have a mission critical reliability we need all the changes there is zero zero we cannot miss anything this is the correct approach and also so it's a lot more efficient or scalable against the pole-based approach so of course nothing is ever as green as we would like it so the first challenge we have log volume limitations if you want to track the Trad section records you need to store them somewhere and often this the trans if you have big databases the transaction records or the transaction looks are big you need a huge storage okay we can fix that no problem we'll just delete the old ones and renew them and then we get to the second problem circular transaction lock if you are not fast enough if you don't capture the changes as fast as they happen in the database sooner or later you'll lose the blocks</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Bz4QaR-0zWQ?t=469" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:49</a> that get deleted you have to work with this you have to set the retention time to be optimal you have to make sure that you capture the the capture the locks in time do you have guys any idea what what to do when this happens when we miss some luck go oh you yeah it is too late but there are some we can somehow handle this not optimally but there are some ways to we have to do sometimes this can happen let's talk if anyone wants to know we should do or what we do even though it's as I said not optimal we can talk after the presentation and now that we talked about the theory of CDC let's move on to the deum the tool that actually helps us to do the CDC theum is an open- Source platform used for change data capture it is open source has a huge community of five over 539 contributors so those are people who created the code not just the users they write the code so that's a huge Community it has a redhe head backing maintainers are paid by most of the maintainers are paid by redhead and it has Enterprise and it even gets if you want you can have Enterprise support for it bu a redhead and the most nice thing that we have is flexibility any industry standard database you name it the beum supports it read data from MySQL from mongodb SQL Server Oracle we</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Bz4QaR-0zWQ?t=563" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:23</a> can do it all no problem and okay so that's the buium project we can separate deum project into four pillars or four components first is the deum engine which is a code that runs the changes you can embed the code in your own Java application and just point it at the source and the events will be in your code you will have to handle them yourself the second and that's the most old that's the oldest and most trusted part or the component is the beum running in CFA conate does anyone know aach kfka all right nice so Apachi kfka provides Kafka connect for better integration the buium runs inside the Kafka connect and sends the changes straight to Kafka then we have the beum server and the museum operator the new stuff and we'll talk about that later and Andre now let's dive into the inner workings of the buium go on okay so you guys know aach the that's great because as Yi said the original deum connectors are all written as connectors for The kfka Connect which till now seems like a great idea bision was created like 12 hour 12 years ago or something like that or eight I don't know it's quite a long time and at that point kfka was the event streaming that you would go for now you have much more things you have pops up you have kesis you have even if you want you have these</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Bz4QaR-0zWQ?t=657" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:57</a> message Brokers that are kind ly fast enough like rabbit rocket and you name it there are multiple differences now it's little problematic and there is also one another thing that is problem with kka connect from architecture that we were fighting for years now if you look on the on this very simplified image of the architecture you can see that there is connector inside the Kafka connect there is some internal Kafka syn and the biggest problem is that this connector is just single thread thing and you cannot paralyze anything inside the connect you cannot spin up anything else you have just single thread and that is everything you are going to get so this might get problematic and this has some serious performance downgrades and if we talk about the Dum should be fast and you need your CDC to work as fast as possible so not lose on any logs and so on this might get the problem so as I said but theb server is relatively new thing where we redot all the architecture steps this is just very simple image but essentially the architecture of the division was separated into three different areas the first is the source which is effectively the whole connector that was these old bbum connectors run on K connect this is it but this does only the capturing of the events nothing more then there is a second group which is really important one when you do the processing of the events we still have to think about that</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Bz4QaR-0zWQ?t=751" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:31</a> if you capture these events these are usually just stly throws or if you want to be more technical it's B Bay but you need to transfer that to the string Ros and then you have to parse it to get some some readable format then you have some Transformations that user can provide that they want to get rid of this column and this column and essentially you are still still doing operations under the relatively big string literals and then of course you have to Ser serialize it back to something that can be sent to the EV this is very expensive these are very expensive operations that you can paralyze relatively easily even if you have to order them later if you have really big data this should help you potentially we don't have any performance T to be absolutely honest but we we think that will help to and the most important thing the syn threat is no longer Cav and locked you can supply whatever producer you want actually you can even write your own C doing like five lines of whatever that's the main difference between the Kafka connect and the buum server and now back to your let's wrap this up thank you Andre the beum server the new version of the beum it's a standalone application no longer runs inside the Kafka connect so we don't need the Apache Kafka St you don't need your own code you just take it out of the box or point it at The Source Point it at the Target it runs we have the performance focus on per performance focused architecture we try to paralyze the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Bz4QaR-0zWQ?t=845" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:05</a> Transformations which should gain us the speed increase we were looking for we'll get back to you next year after some performance test or maybe not if they came back they came F WR yeah and then the last thing that's really important you can send the data anywhere you want yeah it's a lot of things are integrated out of the box and it's not that hard to write your own connection to the Target system all right we are at thear days I guess everyone at least touched on KU kuber nities and we will be no exception we wanted to us to get on same page about kubernetes they were like oh that's not easy that's an easy task let's ask CH GPT why not when our intellect fails CH GPT comes to rescue so we asked some basic prompt give us the overview of kubernetes if like we are junior programmers gave us three sentences the first one is all right the second two are little imprecise you don't need to read them just the first one open source platform that automates deployment scaling and management of containerized applications all right we brought up kubernetes we talked about theum now let's go Deploy theu on kubernetes often times deploying on kubernetes something is not that easy as it sounds but we got you covered we have the fourth component of the beum project and that is the beum operator so theum operator classic kubernetes operator</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Bz4QaR-0zWQ?t=940" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:40</a> you've heard about them automates deum server deployment lets you it's easily lets you easily set up and manage all the zum server instances declarative way for setting up configuration resources as it's standard as we see here everybody does that and and it handles all the updates and health checks there is some road map that what it could do potentially in the future but right now this is it all right now let's cut the talk let's move on to some practical showcasing Andre what have you got in store for us okay so I have really simple demo and I wasn't brave enough to do a live demo because of the kuber cluster so I have recorded it but essentially the demo is pretty pretty straightforward we have some simple postgress skill database we have red which is the new thing yeah and we have a theum server deployed by theum operator and I hope it will be visible it seems quite all right as I said there is some open shift cluster in the background you don't need to worry about that and as I said there is a red is deployed just a single pot not nothing fancy here there is s of the postgress SQL nothing fancy really simple deployment that you can find on read me redies kubernetes or container or whatever they have there's also first application that we have there for start this name database manipulation tool that's something that we have been</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Bz4QaR-0zWQ?t=1032" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:12</a> developing as open source project for about an year basically allows exports on the HTP API which you can manipulate databases and read it through so you don't have to port forward everything and this kind of stuff so it's really nice can check out later but now let's look everything seems just check everything is completely clean ready is there are no no streams as you can see it's really fresh deployment so okay now we can deploy The Bu operator we have couple ways how to deploy the operator we are supporting all all yel Bund as Helm Helm is probably the easiest currently or at least is is less work for the to yeah so there is nothing fancy we have our charts then we just put in install on Helm and everything goes the smoothly the operator is returning qu so it's it's quite all right with speed it's not going but it's better than nothing so yeah once the operator is deployed then we can take a look on how actually the our server configuration looks like you can see that this is very simple I don't have any Transformations anything special on the database anything special on the sync side I have just address for the Ries that's it I have disabled all the authentication all the stuff that should be enabled in production so please don't use that example in production and just wanted to show you</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Bz4QaR-0zWQ?t=1126" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:46</a> guys that this operator can also take the kubernetes secrets and expose them into for like authentication to the database and this kind of stuff which is pretty nice some operators don't actually do that and it's quite risky and there are some configuration but these are B basically just the default yeah and then the only thing what we have to do is just to apply the ammo and we can check if if can see that the buium server is is running or the operator has registered the CR now it will try to deploy the server it's already deployed and see it's doing something some magic is happening but it has nothing to stream because all the database is it's fresh it's clean then we can add some things you can see that we will add really simple just two colum two chrome table some device ID some temperature it doesn't really matter what data you put in because we can stream all the data types even the big ones the blobs and this kind of rerouting stuff and we'll just put that to the database through the DMT because I didn't want to open the psql and now we can check the radi cuz ready streams I don't know if you familiar with this guys because it's quite a new feature in red but essentially you will get something like this which is like intensely big description of the database schema and the actual data in the database you can always strip everything there or you can just reroute</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Bz4QaR-0zWQ?t=1219" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:19</a> the schemas to the schema registry or something like that it really this is the default so you can add things you can actually customize what theb will send you in every aspect but you can see that there was a change there device id1 current temperature blah blah you can somewhere there is the operation that happened and this will basically go on on and it might stop if that fails or breaks but usually it don't so yeah and that's it I don't have any other things in the demo because I really didn't know what a the Ence will be there and how much time they will have for the demo so yeah that's it yeah there are the sources for the demo if you want to take a look this will take you to the GitHub not to some some sketchy page so it's all right I have even written a read me just like a half hour ago so yeah that's it ah sorry so do you guys have any questions thank you guys presentation I have a question on the Dum server and how you run multiple threats when the order is important uh do you expect the consumers to do the ordering or would you guarantee ordering when you push it to the sink okay so currently we are ordering all the events so you will get everything ordered we have to guarantee you eventual consistency but that's not eventually we are strongly consistent So currently we order everything but we were thinking about supporting unordered</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Bz4QaR-0zWQ?t=1315" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:55</a> delivery if you want to use this event maybe for some later analytics or something like that you don't really care if you will do the ordering somewhere in the future yeah currently everything is ordered you don't have to worry about that thank you nice talk you showed us you capturing data from the buium but how do I use it what can I get as an output do you have the screenshot of that that was what I showed in the let me get back Oh I thought it was input this is is the event which this is the Kafka event format because we are still little bound to Kafka internally so this format is essentially kfka event and this is it you will essentially get one part which will uh describe the schema of the database that you are that you are capturing and then you will get the payload which are essentially these before after Fields factions and this kind of stuff if that answers the question I don't know what to do with this data I'm sorry we we had a qu nice demo on the last conference but the demo was for 20 minutes so it was not possible to do it here but for example I had this little up that was quarrying the coin cap Market all over again and we was just changing the values in the database and you don't have any information about the time stamp there and if you just put the beum in work you can essentially for example just an example you can essentially create a whole histogram of changes of that market that's just an example our</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Bz4QaR-0zWQ?t=1410" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:30</a> biggest customers are for example companies that are selling tickets for concerts or anything like that where you have big or relatively high high amount of changes on the database and you need to do some analytics afterwards on on those events that happened yes might be I've got like the opposite questions I'm sure you've seen a lot of deployments like where shouldn't you be using to Bey imagine there's lots of cases where it does make sense that's the tough question question because there is nothing else than the beum if you want to do the change theer capture so if you have really small thing that you want to do like prototype project or something like that you should use just the beum engine and run something embedded into your code which can have much small memory and Hardware footprint and the beum but otherwise if you want to do change the back and you want to do it properly you have to think about it that will be cost effective for you because like honestly maybe for example Goan have embedded CDC for postgress iing when you can just simply use the the driver to do the CDC but I don't know about any other language to do it and to be honest theum is free and for example if you have or EO you would have to pay for the Golden Gate license which is essentially uh more expensive than the or Rec icense so not sure about the situation where this is not optimal thanks oh because should be the last</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Bz4QaR-0zWQ?t=1504" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:04</a> question thank you first of all uh I have a question about can it be like fine grain subscription on what exactly I'm interested in from the data source like specific table specific columns yes yes you can filter everything and I imagine that it can be in a scenario of real time apps like it can replace Firebase for example is it possible what I mean is that for example in Firebase you are also subscribing to data source but it's already like you don't have any cont on the data source itself and also you have to pay so if this one I can control the database as a source and also I can control the subscription on what exactly I'm interested in the changes so I think it might fit in such a scenario in that case yes but you should talk with us about what is going to be the fail over if you miss the transaction log because that might be a little bit problematic for you or there is I think a solution that it could work but you would have to think a little bit about the configuration for the buium okay so we have run out of time so thank you very much guys</p></div></details>
+</div><!--//card-->
+          <div class="card-footer text-muted">
+            <ul class="social-list list-inline mb-0">
+              <li class="list-inline-item"><a  href="https://twitter.com/@OBabec"><i class="fab fa-twitter fa-fw"></i></a></li>
+              
+            </ul><!--//social-list-->
+          </div>
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>Discover Debezium: Real-time database change streaming made seamless. Say goodbye to vendor lock-in with the innovative Debezium Server. Learn about parallelization and Kubernetes deployment using the Debezium Operator and supercharge your application performance.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p><strong>About me</strong>
+My name is Ondrej, and I am passionate about almost everything related to IT. I spend most of my free time watching, fixing, or driving cars, so we will have a lot to talk about if you are a car or bike person.
+Besides that, I have a beard and am pretty tall, so I suppose I am easy to find. I am open to conversing with anyone, learning something new, or giving anybody some advice.
+<strong>Career</strong>
+I have been working in <strong>Red Hat</strong> as a Senior Quality Engineer and Team Lead for almost 6 years now on various projects:</p>
+<ul>
+<li>Enmasse</li>
+<li>PatrIoT</li>
+<li>Apicurio Registry</li>
+<li>
+<p>Debezium
+Currently, I have two main projects that I am interested in:</p>
+</li>
+<li>
+<p><strong><a href="https://github.com/debezium">Debezium project</a></strong>, which I find very interesting, and I love working with the whole community around it. * <strong><a href="https://github.com/skodjob">Skodjob project</a></strong>: this project was created some years ago by my colleagues David Kornel and Jakub Stejskal. It contains various tooling for long-running test environments on the Openshift environment and database performance tooling.
+Other than that, I am still trying to find time to work on some of my older projects, like Rust MQTT, the first Async Rust MQTT client for embedded devices at the time.</p>
+</li>
+</ul></p>
+              </div>
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/Bz4QaR-0zWQ?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/Bz4QaR-0zWQ/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/Bz4QaR-0zWQ" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://coralogix.com/" target="_blank"><img src="../sponsors/coralogix.webp?v=e823fcd01e" style="--trim:25%" alt="Coralogix"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://oxfordknight.co.uk/" target="_blank"><img src="../sponsors/oxfordknight.png?v=6230aed1c6" style="--trim:19%" alt="Oxford Knight"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.getport.io/" target="_blank"><img src="../sponsors/port.png?v=bf1c530e31" style="--trim:35%" alt="Port"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://riversafe.co.uk/devopsservices/" target="_blank"><img src="../sponsors/riversafe.webp?v=bd6800f7ea" style="--trim:41%" alt="RiverSafe"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.talos.dev/" target="_blank"><img src="../sponsors/sidero.webp?v=02ffc0b6f1" style="--trim:24%" alt="Sidero"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://spacelift.io/" target="_blank"><img src="../sponsors/spacelift.webp?v=f5cf7b9b02" style="--trim:32%" alt="Spacelift"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://ksug.ai/" target="_blank"><img src="../sponsors/ksug.ai.webp?v=33e0d40f65" style="--trim:29%" alt="KSUG.AI"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://kubespaces.io/" target="_blank"><img src="../sponsors/kubespaces.webp?v=1f1fe53ef6" style="--trim:39%" alt="KubeSpaces"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.netdata.cloud/" target="_blank"><img src="../sponsors/netdata.webp?v=3ae68df1c0" style="--trim:39%" alt="Netdata"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.runwhen.com/" target="_blank"><img src="../sponsors/runwhen.webp?v=a296d447e7" style="--trim:33%" alt="RunWhen"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show/" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:mark@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:mark@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Thijs Feryn: Caching Kubernetes? Introducing the Varnish Gateway Controller for Kubernetes | SREday Munich 2026 Q2</title>
+	<link rel="canonical" href="https://sreday.com/2026-munich-q2/Thijs_Feryn_Varnish_Software_Caching_Kubernetes_Introducing_the_Varnish_Gateway_Controller_for_Kuber">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Thijs Feryn: Caching Kubernetes? Introducing the Varnish Gateway Controller for Kubernetes | SREday Munich">
+	<meta property="og:description" content="Now that the Nginx Ingress Controller for Kubernetes is deprecated, a lot of organizations are re-evaluating how they are going to expose Kubernetes services to the outside world. Gateway API is the...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2026-munich-q2/Thijs_Feryn_Varnish_Software_Caching_Kubernetes_Introducing_the_Varnish_Gateway_Controller_for_Kuber">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/07dac350e147e361.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/07dac350e147e361.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Thijs Feryn: Caching Kubernetes? Introducing the Varnish Gateway Controller for Kubernetes | SREday Munich">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Thijs Feryn: Caching Kubernetes? Introducing the Varnish Gateway Controller for Kubernetes | SREday Munich">
+	<meta name="twitter:description" content="Now that the Nginx Ingress Controller for Kubernetes is deprecated, a lot of organizations are re-evaluating how they are going to expose Kubernetes services to the outside world. Gateway API is the...">
+	<meta name="twitter:image" content="https://sreday.com/og/07dac350e147e361.jpg">
+	<meta name="twitter:image:alt" content="Thijs Feryn: Caching Kubernetes? Introducing the Varnish Gateway Controller for Kubernetes | SREday Munich">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Now that the Nginx Ingress Controller for Kubernetes is deprecated, a lot of organizations are re-evaluating how they are going to expose Kubernetes services to the outside world. Gateway API is the...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Caching Kubernetes? Introducing the Varnish Gateway Controller for Kubernetes",
+ "description": "Now that the Nginx Ingress Controller for Kubernetes is deprecated, a lot of organizations are re-evaluating how they are going to expose Kubernetes services to the outside world. Gateway API is the obvious successor of Ingress and in this presentation Thijs will introduce the brand new Varnish Gateway Controller for Kubernetes. Varnish is a well-known reverse caching proxy that accelerates any type of HTTP workload. The open source project has been around for more than 15 years and is often deployed inside Kubernetes clusters to accelerate individual services. In this presentation Thijs will show how the power of Varnish adds caching to Kubernetes at the Gateway API level, while still supporting all the routing capabilities that a Gateway Controller is known for.",
+ "thumbnailUrl": [
+  "https://sreday.com/2026-munich-q2/teasers/Thijs%20Feryn.png",
+  "https://i.ytimg.com/vi/OogYSlTdfGA/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/OogYSlTdfGA",
+ "url": "https://sreday.com/2026-munich-q2/Thijs_Feryn_Varnish_Software_Caching_Kubernetes_Introducing_the_Varnish_Gateway_Controller_for_Kuber.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2026-06-25T09:00:00+01:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2026-munich-q2/#event",
+  "name": "SREday Munich 2026 Q2",
+  "url": "https://sreday.com/2026-munich-q2/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "MaibornWolff HQ",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Munich",
+    "streetAddress": "MaibornWolff GmbH, Drygalski-Allee 25, 81477 München, Germany",
+    "addressCountry": "Germany"
+   }
+  },
+  "startDate": "2026-05-21T09:00:00+01:00",
+  "endDate": "2026-05-21T16:00:00+01:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Thijs Feryn",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Varnish Software"
+   },
+   "sameAs": "https://linkedin.com/in/thijsferyn"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday Munich 2026 Q2"
+ ],
+ "transcript": "Thank you for joining me. I'm going to talk about caching Kubernetes and that sounds like a pretty vague term and I'm not going to do a generalistic caching Kubernetes talk. If you read the subtitle, I'm going to talk about a gateway API implementation that we've built that uses varnish so that you leverage whatever layer 7 routing that you have but spiced up with a little bit of caching that could save the day and that could reduce your hardware hardware setup. So that's the topic for today. Now, I'm going to dive in, but I can't do it without ensuring that all of us are on the same page. I want a little bit of crowd participation. And in the years I've done this, I always presented three distinct statements and then we see if the crowd agrees. If we don't agree, I'm in big trouble for the rest of the presentation. But that is on me, not on you. So, ladies and gentlemen, do we agree that slow websites suck? Yes. I usually say for bigger rooms if you're not comfortable speaking up giving hand gestures is fine. So a hand gesture from the back appreciate that. So that was an easy one. Statement number two. Do we agree that web performance is an essential part of the user experience? Two thumbs up. Even we went from one to two. Great. Those are the easy ones. Here's a third one that I feel strongly about. But every time I presented responses are mixed. So do we agree that a slow website is just as bad as a website that is down? field of room. >> Yeah, I had people who say it's worse and I had people who say I don't really agree. >> Yeah, slow is unreliable whereas down is reliable, right? It's not there. So, whatever situation you're in and whatever your opinion is, if you're slow or down, you lose money, you lose phase, you lose Google page rank, you lose nowadays visibility in LLMs. So, how do you tackle this? I've used this statement for a decade, but things have changed a bit. You throw servers at the problem, right? We have a performance issue, scalability issue, hardware is going to solve it. A couple presentations earlier, someone said, getting a hold of hardware these days, a lot more tricky, a lot more expensive than it used to be. And as the famous poet, Notorious B.I. once said, more money, more servers, more problems. So, we're not going to use that. That's not the route we're going to take. A more sensible piece of advice would be identify the slowest parts, right? Look at You have tons of tools at your disposal. Use them. Figure out what's slow. optimize and fix sensible advice. However, after a while, you'll hit the limits. This point of diminishing returns where the amount of time you invest in those optimizations might yield great results in the beginning, but as time progresses, it just tapers off. And the long and the short of this story is you can't optimize your way out of a scalability problem. Luckily, there's a door number three and that's the topic of the day. We'll use caching. And I love caching or I love using this image to to represent caching. For me, caching is storing precomputed stuff in boxes for later use. And and I'm not going to we seem like a very experienced room that knows what caching is. But sometimes I play this trick of asking people what's 2 * 3 * 5. And first they're a little bit confused and then I'm asking again and then they respond faster and then I ask it again and they respond super fast. That's the game we play today. And that's what I that's what I want to talk about. That being said, hi everyone. My name is Look, I have one of those. My name is Ta. I'm a Dutch speaking Belgian. My German name probably would be Matias, right? Ta. Mate, Matias. I always have to justify that. What I also have to justify is my job title. I'm the tech evangelist at Varnish. The picture certainly doesn't help. I do a lot of outreach. I create a lot of content. I write books, blogs, yada yada. Now, by show of fans, who's heard of Varnish before? Caching technology. It's it's always arrogant to say it's an industry standard if not everyone raises their hand right so I can't say that but it is a caching an open source caching technology that's been used by a couple of million active websites some of the bigger ones and yeah it's known as an open source product but I work at varnish the company which designs services and products behind it it's the first time I actually use this logo because the official name of our company is varnish software thing is we do more than software These days we now have services. So you can run it wherever you want. You can install it wherever you want. And it's not just websites. We accelerate all the things. So whatever speaks HTTP these days we can accelerate. And it started out with websites, right? Media websites, a little bit of e-commerce, then APIs, web applications. In 2018, we saw a big uptick of video streaming traffic that needed to be accelerated. It's still major part of our business, online video streaming. And two years ago, we noticed that there's an incredible interest in accelerating your software supply chain, meaning your docker images, your npm packages, your pi pipi packages, you name it. That is becoming a problem and a gentic AI isn't doing us any favors. So we accelerate all the things and typically when you would deploy varnish, we serve the role as a reverse caching proxy. So we sit in the middle between the user and the server and our primary job is to offload the server because as user traffic comes in sometimes at high concurrency servers get in trouble. You know the drill. If you're an S sur and ops and devops you've seen it happen. So by caching the result in something that is pretty simple, right? We don't take a lot of responsibility and we just focusing on delivering that content hyper fast. However, if you position the cache a bit closer to the user, you narrow the distance and you reduce network latency. So, it's quality of service, quality of experience. That's how you play the game. And how do you cache or how do you operate these caches? Luckily, there's a standard and HTTP has cash control headers. We, and we, I don't mean we varnish or we representatives of that technology. We people who are in the caching industry have to respect those headers. you issue them into your application or in your web runtime or your web server and we know what to do with that and you could do the inverse and you could say I don't really want to cache right now or this page is not cachable and it's as simple as that really it's as simple as that really ties into some of the arguments you gave what could go wrong or it's much more complicated than that of course and HTTP headers get you a long way in the trajectory but they don't get you all the way to your end destination HTTP is messy cookies are messy state is messy And that's why we also have our own programming language which I'll show once we deploy the gateway. It's called the varnish configuration language. It's VCL and it's a domain specific language that you use to extend the standard behavior and it hooks into a finite state machine. I won't go in there. Next week I have a training in Oslo about this and I'm sure I'll spend half an hour on this slide. Not going to pull you through that, but I just want to show you that there is a flow within the workflow of receiving a request, caching them, potentially fetching them from the back end. And the VCL language allows you to hook into that and override behavior. Here's an example. You define a backend. It's hosted on the same machine, port 8080 in this case, right? You hook into the receiving logic, which is right here at the beginning. you receive a request from the client and then you say whatever the default behavior is I'm going to override that specifically if the request URL matches that regular expression meaning it's an admin page in that case you probably need cookies maybe authorization headers tokens so you don't want to cach that bypass the cache under all other circumstances I'm going to strip off the cookies because the cookies are a main source of uncashability or cache duplication so we're going to strip them fall back to standard behavior and look it up in the cache. Here's another one and it's the last example I throw in. Hooking into VCL backend response is a hook that you use when you have a cache miss. You've done a fetch to the back end, your actual server. It responds and you're ready to store it in the cache. That's this bit. So when this happens, we will analyze the backend response. Check the HTTP headers and look at the content type header. If the content type header starts with image slash, it's an image. It's static. So, we'll cache it for a year. We'll disregard any cache control header. And otherwise, we'll cach it for an hour. That's what I wanted to show from a VCL perspective and from a cache control header perspective. Now, the question you may ask yourself is how does this fit into Kubernetes? Let me give you the most simplistic answer I have on record here is we have a Helm chart, a Docker image. It's as simple as doing this. And by specifying these extra environment variables, you don't even need to modify the VCL. We just inject it the simplest way. And by doing this, next slide, I'll show you what that looks like. You get a nice little banner. It's fire helm. You could do a helm list. You can do your cubectl stuff. And you're off to the races pretty much. Architecturally, it would look like this because why would you deploy a varnish pod, a varnish deployment to offload some service? In this case, it's an example service that is in front of an example pod. But unless you provide any ingress or gateway resources, you're using a service, maybe a node port, load balancer, cluster IP, whatever. So you need in this case three distinct stacks stacks, your example application, your varnish, and then whatever weigh in. And if you start defining multiple services, it gets messy real quickly. So my point for today is why not focus on this bit. It's the gateway. It's the the front door to your Kubernetes cluster. And up until a couple of months ago, ingress was all the rage and it was everything. But I went to CubeCon in Amsterdam and EngineX actually on stage made their repo read only which was quite a statement because nowadays it's all about gateway API, the new evolution, the new way of doing things. Now, I could pride myself by saying, \"Hey, we saw it coming and we built a gateway API implementation.\" The reality is slightly more nuanced as we're late to the game and we saw that ingress wasn't the real thing to focus on anymore. So, we went for gateway API and we developed the varnish gateway which is readily available. You can download it via Helm. I'll show you how to do that. We have a little mini website that was automatically generated, but we'll do do like a real one and integrate it in our own branding. It's fairly new and it's available at gateway.varnish.org. And as the headline says, it's a Kubernetes native HTTP routing system powered by Varnish. So that means we're on spec with whatever the gateway offers in terms of language and grammar. And I took those screenshots to sell you on it, sell you. I'm not a salesperson. This is open source technology. But I want to encourage you if you ever want to offload pressure from a Kubernetes cluster, I want to use caching, this might be a good one. So, first things first, yes, we've conformance tested it. There's a testing suite if you want to have a gateway API implementation. You run it and you present the results to the gateway group and only then are you allowed to be listed on their website. We were listed on their website as of last week. So, we're there. I showed you VCL and I showed you the dependency on all those backend types logic. I'm happy to announce that you have to do zero VCL generation yourself because again all the logic is hidden behind the resources and the language that gateway offers which is fun and we do the VCL generation. However, VCL generation requires compilation. That VCL language gets compiled to CC code or transpiled to CC code then compiled into machine code and the shared object gets attached. While this is relatively fast, you don't want to do that every time something changes. So we architected in such a way that we have a module that spots changes that monitors endpoint slices and that keeps it updated in real time without doing any restarts. Yes, we have a dashboard. Yes, if you really want it, you can have custom VCL. I'll show you how to do that. You have multiple listeners. And who's used Varnish before? The open source version, right? You'll be surprised to hear this is a new thing that we do TLS termination because in the past you had to terminate TLS in front of Varnish because Varnish didn't offer it. Now because of changes in the open source project we finally have a TLS implementation that we're allowed to push ourselves and we now terminate the TLS for the services behind. And the reason why that is because it's all powered by Varnish 9 which has been launched. It's a major new version. It's been launched in March and it's due to some changes in the organization of the open source project which gives us a lot more freedom to push new features in it in the open source. We were a bit restricted and we now have native TLS. We have dynamic backends. We have structured JSON logging which really helps with our open telemetry implementation. So now you could just branch that into our open telemetry setup and get traces and logs and metrics. We packed a ton of extra modules to do goip accept header cleanup, rate limiting, tagbased cache invalidation. It's yes, it's a cache. Yes, it's a router. Yes, it's a load balancer. But with all these extra modules, it fits into the hype sensitive words edge compute, right? You can do a lot of computation. You can run Luanas scripts. You can parse JSON or you have jq support. You can do http calls, reddish, you name it, it now has it finally. And it's all open source. So go to varnish.org or to play around with that. Even if you're not planning to use it in Kubernetes, you can download it via Docker, via packages, whatever. So, here's what that now looks like. We've simplified our stack slightly where all the intelligence and the caching now happens in this one gateway, the front door to your Kubernetes cluster. Now, a little bit of inside baseball on how this gateway API works. I stole this screenshot directly from the gateway website and it shows you the different layers. I'm not going to start at the top. I'm going to start with cluster operators and the gateway. So the goal is to deploy a gateway. It will listen on privileged ports 443 80 and give you a way in just like your good old traffic, your good old Engineix ingress controller did. However, it uses separate resources to bind traffic to a specific gateway. So you have to define a thing like a TLS route, which is a non-HTTP TLS route or a typical HTTP route. This is what we primarily do and the services are actually mapped to the HTTP route and the HTTP route mentions what gateway it binds to. Now the gateway just like in good old ingress has a class name a gateway class name and by matching the class name of the gateway class then the operator the controller can actually do its magic. That's the way it works and this is how we've done our business. This is how we've designed it. So at the clusterwide level, if you deploy the varnish gateway, you have an operator operates clusterwide, looks via the Kubernetes API at all the different gateway related API endpoints. So it checks gateways, checks HTP routes, gateway classes, but also the parameters for the gateway classes. If it notices a new gateway is deployed, it actually deploys a new pot in whatever name space you specify. We call it the varnish pot that has this varnish reverse caching proxy system that talks plain HTTP and HTTPS and that is fed by routing logic. So gateway HTTP route stuff is actually mapped into a JSON file and a VCL file stored in a config map and within the pot you have a chaperone server that watches for changes and it maps whatever routing logic you have to the actual endpoint slices the IP addresses of those services and the containers and it maps them together pushes them in real time using this ghost module that updates it without having to restart Varnish. That's how that works. Now, how do you get started might be your question. Of course, you need to make sure your Kubernetes cluster has all the language related to gateway. So, it's just from gateway 6. You install it and then you have those CRDs. To install our stuff, it's simply a matter of running this. Now, here's where we go into choose your own journey mode. I have slides to show all of it. Or if you want to see me in a more uncomfortable but more realistic setting, I'm willing to do all of it live. What do we choose? Live. Who's in favor of live? Everyone. Let's do it live and see what could go wrong, right? What could go wrong? I've practiced this a bit, but I am expecting failure. Let's have a look at our little application. So, I've built an application, a to-do app that creates a to-do lists. Now, I've also added a little bit of a timer, a watch. It's an old trick I use to show if a page is cached or not. If I refresh the page and the timer updates, it is not cached. This page is not cached. I can create to-do lists, I can add items. It's just the most simplistic thing I have and it consists out of two pots. There is a Go API that does the storage and exposes an API and there's a node application with the front end. It's nothing more than that. There is a bug in the software that I deliberately didn't fix. I want to show you the bug. If I delete my to-do list item, it doesn't redirect to the homepage. And that deleted hash says, \"Hey, to-do list not found 404.\" It is important for the latter part of the presentation. Now, what is that? I'm exposing it on port. The font size is a bit small. I can't bump that up, but we're on a a non-privileged port. We're on 30533. And that is because here's where it gets real. All right. I need to know if this font size is not big enough for the back rows, I'm assuming. Is it is it okay? But like all the way back. >> Yeah. All right. So, we have this to-do API service and it listens on port 80, but it actually maps on a node port at that level and that's why we're exposing it. However, if I want to do this on regular HTTP, there's nothing there to help me. So, now I need to deploy the gateway and that's where this Helm install command comes into play. So first things first in this version of the command I'm actually loading a values.yaml file as you do when you do Helm deployments. So let me give you that values.yaml file. This is it. Most of the stuff you don't need to parameterize. But what I've done so far and we'll use it later is allow custom VCL to be loaded from a config map. I won't deploy that VCL just yet. It later at some point it all works async. So when I deploy the config map that has the VCL, this one will pick it up and deploy it. But for now, we have it, but we don't really. So now, let me clear the screen at regular intervals. Deploy varnish gateway. We go. And now we do cubectl get PO minus A because it lives in a different name space and it has just deployed the gateway. So what does that mean? What do you have at this point? I have a nice little slide for that. So when you deploy that, this is what you get. You get the operator and a way into all the resources, but it doesn't do anything because we don't actually have a gateway at this point. And this is where we step away from our implementation and actually go into native gateway land. Let me take give you the gateway. All right. Maybe bump it up just a bit. This is the gateway. It lives in that gateway. Need to make sure this one doesn't screw things up. It lives "
+}</script>
+	
+
+<meta name="build" content="81f9534693f2">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low hx-long" data-brand="sreday" data-city="munich" data-3d="on" style="--e1:18.49;--e2:9.21">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/munich/0.webp?v=348eaa18bc" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/munich/1.webp?v=b551c1824c" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/munich/2.webp?v=f19df1fdcc" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/munich/3.webp?v=9f93baa20b" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/munich/4.webp?v=28f939b92c" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/munich/5.webp?v=f485e4d1d3" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday Munich: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">MaibornWolff HQ,</span> <span class="hx-at">Munich, Germany</span></p>
+		<p class="hx-sub">May 21 2026</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/munich/munich.bin?v=ea39d4117f"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Day</dt><dd>1</dd></div>
+			<div><dt>Speakers</dt><dd>20</dd></div>
+			<div><dt>Tracks</dt><dd>2</dd></div>
+			<div><dt>Attendees</dt><dd>160</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PLO8YIHpZfDac" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title is-mid text-center mb-4">Caching Kubernetes? Introducing the Varnish Gateway Controller for Kubernetes</h1>
+    <p class="talk-line aeo-hidden">Talk by Thijs Feryn (Varnish Software) at SREday Munich 2026 Q2, May 21, 2026, Munich.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Thijs Feryn.webp?v=d2d95d7a83" class="card-img-top rounded-0" alt="Thijs Feryn"><a class="spk-li" target="_blank" rel="noopener" href="https://linkedin.com/in/thijsferyn" aria-label="Thijs Feryn on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Thijs Feryn</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Varnish Software</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> Thank you for joining me. I'm going to talk about caching Kubernetes and that sounds like a pretty vague term and I'm not going to do a generalistic caching Kubernetes talk. If you read the subtitle, I'm going to talk about a gateway API implementation that we've built that uses varnish so that you leverage whatever layer 7 routing that you have but spiced up with a little bit of caching that could save the day and that could reduce your hardware hardware setup. So that's the topic for today. Now, I'm going to dive in, but I can't do it without ensuring that all of us are on the same page. I want a little bit of crowd participation. And in the years I've done this, I always presented three distinct statements and then we see if the crowd agrees. If we don't agree, I'm in big trouble for the rest of the presentation. But that is on me, not on you. So, ladies and gentlemen, do we agree that slow websites suck? Yes. I usually say for bigger rooms if you're not comfortable speaking up giving hand gestures is fine. So a hand gesture from the back appreciate that. So that was an easy one. Statement number two. Do we agree that web performance is an essential part of the user experience? Two thumbs up. Even we went from one to two. Great. Those are the easy ones. Here's a third one that I feel strongly about. But every time I presented responses are mixed. So do we agree that a slow website is just as bad as a website that is down? field of room.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=86" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:26</a> &gt;&gt; Yeah, I had people who say it's worse and I had people who say I don't really agree. &gt;&gt; Yeah, slow is unreliable whereas down is reliable, right? It's not there. So, whatever situation you're in and whatever your opinion is, if you're slow or down, you lose money, you lose phase, you lose Google page rank, you lose nowadays visibility in LLMs. So, how do you tackle this? I've used this statement for a decade, but things have changed a bit. You throw servers at the problem, right? We have a performance issue, scalability issue, hardware is going to solve it. A couple presentations earlier, someone said, getting a hold of hardware these days, a lot more tricky, a lot more expensive than it used to be. And as the famous poet, Notorious B.I. once said, more money, more servers, more problems. So, we're not going to use that. That's not the route we're going to take. A more sensible piece of advice would be identify the slowest parts, right? Look at You have tons of tools at your disposal. Use them. Figure out what's slow. optimize and fix sensible advice. However, after a while, you'll hit the limits. This point of diminishing returns where the amount of time you invest in those optimizations might yield great results in the beginning, but as time progresses, it just tapers off. And the long and the short of this story is you can't optimize your way out of a scalability problem. Luckily, there's a door number three and that's the topic of the day.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=166" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:46</a> We'll use caching. And I love caching or I love using this image to to represent caching. For me, caching is storing precomputed stuff in boxes for later use. And and I'm not going to we seem like a very experienced room that knows what caching is. But sometimes I play this trick of asking people what's 2 * 3 * 5. And first they're a little bit confused and then I'm asking again and then they respond faster and then I ask it again and they respond super fast. That's the game we play today. And that's what I that's what I want to talk about. That being said, hi everyone. My name is Look, I have one of those. My name is Ta. I'm a Dutch speaking Belgian. My German name probably would be Matias, right? Ta. Mate, Matias. I always have to justify that. What I also have to justify is my job title. I'm the tech evangelist at Varnish. The picture certainly doesn't help. I do a lot of outreach. I create a lot of content. I write books, blogs, yada yada. Now, by show of fans, who's heard of Varnish before? Caching technology.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=223" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:43</a> It's it's always arrogant to say it's an industry standard if not everyone raises their hand right so I can't say that but it is a caching an open source caching technology that's been used by a couple of million active websites some of the bigger ones and yeah it's known as an open source product but I work at varnish the company which designs services and products behind it it's the first time I actually use this logo because the official name of our company is varnish software thing is we do more than software These days we now have services. So you can run it wherever you want. You can install it wherever you want. And it's not just websites. We accelerate all the things. So whatever speaks HTTP these days we can accelerate. And it started out with websites, right? Media websites, a little bit of e-commerce, then APIs, web applications. In 2018, we saw a big uptick of video streaming traffic that needed to be accelerated. It's still major part of our business, online video streaming. And two years ago, we noticed that there's an incredible interest in accelerating your software supply chain, meaning your docker images, your npm packages, your pi pipi packages, you name it. That is becoming a problem and a gentic AI isn't doing us any favors.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=295" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:55</a> So we accelerate all the things and typically when you would deploy varnish, we serve the role as a reverse caching proxy. So we sit in the middle between the user and the server and our primary job is to offload the server because as user traffic comes in sometimes at high concurrency servers get in trouble. You know the drill. If you're an S sur and ops and devops you've seen it happen. So by caching the result in something that is pretty simple, right? We don't take a lot of responsibility and we just focusing on delivering that content hyper fast. However, if you position the cache a bit closer to the user, you narrow the distance and you reduce network latency. So, it's quality of service, quality of experience. That's how you play the game. And how do you cache or how do you operate these caches? Luckily, there's a standard and HTTP has cash control headers. We, and we, I don't mean we varnish or we representatives of that technology. We people who are in the caching industry have to respect those headers. you issue them into your application or in your web runtime or your web server and we know what to do with that and you could do the inverse and you could say I don't really want to cache right now or this page is not cachable and it's as simple as that really it's as simple as that really ties into some of the arguments you gave what could go wrong or it's much more complicated than that of course and HTTP headers get you a long way in the trajectory but they don't get you all the way to your end destination HTTP is messy cookies are messy state is messy And that's why we also have our own programming language which I'll show</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=387" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:27</a> once we deploy the gateway. It's called the varnish configuration language. It's VCL and it's a domain specific language that you use to extend the standard behavior and it hooks into a finite state machine. I won't go in there. Next week I have a training in Oslo about this and I'm sure I'll spend half an hour on this slide. Not going to pull you through that, but I just want to show you that there is a flow within the workflow of receiving a request, caching them, potentially fetching them from the back end. And the VCL language allows you to hook into that and override behavior. Here's an example. You define a backend. It's hosted on the same machine, port 8080 in this case, right? You hook into the receiving logic, which is right here at the beginning. you receive a request from the client and then you say whatever the default behavior is I'm going to override that specifically if the request URL matches that regular expression meaning it's an admin page in that case you probably need cookies maybe authorization headers tokens so you don't want to cach that bypass the cache under all other circumstances I'm going to strip off the cookies because the cookies are a main source of uncashability or cache duplication so we're going to strip them fall back to standard behavior and look it up in the cache. Here's another one and it's the last example I throw in.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=471" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:51</a> Hooking into VCL backend response is a hook that you use when you have a cache miss. You've done a fetch to the back end, your actual server. It responds and you're ready to store it in the cache. That's this bit. So when this happens, we will analyze the backend response. Check the HTTP headers and look at the content type header. If the content type header starts with image slash, it's an image. It's static. So, we'll cache it for a year. We'll disregard any cache control header. And otherwise, we'll cach it for an hour. That's what I wanted to show from a VCL perspective and from a cache control header perspective. Now, the question you may ask yourself is how does this fit into Kubernetes? Let me give you the most simplistic answer I have on record here is we have a Helm chart, a Docker image.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=515" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:35</a> It's as simple as doing this. And by specifying these extra environment variables, you don't even need to modify the VCL. We just inject it the simplest way. And by doing this, next slide, I'll show you what that looks like. You get a nice little banner. It's fire helm. You could do a helm list. You can do your cubectl stuff. And you're off to the races pretty much. Architecturally, it would look like this because why would you deploy a varnish pod, a varnish deployment to offload some service? In this case, it's an example service that is in front of an example pod. But unless you provide any ingress or gateway resources, you're using a service, maybe a node port, load balancer, cluster IP, whatever. So you need in this case three distinct stacks stacks, your example application, your varnish, and then whatever weigh in. And if you start defining multiple services, it gets messy real quickly. So my point for today is why not focus on this bit.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=578" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:38</a> It's the gateway. It's the the front door to your Kubernetes cluster. And up until a couple of months ago, ingress was all the rage and it was everything. But I went to CubeCon in Amsterdam and EngineX actually on stage made their repo read only which was quite a statement because nowadays it's all about gateway API, the new evolution, the new way of doing things. Now, I could pride myself by saying, "Hey, we saw it coming and we built a gateway API implementation." The reality is slightly more nuanced as we're late to the game and we saw that ingress wasn't the real thing to focus on anymore. So, we went for gateway API and we developed the varnish gateway which is readily available. You can download it via Helm. I'll show you how to do that. We have a little mini website that was automatically generated, but we'll do do like a real one and integrate it in our own branding. It's fairly new and it's available at gateway.varnish.org.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=636" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:36</a> And as the headline says, it's a Kubernetes native HTTP routing system powered by Varnish. So that means we're on spec with whatever the gateway offers in terms of language and grammar. And I took those screenshots to sell you on it, sell you. I'm not a salesperson. This is open source technology. But I want to encourage you if you ever want to offload pressure from a Kubernetes cluster, I want to use caching, this might be a good one. So, first things first, yes, we've conformance tested it. There's a testing suite if you want to have a gateway API implementation. You run it and you present the results to the gateway group and only then are you allowed to be listed on their website. We were listed on their website as of last week. So, we're there. I showed you VCL and I showed you the dependency on all those backend types logic. I'm happy to announce that you have to do zero VCL generation yourself because again all the logic is hidden behind the resources and the language that gateway offers which is fun and we do the VCL generation. However, VCL generation requires compilation. That VCL language gets compiled to CC code or transpiled to CC code then compiled into machine code and the shared object gets attached. While this is relatively fast, you don't want to do that every time something changes. So we architected in such a way that we have a module that spots changes that monitors endpoint slices and that keeps it updated in real time without doing any restarts. Yes, we have a dashboard. Yes, if you really want it, you can have custom VCL. I'll show you how to do that. You have multiple listeners. And who's used Varnish before?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=730" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:10</a> The open source version, right? You'll be surprised to hear this is a new thing that we do TLS termination because in the past you had to terminate TLS in front of Varnish because Varnish didn't offer it. Now because of changes in the open source project we finally have a TLS implementation that we're allowed to push ourselves and we now terminate the TLS for the services behind. And the reason why that is because it's all powered by Varnish 9 which has been launched. It's a major new version. It's been launched in March and it's due to some changes in the organization of the open source project which gives us a lot more freedom to push new features in it in the open source. We were a bit restricted and we now have native TLS. We have dynamic backends. We have structured JSON logging which really helps with our open telemetry implementation. So now you could just branch that into our open telemetry setup and get traces and logs and metrics. We packed a ton of extra modules to do goip accept header cleanup, rate limiting, tagbased cache invalidation. It's yes, it's a cache.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=795" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">13:15</a> Yes, it's a router. Yes, it's a load balancer. But with all these extra modules, it fits into the hype sensitive words edge compute, right? You can do a lot of computation. You can run Luanas scripts. You can parse JSON or you have jq support. You can do http calls, reddish, you name it, it now has it finally. And it's all open source. So go to varnish.org or to play around with that. Even if you're not planning to use it in Kubernetes, you can download it via Docker, via packages, whatever. So, here's what that now looks like. We've simplified our stack slightly where all the intelligence and the caching now happens in this one gateway, the front door to your Kubernetes cluster. Now, a little bit of inside baseball on how this gateway API works. I stole this screenshot directly from the gateway website and it shows you the different layers. I'm not going to start at the top. I'm going to start with cluster operators and the gateway. So the goal is to deploy a gateway. It will listen on privileged ports 443 80 and give you a way in just like your good old traffic, your good old Engineix ingress controller did. However, it uses separate resources to bind traffic to a specific gateway. So you have to define a thing like a TLS route, which is a non-HTTP TLS route or a typical HTTP route. This is what we primarily do and the services are actually mapped to the HTTP route and the HTTP route mentions what gateway it binds to. Now the gateway just like in good old ingress has a class name a gateway class name and by matching the class name of the gateway class then the operator the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=890" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:50</a> controller can actually do its magic. That's the way it works and this is how we've done our business. This is how we've designed it. So at the clusterwide level, if you deploy the varnish gateway, you have an operator operates clusterwide, looks via the Kubernetes API at all the different gateway related API endpoints. So it checks gateways, checks HTP routes, gateway classes, but also the parameters for the gateway classes. If it notices a new gateway is deployed, it actually deploys a new pot in whatever name space you specify. We call it the varnish pot that has this varnish reverse caching proxy system that talks plain HTTP and HTTPS and that is fed by routing logic. So gateway HTTP route stuff is actually mapped into a JSON file and a VCL file stored in a config map and within the pot you have a chaperone server that watches for changes and it maps whatever routing logic you have to the actual endpoint slices the IP addresses of those services and the containers and it maps them together pushes them in real time using this ghost module that updates it without having to restart Varnish. That's how that works. Now, how do you get started might be your question. Of course, you need to make sure your Kubernetes cluster has all the language related to gateway. So, it's just from gateway 6. You install it and then you have those CRDs.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=969" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:09</a> To install our stuff, it's simply a matter of running this. Now, here's where we go into choose your own journey mode. I have slides to show all of it. Or if you want to see me in a more uncomfortable but more realistic setting, I'm willing to do all of it live. What do we choose? Live. Who's in favor of live? Everyone. Let's do it live and see what could go wrong, right? What could go wrong? I've practiced this a bit, but I am expecting failure. Let's have a look at our little application. So, I've built an application, a to-do app that creates a to-do lists. Now, I've also added a little bit of a timer, a watch. It's an old trick I use to show if a page is cached or not. If I refresh the page and the timer updates, it is not cached.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=1016" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">16:56</a> This page is not cached. I can create to-do lists, I can add items. It's just the most simplistic thing I have and it consists out of two pots. There is a Go API that does the storage and exposes an API and there's a node application with the front end. It's nothing more than that. There is a bug in the software that I deliberately didn't fix. I want to show you the bug. If I delete my to-do list item, it doesn't redirect to the homepage. And that deleted hash says, "Hey, to-do list not found 404." It is important for the latter part of the presentation. Now, what is that? I'm exposing it on port. The font size is a bit small. I can't bump that up, but we're on a a non-privileged port. We're on 30533.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=1060" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:40</a> And that is because here's where it gets real. All right. I need to know if this font size is not big enough for the back rows, I'm assuming. Is it is it okay? But like all the way back. &gt;&gt; Yeah. All right. So, we have this to-do API service and it listens on port 80, but it actually maps on a node port at that level and that's why we're exposing it. However, if I want to do this on regular HTTP, there's nothing there to help me. So, now I need to deploy the gateway and that's where this Helm install command comes into play. So first things first in this version of the command I'm actually loading a values.yaml file as you do when you do Helm deployments.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=1107" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:27</a> So let me give you that values.yaml file. This is it. Most of the stuff you don't need to parameterize. But what I've done so far and we'll use it later is allow custom VCL to be loaded from a config map. I won't deploy that VCL just yet. It later at some point it all works async. So when I deploy the config map that has the VCL, this one will pick it up and deploy it. But for now, we have it, but we don't really. So now, let me clear the screen at regular intervals. Deploy varnish gateway. We go. And now we do cubectl get PO minus A because it lives in a different name space and it has just deployed the gateway. So what does that mean? What do you have at this point? I have a nice little slide for that. So when you deploy that, this is what you get. You get the operator and a way into all the resources, but it doesn't do anything because we don't actually have a gateway at this point. And this is where we step away from our implementation and actually go into native gateway land.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=1172" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:32</a> Let me take give you the gateway. All right. Maybe bump it up just a bit. This is the gateway. It lives in that gateway. Need to make sure this one doesn't screw things up. It lives in the gateway name space. It's a gateway. We call it the varnish gateway. It's in the default name space. It has manager attached to it. So for automatic certificate deployment and in this spec, this is the magic. We give it a gateway class name meaning varnish. And that's where we listen to. That's what we listen for and that's how we provision. You have to define your listener. So we have a plain HTTP listener for all services and on all namespaces. When you go into TLS mode, you do have to define every host name as part of a listener. So I created we I have it really messes with me right now.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=1225" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:25</a> So I have a to-do.demo.artifact cache.com entry on port 443 and I'm telling it to store it the TLS certificate in that secret and search manager is going to pick it up. Search manager is going to assign a let's encrypt certificate and we'll get going. Time to deploy this cubectl apply minus f varnish gateway. Boom. Done. Cubectl get gateways. And here we are. We have it. We've deployed a gateway. What does that look like from a a pure Kubernetes perspective? If I get the pods, we have a gateway pod now running in our default namespace. I can actually enter it.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=1268" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:08</a> Hoops. Let's see if I paste it. Yes. Hubectl exec minus TI. This bash. I'm going to enter a bash shell on that container on that pop. So you could see it. etc varnish. And I have a main.vcl file that has been automatically deployed. That's lives in a config map that gets updated on the regular. Nothing really interesting for you at this point. It's just a lot of mumbo jumbo that we use to manage all of it and to abstract a lot of the complexity. There's also another template called routing.json in which we will deploy all our routes but there are no routes because we haven't deployed any but just know it's there. The final thing I can show you are the TLS certificates which are also there. They came in from search manager.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=1312" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:52</a> They have been automatically generated. So we already done two tasks. We've deployed the controller or the operator. We've deployed a gateway. Now we need to assign routes. So that nice little to-do server I have is connected to the gateway. And for that will come as no surprise I have an HTTP route. Again, same API version. Define an HTTP route. You give it a name space. And here's where the spec gets interesting. The parent ref, so pointing to the parent gateway. We call it varnish gateway. You can deploy multiple gateways within a cluster, even within a namespace, is just knowing which one to use and also which host name to map to. Remember, we have two listeners, HTTP, HTTPS. This will handle it all automatically. And here's the glue.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=1360" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:40</a> In terms of rules, we will use the to-do service on port 80. And this is how we link this individual service that was deployed to whatever sits at the front. So again, proof cubectl get SVC. There is this to-do app and it listens on port 80 internally. That's what we're going to map to. So now I can do cubectl apply minus f to do gateway routes. And now we finally have a way in cubectl get http route. It gives us our nice little HTTP route and the host name to match. If I now go to this tab and try to reach it over 443, it works. If I refresh it, the timer still gets updated. So here's a not a word of caution, it's relief. It's not because you deploy that we already start aggressively caching. That's not acceptable. You can't do that to people.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=1418" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:38</a> So you optionally need to activate caching. For now, we have a router away. We can go back into our container and check the situation again. So if I go to see varnish routing.json, now all of the sudden we have a template which we can work with and you can see all all that type of information that we have. But this is not the real one because we still need to monitor the endpoint slices and actually map that to IP addresses. So I can do cat varun varnish is it ghost.json. This is the real one where it noticed that the previous template gets mapped in there and we actually pointed at an IP address and this gets updated on the regular as things get rescheduled as new replicas are added. So that's the magic behind the scenes. Now let's enable a little bit of caching. How do you enable caching? This is where we have our own CRDs for this. So all of this was perfectly on spec with regular gateway.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=1476" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:36</a> But now we can define a caching policy. It's in our own namespace. API version is gateway varnish software.com v1alpha 1 and we call it a varnish cache policy. You give it a name and then you can map it to two resources either a route or a full gateway. We chose the route. What's the name of the route? to do HTTP route. And what we're defining here is saying you can actually cache for 5 seconds. That doesn't mean everything will be cached for 5 seconds because there's a hierarchy. The internal hierarchy says that if you in your VCL file define a TTL as we've seen in the beginning, it gets absolute precedence. Then you look at cache control header. So by doing this default TTL, we're saying if you set a cache control header, we will respect it. If you don't set a TTL to your cache control header, 5 seconds is what we'll use. And the reason I'm using 5 seconds is because it's very easy to monitor.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=1530" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:30</a> So, cubectl apply minus f. What's the name of that thing again? Varnish cache policy. And we're off. Now, I need to prove it. Now, I need to prove that this thing is now cached. There we go. I refresh. Refresh. Refresh. And it stays there for a number of seconds. There we go. Let's try again. 5 seconds of caching. And there we go. It's in the cache. Now, this is pretty simple. And I'll take another slide with you to show you what you can do with this right here. This came off our our little website to show you the different ways you can configure this. So, you've seen me map it to an HTTP route. The alternative would be to match it to the full gateway, and it applies to all the routes on that gateway. I went for no first I need to explain this you don't if you define sections in your routes in your gateway you can map sections so that it only maps a subsection of that it's really targeted we can do default TTL you saw me do that you can do force TTL which is very heavy-handed way of saying I don't trust the user I don't trust the cache control headers I am going to enforce TTLs that's how you do that here are some extra counters which are varnish specific but help you do asynchronous revalidation so that means if your cache is stale. So the TTL has expired.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=1612" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:52</a> Typically as an end user coming to the service, you have to wait for it to be fetched from the back end. If your back end is consistently slow, then you punish your users for your own problems. By implying a level of grace, you could say yes, it is expired, but for the next 30 seconds after expiration, I keep sending old stuff and do an asynchronous revalidation to have eventual consistency, which is a great especially in in e-commerce land where I'm going to throw in the name Magento. If you've ever heard of it or ever used it, I see people smirking. They rely on that. We've had it more language and maybe we'll extend it where you can say you can choose how the cache key gets composed. you can bypass the cache if there's an authorization header or if there's a cookie that matches this reax.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=1656" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">27:36</a> We added a little bit of flexibility. However, if that is not good enough for you and you want to go into full-on VCL mode, we allow you and has a sort of a closing part of it. I'm going to show you how to do that. So, this is a regular cache policy. We've concluded that this is not enough for our use case. So, we're going to deploy a user VCL. What does this VCL file do? It hooks into receiving the request and it just matches that one host name. I trim off cookies, trim off authorization headers, and then decide that these individual to-do list items, which is 32 characters of alpha numeric, cannot be cached. So, I'm going to show you this is it.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=1701" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">28:21</a> You can't cach this. We don't want to cach this. It's 32 characters. It's a hash or if it's not a get or ahead. So if it's postput, delete, patch, those imply changes. You don't want to cach those either. So what do we do? We bypass the cache. And under all other circumstances, we return a hash, look it up in the cache, and I either have a hit or a miss. When we have a miss and we've fetched the result, we are going to cache for an hour and ignore any cache control header that was set. However, if the content type starts with image or text CSS or application JavaScript, it's those three typically static things, images, JavaScript, CSS. If for some weird reason the back end sends a set cookie, trim it off, cache it for a year, done.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=1750" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">29:10</a> Remember that little bug we had? This one where I do delete and it says to-do list item not found. It's a bit of a lazy move on my part because I should have done a 302 and went back to the homepage. Here's a little bit of edge compute logic if you will that does this. So upon delivery, so when we when it either came from the cache or from the back end before we send it back to the client, if the host again is that domain name and if the URL is that 32 character hash and the response status was a 404, then just rewrite the status code, the reason and add a location header. What does that do? It redirects you back to the homepage. It's just I should have fixed it in the app. We're fixing it on the edge just for show, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=1796" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">29:56</a> Now, if you've looked at my gateway values, you've seen that I've already accounted for that. And I think if I show you the logs, let me get the pod here. It says, "Hey, error. We're trying to load the user VCL from a config map." And that user VCL config map you said exists. It doesn't really exist. What are you doing? This is the part where we fix that. So, I'm going to go to my scripts folder. maybe show you first before I run it. I'm going to deploy a config map as you can see here in that name space and it's going to read that user VCL file, load it, store it as the file user.vcl in the user-Vcl config map. Simple as that.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=1842" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">30:42</a> Boom. Done. When I go back to the logs, it now says, "Hey, I spotted that config map you said. Thanks. Let's deploy it." And now when I go back here, oh, it redirected it because we've provided the logic. So now that VCL is really in play. If I refresh the page, I could refresh for an hour. Let's try five more seconds because that was the original TTL. Disregards it because we have our own VCL. We're opinionated. We're experienced. We don't really care about the caching policy. We've done it ourselves. That's how that works. So maybe show you as a sort of a second to last note. I'm going to go back into the pot, the actual varnish pot. I'm going to go to etc varnish and I'm going to show you the main VCL. And oh, shouldn't be the case because we already have it.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=1894" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">31:34</a> I think there's some latency there. Cat etc. Varnish main VCL. Not yet. It's weird. One more time. Main VCL. No, it hasn't reached the pod yet. Something had to go wrong, right? What could go wrong? This went wrong because what would typically happen is all the VCL I wrote would be in here. Now, there's one more way I can actually prove this to you that this might be cached or the config map wasn't pulled in. There is a source of truth. So now, what could go wrong? I need to prove I need to prove that there is a way it went right. I'm going to do varnish adm which is our admin tool. I'm going to map it to my instance. var run varnish vssm.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=1941" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">32:21</a> I'm going to enter. I'm going to do vcl.sh show. And this is my custom VCL. See, it did actually make it. It just didn't make it on disk. So, this is my own VCL that was annotated with all the rest. Now, mind you, looking at this VCL, you don't see any notion of a backend, which is fine because you don't need to deal with backends. Backends are complicated in Kubernetes and the entire gateway controller takes care of that. You just need to do a little bit of out of context VCL and the rest will be handled automatically. Now you have one more problem. I'm going to position a philosophical statement. There's only one thing worse than not caching enough and it's caching for too long. News websites are the perfect ones. Breaking news is not breaking because the cash was there. O I want to invalidate this. This is being this will be stored in a cache for another 55 57 minutes. How do I remove it? You can write VCL to provide an endpoint for purging which I could show you how we've attached it here.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=2005" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">33:25</a> If the request method equals purge, then purge and it will remove that object. However, you don't want to leave that open to the entire world because if I'm clever enough, I'll send purges all the way and your system will go down and nothing will be cached. So, what we've done by default is said only do it if you're a local host. But you're not local hosts. I'm here in Munich and this server is probably hosted in Amsterdam or Frankfurt. Luckily, we have one final piece of the puzzle, which is a cache invalidation I could drop in there. So it's a CRD again and we call it purge user pages and we say go to this gateway run a purge on this host name for this path.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=2048" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">34:08</a> Do it. If I execute this you're done. Now would you use this in real life? Maybe. But you could do it simpler by writing your own VCL and having your own access control list of endpoints that are allowed to purge. But I'm going to execute it nonetheless. So again proof 22, right? Remember the 22. Exit. Go to my conf folder. cubectl apply minus f varnish cache invalidation run it done 22 right let's refresh 25 ready and as the final piece of the puzzle before I leave you because I'm already over time I'm well aware is that the one no get my pod name so you prepare these commands but the the names of these pods tend change sometimes So I'll change this. We actually have a UI built baked into this. So you can actually monitor what's going on. So if I do this, I'm now available from that cluster in Frankfurt all the way here on my local host on port 9,000. So if I go to to port 9,000, you can actually see it. There's a single virtual host, a single service.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=2118" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">35:18</a> We've been up for 15 minutes. You see all the actions. There's a single virtual host with one service behind it. This is the thing we're pointing it at. It listens on this endpoint slice on this port and you can actually look into the logs if you want. So I could start recording and then go here and we already have an item in the logs and I can create something new and there's a post and we've built that just for fun. So that's my non-commercial sales page. It's selling you open source. So if you want to use a gateway in your Kubernetes cluster and you want to have a little bit of caching because what I've underdeld delivered on in this presentation is the sheer power of varnish and how fast it is. We got benchmarked by Intel at 1.8 terabs per second on a single machine. It's you won't need that because you need the hardware and you can't afford that and you need the network and you can't afford that probably, right? It depends on how big you are. But it's really reliable. It's really fast. If you want to offload parts of it, please use it.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/OogYSlTdfGA?t=2179" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">36:19</a> Go to go to gateway.varnish.org or just go to our GitHub repo. Look at the code, play around, contribute if you will. github.com/varnishgateway. Thank you lovely people here in Munich. It was a pleasure.</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>Now that the Nginx Ingress Controller for Kubernetes is deprecated, a lot of organizations are re-evaluating how they are going to expose Kubernetes services to the outside world. Gateway API is the obvious successor of Ingress and in this presentation Thijs will introduce the brand new Varnish Gateway Controller for Kubernetes. Varnish is a well-known reverse caching proxy that accelerates any type of HTTP workload. The open source project has been around for more than 15 years and is often deployed inside Kubernetes clusters to accelerate individual services. In this presentation Thijs will show how the power of Varnish adds caching to Kubernetes at the Gateway API level, while still supporting all the routing capabilities that a Gateway Controller is known for.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p>As the Technical Evangelist at <a href="https://www.varnish-software.com/">Varnish Software</a>, <a href="https://feryn.eu/">Thijs Feryn</a> focuses on web performance, software scalability, and content delivery. He demonstrates content-driven and technical messaging through presentations, videos, books, blog posts, social media posts, podcasts, and other media. Thijs is a published author and wrote <a href="https://learning.oreilly.com/library/view/getting-started-with/9781491972212/">Getting Started with Varnish Cache</a> and <a href="https://info.varnish-software.com/resources/varnish-6-by-example-book">Varnish 6 by Example</a>. As a public speaker, he has a track record of over 380 presentations in 26 different countries, where he is often praised for his energetic and engaging presentation style. As an evangelist, Thijs is also active in many open-source communities, most notably the Varnish and PHP community. He has contributed to various communities for over 15 years both technically and as an organizer and facilitator. Prior to joining Varnish Software, Thijs Feryn spent 15 years in the web hosting industry, tackling web performance and scalability issues on a daily basis and evangelizing these topics. For more information about Thijs’ past &amp; upcoming presentations, please visit <a href="https://feryn.eu/speaking">https://feryn.eu/speaking</a>.</p></p>
+              </div>
+              
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Slides</h5>
+                <a class="btn btn-primary" href="https://sreday.github.io/files-2026/2026-munich-q2/slides/Thijs_Feryn_Varnish_Software_Caching_Kubernetes_Introducing_the_Varnish_Gateway_Controller_for_Kuber.pdf?v=4e17ca0ec0" download="Thijs Feryn - SREday Munich 2026 Q2.pdf">Download slides</a>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/OogYSlTdfGA?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/OogYSlTdfGA/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/OogYSlTdfGA" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.maibornwolff.de/en/" target="_blank"><img src="../sponsors/maibornwolff.webp?v=d706e28141" style="--trim:27%" alt="MaibornWolff"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://hyground.ai/" target="_blank"><img src="../sponsors/hyground.webp?v=5f0adafe03" style="--trim:16%" alt="Hyground"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.ilert.com/" target="_blank"><img src="../sponsors/ilert.webp?v=f21b5960c8" style="--trim:35%" alt="iLert"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://imply.io/" target="_blank"><img src="../sponsors/imply.webp?v=32ce340e5b" style="--trim:33%" alt="Imply"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK"><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU" checked><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Josh Lee: O11y in One: Exploring ClickHouse as a Unified Telemetry Database | SREday London 2025 Q3</title>
+	<link rel="canonical" href="https://sreday.com/2025-london-q3/Josh_Lee_Altinity_O11y_in_One_Exploring_ClickHouse_as_a_Unified_Telemetry_Database">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Josh Lee: O11y in One: Exploring ClickHouse as a Unified Telemetry Database | SREday London">
+	<meta property="og:description" content="This talk showcases seamless integrations between ClickHouse and key tools like OpenTelemetry, Prometheus, and Grafana, fostering greater interoperability. It drives innovation in observability by...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2025-london-q3/Josh_Lee_Altinity_O11y_in_One_Exploring_ClickHouse_as_a_Unified_Telemetry_Database">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/7d42a8c16e21c0c3.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/7d42a8c16e21c0c3.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Josh Lee: O11y in One: Exploring ClickHouse as a Unified Telemetry Database | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Josh Lee: O11y in One: Exploring ClickHouse as a Unified Telemetry Database | SREday London">
+	<meta name="twitter:description" content="This talk showcases seamless integrations between ClickHouse and key tools like OpenTelemetry, Prometheus, and Grafana, fostering greater interoperability. It drives innovation in observability by...">
+	<meta name="twitter:image" content="https://sreday.com/og/7d42a8c16e21c0c3.jpg">
+	<meta name="twitter:image:alt" content="Josh Lee: O11y in One: Exploring ClickHouse as a Unified Telemetry Database | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="This talk showcases seamless integrations between ClickHouse and key tools like OpenTelemetry, Prometheus, and Grafana, fostering greater interoperability. It drives innovation in observability by...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "O11y in One: Exploring ClickHouse as a Unified Telemetry Database",
+ "description": "This talk showcases seamless integrations between ClickHouse and key tools like OpenTelemetry, Prometheus, and Grafana, fostering greater interoperability. It drives innovation in observability by addressing the challenge of fragmented monitoring systems through a unified telemetry solution.",
+ "thumbnailUrl": [
+  "https://sreday.com/2025-london-q3/teasers/Josh%20Lee.png",
+  "https://i.ytimg.com/vi/wGBQU9sykL0/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/wGBQU9sykL0",
+ "url": "https://sreday.com/2025-london-q3/Josh_Lee_Altinity_O11y_in_One_Exploring_ClickHouse_as_a_Unified_Telemetry_Database.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2025-10-23T09:00:00+00:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2025-london-q3/#event",
+  "name": "SREday London 2025 Q3",
+  "url": "https://sreday.com/2025-london-q3/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Everyman Canary Wharf, Level -2, Upper Bank St, Crossrail Pl, London E14 5AR, UK",
+    "addressCountry": "United Kingdom"
+   }
+  },
+  "startDate": "2025-09-18T10:00:00+00:00",
+  "endDate": "2025-09-19T16:00:00+00:00"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Josh Lee",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Altinity"
+   },
+   "sameAs": "https://www.linkedin.com/in/joshuamlee/"
+  }
+ ],
+ "keywords": [
+  "tooling",
+  "SREday",
+  "SREday London 2025 Q3"
+ ],
+ "transcript": "I've given this talk a couple of times. I've never been teed up that perfectly. So, thank you, Dale. So, I'm going to be talking about observability in one or why you should use one database instead of three for your observability data. We just heard a lot about that, right? So, I'll try to not be redundant and just talk about some of the things and that I think are important to this use case. So, I talk about observability a lot. I have a background as a observability product manager and I especially talk about open telemetry a lot because I'm very passionate about it and open telemetry is often presented like this right it's presented especially to like executives you're like trying to sell the benefit of open telemetry and it's oh we have this stuff that we can now send we have the open telemetry collector and you export your pipelines to your different backends right and maybe you're using Splunk for your logs and Prometheus for your metrics and maybe some new observability vendor for your traces so this is how observability vendors talk about open telemetry, but I think that this actually glosses over a lot of the actual complexity when we're really trying to use open telemetry in production in our real systems, right? And the open telemetry project does not include any kind of database or backend UI. And this is from the graphana state of observability report in 2023, right? This is this this number to me is actually low, right? But basically if any organization you come across there is going to be a plethora of observability solutions in use and that's going to be for various reasons. It was built into the cloud that we're using. It was built into the library that we're using. We adopt we merged teams and they were already using something right. So you just inherit all of these choices that were made and you end up with a managerie of observability. So I think what we really need is something that looks more like what Dale was just presenting. So we have all of our various sources and then we're funneling them into a unified pipeline that can be then funneled into a unified storage. All right, so quickly about myself. Hi, I'm Josh. I am an open source advocate at Altinity. We provide hosting and support for ClickHose. We are not associated with ClickHouse Incorporated. We're just humble open source contributors. So a quick agenda. What are we going to talk about? So what's the problem with disparate systems? how Click House solves some of these problems and why I think it's a really great choice for observability. Again, I'll try not to repeat any of the great points that Dale made. I agree with all of them. And then I'll review some of the full stack open uh open-source solutions including ClickStack and some of the other alternatives that are fully open source. I have this picture of a 787 cockpit here because I think this is a great metaphor for modern observability. Right? We're trying to basically contextualize things. It's about being able to ask questions and hone in on the exact information that is going to give you those answers that you need. And what's unique kind of about this cockpit compared to maybe if you've seen an older cockpit is that we have these four screens that can do that, right? They take all of the dials from an older cockpit and combine them down into a nice contextualized interface that is purpose-built for the problem the pilot is trying to solve in that moment. So, what are the challenges with disparate telemetry systems? The way I like to describe this basically is that the senior engineers who are working on an observability problem, you're do in an incident response and you're trying to figure out exactly what's going on. You're doing your root cause analysis. You have to do a lot of joins in your head, right? You're looking at IDs, you're looking at timestamps and you're correlating these things and you're correlating them across different systems. We get to this point where we're like, I need six different monitors to even see what the heck is going on and understand it all. It's really challenging. That's the main problem, right? It's just this this challenge of expiration. But there are others as well. So Dev went over this really well, but just to reiterate, what are we storing when we're storing observability data? Of course, we're storing the raw signals themselves, right? And these are the signal types supported by open telemetry. You might have others. All of those signals in open telemetry also have this thing that open telemetry calls resource metadata, right? That's the descriptions of things like the VMs and the containers and the nodes and the pods and all of that stuff, right? So that meta that's all getting stored as metadata alongside the telemetry signals. But I think there's actually a lot of really important information in there that often gets overlooked. If we're doing distributed tracing, one of the really cool things that we can do with distributed tracing is create topologies and graphs and dependency graphs. So that's a really nice thing to actually store sometimes because then that can accelerate some of our queries and some of our accelerations if we already know what's connected to what. If we're storing graphs and topologies, we those are expensive to calculate sometimes. So we might want to store snapshots and deltas and make that computation a little cheaper. And then of course we're going to have configuration. Configuration you might not need an OLAP database for. You can throw that in Postgres or SQLite or something like that. But you need your users, you need your alert configurations, you need your dashboards, right? All of that stuff. And is there a silver bullet? You know what I'm going to say here, but no. There's no one silver bullet, right? No, no solution is perfect. If it were then, right, like Honeycomb wouldn't have had to build their custom proprietary storage engine that they have that does their really cool stuff. But what we need is all these things, right? We need it to be fast. We need efficient compression because we're generating a lot of data. I've seen observability data outstrip the data of the core system by 50x 100x. So it's a lot of data. Full text search is pretty useful if we're doing an exploration. We don't know exactly what we're looking for. Relational is useful because I was talking about those graphs and those topologies, right? So having a relational database where we can relate things to other things can be really useful. And at scale, at a at enterprise scale, we really are talking about getting up to pabyte scale. So, we need this to be able to handle massive volumes of data. So, Clickhouse comes pretty close to checking all those boxes in my opinion. There might be some tools out there that are better at the full text search part, but ClickHouse, I think, gives you enough that you can get by. So, I will go over this really quickly. It's SQL compatible. It's really scalable. It's really fast. Dale told us a lot of the reasons why I like it for observability specifically for this reason, right? Telemetry data is write once, read many. You're ingesting data at a very high volume. You're writing it, you're never updating it, right? Logs don't get updated. So, we just need these appendon structures basically and then we're going to read it a lot. You can imagine dashboards and exploration is one level of reading. Also, if we have an alerting system, you have to multiply, right, the number of alerts that you have times your alert granularity. That's how many reads you're going to have. That's that can get really expensive at scale. So, we need our reads to be cheap and we need them to be fast and we need our ingestion to never ever slow down and hit that appendon store. So, when we think about this type of workload, we might think about balanced trees, which are optimized for those read workloads and would work well for that, but they require us to shuffle around the data when we're writing. So they're not going to they're not going to suffice for that high ingestion rate that we need for observability data. So instead we have merge trees. So this is an older example. This is predates click house. This is actually an example from another database and it's log structured merge trees. So here we're storing key value pairs and they're sorted right and the sorting is important because then it allows us to do this compaction over time. And in this database, the key value pairs are being stored in memory and then compacted in memory and then buffered to disk. And as we get larger and larger sections of these key value pairs, right, then we can read them faster and our reads become more optimized. This is a great blog post from Ben that kind of highlights how this architecture works. Within ClickHouse, we're not storing key value pairs. As Dale explained, we're storing columns. So we have an index and we have all of the columns in a partition and then over time that those columns get immediately written to disk. So they're immediately available for query but then they're getting merged in the background and as they get merged down into larger and larger partitions our query efficiency increases. So we have immediate access to the data and then over time we get faster and more efficient access to the data. So this sort of structure of the data on disk really helps with observability workloads because we get those fast writes. It's very time friendly, right? If we are dealing with things like retention periods and we want to delete some data, it's already ordered by time and we can just delete an entire partition. So, our cleanup is very easy and it's somewhat cost effective, especially if you're combining it with object storage. And then click apps has some other things built in that make it really useful for these types of workloads. So, we have materialized views which let us take data that we care about and make sure that it's always ready to be read quickly. We have TTL policies that let us manage the size of our data volumes with automatic policies. And we have tiered storage so that we can take advantage of cheaper storage mechanisms and have that be somewhat opaque to the users who are writing the SQL queries. They don't have to care about where the data is stored. It can get moved based on the schema of the table and they just access it. And there are also a number of integrations and this list is only getting longer. So this is one of the things that I love about open source right all of these things get to work together. We get portability of our data. Dale mentioned the graphana data source plugin for click house. They're actually two. My company alinity maintains another one. I think they both have pros and cons. The official Graphfana one has great support for the built-in hotel schema. So, it's a good choice to use if you're working with OTEL data. Joerger can use ClickHouse as a back end. So, if you're using Joerger for your distributed tracing and you want the performance of Clickhouse, you can spin up a Click House instance and point Jäger at it and then you get all that beautiful performance. There's an older tool called Cloi. This has actually become a new thing called Queryin, which I'm going to talk about in a little bit. And then there's the Kafka table engine. So if you have if you have your observability streaming data already in Kafka instead of say an hotel collector which I've seen some organizations do especially at scale right you can point that Kafka topic at a clickhouse instance and have it be persisted and integrated into your observability pipeline. So that's a pretty awesome use case for enterprises. And then we've got some new and upcoming stuff. Again Dale spoke about some of this. So we have the time series table engine. This is experimental. you have to turn it on, but once you turn it on, you get this nice table engine that lets you store time series data very efficiently. And that then enables support for the new PromQL support, which is is getting more and more mature with each release. This is really awesome. And then we also have this new JSON column that provides awesome compression when you have arbitrary schema which is really awesome for that resource metadata that I mentioned earlier because we want arbitrary we want people to be able to put whatever dimensions are they want into that resource metadata and have it be persisted efficiently. So if we put that all together and go back to the picture that I showed before, we end up with something like this. Maybe this might look similar. Did raise your hand if you saw Rory's talk yesterday. Go check the recording. It was awesome. But so in that talk, he talked a little bit about the original architecture for log house where we have an open telemetry collector running as an agent and then we have open telemetry collector running as a gateway into a click house instance. So you'd end up with something that looks like this. This is really cool. All right, there's more benefits. We get excellent compression even with the variable schemas, right? Dale showed us how that works with the JSON columns getting persisted and materialized out by type and stored efficiently as columns. Cardality in Clickhouse is interesting. Cloudflare was one of the first adopters of Click House for observability and they gave a great talk at Monodorama two years ago and in that talk they said in Prometheus card high cardality means like hundreds in Click House high cardality means millions. So it's just completely different game when we're talking about the ability to handle cardality. It's really just something that you're not going to have to think about as much. And then of course we get the awesome horizontal and vertical scalability. It's not perfect though. Nothing's perfect. So I agree SQL is not the best language for exploratory analysis of observability data and it's also not the language that a lot of observability specialists and SRRES are familiar with. They're familiar with PromQL. They that's what they want. So yeah, that's that's something to keep in mind until that PromQL support is fully matured. There's a blog post I read that said that ClickHouse can be overly complex for small data volumes and this is true. There are some sharp edges, right? It's really a tool that's built for performance and scale. And so at a small scale, it can be more trouble than it's worth. That being said, I have seen people very successful with 10 GB click house instances and it suits their use case just fine. And as a database, it's not a turnkey solution. Although now clickstack is available, which it is a turnkey solution. So that's pretty awesome. So let's talk more about that. Let's talk about the backend part of this. Right? The open zomemetry project does not include any kind of database or backend UI. I say this all the time in my talks, right? We need a complete solution. And this is my diagram of what a complete observability solution would look like. So we need something that goes in our applications and lets them emit custom telemetry, custom dimensions. In the hotel world, this would be the hotel SDKs, right? We need something gathering metrics and logs from our hosts or Kubernetes nodes. In the hotel world, this would be an hotel collector instance. We need somewhere to send all that data so that we can combine, sample, and filter and process it. In the hotel world, this would be another hotel collector instance. And then we need somewhere to store it all. Right? Of course, in in our case, that would be ClickHouse. And because Click House really prefers very large inserts, it might be beneficial to have some kind of gateway that's buffering those inserts and making sure that they can be batched into large batches. Then we need an analysis UI and an alerting UI. And those are going to be reading from that storage all the time. And then I have this aspirational dotted line here that is wouldn't it be cool if we could use something like op amp to take our analysis and like share. Oh, hello. >> Otherwise, >> okay, it seems like it shut off. >> Yeah. Oh, we're good. Okay, cool. We're good. Right. So, yeah. Wouldn't it be cool if we could use something like op amp to encode lessons that we've learned from our analysis UI and feed those back into our filtering and sampling so that we don't have to pay to to transmit as much data. I think that'd be kind of cool. That's not something you can really do yet. So these are the open source fully open source options that are available as a complete solution that would do s serve all of those roles for observability that use click house under the hood. And as Dale mentioned there are a ton of proprietary solutions that are also using click house under the hood. It's become the deacto observability engine. So signals is really cool. I'm not going to talk about it too much but they have some great stuff for tracing across like Kafka topics and some of the things that are not yet fully supported in open telemetry. If that's important to you, I definitely recommend you check them out. Code is based on an ebpf node agent, which I'll talk about in a little bit. Querian, not quite a full solution, but it provides a compatibility layer for click and basically creates tempo and Prometheus and Loki APIs on top of click, which is great for integrations. This is the thing that this was originally coke, right? It evolved and became querying. It's pronounced querying like the verb to query in the present participle. And then there is hyperdx and clickstack which we just heard about so I'll go into that a little bit but if you want to hear more about it and you weren't here for Dale's talk go check out Dale's talk and then of course you can do it yourself right you can combine things like graphana and all of the various other ecosystem tools and build the observability stack of your dreams or nightmares okay so kroot co's really cool it's boundaries included no code observability what do I mean by no code observability you don't actually have to modify your artifacts you don't even have to redeploy them so this is great right this screenshot came from me running the open telemetry demo and co-root. I ran docker compose up across the two projects. I did not point anything at anything else. I did not add any configuration. I did not modify anything in the hotel demo project and I immediately get a list of services. I get a topology map from the tracing out of the box. This is all power. So the how this all works is with that ebpf based agent that is actually monitoring the network traffic of every process on the node which is really cool for getting this out of the box without making any changes. There are some drawbacks, right? We're missing some of this the richness of the data that we would have if we were using the open telemetry SDKs. We're missing the context that comes from the human readable code that might be important to us, right? Some of those dimensions might be really important to get into our observability so that we can use that for our analysis. Kroot does support that. So you can enrich this data by also pointing your hotel data at it and it will merge and combine it. So that's pretty cool. But this is also a screenshot from K that I think demonstrates why it's nice to have all of your observability in one database. It's because I don't care about an individual trace or an individual metric or log. And I certainly don't really care about the tags on those things. I care about a service or an endpoint or a process or a container. And when I'm looking at one of those things, I want to see all of the data that I have about it. I want to see all of the context that I have about it in one place. So being able to navigate through that resource metadata because it's in the same table format right across all the "
+}</script>
+	
+
+<meta name="build" content="9c81cfdb43c1">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low" data-brand="sreday" data-city="london" data-3d="on" style="--e1:6.24;--e2:4.42">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/london/0.webp?v=5b655fd49e" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/london/1.webp?v=2696767e7d" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/london/2.webp?v=2387e2ba94" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/london/3.webp?v=5cc4947dc5" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/london/4.webp?v=bf0cd62b0a" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/london/5.webp?v=52c286546b" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday London: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">London,</span> <span class="hx-at">UK</span></p>
+		<p class="hx-sub">September 18-19 2025</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/london/london.bin?v=00a20195dd"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Days</dt><dd>2</dd></div>
+			<div><dt>Speakers</dt><dd>47</dd></div>
+			<div><dt>Tracks</dt><dd>6</dd></div>
+			<div><dt>Attendees</dt><dd>160</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK6wZkT1zU4ivGSlF6Xg5rDW" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title is-mid text-center mb-4">O11y in One: Exploring ClickHouse as a Unified Telemetry Database</h1>
+    <p class="talk-line aeo-hidden">Talk by Josh Lee (Altinity) at SREday London 2025 Q3, September 18-19, 2025, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Josh Lee.webp?v=c423846363" class="card-img-top rounded-0" alt="Josh Lee"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/joshuamlee/" aria-label="Josh Lee on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Josh Lee</h5>
+            <div class="card-text mb-3">
+              <div class="meta">Altinity</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> I've given this talk a couple of times. I've never been teed up that perfectly. So, thank you, Dale. So, I'm going to be talking about observability in one or why you should use one database instead of three for your observability data. We just heard a lot about that, right? So, I'll try to not be redundant and just talk about some of the things and that I think are important to this use case. So, I talk about observability a lot. I have a background as a observability product manager and I especially talk about open telemetry a lot because I'm very passionate about it and open telemetry is often presented like this right it's presented especially to like executives you're like trying to sell the benefit of open telemetry and it's oh we have this stuff that we can now send we have the open telemetry collector and you export your pipelines to your different backends right and maybe you're using Splunk for your logs and Prometheus for your metrics and maybe some new observability vendor for your traces so this is how observability vendors talk about open telemetry, but I think that this actually glosses over a lot of the actual complexity when we're really trying to use open telemetry in production in our real systems, right? And the open telemetry project does not include any kind of database or backend UI. And this is from the graphana state of observability report in 2023, right?</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=74" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:14</a> This is this this number to me is actually low, right? But basically if any organization you come across there is going to be a plethora of observability solutions in use and that's going to be for various reasons. It was built into the cloud that we're using. It was built into the library that we're using. We adopt we merged teams and they were already using something right. So you just inherit all of these choices that were made and you end up with a managerie of observability. So I think what we really need is something that looks more like what Dale was just presenting. So we have all of our various sources and then we're funneling them into a unified pipeline that can be then funneled into a unified storage. All right, so quickly about myself. Hi, I'm Josh. I am an open source advocate at Altinity. We provide hosting and support for ClickHose. We are not associated with ClickHouse Incorporated. We're just humble open source contributors. So a quick agenda.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=127" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">2:07</a> What are we going to talk about? So what's the problem with disparate systems? how Click House solves some of these problems and why I think it's a really great choice for observability. Again, I'll try not to repeat any of the great points that Dale made. I agree with all of them. And then I'll review some of the full stack open uh open-source solutions including ClickStack and some of the other alternatives that are fully open source. I have this picture of a 787 cockpit here because I think this is a great metaphor for modern observability. Right? We're trying to basically contextualize things. It's about being able to ask questions and hone in on the exact information that is going to give you those answers that you need. And what's unique kind of about this cockpit compared to maybe if you've seen an older cockpit is that we have these four screens that can do that, right? They take all of the dials from an older cockpit and combine them down into a nice contextualized interface that is purpose-built for the problem the pilot is trying to solve in that moment. So, what are the challenges with disparate telemetry systems? The way I like to describe this basically is that the senior engineers who are working on an observability problem, you're do in an incident response and you're trying to figure out exactly what's going on.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=189" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:09</a> You're doing your root cause analysis. You have to do a lot of joins in your head, right? You're looking at IDs, you're looking at timestamps and you're correlating these things and you're correlating them across different systems. We get to this point where we're like, I need six different monitors to even see what the heck is going on and understand it all. It's really challenging. That's the main problem, right? It's just this this challenge of expiration. But there are others as well. So Dev went over this really well, but just to reiterate, what are we storing when we're storing observability data? Of course, we're storing the raw signals themselves, right? And these are the signal types supported by open telemetry. You might have others. All of those signals in open telemetry also have this thing that open telemetry calls resource metadata, right? That's the descriptions of things like the VMs and the containers and the nodes and the pods and all of that stuff, right? So that meta that's all getting stored as metadata alongside the telemetry signals. But I think there's actually a lot of really important information in there that often gets overlooked. If we're doing distributed tracing, one of the really cool things that we can do with distributed tracing is create topologies and graphs and dependency graphs. So that's a really nice thing to actually store sometimes because then that can accelerate some of our queries and some of our accelerations if we already know what's connected to what. If we're storing graphs and topologies, we those are expensive to calculate sometimes. So we might want to store snapshots and deltas and make that computation a little cheaper. And then of course we're going to have configuration. Configuration you might not need an OLAP database for. You can throw that in Postgres or SQLite or something like that. But you need your users, you need your alert configurations, you need your dashboards, right? All of that stuff.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=277" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:37</a> And is there a silver bullet? You know what I'm going to say here, but no. There's no one silver bullet, right? No, no solution is perfect. If it were then, right, like Honeycomb wouldn't have had to build their custom proprietary storage engine that they have that does their really cool stuff. But what we need is all these things, right? We need it to be fast. We need efficient compression because we're generating a lot of data. I've seen observability data outstrip the data of the core system by 50x 100x. So it's a lot of data. Full text search is pretty useful if we're doing an exploration. We don't know exactly what we're looking for. Relational is useful because I was talking about those graphs and those topologies, right? So having a relational database where we can relate things to other things can be really useful. And at scale, at a at enterprise scale, we really are talking about getting up to pabyte scale. So, we need this to be able to handle massive volumes of data. So, Clickhouse comes pretty close to checking all those boxes in my opinion. There might be some tools out there that are better at the full text search part, but ClickHouse, I think, gives you enough that you can get by. So, I will go over this really quickly. It's SQL compatible. It's really scalable. It's really fast. Dale told us a lot of the reasons why I like it for observability specifically for this reason, right? Telemetry data is write once, read many. You're ingesting data at a very high volume. You're writing it, you're never updating it, right? Logs don't get updated. So, we just need these appendon structures basically and then we're going to read it a lot. You can imagine dashboards and exploration is one level of reading.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=366" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:06</a> Also, if we have an alerting system, you have to multiply, right, the number of alerts that you have times your alert granularity. That's how many reads you're going to have. That's that can get really expensive at scale. So, we need our reads to be cheap and we need them to be fast and we need our ingestion to never ever slow down and hit that appendon store. So, when we think about this type of workload, we might think about balanced trees, which are optimized for those read workloads and would work well for that, but they require us to shuffle around the data when we're writing. So they're not going to they're not going to suffice for that high ingestion rate that we need for observability data. So instead we have merge trees. So this is an older example. This is predates click house. This is actually an example from another database and it's log structured merge trees. So here we're storing key value pairs and they're sorted right and the sorting is important because then it allows us to do this compaction over time. And in this database, the key value pairs are being stored in memory and then compacted in memory and then buffered to disk. And as we get larger and larger sections of these key value pairs, right, then we can read them faster and our reads become more optimized. This is a great blog post from Ben that kind of highlights how this architecture works. Within ClickHouse, we're not storing key value pairs. As Dale explained, we're storing columns. So we have an index and we have all of the columns in a partition and then over time that those columns get immediately written to disk. So they're immediately available for query but then they're getting merged in the background and as they get merged down into larger and larger partitions our query efficiency increases. So we have</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=459" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:39</a> immediate access to the data and then over time we get faster and more efficient access to the data. So this sort of structure of the data on disk really helps with observability workloads because we get those fast writes. It's very time friendly, right? If we are dealing with things like retention periods and we want to delete some data, it's already ordered by time and we can just delete an entire partition. So, our cleanup is very easy and it's somewhat cost effective, especially if you're combining it with object storage. And then click apps has some other things built in that make it really useful for these types of workloads. So, we have materialized views which let us take data that we care about and make sure that it's always ready to be read quickly. We have TTL policies that let us manage the size of our data volumes with automatic policies. And we have tiered storage so that we can take advantage of cheaper storage mechanisms and have that be somewhat opaque to the users who are writing the SQL queries. They don't have to care about where the data is stored.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=508" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">8:28</a> It can get moved based on the schema of the table and they just access it. And there are also a number of integrations and this list is only getting longer. So this is one of the things that I love about open source right all of these things get to work together. We get portability of our data. Dale mentioned the graphana data source plugin for click house. They're actually two. My company alinity maintains another one. I think they both have pros and cons. The official Graphfana one has great support for the built-in hotel schema. So, it's a good choice to use if you're working with OTEL data. Joerger can use ClickHouse as a back end. So, if you're using Joerger for your distributed tracing and you want the performance of Clickhouse, you can spin up a Click House instance and point Jäger at it and then you get all that beautiful performance. There's an older tool called Cloi. This has actually become a new thing called Queryin, which I'm going to talk about in a little bit. And then there's the Kafka table engine. So if you have if you have your observability streaming data already in Kafka instead of say an hotel collector which I've seen some organizations do especially at scale right you can point that Kafka topic at a clickhouse instance and have it be persisted and integrated into your observability pipeline. So that's a pretty awesome use case for enterprises. And then we've got some new and upcoming stuff. Again Dale spoke about some of this. So we have the time series table engine. This is experimental. you have to turn it on, but once you turn it on, you get this nice table engine that lets you store time series data very efficiently. And that then enables support for the new PromQL support, which is is getting more and more mature with each release. This is really awesome. And then we also have this new JSON column that provides awesome compression when you have arbitrary schema which is really awesome for that resource metadata that I</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=601" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:01</a> mentioned earlier because we want arbitrary we want people to be able to put whatever dimensions are they want into that resource metadata and have it be persisted efficiently. So if we put that all together and go back to the picture that I showed before, we end up with something like this. Maybe this might look similar. Did raise your hand if you saw Rory's talk yesterday. Go check the recording. It was awesome. But so in that talk, he talked a little bit about the original architecture for log house where we have an open telemetry collector running as an agent and then we have open telemetry collector running as a gateway into a click house instance. So you'd end up with something that looks like this. This is really cool. All right, there's more benefits. We get excellent compression even with the variable schemas, right? Dale showed us how that works with the JSON columns getting persisted and materialized out by type and stored efficiently as columns. Cardality in Clickhouse is interesting. Cloudflare was one of the first adopters of Click House for observability and they gave a great talk at Monodorama two years ago and in that talk they said in Prometheus card high cardality means like hundreds in Click House high cardality means millions. So it's just completely different game when we're talking about the ability to handle cardality. It's really just something that you're not going to have to think about as much. And then of course we get the awesome horizontal and vertical scalability. It's not perfect though. Nothing's perfect. So I agree SQL is not the best language for exploratory analysis of observability data and it's also not the language that a lot of observability specialists and SRRES are familiar with. They're familiar with PromQL. They that's what they want. So yeah, that's that's</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=694" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">11:34</a> something to keep in mind until that PromQL support is fully matured. There's a blog post I read that said that ClickHouse can be overly complex for small data volumes and this is true. There are some sharp edges, right? It's really a tool that's built for performance and scale. And so at a small scale, it can be more trouble than it's worth. That being said, I have seen people very successful with 10 GB click house instances and it suits their use case just fine. And as a database, it's not a turnkey solution. Although now clickstack is available, which it is a turnkey solution. So that's pretty awesome. So let's talk more about that. Let's talk about the backend part of this. Right? The open zomemetry project does not include any kind of database or backend UI. I say this all the time in my talks, right? We need a complete solution. And this is my diagram of what a complete observability solution would look like. So we need something that goes in our applications and lets them emit custom telemetry, custom dimensions. In the hotel world, this would be the hotel SDKs, right? We need something gathering metrics and logs from our hosts or Kubernetes nodes. In the hotel world, this would be an hotel collector instance. We need somewhere to send all that data so that we can combine, sample, and filter and process it. In the hotel world, this would be another hotel collector instance. And then we need somewhere to store it all.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=763" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:43</a> Right? Of course, in in our case, that would be ClickHouse. And because Click House really prefers very large inserts, it might be beneficial to have some kind of gateway that's buffering those inserts and making sure that they can be batched into large batches. Then we need an analysis UI and an alerting UI. And those are going to be reading from that storage all the time. And then I have this aspirational dotted line here that is wouldn't it be cool if we could use something like op amp to take our analysis and like share. Oh, hello. &gt;&gt; Otherwise, &gt;&gt; okay, it seems like it shut off. &gt;&gt; Yeah. Oh, we're good. Okay, cool. We're good. Right. So, yeah. Wouldn't it be cool if we could use something like op amp to encode lessons that we've learned from our analysis UI and feed those back into our filtering and sampling so that we don't have to pay to to transmit as much data. I think that'd be kind of cool. That's not something you can really do yet. So these are the open source fully open source options that are available as a complete solution that would do s serve all of those roles for observability that use click house under the hood. And as Dale mentioned there are a ton of proprietary solutions that are also using click house under the hood. It's become the deacto observability engine. So signals is really cool. I'm not going to talk about it too much but they have some great stuff for tracing across like Kafka topics and some of the things that are not yet fully supported in open telemetry. If that's important to you, I definitely recommend you check them out.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=844" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:04</a> Code is based on an ebpf node agent, which I'll talk about in a little bit. Querian, not quite a full solution, but it provides a compatibility layer for click and basically creates tempo and Prometheus and Loki APIs on top of click, which is great for integrations. This is the thing that this was originally coke, right? It evolved and became querying. It's pronounced querying like the verb to query in the present participle. And then there is hyperdx and clickstack which we just heard about so I'll go into that a little bit but if you want to hear more about it and you weren't here for Dale's talk go check out Dale's talk and then of course you can do it yourself right you can combine things like graphana and all of the various other ecosystem tools and build the observability stack of your dreams or nightmares okay so kroot co's really cool it's boundaries included no code observability what do I mean by no code observability you don't actually have to modify your artifacts you don't even have to redeploy them so this is great right this screenshot came from me running the open telemetry demo and co-root. I ran docker compose up across the two projects. I did not point anything at anything else. I did not add any configuration. I did not modify anything in the hotel demo project and I immediately get a list of services. I get a topology map from the tracing out of the box. This is all power. So the how this all works is with that ebpf based agent that is actually monitoring the network traffic of every process on the node which is really cool for getting this out of the box without making any changes. There are some drawbacks, right? We're missing some of this the richness of the data that we would have if we were using the open telemetry SDKs. We're missing the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=937" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:37</a> context that comes from the human readable code that might be important to us, right? Some of those dimensions might be really important to get into our observability so that we can use that for our analysis. Kroot does support that. So you can enrich this data by also pointing your hotel data at it and it will merge and combine it. So that's pretty cool. But this is also a screenshot from K that I think demonstrates why it's nice to have all of your observability in one database. It's because I don't care about an individual trace or an individual metric or log. And I certainly don't really care about the tags on those things. I care about a service or an endpoint or a process or a container. And when I'm looking at one of those things, I want to see all of the data that I have about it. I want to see all of the context that I have about it in one place. So being able to navigate through that resource metadata because it's in the same table format right across all the different signals that's really powerful. I think that's awesome. So Clickstack is another option, right? We just heard about this, but it's bundled open telemetry as your agent. It's ClickHouse as the backend and Hyperdx as the visualization layer. Here's my screenshot of it. This is one of the things I really like about ClickStack as someone who uses ClickHouse often is that it comes with out of the box monitoring for its own internal click house which is really cool. So thank you Clickstack folks. This is awesome. To quickly recap and compare these tools, we have Kroot which has that EVPF based node agent. It's using it actually deploys an OTL collector as its ingestion gateway which is really cool because that means you have all the flexibility and you can use all of the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=1028" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:08</a> receivers available in an hotel collector and it is using mostly the standard schema from the open telemetry exporter. So they've made a few changes to make it more efficient for things like profiles but it's basically just using the out of the box exporter schema. Clickstack is actually using the out of the box exporter schema which is great because that makes it interoperable and compatible with anything else that expects that schema. Personally, I believe that any of the SQL compatible OTEL exporters should converge on that this same schema just so that we have this interoperability across all the tools. I think that would be awesome. And as Dale kind of mentioned, ClickStack is really great for exploration and it's schema agnostic. So if you're going beyond that hotel schema and if you're bringing in those various sources that might have different schemas and different layouts, click stack and hyperdx are really powerful for combining all of that. And there's not more info at 3 p.m. because the schedule changed. Sorry, forgot to update the slide. Um, querying is cool.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=1079" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:59</a> It uses its own proprietary version of the hotel collector with its own proprietary exporter specifically for quering which it needs to do because it has this sort of special optimized format that's really good at doing time series. So first what they do is oh it got cut off but basically the ingestion into querine is using the null table engine in click house which is stored in memory and then there are a bunch of materialized views that take that and project it into the different formats needed by all of the different APIs that might read it. So you get very fast ingest and then you have these very fast reads across these different formats which is pretty cool and it does a fingerprinting so that you can very quickly find the specific time series that you're looking for based on an index of the labels and then find the fingerprint and yeah it's pretty cool efficiencies for time series. Oh I got ahead of myself. Sorry. Some of that's going to be on the some of these slides. Okay so scheming considerations some of these all these tools are using click house right? What are some of the things that they're doing under the hood to keep it optimized? This is common across all of the tools that I've looked at. We're using standard compress Zstandard compression. We're using that delta encoding which Dale demonstrated perfectly. We're using Bloom filter indexes for that the maps which is especially that resource column and also for logs. Maybe in the future this will get replaced with the new awesome JSON column type. We're using merge tree partitioned on time as we talked about right observability data is always oriented on time and generally out of the box these tools are configured with a 7-day lifespan for the data but you can configure that. I think 14 days is a really common. And then one of the really cool things that ClickUp can do is it can actually compress over time.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=1168" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">19:28</a> So if you say you want to keep all of your data for much longer time than that, but have it automatically compressed as it ages out, you can do that. The open geometry collector exporter for clickout specifically, it's using maps for that metadata. It gives you that efficient full body text search and it is using one materialized view which is just for the span durations. Right? We're taking the start time and the end time and materializing the duration so we don't have to do that math every time. Querine as I mentioned uses fingerprints for the unique time series. It has index labels so that we can find them really fast. It does use replacing merge tree. So you can actually update your data in quering which as I mentioned is not a common use case in observability but you can do it and it uses that null engine for that fast inmemory ingestion. So how do we scale this for production? But explain this, right? You need an open telemetry collector. Maybe if we were talking about Kubernetes, it would be able to deploy it as a demon set and it would be running on every node, gathering telemetry from any of the services running on that node as well as the actual metrics and logs from the node itself. Then you might have a deployment running. This is going to be acting as a reverse proxy or as a proxy rather for all of the demon set collectors to send their telemetry to so that it can be processed in a central place and efficiently batched before being sent to your clickhouse instance. The deployment might also be doing things like pulling the Kubernetes API for additional metadata and metrics and adding additional annotations. So that's nice.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=1245" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:45</a> And then if you wanted to deploy this in Kubernetes, you could use the alternity operator. It is fully open source. It's one of the easiest ways to run ClickHouse on Kubernetes. It can it has CRDs that it provides for Keeper, which is the Clickhouse native sort of alternative to Zookeeper. You can also use ZooKeeper if you want. And then of course we have a CRD for the Clickhouse clusters themselves that you want the operator to manage for you. Real quick plug for the operator. It makes things a lot easier, right? It's handling some of these like life cycle things. There was a great talk yesterday about the challenges of running databases in Kubernetes. So, the operator really solves a lot of those challenges and just makes it easier. So, it's doing PVC management for you. So, you don't have to worry about PVC life cycle. Don't have to worry about losing your data. It's doing it'll handle rolling upgrades for you. So, that's really nice if you're scaled out horizontally and you want to do a rolling upgrade that doesn't break anything. And it's got some built-in monitoring that is actually using Prometheus and Graphfana.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=1296" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:36</a> basically just provides some Prometheus metrics and graphana dashboards that you can hook up to your Grafana instance. There's a lot of stuff that I didn't have time for although I do have a little bit more time but yes so there's a lot more here right this is not a complete solution you still need to build things like alerting which Rory does click stack have alerting &gt;&gt; soon &gt;&gt; soon right so soon clickstack will have alerting so that'll be cool and you won't have to build it yourself but yeah there's a lot more to observability that I didn't talk about but I think just this idea of keeping all of the data in one place is going to make building all of that a lot easier so to recap app why unified observability storage easier onboarding right it's one tool for people to learn that's easier simplified management it's one tool to manage and scale and have tooling and observability for right you need observability for your observability and then that last benefit I think is the biggest one is that you can do this cross signal correlation with shared metadata using resource attributes in the exact same format across every signal so thank you oh and we'll be back on October 23rd for a meetup if you want to scan the QR questions.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=1362" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">22:42</a> &gt;&gt; Thank you for the talk. I have a quick question. So, what is the performance of your solution presented here with tracing data or profiling it as well? Like especially with it that doesn't lend itself to the columnar format of click house a query from traces from one span which span does what the other spans right when you have the dependency there. What's the performance in those cases? &gt;&gt; It's pretty good, right? Most of the observability like the proprietary observability tools that you'll look at are going to be using click house for the tracing profiling. I don't actually know yet cuz I don't haven't done that yet. But that is definitely challenging because there's a lot more data there. I have worked with some of the built-in like stack traces that click stores about itself and those can be like thousands of rows for a single query and I'm able to visualize those in graphana just fine like on my laptop. So it it definitely doesn't choke.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=1413" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:33</a> &gt;&gt; One more. &gt;&gt; Thank you for the talk. So you mentioned that click house has like unlimited cardality like it doesn't have this problem and also you me mentioned a couple of solutions that differently handle metric system. So for example time series engine in click house that I quickly checked in the docs. It just takes the hash of all the metric name and labels and makes an ID for that and builds an index for that. Yeah. So this is out of the box a cardality issue because like it is vulnerable like you still index every specific label in the same way as Prometheus does but time series the engine doesn't have all the caches and optimizations that Prometheus does have. Then you mention there is a querine which has fingerprints for metric ids and some extra label indexes which is completely different table schema which user need to be aware of to use. So my question is do you know any benchmarks comparing click house or any like solutions based on the click house with I know promeus or mimir &gt;&gt; I don't know of any yet although that's an interesting topic to &gt;&gt; yeah yeah I think that's a great answer so what we're saying right is the when you are materializing these metrics as actual time series the cardality is going to become a problem and because you have to materialize a time series for each combination of tags and things that you care about. But that's only if you care about doing these pre-agregations. And what I would say is a better way to use click house is to not aggregate ahead of time but store</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=1506" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:06</a> raw events and do your aggregations at query time and click house is really well optimized for that. Yeah, no benchmarks. &gt;&gt; Benchmarks &gt;&gt; I'm not familiar with any benchmarks that compare clickcast directly with something like Prometheus but from internally like we are doing trillions of rows on metricbased data and we get much better performance than Prometheus and the things that also when you use something like Prometheus you end up doing downsampling as well. So you go back and try and look at some data from two months ago and suddenly you've only got by the couple of minutes. Whereas in click house, we don't need to do the down down sampling and we just still continue to be able to look at second by second cardality for full 6 months. Works much better for us internally, but in terms of benchmarks, I'm not sure.</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/wGBQU9sykL0?t=1548" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">25:48</a> Yeah, &gt;&gt; it's a fairly common practice with Prometheus or Thanos to start down cycling, but yeah, it's not a requirement. You're correct. &gt;&gt; Okay. Sure. Yeah. &gt;&gt; Thanks. &gt;&gt; Okay. Any other question? So, I guess it's time for lunch. Thank you so much. &gt;&gt; Thank you. And we meet in an hour. Thank you. &gt;&gt; Thanks.</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>This talk showcases seamless integrations between ClickHouse and key tools like OpenTelemetry, Prometheus, and Grafana, fostering greater interoperability. It drives innovation in observability by addressing the challenge of fragmented monitoring systems through a unified telemetry solution.</p></p>
+              </div>
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p>Joshua is a seasoned software developer with over a decade of experience, specializing in a broad range of topics including operations, observability, agile methodologies, and accessibility. His passion for technology is matched by his enthusiasm for sharing knowledge through public speaking. Currently, Joshua serves as a Developer Advocate for Altinity, where he creates educational content on ClickHouse and OpenTelemetry. Additionally, he is an active contributor to the OpenTelemetry project, helping to advance the field of observability in software development.</p></p>
+              </div>
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/wGBQU9sykL0?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/wGBQU9sykL0/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/wGBQU9sykL0" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://cast.ai/" target="_blank"><img src="../sponsors/cast_ai.png?v=6e5e2f419c" style="--trim:37%" alt="CAST AI"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://imply.io/" target="_blank"><img src="../sponsors/imply.webp?v=32ce340e5b" style="--trim:33%" alt="Imply"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://komodor.com/" target="_blank"><img src="../sponsors/komodor.webp?v=09f3074d57" style="--trim:29%" alt="Komodor"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.shipfox.io/" target="_blank"><img src="../sponsors/shipfox.webp?v=4ebd14a416" style="--trim:37%" alt="Shipfox"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.harness.io/" target="_blank"><img src="../sponsors/harness.webp?v=6144c22e52" style="--trim:36%" alt="Harness"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.hockeystick.show" target="_blank"><img src="../sponsors/hockeystick.webp?v=8d7e53436f" style="--trim:16%" alt="Hockeystick"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:hello@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:hello@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href="https://www.linkedin.com/company/sreday/"><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:hello@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

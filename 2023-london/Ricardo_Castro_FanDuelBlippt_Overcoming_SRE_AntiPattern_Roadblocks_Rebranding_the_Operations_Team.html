@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Ricardo Castro: Overcoming SRE Anti-Pattern Roadblocks: Rebranding the Operations Team | SREday London 2023</title>
+	<link rel="canonical" href="https://sreday.com/2023-london/Ricardo_Castro_FanDuelBlippt_Overcoming_SRE_AntiPattern_Roadblocks_Rebranding_the_Operations_Team">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Ricardo Castro: Overcoming SRE Anti-Pattern Roadblocks: Rebranding the Operations Team | SREday London">
+	<meta property="og:description" content="This talk will detail the anti-pattern where traditional operations are rebranded as “SRE” but everything else stays nearly the same. The same tools, processes, and interactions persist. SRE is seen...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2023-london/Ricardo_Castro_FanDuelBlippt_Overcoming_SRE_AntiPattern_Roadblocks_Rebranding_the_Operations_Team">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/0c5664fbe5ec35c0.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/0c5664fbe5ec35c0.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Ricardo Castro: Overcoming SRE Anti-Pattern Roadblocks: Rebranding the Operations Team | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Ricardo Castro: Overcoming SRE Anti-Pattern Roadblocks: Rebranding the Operations Team | SREday London">
+	<meta name="twitter:description" content="This talk will detail the anti-pattern where traditional operations are rebranded as “SRE” but everything else stays nearly the same. The same tools, processes, and interactions persist. SRE is seen...">
+	<meta name="twitter:image" content="https://sreday.com/og/0c5664fbe5ec35c0.jpg">
+	<meta name="twitter:image:alt" content="Ricardo Castro: Overcoming SRE Anti-Pattern Roadblocks: Rebranding the Operations Team | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="This talk will detail the anti-pattern where traditional operations are rebranded as “SRE” but everything else stays nearly the same. The same tools, processes, and interactions persist. SRE is seen...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Overcoming SRE Anti-Pattern Roadblocks: Rebranding the Operations Team",
+ "description": "This talk will detail the anti-pattern where traditional operations are rebranded as “SRE” but everything else stays nearly the same. The same tools, processes, and interactions persist. SRE is seen as a mandate without any real change. In practice, the only change is the team’s renaming.",
+ "thumbnailUrl": [
+  "https://sreday.com/2023-london/teasers/Ricardo%20Castro.png",
+  "https://i.ytimg.com/vi/Vw3ggwnLYXE/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/Vw3ggwnLYXE",
+ "url": "https://sreday.com/2023-london/Ricardo_Castro_FanDuelBlippt_Overcoming_SRE_AntiPattern_Roadblocks_Rebranding_the_Operations_Team.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2023-10-19T09:00:00+01:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2023-london/#event",
+  "name": "SREday London 2023",
+  "url": "https://sreday.com/2023-london/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Crossrail Place, Canary Wharf, E14 5AR, London, UK, Level -2",
+    "addressCountry": "UK"
+   }
+  },
+  "startDate": "2023-09-14T09:00:00+01:00",
+  "endDate": "2023-09-15"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Ricardo Castro",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "FanDuel/Blip.pt"
+   },
+   "sameAs": "https://www.linkedin.com/in/mccricardo/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday London 2023"
+ ],
+ "transcript": "hello everyone Hi hi Carlos how are you hey guys I do recognize some people in the audience so hi my name is Ricardo I come from Porto Portugal um and I'm here to talk about SRE antibatterns and one in specific the rebranding of the operations team which I recognize is probably one of the most common anti-patterns not only for SRE but SRE is suffers from that as well so let's talk a little bit about it so what are we going to talk about today so a very brief introduction to what is SRE so we're at SRE day so I'm pretty sure most people are familiar with um so but we're going to briefly give it as context we're going to talk about what rnt patterns and why they are dangerous we'll then talk about the anti-pattern that we're here to talk about which is the rebranding of the operations team and we're going to talk about solutions to that antibiotin and how we are doing at my company so why SRE you might think that was some kind of a big bang something that happened and then we got SRE but it was not really the case so Through Time we've we've gotten certain Evolutions that got us to this place so in the 80s we got um TCP standardized which allowed us to have a standardized way to have Computing computers communicating with each other and that meant that we had an easier way to start building more and bigger and bigger systems then came the 19s the 90s the um the World Wide Web company is just starting to put stuff online systems getting bigger and bigger and bigger you probably heard of the.com Boom around the the initial years of the 2000s but some of those companies arrived some of those companies you probably heard about companies like Google Amazon those those types of companies and those companies started getting bigger and bigger and more complex and started having problems with the way that it did Ops and the way they developed software in the way that they run it in production so they started having okay we need to find a better way to do this so what were the kind of problems that they were having so software and system architecture was getting more complex systems started to increase highly in scale so the traditional way of doing Ops versus devs didn't work and we started having non-scalable engineering Solutions so at some point in time maybe I run a script in my from my machine that affected like 10 servers now I have 10 000 servers it won't work right so we need better Solutions so around 2003 inside Google someone was tasked to let's try and fix this problem so how we're going to approach this so what if we put software engineers in front of an operations problem what will happen let's see so what were some of the principles that were they were trying to tackle with this so they were tackling stuff like embracing risk so we know that there will be risky stuff let's embrace it let's not try to account for everything that is happening let's assume that risk exists there will be problems and we will deal with it we do they also tackled something like we know that we need a way to define measure and assess reliability for talking about reliability we need to Define it and find a way to measure it so did they develop the framework slos they work on eliminating toil toil is a concept of work that needs to be done but doesn't offer an endearing value for example manual deployments it needs to be done deployments need to be done but if I do them manually over and over again it doesn't scale so I need to find a way to to fix that of course all of this comes bundled with monitoring how do I know if my systems are behaving hello or not but if I know if it's even down automation how do I scale the things that I do how do I get um more bank for my buck and of course release engineering how I get stuff in front of people how do I do this deployment how I do deployments without sending everything down if there's a problem how do I roll it back and of course striving for Simplicity how can I make the simple solution that developers and Engineers can use to make all this kind of stuff where do we stand around SRE today so SRE day so this is a good point so we everyone knows about SRE but probably everything started around SRE being more and more popular around 2016 with the book on the right so Google released the SRE book if you read it at a time as I did you got a little bit confused because it's awesome so the good point is it's it's awesome Google is one of the most successful organizations in the world in terms of engineering so getting a sneak peek of how they do things internally is great so we can see okay these guys are really good this is how they do things the counterfactual to that or the counter argument to that is first of all there's a lot of stuff in there there's more than 30 chapters in there so it's sometimes hard to just okay what are they even talking about so how can they translate that into my own reality and of course organizations like Google have problems that most of our organizations don't have so it's sometimes hard to make that translation between okay Google does this this way how does this actually mean to my reality from that the Google released more books like the workbook and the building secure and reliable systems and it got us more got us closer to how Google did things but we got into this thing of okay we have a lot of information and because there's a lot of stuff in this sometimes hard to make that translation between what Google or the Amazons or the Facebook the big ones do into our own reality we sometimes because something gets hype we just adopt something so before we go into the anti-pattern let's talk a little bit about what anti-patterns are so I do have here two definitions of what an anti-pattern is but I like the one on the bottom better from Martin follow and it reads something like the following so an anti-pattern is a solution that initially looks like something that is a an attractive Road lined with flowers but further on leads you into a maze field of monsters so the idea here is that and the pattern is not something that we do out on purpose it's something that we know that this is this is bad but I'm going to do it anyway so ideally an antibiotic is something that we look at and say okay this is seems like a good idea but eventually it will have some problems down the line to make an example of this and to strive this point even further one of the issues with anti-patterns is that they the patterns of today can also turn themselves into the anti-patterns of tomorrow so I'm pretty sure they're you're all familiar with this lineup of the keyboard the query keyboard but does anyone know why we do have this format and not another format yeah because yep that's a good point because of the typewriter right so we do have the query keyboards on our computers that we use nowadays because of typewriters and the first the the biggest reason why we have this layout is because of the needles of the typewriter the um the keys are arranged in a way to minimize the heating of the needles against each other right we don't have needles anymore but we're still using that we already know from experience and from from several studies that this is not even the best layout that we have for typing we have other layouts that we type faster another reason why we have this layout is that at that point in time people need to use one hand for typing and on another hand to do stuff manually like to transcribe and all that kind of stuff so that meant the keyboard is also optimized so just write with one hand okay so you can see that something that was optimized back in time that that was the pattern then those constraints disappeared and now we have a pet now we have a new pattern which is we can consider that it could be an anti-pattern because if we have better ways to type faster why are we still using that pattern we got so used to that this is just an example it's not a very pernicious one but it's something that can also happen in our organization so we get used to doing things a certain way and we just keep doing it because that's the way that we do things and this leads us to our antibatter right so our warranty pattern is what I call the rebranding the operations team is where you have some form of operation seam whatever you want to call them infrastructure Engineers production Engineers whatever it is you Rebrand it to another name in this case now you guys are SRE and that's it you've changed nothing else or you changed very little about it but now you are sres I usually generalize this to rebranding IX to Y because you can see this in a lot of other places so agile you're now doing stand-ups you are an agile team not really right you're doing CI CD or you're you're doing some form of automation so you have CI CD not really again so and we can keep going on and on about this but it's this idea that we just stick a new name into something that we used to do and we're good to go that's not how it works so why is this bad why is this an anti-pattern right so for the most part you usually fail it fail have a failure to realize benefits right so if you're adopting a new practice and you have no idea or have little idea of what you are doing you fail you fail to realize the true benefits of that new um that new practice you lack authenticity and like um understanding so imsre but I don't really know what SRE is so is this even authentic what am I what are we talking about I don't understand what this is you're probably also very kind of inefficient in wasting resources so you just do rebranding so you have a new team you probably have Engineers you hire people within the SRE team but you don't really know what you're what you're doing people usually get this content you have some culture Clash so you now have an SRE team what's their role what is their responsibility what about the old team or or about the way the things that we used to do you have confusion probably will also trust and reputation it's not uncommon to have a rebranding of the team you hire you Engineers from outside the company they get okay okay this is not what I thought SRE is so you guys are doing the same thing that you were doing 20 years ago so what did actually change this is kind of a rebranding so how can we fix this first and foremost we can educate ourselves right so there's a lot of literature around SRE these are just three examples of books that are out there there are a lot of courses a lot of blog posts being written almost every single day about SRE now platform engineering probably tomorrow something else but educate to ourselves let's see what others are doing going to meetups going to conference understand understand what's being done how are what problems are you facing how are you solving those just getting that knowledge with us also as important as education ourselves is to understand why we're doing this so I usually make a distinction here that most organizations trying to onboard be it SRE platform engineering they either have a problem that they're trying to fix or they want to improve something right so understanding why why do we want to onboard SRE practice or whatever practice run why just not just rebranding calling SRE but try to figure out do we have a problem that we're trying to fix are we trying to improve on something and that will help a lot with those to bring the practice that we want then you'll start to prioritize work right you if you read the SRE book more than 30 chapters you can possibly face or tackle everything that is in there so you need to know what you are going to attack and deliver so just two examples of stuff that we can use to prioritize work so the Pareto Principle just seeing what is the 20 of stuff that will bring me eighty percent of the results or using something like the Eisenhower Matrix where I classify the stuff that I can or potentially could do what and using that classification what is important and Urgent what is important in North origin and so on and so forth just having an idea of the of all the things I could possibly do what are some of the things that I could put in each bracket and attack those those things if you don't have any idea of where to invest some of your time just invest in officer Mobility this is true for any organization any size sorry an organization any size but it's even more important for SRE so if you want to do if you want to do any change so am I getting better am I getting worse this thing's still the same if I have a problem can I even understand what the problem is can I never know where where things are so investing in observability is always a good option and last but not least have some form of a reliability framework why do I say this if you're responsible for making or ensuring that your systems are responsible you need a way to actually Define what reliability is to measure it and then assess it on a regular basis if not you will have teams having discussions about oh for me reliability means this for me reliabilities means that you have noticed an easy way to prioritize work you don't have an easy way to have an informed discussions about okay reliability for us means this and we are being reliable or not so being a little bit more practical how are we approaching this um at our organization so I work for the flutter Group which is the parent company of some of the most or some of the biggest brands in uh in in bearing some of the brands here in the UK that are under the filter group probably probably know like ppb Sky Bet PokerStars are some of the popular brands I work for a specific brand which is called FanDuel which is the biggest sports book offering in the US we also have offerings in casino and fantasy and racing and I work specifically for the Sportsbook side of things and I work out of the flutters office in Porto Portugal at blip and why am i showing this first first and foremost shout out for my company for sponsoring my trip here but also to give you guys an idea that we work in a complex environment so it's not a matter of us getting there getting a team you guys are SRE and just doing things right so how are we approaching this and this is how we started yeah so why so we formed the team last year as you probably can guess flutter is a big group FanDuel is a big organization we have thousands of Engineers so why are we even doing this right so there's no point in starting something new as you might have guessed we have lots of teams doing lots of stuff like automation devops Engineers networking Engineers performances we have a lot of people so why are we doing this so the way that we approach this is we will do whatever we can to one make our Engineers more confident with their services and make our customers happy with our products that was our main goal our North Star if you want us or if you want to go go this is vague enough to allow us to do whatever the hell we want but it's is has a very important aspect here we have a focus on our engineers and our and our customers and that's and not a focus on something like specific like you guys are now the the observability team or something no the goal is to whatever we have to do to accomplish these goals so I'll now mention three things that we are attacking so to speak um with the perspective of stuff that one we thought could be improved other stuff that we kind of thought yeah this is a little bit neglected so we can help this and other stuff like yeah we think this is important and no one is really looking at it so first Incident Management so here is something that of course the organization was doing but yeah we thought we think we can help we think we can make this better so things that we were involved in uh with this process definition so we did have the process but the process was a little bit convoluted and we thought we could streamline this we can make this easier it can make it more approachable um for engineers so we worked with our service management team to actually make it easier and understandable understandable for engineers incident response we started getting involved with incident response being on call being with teams just being there providing whatever necessary and understanding what were the gaps that Engineers were having when they were managing in innocent was it a round observability uh is it something that I need to do but it's not easy to do so they take a lot of time so being involved in incidents and of course postmortems postmortems are something that are very important learn from failure more than anything else to to start to instill the culture that post modern post-mortems are not finger pointing it's and I what something that we do to get better it's not because the service from Team a failed it's about okay what went what didn't go well how what can we do to improve it something that we found out that we were using but was a little bit neglected was around observability so we use a SAS provider so you might think okay you guys use the solution from the cloud so how do you guys think this is neglected there's a lot of stuff that needed to be done around here so first and foremost it is a SAS offering but it's still a tool that someone needs to understand how to use it right and there was no actually no one actually owning it so we took upon ourselves let's own this let's understand how the tool works and let's help Engineers work with this tool so we work a lot around tooling how can we automate a lot of stuff how can we make dashboards automatically magically appear on our tool how can for example we can onboard other type of cervability that services are not don't have like at the system level standards So at their organization of our size and with multiple Brands within the group we saw lots of teams just doing their own thing they create the metrics that they want calculated the way that they want with the name that they want so this makes it quite hard for an engineer for them from going to team a to Team B and then all of the observability is different the metrics are different dashboards are different the alerts are different it makes hard to switch between teams and it makes art for us we're looking at this from High Ground to understand okay I have this business flow which goes through 20 services and everything at every single step everything is different so it makes it really hard to understand what the hell is going on so working on standards working with teams on side what does it make sense does does this need to be a counter awkward this uh could this be a histogram for example because this was different from Team to team and of course training just teaching teams how to for example how to onboard this new library how to use this platform how to use this module from terraform to automatically create an SLO for example and last but not least create a reliability framework we did have some teams already using slos but okay this is a feature of our SAS offering they were not really understanding what they were really doing they were just creating okay I created an SLO in our platform so working with teams more around let's create slos the way that we approach this we started the other way around so instead of going to teams and start creating individual slos for Individual Services we started the other way around let's go to the business start identifying critical business flows and document it and then go into engineering and say okay for example let's use an example pet placement is very important for us right so a user clicks a button it places a bad okay what are the services that are involved for to do to actually place a bet okay this whatever number of services okay what do these Services need to export for me to have like a button that said that goes green or red just says bad placement is okay a bad place is not okay do I have that information no yes whatever if I don't what do I ne"
+}</script>
+	
+
+<meta name="build" content="27980eca98ac">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low" data-brand="sreday" data-city="london" data-3d="on" style="--e1:6.24;--e2:4.42">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/london/0.webp?v=5b655fd49e" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/london/1.webp?v=2696767e7d" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/london/2.webp?v=2387e2ba94" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/london/3.webp?v=5cc4947dc5" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/london/4.webp?v=bf0cd62b0a" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/london/5.webp?v=52c286546b" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday London: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">London,</span> <span class="hx-at">UK</span></p>
+		<p class="hx-sub">September 14-15 2023</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/london/london.bin?v=00a20195dd"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Days</dt><dd>2</dd></div>
+			<div><dt>Speakers</dt><dd>52</dd></div>
+			<div><dt>Tracks</dt><dd>6</dd></div>
+			<div><dt>Attendees</dt><dd>250+</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK5LRi_slmoU6K8qwo-OubrW" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title is-mid text-center mb-4">Overcoming SRE Anti-Pattern Roadblocks: Rebranding the Operations Team</h1>
+    <p class="talk-line aeo-hidden">Talk by Ricardo Castro (FanDuel/Blip.pt) at SREday London 2023, September 14-15, 2023, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Ricardo Castro.webp?v=6c676ede9e" class="card-img-top rounded-0" alt="Ricardo Castro"><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/mccricardo/" aria-label="Ricardo Castro on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Ricardo Castro</h5>
+            <div class="card-text mb-3">
+              <div class="meta">FanDuel/Blip.pt</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/Vw3ggwnLYXE?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> hello everyone Hi hi Carlos how are you hey guys I do recognize some people in the audience so hi my name is Ricardo I come from Porto Portugal um and I'm here to talk about SRE antibatterns and one in specific the rebranding of the operations team which I recognize is probably one of the most common anti-patterns not only for SRE but SRE is suffers from that as well so let's talk a little bit about it so what are we going to talk about today so a very brief introduction to what is SRE so we're at SRE day so I'm pretty sure most people are familiar with um so but we're going to briefly give it as context we're going to talk about what rnt patterns and why they are dangerous we'll then talk about the anti-pattern that we're here to talk about which is the rebranding of the operations team and we're going to talk about solutions to that antibiotin and how we are doing at my company so why SRE you might think that was some kind of a big bang something that happened and then we got SRE but it was not really the case so Through Time we've we've gotten certain Evolutions that got us to this place so in the 80s we got um TCP standardized which allowed us to have a standardized way to have Computing computers communicating with each other and that meant that we had an easier way to start building more and bigger and bigger systems then came the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Vw3ggwnLYXE?t=95" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:35</a> 19s the 90s the um the World Wide Web company is just starting to put stuff online systems getting bigger and bigger and bigger you probably heard of the.com Boom around the the initial years of the 2000s but some of those companies arrived some of those companies you probably heard about companies like Google Amazon those those types of companies and those companies started getting bigger and bigger and more complex and started having problems with the way that it did Ops and the way they developed software in the way that they run it in production so they started having okay we need to find a better way to do this so what were the kind of problems that they were having so software and system architecture was getting more complex systems started to increase highly in scale so the traditional way of doing Ops versus devs didn't work and we started having non-scalable engineering Solutions so at some point in time maybe I run a script in my from my machine that affected like 10 servers now I have 10 000 servers it won't work right so we need better Solutions so around 2003 inside Google someone was tasked to let's try and fix this problem so how we're going to approach this so what if we put software engineers in front of an operations problem what will happen let's see so what were some of the principles that were they were trying to tackle with this so they were tackling stuff like embracing risk so we know</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Vw3ggwnLYXE?t=187" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:07</a> that there will be risky stuff let's embrace it let's not try to account for everything that is happening let's assume that risk exists there will be problems and we will deal with it we do they also tackled something like we know that we need a way to define measure and assess reliability for talking about reliability we need to Define it and find a way to measure it so did they develop the framework slos they work on eliminating toil toil is a concept of work that needs to be done but doesn't offer an endearing value for example manual deployments it needs to be done deployments need to be done but if I do them manually over and over again it doesn't scale so I need to find a way to to fix that of course all of this comes bundled with monitoring how do I know if my systems are behaving hello or not but if I know if it's even down automation how do I scale the things that I do how do I get um more bank for my buck and of course release engineering how I get stuff in front of people how do I do this deployment how I do deployments without sending everything down if there's a problem how do I roll it back and of course striving for Simplicity how can I make the simple solution that developers and Engineers can use to make all this kind of stuff where do we stand around SRE today so SRE day so this is a good point so we everyone knows about SRE but probably everything started around SRE being more and more popular around 2016 with the book on the right so Google released the SRE book if you read it at a time as I did you got a little bit confused</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Vw3ggwnLYXE?t=279" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:39</a> because it's awesome so the good point is it's it's awesome Google is one of the most successful organizations in the world in terms of engineering so getting a sneak peek of how they do things internally is great so we can see okay these guys are really good this is how they do things the counterfactual to that or the counter argument to that is first of all there's a lot of stuff in there there's more than 30 chapters in there so it's sometimes hard to just okay what are they even talking about so how can they translate that into my own reality and of course organizations like Google have problems that most of our organizations don't have so it's sometimes hard to make that translation between okay Google does this this way how does this actually mean to my reality from that the Google released more books like the workbook and the building secure and reliable systems and it got us more got us closer to how Google did things but we got into this thing of okay we have a lot of information and because there's a lot of stuff in this sometimes hard to make that translation between what Google or the Amazons or the Facebook the big ones do into our own reality we sometimes because something gets hype we just adopt something so before we go into the anti-pattern let's talk a little bit about what anti-patterns are so I do have here two definitions of what an anti-pattern is but I like the one on the bottom better from Martin follow and it reads something like the following so an anti-pattern is a solution that initially looks like something that is a an attractive Road lined with flowers</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Vw3ggwnLYXE?t=374" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:14</a> but further on leads you into a maze field of monsters so the idea here is that and the pattern is not something that we do out on purpose it's something that we know that this is this is bad but I'm going to do it anyway so ideally an antibiotic is something that we look at and say okay this is seems like a good idea but eventually it will have some problems down the line to make an example of this and to strive this point even further one of the issues with anti-patterns is that they the patterns of today can also turn themselves into the anti-patterns of tomorrow so I'm pretty sure they're you're all familiar with this lineup of the keyboard the query keyboard but does anyone know why we do have this format and not another format yeah because yep that's a good point because of the typewriter right so we do have the query keyboards on our computers that we use nowadays because of typewriters and the first the the biggest reason why we have this layout is because of the needles of the typewriter the um the keys are arranged in a way to minimize the heating of the needles against each other right we don't have needles anymore but we're still using that we already know from experience and from from several studies that this is not even the best layout that we have for typing we have other layouts that we type faster another reason why we have this layout is that at that point in time people need to use one hand for typing and on another hand to do stuff manually like to transcribe and all that</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Vw3ggwnLYXE?t=467" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:47</a> kind of stuff so that meant the keyboard is also optimized so just write with one hand okay so you can see that something that was optimized back in time that that was the pattern then those constraints disappeared and now we have a pet now we have a new pattern which is we can consider that it could be an anti-pattern because if we have better ways to type faster why are we still using that pattern we got so used to that this is just an example it's not a very pernicious one but it's something that can also happen in our organization so we get used to doing things a certain way and we just keep doing it because that's the way that we do things and this leads us to our antibatter right so our warranty pattern is what I call the rebranding the operations team is where you have some form of operation seam whatever you want to call them infrastructure Engineers production Engineers whatever it is you Rebrand it to another name in this case now you guys are SRE and that's it you've changed nothing else or you changed very little about it but now you are sres I usually generalize this to rebranding IX to Y because you can see this in a lot of other places so agile you're now doing stand-ups you are an agile team not really right you're doing CI CD or you're you're doing some form of automation so you have CI CD not really again so and we can keep going on and on about this but it's this idea that we just stick a new name into something that we used to do and we're good to go that's not how it works</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Vw3ggwnLYXE?t=562" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:22</a> so why is this bad why is this an anti-pattern right so for the most part you usually fail it fail have a failure to realize benefits right so if you're adopting a new practice and you have no idea or have little idea of what you are doing you fail you fail to realize the true benefits of that new um that new practice you lack authenticity and like um understanding so imsre but I don't really know what SRE is so is this even authentic what am I what are we talking about I don't understand what this is you're probably also very kind of inefficient in wasting resources so you just do rebranding so you have a new team you probably have Engineers you hire people within the SRE team but you don't really know what you're what you're doing people usually get this content you have some culture Clash so you now have an SRE team what's their role what is their responsibility what about the old team or or about the way the things that we used to do you have confusion probably will also trust and reputation it's not uncommon to have a rebranding of the team you hire you Engineers from outside the company they get okay okay this is not what I thought SRE is so you guys are doing the same thing that you were doing 20 years ago so what did actually change this is kind of a rebranding so how can we fix this first and foremost we can educate ourselves right so there's a lot of literature around SRE these are just three examples of books that are out there there are a lot of courses a lot of blog posts being written almost every single day about SRE now platform engineering probably tomorrow something else but educate to</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Vw3ggwnLYXE?t=657" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:57</a> ourselves let's see what others are doing going to meetups going to conference understand understand what's being done how are what problems are you facing how are you solving those just getting that knowledge with us also as important as education ourselves is to understand why we're doing this so I usually make a distinction here that most organizations trying to onboard be it SRE platform engineering they either have a problem that they're trying to fix or they want to improve something right so understanding why why do we want to onboard SRE practice or whatever practice run why just not just rebranding calling SRE but try to figure out do we have a problem that we're trying to fix are we trying to improve on something and that will help a lot with those to bring the practice that we want then you'll start to prioritize work right you if you read the SRE book more than 30 chapters you can possibly face or tackle everything that is in there so you need to know what you are going to attack and deliver so just two examples of stuff that we can use to prioritize work so the Pareto Principle just seeing what is the 20 of stuff that will bring me eighty percent of the results or using something like the Eisenhower Matrix where I classify the stuff that I can or potentially could do what and using that classification what is important and Urgent what is important in North origin and so on and so forth just having an idea of the of all the things I could possibly do what are some</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Vw3ggwnLYXE?t=751" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:31</a> of the things that I could put in each bracket and attack those those things if you don't have any idea of where to invest some of your time just invest in officer Mobility this is true for any organization any size sorry an organization any size but it's even more important for SRE so if you want to do if you want to do any change so am I getting better am I getting worse this thing's still the same if I have a problem can I even understand what the problem is can I never know where where things are so investing in observability is always a good option and last but not least have some form of a reliability framework why do I say this if you're responsible for making or ensuring that your systems are responsible you need a way to actually Define what reliability is to measure it and then assess it on a regular basis if not you will have teams having discussions about oh for me reliability means this for me reliabilities means that you have noticed an easy way to prioritize work you don't have an easy way to have an informed discussions about okay reliability for us means this and we are being reliable or not so being a little bit more practical how are we approaching this um at our organization so I work for the flutter Group which is the parent company of some of the most or some of the biggest brands in uh in in bearing some of the brands here in the UK that are under the filter group probably probably know like ppb Sky Bet PokerStars are some of the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Vw3ggwnLYXE?t=844" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:04</a> popular brands I work for a specific brand which is called FanDuel which is the biggest sports book offering in the US we also have offerings in casino and fantasy and racing and I work specifically for the Sportsbook side of things and I work out of the flutters office in Porto Portugal at blip and why am i showing this first first and foremost shout out for my company for sponsoring my trip here but also to give you guys an idea that we work in a complex environment so it's not a matter of us getting there getting a team you guys are SRE and just doing things right so how are we approaching this and this is how we started yeah so why so we formed the team last year as you probably can guess flutter is a big group FanDuel is a big organization we have thousands of Engineers so why are we even doing this right so there's no point in starting something new as you might have guessed we have lots of teams doing lots of stuff like automation devops Engineers networking Engineers performances we have a lot of people so why are we doing this so the way that we approach this is we will do whatever we can to one make our Engineers more confident with their services and make our customers happy with our products that was our main goal our North Star if you want us or if you want to go go this is vague enough to allow us to do whatever the hell we want but it's is has a very important aspect here we have a focus on our engineers and our and our customers and that's and not a focus on</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Vw3ggwnLYXE?t=938" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:38</a> something like specific like you guys are now the the observability team or something no the goal is to whatever we have to do to accomplish these goals so I'll now mention three things that we are attacking so to speak um with the perspective of stuff that one we thought could be improved other stuff that we kind of thought yeah this is a little bit neglected so we can help this and other stuff like yeah we think this is important and no one is really looking at it so first Incident Management so here is something that of course the organization was doing but yeah we thought we think we can help we think we can make this better so things that we were involved in uh with this process definition so we did have the process but the process was a little bit convoluted and we thought we could streamline this we can make this easier it can make it more approachable um for engineers so we worked with our service management team to actually make it easier and understandable understandable for engineers incident response we started getting involved with incident response being on call being with teams just being there providing whatever necessary and understanding what were the gaps that Engineers were having when they were managing in innocent was it a round observability uh is it something that I need to do but it's not easy to do so they take a lot of time so being involved in incidents and of course postmortems postmortems are something that are very important learn from failure more than anything else to to start to instill the culture that</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Vw3ggwnLYXE?t=1031" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:11</a> post modern post-mortems are not finger pointing it's and I what something that we do to get better it's not because the service from Team a failed it's about okay what went what didn't go well how what can we do to improve it something that we found out that we were using but was a little bit neglected was around observability so we use a SAS provider so you might think okay you guys use the solution from the cloud so how do you guys think this is neglected there's a lot of stuff that needed to be done around here so first and foremost it is a SAS offering but it's still a tool that someone needs to understand how to use it right and there was no actually no one actually owning it so we took upon ourselves let's own this let's understand how the tool works and let's help Engineers work with this tool so we work a lot around tooling how can we automate a lot of stuff how can we make dashboards automatically magically appear on our tool how can for example we can onboard other type of cervability that services are not don't have like at the system level standards So at their organization of our size and with multiple Brands within the group we saw lots of teams just doing their own thing they create the metrics that they want calculated the way that they want with the name that they want so this makes it quite hard for an engineer for them from going to team a to Team B and then all of the observability is different the metrics are different dashboards are different the alerts are different it makes hard to switch between teams and it makes art for us we're looking at this from High</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Vw3ggwnLYXE?t=1124" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:44</a> Ground to understand okay I have this business flow which goes through 20 services and everything at every single step everything is different so it makes it really hard to understand what the hell is going on so working on standards working with teams on side what does it make sense does does this need to be a counter awkward this uh could this be a histogram for example because this was different from Team to team and of course training just teaching teams how to for example how to onboard this new library how to use this platform how to use this module from terraform to automatically create an SLO for example and last but not least create a reliability framework we did have some teams already using slos but okay this is a feature of our SAS offering they were not really understanding what they were really doing they were just creating okay I created an SLO in our platform so working with teams more around let's create slos the way that we approach this we started the other way around so instead of going to teams and start creating individual slos for Individual Services we started the other way around let's go to the business start identifying critical business flows and document it and then go into engineering and say okay for example let's use an example pet placement is very important for us right so a user clicks a button it places a bad okay what are the services that are involved for to do to actually place a bet okay this whatever number of services okay what do these Services need to export for me to have like a button that said that goes green or red just says bad</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Vw3ggwnLYXE?t=1218" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:18</a> placement is okay a bad place is not okay do I have that information no yes whatever if I don't what do I need to add to those Services how do I have that observability that even someone that is not technical can understand if the business flow is working or not and so on and so forth so that's the kind of work that we've been doing a lot is to focusing on that adding the technical capabilities that would allow us to understand at the business level if we're being successful or not of course there's still a very long way to go we do have a lot of business flows many a lot many of them asynchronous stuff that it's not really easy to actually measure even so we are working a lot on that and because SRE is no exception more anti-patterns can arise within SRE right so the one that we've been talking about is this about this concept of rebranding the operations team okay we do you do have some kind of op steamer now SRE but there are more so some teams struggle with not having adequate observability we touch a little bit about it here so it's that thing like I'm on call for example I don't really have a way to find out what's happening I do a change I don't really understand if things got better or or not another energy pattern for SRE is not assessing user satisfaction so not not having that focus on the customer so if I'm measuring the if I want to make the my system reliable so I need I should be focusing on the perception that the user or my client has on my system poor Incident Management so not having a good and well-defined process for Incident</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Vw3ggwnLYXE?t=1310" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:50</a> Management a very popular one becoming the SRE hero so a person or a team that like they are the hero so they solve everything they do everything and they are like The Gatekeepers for the entire world and that's also very common in some organization and of course also a very popular one just poor automation just doing the stuff manually or not having like scalable engineering practices to actually build with stuff at scale so quick summary we just saw a brief introduction to SRE we briefly touched on what are anti-patterns this idea of something that we have good intentions with but eventually down the line become into something that it's not really that good we saw this concept of the rebranding the operations team so you have a team you just call it SRE pretty much nothing else changes and what are the problems with it we said then so how a few of the things that we could do and I then showed a little a little bit about some of the concrete things that we are doing um inside FanDuel and at the end we saw there are there are more a lot more accessory patterns and some of those could be so thank you very much I don't know if anyone has any questions right there thanks for the talk um I was just wondering why is it an answer pattern to become an SRE hero yeah there there are several reasons why why that's bad for first and foremost so probably the the biggest one is that you</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Vw3ggwnLYXE?t=1405" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:25</a> siled yourself right so most of those Engineers or teams they're they are The Gatekeepers of that kind of thing they are the only one that can fix something they are or if it's a person it's even worse like if you have like I don't know if you read the the Phoenix project and you know the the brand character so he's the the only one who can do a certain thing so when brand misses no one knows how to do that thing so if Brandt is responsible for doing a deployment Brent goes missing no one can deploy stuff so it's that idea of you have like someone's somehow siled stuff that only that was that person or that group of people know so to do if they for some reason go missing now what now and I actually do that experiment so if you read the Phoenix book they actually do that experiment so they don't allow Brent to do something and then chaos ensues right so no so we need to do this oh Brent does that yeah but Brent's not here how the hell are we going to do this right and that's how you start building those mods so it's kind of an antibody that's the probably the dangerous thing is that you start relying a lot on that person or group of people and then information doesn't disseminate so you don't have a way to tackle if that person or group of people is not there anymore okay thanks can I ask one more question it's okay um the other question was like how to automatically create slos you mentioned at some point like how does that how's that a concept how can you automatically create that yeah so we we focus first and foremost on the business side side side of things but</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Vw3ggwnLYXE?t=1497" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:57</a> the reality is that we have similar or services that behave in a similar way so they in theory I'll also I'll say in theory because it will be Case by say okay is they we should export the same type of metrics and they should behave more or less similarly apart from thresholds for example if I have an HTTP service I'm responding on HTTP response I should have some kind of latency SLO at the threshold probably will vary so if I create something of that kind of search I'm expecting that I that I should have that kind of that kind of SLO of course that needs to tie in into the the bigger picture but it's providing for example the terraform modules that would create on our platform something very easy if that can even be automated if you're something like backstage and you just click a button and create a repository probably probably you can already create like the code that creates like the latency SLO out of the box you just provided a threshold and it's done so the engineer doesn't have to worry about creating get it that side of the box it's just clicking a button and it's done got it got it though yeah hello thank you uh I have two questions maybe a bit tricky sorry about that but yeah first one what is your three main difference SRE for uh operation team from for SRE from operations team okay um so I probably say that the biggest one is around having a reliability framework right so</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Vw3ggwnLYXE?t=1591" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:31</a> the idea or let's put it this way 20 years ago we thought like the system is okay if it's responding and we still see a lot of that yeah I do like a ping it's working not really right so if just because the service is it's up doesn't mean that it's it is working um the other one is around observability so having and it ties in with this one is having that concept okay I'm do I really observability is not just about having metrics or logs or traces if I can understand what the system is doing just by looking from the outside I don't have to log into service I know functionally how things actually actually work and the other is having scalable scalables engineering Solutions so I think things have evolved but you still have a lot of about okay I can run the script from my machine okay okay that's cool but what if if this scales from 10 machines to 1000 to 10 000 to a million to a million machines probably you won't be able so you need to find those a more software engineering approach to actually doing those kinds of things yeah great great nice thank you and the second one about the Frameworks you mentioned so how do you think in uh new age I mean aih do we need to change something in the SD framework or we can do Legacy or a current framework for for the actually business application based on EI in the prod I think that AI will help a lot with this notion around what the reliability framework will will do because it will</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Vw3ggwnLYXE?t=1683" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">28:03</a> can infer a lot of stuff in terms of we can just provide an AI with some kind of model a bunch of data and it will start to figure this thing out I don't know if slos will be the future I think that for most organizations they could work and it they work not even so much on the technical side but mostly on how we are approaching things so SL when you think about slos you're thinking about your customer right so you're thinking your your customer is defining what reliability means it's not you it's not me it's nothing of course we have a say in it but it's okay the user is using my my system how does it perceive that my system is reliable okay so now I'll equip my observability stack with the data that I need to understand if the user is doing or not for example for most Services okay am I giving like 200 responses within two seconds or something like that if the user is happy I think that with time will probably evolve the SLO framework but I think that at least for now ai will enhance and make that even easier for us to find around our systems what could be meaningful slos and we are already seeing some organizations trying to approach it that way just building modules just dumping data in there see let's see what happens let's see what comes out of there see what happens it's good button yeah thank you</p></div></details>
+</div><!--//card-->
+          <div class="card-footer text-muted">
+            <ul class="social-list list-inline mb-0">
+              <li class="list-inline-item"><a  href="https://twitter.com/mccricardo"><i class="fab fa-twitter fa-fw"></i></a></li>
+              
+            </ul><!--//social-list-->
+          </div>
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>This talk will detail the anti-pattern where traditional operations are rebranded as “SRE” but everything else stays nearly the same. The same tools, processes, and interactions persist. SRE is seen as a mandate without any real change. In practice, the only change is the team’s renaming.</p></p>
+              </div>
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <p><p>Across the industry, one of the most common, if not the most common, anti-pattern is the <em>renaming X to Y</em>. Considering it generically, it’s when we rebrand something but little else changes. It’s the act of rebranding a team or practice and, in practice, things stay almost the same. Like many other changes in the past that fell into this trap, SRE is not immune to it. As a new way of doing operations, it's easy to fall into this anti-pattern.
+Essentially, the rebranding anti-pattern is characterized by little to no change. It’s an anti-pattern where companies, at best, gain marginal improvements in the way they do operations and fail to capitalize on them. We’ll explore this in detail and what strategies we can employ to overcome to avoid this anti-pattern.</p></p>
+              </div>
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p>Principal Site Reliability Engineer at FanDuel/Blip.pt. MSc in Computer Science by the University of Porto. CK{AD, A, S} by Cloud Native Computing Foundation (CNCF) | Linux Foundation. {Terraform, Consul, Vault} Associate by HashiCorp. Working daily to build high-performance, reliable and scalable systems. DevOps Porto meetup co-organizer and DevOpsDays Portugal co-organizer. A strong believer in culture and teamwork. Open source passionate, martial arts amateur, and metal lover.</p></p>
+              </div>
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/Vw3ggwnLYXE?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/Vw3ggwnLYXE/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/Vw3ggwnLYXE" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://oxfordknight.co.uk/" target="_blank"><img src="../sponsors/oxfordknight.png?v=6230aed1c6" style="--trim:19%" alt="Oxford Knight"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://rootly.com" target="_blank"><img src="../sponsors/rootly.webp?v=a91afa6882" style="--trim:38%" alt="Rootly"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.stormforge.io/?utm_medium=website&utm_source=conference-website&utm_campaign=2023-09_sreday" target="_blank"><img src="../sponsors/stormforge.webp?v=0dee792db5" style="--trim:24%" alt="StormForge"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://devitjobs.uk" target="_blank"><img src="../sponsors/devitjobs.webp?v=ba47fa7e9e" style="--trim:23%" alt="DevITjobs"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://qubit-labs.com/" target="_blank"><img src="../sponsors/qubit.webp?v=bbc777ff2c" style="--trim:30%" alt="Qubit Labs"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:mark@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:mark@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href=""><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>

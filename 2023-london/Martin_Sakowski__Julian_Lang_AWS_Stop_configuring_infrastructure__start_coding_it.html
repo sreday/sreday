@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Martin Sakowski & Julian Lang: Stop configuring infrastructure, start coding it! | SREday London 2023</title>
+	<link rel="canonical" href="https://sreday.com/2023-london/Martin_Sakowski__Julian_Lang_AWS_Stop_configuring_infrastructure__start_coding_it">
+	<!-- link previews: _build/og_images.py -->
+	<meta property="og:title" content="Martin Sakowski &amp; Julian Lang: Stop configuring infrastructure, start coding it! | SREday London">
+	<meta property="og:description" content="Infrastructure as Code is a best practice, but we are writing configuration files, not real code. Is there another way? Yes! In this session, we’ll dive into the open-source Cloud Development Kit...">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://sreday.com/2023-london/Martin_Sakowski__Julian_Lang_AWS_Stop_configuring_infrastructure__start_coding_it">
+	<meta property="og:site_name" content="SREday">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="https://sreday.com/og/a45bb160d1d036ec.jpg">
+	<meta property="og:image:secure_url" content="https://sreday.com/og/a45bb160d1d036ec.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="675">
+	<meta property="og:image:alt" content="Martin Sakowski &amp; Julian Lang: Stop configuring infrastructure, start coding it! | SREday London">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@sreday_com">
+	<meta name="twitter:creator" content="@sreday_com">
+	<meta name="twitter:title" content="Martin Sakowski &amp; Julian Lang: Stop configuring infrastructure, start coding it! | SREday London">
+	<meta name="twitter:description" content="Infrastructure as Code is a best practice, but we are writing configuration files, not real code. Is there another way? Yes! In this session, we’ll dive into the open-source Cloud Development Kit...">
+	<meta name="twitter:image" content="https://sreday.com/og/a45bb160d1d036ec.jpg">
+	<meta name="twitter:image:alt" content="Martin Sakowski &amp; Julian Lang: Stop configuring infrastructure, start coding it! | SREday London">
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Infrastructure as Code is a best practice, but we are writing configuration files, not real code. Is there another way? Yes! In this session, we’ll dive into the open-source Cloud Development Kit...">
+
+	<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=79557738bd">
+	<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=7083b3a030">
+	<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png?v=1c6292c528">
+	<link rel="manifest" href="./assets/site.webmanifest?v=7dcecc9c23">
+
+	<!-- Google Font -->
+	<link rel="stylesheet" href="/assets/css/fonts.css?v=ac4f21e544">
+
+	<!-- FontAwesome JS-->
+	<link rel="stylesheet" href="/assets/css/icons.css?v=25ca3d318d">
+
+	<!-- Theme CSS -->
+	<link id="theme-style" rel="stylesheet" href="/assets/css/theme.css?v=85dcb6c3ba">
+	<link rel="stylesheet" href="/assets/stage/stage.css?v=06f2672f51">
+
+
+
+
+
+<script>/* analytics load after the page is shown (venue wifi) */function _later(f){addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(f)})}</script>
+<!-- Cookie question: the statistics and advertising tags load only after a yes (/assets/js/consent.js) -->
+<script>var ccq=[];function gtag(){ccq.push(['gtag',arguments])}function twq(){ccq.push(['twq',arguments])}function rdt(){ccq.push(['rdt',arguments])}</script>
+<script defer src="/assets/js/consent.js?v=2d7e613184" data-brand="sreday" data-ga="G-CQ2KV6LK8G" data-aw="AW-17496979257" data-x="ofo1h"></script>
+	<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "VideoObject",
+ "name": "Stop configuring infrastructure, start coding it!",
+ "description": "Infrastructure as Code is a best practice, but we are writing configuration files, not real code. Is there another way? Yes! In this session, we’ll dive into the open-source Cloud Development Kit that lets us define cloud infrastructure in languages like Python and TypeScript.",
+ "thumbnailUrl": [
+  "https://sreday.com/2023-london/teasers/Martin%20Sakowski%20%26%20Julian%20Lang.png",
+  "https://i.ytimg.com/vi/Wq7eXx2eeck/hqdefault.jpg"
+ ],
+ "embedUrl": "https://www.youtube.com/embed/Wq7eXx2eeck",
+ "url": "https://sreday.com/2023-london/Martin_Sakowski__Julian_Lang_AWS_Stop_configuring_infrastructure__start_coding_it.html",
+ "inLanguage": "en",
+ "publisher": {
+  "@type": "Organization",
+  "name": "SREday",
+  "url": "https://sreday.com/"
+ },
+ "uploadDate": "2023-10-19T09:00:00+01:00",
+ "recordedAt": {
+  "@type": "Event",
+  "@id": "https://sreday.com/2023-london/#event",
+  "name": "SREday London 2023",
+  "url": "https://sreday.com/2023-london/",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+   "@type": "Place",
+   "name": "Everyman Canary Wharf",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "streetAddress": "Crossrail Place, Canary Wharf, E14 5AR, London, UK, Level -2",
+    "addressCountry": "UK"
+   }
+  },
+  "startDate": "2023-09-14T09:00:00+01:00",
+  "endDate": "2023-09-15"
+ },
+ "author": [
+  {
+   "@type": "Person",
+   "name": "Martin Sakowski",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "AWS"
+   },
+   "sameAs": "https://www.linkedin.com/in/martinsakowski/"
+  },
+  {
+   "@type": "Person",
+   "name": "Julian Lang",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "AWS"
+   },
+   "sameAs": "https://www.linkedin.com/in/julian-lang-721a54191/"
+  }
+ ],
+ "keywords": [
+  "SREday",
+  "SREday London 2023"
+ ],
+ "transcript": "Welcome to our session hope you enjoyed your lunch so let me start with the question um who of you is managing infrastructure or has to do something with infrastructure most of you really good would be confused what is the rest doing they use it they use it all right so do you configure infrastructure yes uh well I have to tell you something please stop doing that please stop configuring your infrastructure and start coding it why if you want to become an infrastructure wizard then then we want to help you to to be to be that you're in the right session today to learn how to become an infrastructure Wizard and my name is Martin zakovsky I'm a Senior Solutions architect at AWS and I've built a lot of infrastructure um in the last 16 years of my work and currently I'm working with large retail Enterprises in Germany and also deal with a lot of infrastructure there all right hey everyone I'm Julian also Solutions architect with Amazon web services I work with Enterprises in Germany in the median entertainment industry so also quite a lot of bigger projects and topics but one thing that's very close to my heart is serverless Technologies but also improving the lives of developers and developer experience so that's why this is also one of the topics quite close to my heart so we both have built uh tons of infrastructure in our past um so why why do we need to talk about this topping uh building or coding infrastructure in order to understand this um I think we have to go back uh to the Dark Ages um and see how how that all started with our infrastructure um and there's something um maybe some of you might remember that time and where we had those manual deployments um and that means we were clicking through the console we had some wikis we had playbooks um and well the thing was was like all those descriptions sometimes something was missing um well then we had to find the person who knows everything and could help us by while deploying that um and that was not so easy well we found out that there's a better way of doing that and we created scripts bash scripts we use cli's for that we called apis a lot um and that to be honest worked really really well um until it didn't um because those groups got very very complex and um if you know bash you know it's not designed for complex deployments so I was often hard to maintain those groups and we always said like it works so better don't touch it otherwise it would be broken afterwards so wasn't the best approach Maybe um and then something else came up and and I think like all the saes liked it a lot um that was like the the declarative approach um we get services that can do like infrastructure provisioning um for instance cloud formation but also terraform and the cool thing was like um those Services helped us because they reduced the complexity a lot um you don't have to deal with State Management anymore um rollbacks drift detection like all those difficult things um that were like really hard in child script um that was solved by the services so the developers had only to describe the infrastructure and hand it over to the provisioning service and that one deployed everything and um from that the the term infrastructure as code was born and widely adopted obviously so we can say infrastructure is code perfect we are coding our infrastructure do we well if we look into this in detail and we see we are writing Json files or yaml files or HCL files is it easy to define the complex infrastructure with Jason yaml and HCL um let's do a check um and um I give you a task um let's assume um we get task to to build this really simple highly available web application um with cloud formation uh you can say oh that sounds easy um I get like all the traffic from from from the internet that goes to the application load balancer and then I have to process that um with the ec2 instances attach an auto scaling group so it's highly available and scalable sounds easy um have you ever configured something like this in cloud formation for instance I think most of you did I did as well um guess what I counted the lines it's over 300 lines of yaml code I wouldn't say that is easy to build something super simple so why do we need a few hundred lines of yaml code to to to to solve that if we unpack that cloud formation template we will see that it's made of many individual resources um so we not only have the load balancer and the ec2 auto scaling group well we also need a lounge template so we can Define the infrastructure or the configuration of the instances we have to deal with all that networking stuff and we need something like a VPC we need subnets um route tables IP addresses what else we need security groups maybe um not Gateway internet gateway so many resources in order to set up this one um and imagine this is not getting easier if you have like a really complex infrastructure if you use like kubernetes clusters for instance and so on so there's a lot of things small things you have to wire together in order to make this infrastructure work and those small things and wiring all of them together requires so many Gamma or lines of Yama code and the thing is it's not real code so it's hard to write that code it's hard to maintain that code and it's hard to organize that code but how can we make that easier well we could build generators generators are great because you can code something and it will generate those yaml files and that's a good idea and definitely like the right approach um but you still have to configure and and wire like all those small components inside of it and in order to solve that we would need higher level of abstraction in order to simplify the entire process and we want to talk about this layer and tools like pollumi or the AWS Cloud development kit we call it cdk in short and I would say this is different to infrastructure's code and I call this layer infrastructure as actual code so we don't have we don't have yaml files and Json anymore but real code and this code has several layers of abstraction in order to to reduce the complexity and today we want to show you why we believe this is a great idea and also how you can use the cdk in order to become that infrastructure wizard to him all right so let's take a look at the overview what cdk actually is so cdk stands for cloud development kit so it's an open source framework to provision and describe your infrastructure and the few Main benefits that you get with cdk is first of all you can use a familiar programming language right so we'll see in a minute what this means but basically if you have a programming language you can use the functions methods and tools that you already have right so from toolingside you can use your favorite IDE the plugins and all these things that come in general if you use a programming language like that another thing that you get and we just talked about it in the in the lunch break is what Martin also mentioned you have a huge file of yaml code right and if you are a developer and you worked with an object-oriented language what do you do you structure your code usually some don't right that doesn't work most of the time but if you structure it properly you get a much better overview and usability of your code and you can apply the same principles for your infrastructure in this case the programming languages that are supported is typescript Javascript python Java C sharp and go which is in developer preview so flavor for everyone or most of you I would say and this also what brings you the tooling and the benefits that you get from these languages for cdk itself and some of the main components that you're going to interact with or that you need to know about is first of all uh the core framework so the core framework basically groups your application into an app so this is The Logical grouping that you get with cdk below that you have stacks so an app consists of one or more stacks and if you ever worked with AWS cloudformation you heard the term stack and this is exactly the same thing right so the stack is a unit of deployment here also similar to what you have with cloud formation and in a stack also in cloud formation you have some resources right so if you have AWS services that are configured your resources S3 buckets vpcs Lambda functions so those resources and the additional layer that you get here with cdk and that we're going to talk about more in detail later are constructs so this is basically a logical grouping that's that gets introduced with cdk that allows you to group your resources in one additional layer the other part is the cdk construct library and this is quite important to know about so this is basically developed by AWS predefined constructs predefined defaults that you can use so library that you import to actually build your application the last one that's what you see that's what you interact with is the cdk CLI so the tool to use to actually build your application from scratch up how do you use the cdk CLI so we start with a cdk in it it generates your skeleton your basic uh building blocks your files to get started and there you write your source code you write your constructs you define your resources typescript python whatever you decided in the beginning and then since in this case we're using typescript you can run an npm run build to run your tool chain right do you want to run any tests any checks any building process that you want to do can use that similar to what you would use if you would use typescript Python usually after that you synthesize your stack so this is what the CLI actually does it takes your python code your typescript code and translates that to what we call Cloud assembly it basically takes your code translates that to a cloud formation template and also includes any assets that you refer to maybe scripts or something that you need to run your application and then the actual deployment happens and as you can see cdk doesn't actually provision the resources in the cloud so what it does it generates cloud formation templates deploys them to cloudformation but the actual provisioning and State Management this is something that is handled through cloud formation so here you can see cdk is actually happening on the client side so this is something that is locally so there's no cdk cloud service involved but this is all happening through cloud formation in the end additional thing that you get with cdk is basically a paradigm shift especially if you work with multiple environments so usually if you know cloud formation if you work with it if you have multiple environments you have usually one big template with a lot of parameters intrinsic functions that enable you to differentiate between the different environments within your template now that we have an object-oriented language with cdk this can shift more to the left so in your object-oriented language in your cdk code you can use classes methods interfaces whatever you need to structure your code to Define your environment to configure that properly this is what you can Define in your language and this actually generates two tablets in this example and these two then get can can get deployed into the different environments so now I talk quite a bit about constructs already and now let's see um how they work in detail yeah as Jordan mentioned um constructs are these abstractions of cloud resources um and let's try to understand better how this exactly works so this um AWS cdk includes this construct Library so a set of all those constructs and those constructs are reusable Cloud components so you can say these are the basic building blocks of your of your infrastructure and those building blocks represent AWS resources and they can represent a single resource a group of resources they can also represent an interaction of different AWS resources or even different AWS services and how they work together so in order to better understand like how that exactly works I think it's good to to classify them because we have different types of of constructs and we have three different levels for this the first one is level one construct um I always call them low level constructs um because they only represent a single resource um and they're on the same level as cloud formation and then we have level two constructs um a higher level of abstraction of course um they also represent AWS resources and they even represent a composition of multiple AWS resources but still like all the resources have to belong to the same AWS service and then they are level three constructs and level three constructs um are even higher level of abstraction um I also call them pattern so you could say these are highly opinionated abstractions for a certain use case and they they typically represent the abstraction of of multiple um services and and many many resources compared to remember level two which is only like multiple resources within one service so level three can be uh across the service boundaries so let's let's look a bit into the details of that I'm going to show you some code because that always helps so we start with level one construct um and as I mentioned it's a direct representation of the cloud from information resources so that means that you get access to every single parameter of the cloud formation resource that gives you on the one hand the full control about all the parameters but and that's the disadvantage it also requires a lot of knowledge about like all the components or all the Parry just because you have to configure all of them so you have to understand what you have to configure um I give you a short example here um in this example we Define an S3 bucket we call this bucket my Dash bucket and from this as soon explained the cdk generates the following cloud formation code and you can see this is a direct representation so everything I have configured and the cdk level 1 construct you will find in the in the cloud formation so one-on-one mapping of the properties how will that change with level two and by the way level two are the constructs you should use you should start with level one is only a four back if you really want to do that because you can import level one cloud formation to level one and then you have that representation because it's a one-on-one mapping um but you should always start with level two construct and I said level two construct um they can create a more complex structure multiple resources and still belong to the same service um but they have an easier interface within higher level of abstraction of that of that resource um and and remember the the the functionality is always the same as with level one Concepts you don't get additional functionality um but but we often use same default values so that saves you like a lot of the spoilerplate code that you always have to write but in the end you don't you don't really care about those values a lot so I want to give you an example um and you can see it's it's very shorter it's like one line of code um and I Define a VPC virtual private Cloud so that's a network construct um and I call it my VPC and from this one create way more and I haven't shown the code because it would be too much code for that slide but the cdk creates a VPC across two availability zones you get four subnets a good over 65 000 IP addresses um they're evenly distributed across the four subnets um you also get an internet gateway route tables and so on and so on everything you need for fully fully functional VPC and you get all of this with just one line of code that's that's the important part and so it's quick and easy a minimal configuration effort but of course if you want to change something for instance if you want to spend this across three availability zones if you want to have more subnets or less subnets whatever you can change all those values if you want but you don't have to because you have same default values so you still have the full control and that is nice but I want to show you something that I really like and think that's the most important part of this talk um on level two constructs you often get additional functionality um and I I show you an example here if you want to assign permission so let's assume we want to give permissions um for our application to access another resource so maybe you want to give read permissions or write permissions also and with the cdk it's usually just a single line of code and the resource gets that access to the desired resource so here's that example um so we have a Lambda function in that example and that Lambda function should read a file from an S3 bucket and then based on the information on that file I will create an entry in a dynamic table so pretty simple application so in cloud formation what would we do you you know we would usually have to create a policy um with two different statements in there one statement would be for the S3 repermissions and one for the dynamically write per submissions and of course in order to to apply best practices here which I would highly recommend and you have to restrict the access um and then the Lambda function may not read like all the S3 buckets but only that particular S3 bucket and um the same for the dynamically not all Dynamo movies but only that particular dynamia maybe like with reduced permission set and so on and so on um with cdk I would say that's way easier because look at this um if you if you see like the lines of code that add Orange um there are two two lines that are super important we simply call Grand read and Grant right data you can see that here input bucket Grant read for my Lambda function and the same for for the grand right data and then the Lambda function receives the read and write permissions and they are automatically generated using best practices so you don't have to do anything um just create that and another example also highlighted there um um this this python um you don't have to remember like I want to use python39 like what is the correct string to do that you get enams you can just select from the in arm um the right version you want to do so you don't have to remember that so from from complex becomes super super simple if you want to do that and did you notice something the higher we went with the abstractions um we started to write clean code so code that is understandable code that I would say basically talks to us and um I think if you do that it makes your infrastructure more understandable for everyone not only for the people defining the infrastructure but also for other people who want to understand what kind of infrastructure we have well how can you even simplify that we have a level three constructs um level three constructs are even higher abstractions across service boundaries and I got another example um not one line of code but four lines of code basically and with these four lines of code we create a VPC a subnet internet gateway nut Gateway route table and so on we also get an application load balancer security groups task definition listeners Target groups we also get an easy S-Class that was Target service IM roles policies lock groups so you basically get an entire stack to run containers perfectly configured with just four lines of code I think that's that shows how powerful level three construct is and remember the cool thing is um you can write your own constructs so you can write your own level three abstractions um and think of like problems you usually solve in your company and every team has to has to solve that you can just put them in code and everyone can can reuse that or you can use constructs from AWS or from The Wider Community or build your own all right so now that you know the basics of cdk let's go a bit deeper and see how we can actually deploy that and use it in your pipelines so for that let's go back again a bit to the Dark Ages quotation marks um so"
+}</script>
+	
+
+<meta name="build" content="deaedd3879f9">
+</head>
+
+
+
+<style>
+	.tinted {
+		box-shadow: 0 3000px rgba(0, 0, 0, 0.5) inset;
+	}
+	.retro {
+		font-family: 'Monoton', sans-serif;
+	}
+	.logo {
+		font-size: 5rem;
+		color: white;
+		font-weight: 400;
+	}
+	
+	.theme-bg-primary { --l: 231,56,48; --r: 9,141,207; --la: .36; --ra: .38; --gx: 35%; --gw: 42% 125%;
+	  --ll: rgba(var(--l),var(--la)), rgba(var(--l),calc(var(--la)*.42)) 45%, rgba(var(--l),0); --rl: rgba(var(--r),var(--ra)), rgba(var(--r),calc(var(--ra)*.42)) 45%, rgba(var(--r),0);
+	  background: radial-gradient(var(--gw) at var(--gx) 42%, var(--ll)), radial-gradient(var(--gw) at calc(100% - var(--gx)) 42%, var(--rl)),
+	    radial-gradient(50% 80% at 3% 97%, rgba(var(--l),calc(var(--la)*.45)), rgba(var(--l),0)), radial-gradient(46% 76% at 98% 93%, rgba(var(--r),calc(var(--ra)*.45)), rgba(var(--r),0)), #05050b; }
+	.section.theme-bg-primary { --la: .45; --ra: .48; --gh: clamp(360px, 40vw, 760px); --gt: calc(var(--gh)*1.6); --gw: 46% var(--gh); --gx: 26%;
+	  background: radial-gradient(var(--gw) at var(--gx) 50%, var(--ll)) 0 calc(var(--gh)*-.5) / 100% var(--gt) repeat-y,
+	    radial-gradient(var(--gw) at calc(100% - var(--gx)) 50%, var(--rl)) 0 calc(var(--gh)*-.2) / 100% var(--gt) repeat-y, #05050b; background-color: #05050b; }   /* once more by itself: a browser that cannot read the line above still gets the dark, not white on white */
+	footer.theme-bg-primary { box-shadow: 0 2px #05050b; }
+	@media (max-width: 640.98px) { .theme-bg-primary { --gx: 20%; --gw: 72% 70%; } .section.theme-bg-primary { --gw: 85% var(--gh); --gx: 12%; } }
+	.hero-block .social-list li, footer .social-list li {
+		font-size: 1.75rem;
+	}
+	.hero-block .social-list li a, footer .social-list li a {
+		color: white;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	section[id] {
+		scroll-margin-top: 70px;
+	}
+	#home {
+		scroll-margin-top: 70px;
+	}
+	.hero-cta a, .hero-cta a:hover { text-decoration: none; }
+	:root {
+		--brand: #713660;
+		--brand-light: color-mix(in srgb, #713660 70%, white);
+		--brand-lighter: color-mix(in srgb, #713660 45%, white);
+		--brand-lightest: color-mix(in srgb, #713660 15%, white);
+		--brand-pale: color-mix(in srgb, #713660 10%, white);
+		--brand-dark: color-mix(in srgb, #713660 100%, black 20%);
+		--brand-darker: color-mix(in srgb, #713660 100%, black 35%);
+		
+		--brand-ink: #713660;
+	}
+	
+	a:hover { text-decoration: none; }    a.schedule-abstract-read-more:hover { text-decoration: underline; }
+	.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background: #087db7; }
+	.btn-secondary:hover, .btn-secondary:focus, .btn-secondary:active { background: #ea4e47; }
+	.btn-danger { --bs-btn-hover-bg: #cc3140; --bs-btn-hover-border-color: #c6303e; }
+	.venue-section .figure img:hover, .logo-item img:hover { filter: brightness(1.05) contrast(.95); }
+	.btn:focus-visible, .btn-lead:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(20,28,37,.65); }   
+	.header {
+		/* a heavier frost (Marek 2026-10-13): at 12px, headings scrolling under the bar showed as a dark smudge */
+		background: rgba(20, 28, 37, 0.62) !important;
+		backdrop-filter: blur(30px) saturate(140%);
+		-webkit-backdrop-filter: blur(30px) saturate(140%);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+  /* speaker cards and the talk page's speaker / abstract boxes as frosted grey glass panes over a soft aurora (Marek
+     2026-10-14, option A of Desktop "speaker-glass-shards-2026-10-14"; buttons and icons keep their old design).
+     Opt-in: the section gets .spk-glass and a <div class="spk-aurora">. Phones skip the blur (dozens of blurred cards are
+     heavy there) and use a slightly more opaque grey, which reads the same over the already-blurred aurora. */
+  .spk-glass { position: relative; isolation: isolate; overflow: clip; }
+  .spk-aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(60px);
+    background: radial-gradient(40% 30% at 10% 12%, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%),
+      radial-gradient(35% 28% at 88% 10%, rgba(245,158,11,.30), transparent 70%),
+      radial-gradient(40% 30% at 72% 52%, rgba(20,184,166,.20), transparent 70%),
+      radial-gradient(42% 30% at 18% 62%, color-mix(in srgb, color-mix(in srgb, var(--brand) 45%, #ec4899) 30%, transparent), transparent 70%),
+      radial-gradient(40% 28% at 85% 90%, color-mix(in srgb, var(--brand) 30%, transparent), transparent 70%); }
+  .spk-glass .card { background: rgba(226,227,232,.5); border: 1px solid rgba(255,255,255,.72); border-radius: 26px; overflow: hidden;
+    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: 0 18px 44px rgba(30,15,40,.14), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3); }
+  .spk-glass .card-img-top { background: transparent; padding: 12px 12px 0; }
+  .spk-glass .card-footer { background: transparent; border-top: 0; }
+  /* readability first (Marek 2026-10-14): long text sits on a near-white pane, like the speaker pop-up's reading area,
+     and the company line goes darker than Bootstrap's muted grey */
+  .spk-glass .talk-content { background: rgba(247,247,250,.86); }
+  .spk-glass .card .meta { color: #3d3a40; }
+  .spk-glass .social-list a { color: #0a66c2; }   /* LinkedIn's own blue: the lighter theme blue is 2.5:1 on the glass */
+  /* LinkedIn as a frosted bubble on the headshot's rim (Marek 2026-10-20), on the event page's speaker cards and on the
+     talk pages. The headshot disks sit low in the square (centre 50% / 60%, radius ~36.5%), so 75% / 88% is the rim at
+     about five o'clock. Two LinkedIns: side by side, both lower right. Frosted white, the "in" in the brand colour. */
+  .spk-pic { position: relative; margin: 12px 12px 0; }
+  .spk-glass .spk-pic .card-img-top { padding: 0; }
+  .spk-li { position: absolute; left: 75%; top: 88%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--brand-ink); font-size: 1.05rem; text-decoration: none;
+    background: rgba(255,255,255,.81); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,.95); box-shadow: 0 2px 10px rgba(0,0,0,.08); transition: background .2s; }
+  .spk-li.spk-li-left { left: 25%; }
+  .spk-li:hover, .spk-li:focus { background: rgba(255,255,255,.855); color: var(--brand-ink); }
+  @media (max-width: 767.98px) { .spk-pic { margin: 8px 8px 0; } .spk-li { width: 34px; height: 34px; font-size: .92rem; } }
+  @media (max-width: 767.98px) {
+    .spk-glass .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(232,233,238,.66); border-radius: 20px;
+      box-shadow: 0 10px 26px rgba(30,15,40,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .spk-glass .card-img-top { padding: 8px 8px 0; }
+    .spk-glass .talk-content { background: rgba(248,248,250,.92); }
+  }
+</style>
+
+
+<body>
+	<header id="header" class="header fixed-top">
+		<div class="branding">
+			<div class="container-fluid">
+				<nav class="main-nav navbar navbar-expand-lg">
+					<div class="site-logo"><a href="index.html"></a>
+                        <!-- <img class="logo-icon" src="/assets/images/logo-white.svg?v=318fd0dbf1" alt="logo"></a> -->
+                    </div>
+
+					
+
+					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+						<span class="navbar-toggler-icon"></span>
+					</button>
+
+					<div id="navigation" class="navbar-collapse collapse  justify-content-lg-end me-lg-3">
+						
+						<ul class="nav navbar-nav">
+
+							<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#schedule">Schedule</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#speakers">Speakers</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#venue">Venue</a></li>
+							<li class="nav-item"><a class="nav-link" href="index.html#sponsors">Sponsors</a></li>
+							
+						</ul><!--//nav-->
+						
+					</div><!--//navabr-collapse-->
+
+				</nav><!--//main-nav-->
+
+			</div><!--//container-->
+		</div><!--//branding-->
+	</header><!--//header-->
+
+	
+	
+
+
+
+
+<div id="home" class="hero-block hx hx-low" data-brand="sreday" data-city="london" data-3d="on" style="--e1:6.24;--e2:4.42">
+	<div class="hx-stage">
+		<img class="hx-p hx-c0" src="/assets/stage/city/london/0.webp?v=5b655fd49e" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c1" src="/assets/stage/city/london/1.webp?v=2696767e7d" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c2" src="/assets/stage/city/london/2.webp?v=2387e2ba94" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c3" src="/assets/stage/city/london/3.webp?v=5cc4947dc5" alt="" width="480" height="480" loading="eager"><img class="hx-p hx-c4" src="/assets/stage/city/london/4.webp?v=bf0cd62b0a" alt="" width="360" height="360" loading="eager"><img class="hx-p hx-c5" src="/assets/stage/city/london/5.webp?v=52c286546b" alt="" width="360" height="360" loading="eager">
+		<img class="hx-p hx-logo" src="/assets/stage/home/logo.webp?v=60dfc8702d" alt="SREday" width="1200" height="1200" loading="eager" fetchpriority="high">
+	</div>
+	<div class="hx-copy">
+		<p class="hx-h1"><span class="visually-hidden">SREday London: Site Reliability, DevOps and Cloud. At </span><span class="hx-at">London,</span> <span class="hx-at">UK</span></p>
+		<p class="hx-sub">September 14-15 2023</p>
+	</div>
+</div><!--//hero-block-->
+
+<template id="hx-files"><script src="/assets/stage/stage-cards.js?v=de6ef3d362"></script><script src="/assets/stage/stage3d.js?v=342260e538"></script><source src="/assets/stage/sreday.bin?v=2c134ec46d"><source src="/assets/stage/city/london/london.bin?v=00a20195dd"><script src="/assets/stage/stage-city.js?v=a31d71b92d"></script></template>
+	
+	
+
+	
+
+
+<!-- CONTENT -->
+
+
+<style>
+  .talk-content .desc p,
+  .talk-content .desc li {
+    text-align: justify;
+    line-height: 1.75;
+    color: #444;
+    font-size: 0.95rem;
+  }
+  .talk-content .desc {
+    padding-bottom: 0.25rem;
+  }
+  /* Phones: speaker card and abstract stack full width; justified text leaves rivers in a narrow column */
+  @media (max-width: 767.98px) {
+    .talk-content .desc p,
+    .talk-content .desc li { text-align: left; }
+    .talk-speaker .spk-pic { max-width: 320px; margin: 8px auto 0; }
+  }
+  /* Keynote / Workshop pill before the title, same as the schedule (index.html) */
+  /* AEO (2026-12-12): who, where and when in one plain line under the title; the video as a plain link under the player */
+  /* 2026-12-14: the line is hidden for people (the speaker card and the header already say it), still in the HTML for bots */
+  .aeo-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* Long titles (2026-12-14): lines of even length instead of one full line and a leftover word or two, in a narrower
+     column; a very long title steps down a size, on phones a mid-length one too */
+  .talk-title { max-width: 920px; margin-left: auto; margin-right: auto; text-wrap: balance; line-height: 1.25; }
+  .talk-title.is-long { font-size: 1.9rem; }
+  @media (max-width: 767.98px) { .talk-title.is-mid { font-size: 1.6rem; } .talk-title.is-long { font-size: 1.45rem; } }
+  .talk-yt-link { display: inline-block; margin-top: .6rem; font-size: .85rem; font-weight: 600; color: var(--brand-ink); text-decoration: none; }
+  .talk-yt-link:hover, .talk-yt-link:focus { color: #222; text-decoration: none; }
+  .kn-pill { display: inline-block; background: var(--brand); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: .45em; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-right: 10px; vertical-align: middle; line-height: 1.4; }
+</style>
+
+
+<section class="speakers-section section spk-glass hxb-top">
+  <div class="spk-aurora" aria-hidden="true"></div>
+  
+
+<div class="hxb hxb-event" data-brand="sreday">
+	<div class="hxb-bar">
+		<dl class="hxb-nums">
+			<div><dt>Days</dt><dd>2</dd></div>
+			<div><dt>Speakers</dt><dd>52</dd></div>
+			<div><dt>Tracks</dt><dd>6</dd></div>
+			<div><dt>Attendees</dt><dd>250+</dd></div>
+		</dl>
+		<nav class="hxb-go" aria-label="Take part">
+			
+			<a class="hxb-b" href="/#events" aria-label="Upcoming events"><span class="hx-l">Upcoming Events</span><span class="hx-s">Events</span></a>
+			<a class="hxb-b" href="https://luma.com/sre" target="_blank" rel="noopener noreferrer" aria-label="Luma calendar"><span class="hx-l">Luma Calendar</span><span class="hx-s">Luma</span><span aria-hidden="true">✦</span></a>
+			<a class="hxb-b" href="https://www.youtube.com/playlist?list=PL2CAJ_jforK5LRi_slmoU6K8qwo-OubrW" target="_blank" rel="noopener">Playlist</a>
+			
+		</nav>
+	</div>
+</div>
+  <div class="container" id="speakers-section">
+    <h1 class="section-heading talk-title text-center mb-4">Stop configuring infrastructure, start coding it!</h1>
+    <p class="talk-line aeo-hidden">Talk by Martin Sakowski & Julian Lang (AWS) at SREday London 2023, September 14-15, 2023, London.</p>
+    <div class="row">
+
+      <div class="col-12 col-md-4 col-lg-3 mb-4" style="align-self:start;">
+        <div class="card talk-speaker">
+          <div class="spk-pic"><img src="../speakers/Martin Sakowski & Julian Lang.webp?v=5b0bc9f439" class="card-img-top rounded-0" alt="Martin Sakowski & Julian Lang"><a class="spk-li spk-li-left" target="_blank" rel="noopener" href="https://www.linkedin.com/in/martinsakowski/" aria-label="Martin Sakowski & Julian Lang on LinkedIn"><i class="fab fa-linkedin-in"></i></a><a class="spk-li" target="_blank" rel="noopener" href="https://www.linkedin.com/in/julian-lang-721a54191/" aria-label="Martin Sakowski & Julian Lang on LinkedIn"><i class="fab fa-linkedin-in"></i></a></div>
+          <div class="card-body">
+            <h5 class="card-title mb-2">Martin Sakowski & Julian Lang</h5>
+            <div class="card-text mb-3">
+              <div class="meta">AWS</div>
+            </div><!--//card-text-->
+          
+<details class="tx-fold" style="margin:.25rem .75rem .5rem;font-size:.75rem;color:#8a919c;"><summary style="cursor:pointer;opacity:.75;">Transcript</summary><div lang="en" style="max-height:20rem;overflow:auto;margin-top:.5rem;font-size:.85rem;line-height:1.55;"><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=0" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">0:00</a> Welcome to our session hope you enjoyed your lunch so let me start with the question um who of you is managing infrastructure or has to do something with infrastructure most of you really good would be confused what is the rest doing they use it they use it all right so do you configure infrastructure yes uh well I have to tell you something please stop doing that please stop configuring your infrastructure and start coding it why if you want to become an infrastructure wizard then then we want to help you to to be to be that you're in the right session today to learn how to become an infrastructure Wizard and my name is Martin zakovsky I'm a Senior Solutions architect at AWS and I've built a lot of infrastructure um in the last 16 years of my work and currently I'm working with large retail Enterprises in Germany and also deal with a lot of infrastructure there all right hey everyone I'm Julian also Solutions architect with Amazon web services I work with Enterprises in Germany in the median entertainment industry so also quite a lot of bigger projects and topics but one thing that's very close to my heart is serverless Technologies but also improving the lives of developers and developer experience so that's why this is also one of the topics quite close to my heart so we both have built uh tons of infrastructure in our past um so why why do we need to talk about</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=91" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">1:31</a> this topping uh building or coding infrastructure in order to understand this um I think we have to go back uh to the Dark Ages um and see how how that all started with our infrastructure um and there's something um maybe some of you might remember that time and where we had those manual deployments um and that means we were clicking through the console we had some wikis we had playbooks um and well the thing was was like all those descriptions sometimes something was missing um well then we had to find the person who knows everything and could help us by while deploying that um and that was not so easy well we found out that there's a better way of doing that and we created scripts bash scripts we use cli's for that we called apis a lot um and that to be honest worked really really well um until it didn't um because those groups got very very complex and um if you know bash you know it's not designed for complex deployments so I was often hard to maintain those groups and we always said like it works so better don't touch it otherwise it would be broken afterwards so wasn't the best approach Maybe um and then something else came up and and I think like all the saes liked it a lot um that was like the the declarative approach um we get services that can do like infrastructure provisioning um for instance cloud formation but also terraform and the cool thing was like um those Services helped us because they</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=185" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">3:05</a> reduced the complexity a lot um you don't have to deal with State Management anymore um rollbacks drift detection like all those difficult things um that were like really hard in child script um that was solved by the services so the developers had only to describe the infrastructure and hand it over to the provisioning service and that one deployed everything and um from that the the term infrastructure as code was born and widely adopted obviously so we can say infrastructure is code perfect we are coding our infrastructure do we well if we look into this in detail and we see we are writing Json files or yaml files or HCL files is it easy to define the complex infrastructure with Jason yaml and HCL um let's do a check um and um I give you a task um let's assume um we get task to to build this really simple highly available web application um with cloud formation uh you can say oh that sounds easy um I get like all the traffic from from from the internet that goes to the application load balancer and then I have to process that um with the ec2 instances attach an auto scaling group so it's highly available and scalable sounds easy um have you ever configured something like this in cloud formation for instance I think most of you did I did as well um guess what I counted the lines it's over 300 lines of yaml code I wouldn't say that is easy to build</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=279" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">4:39</a> something super simple so why do we need a few hundred lines of yaml code to to to to solve that if we unpack that cloud formation template we will see that it's made of many individual resources um so we not only have the load balancer and the ec2 auto scaling group well we also need a lounge template so we can Define the infrastructure or the configuration of the instances we have to deal with all that networking stuff and we need something like a VPC we need subnets um route tables IP addresses what else we need security groups maybe um not Gateway internet gateway so many resources in order to set up this one um and imagine this is not getting easier if you have like a really complex infrastructure if you use like kubernetes clusters for instance and so on so there's a lot of things small things you have to wire together in order to make this infrastructure work and those small things and wiring all of them together requires so many Gamma or lines of Yama code and the thing is it's not real code so it's hard to write that code it's hard to maintain that code and it's hard to organize that code but how can we make that easier well we could build generators generators are great because you can code something and it will generate those yaml files and that's a good idea and definitely like the right approach um but you still have to configure and and wire like all those small components</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=373" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">6:13</a> inside of it and in order to solve that we would need higher level of abstraction in order to simplify the entire process and we want to talk about this layer and tools like pollumi or the AWS Cloud development kit we call it cdk in short and I would say this is different to infrastructure's code and I call this layer infrastructure as actual code so we don't have we don't have yaml files and Json anymore but real code and this code has several layers of abstraction in order to to reduce the complexity and today we want to show you why we believe this is a great idea and also how you can use the cdk in order to become that infrastructure wizard to him all right so let's take a look at the overview what cdk actually is so cdk stands for cloud development kit so it's an open source framework to provision and describe your infrastructure and the few Main benefits that you get with cdk is first of all you can use a familiar programming language right so we'll see in a minute what this means but basically if you have a programming language you can use the functions methods and tools that you already have right so from toolingside you can use your favorite IDE the plugins and all these things that come in general if you use a programming language like that another thing that you get and we just talked about it in the in the lunch break is what Martin also mentioned you have a huge file of yaml code right and</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=467" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">7:47</a> if you are a developer and you worked with an object-oriented language what do you do you structure your code usually some don't right that doesn't work most of the time but if you structure it properly you get a much better overview and usability of your code and you can apply the same principles for your infrastructure in this case the programming languages that are supported is typescript Javascript python Java C sharp and go which is in developer preview so flavor for everyone or most of you I would say and this also what brings you the tooling and the benefits that you get from these languages for cdk itself and some of the main components that you're going to interact with or that you need to know about is first of all uh the core framework so the core framework basically groups your application into an app so this is The Logical grouping that you get with cdk below that you have stacks so an app consists of one or more stacks and if you ever worked with AWS cloudformation you heard the term stack and this is exactly the same thing right so the stack is a unit of deployment here also similar to what you have with cloud formation and in a stack also in cloud formation you have some resources right so if you have AWS services that are configured your resources S3 buckets vpcs Lambda functions so those resources and the additional layer that you get here with cdk and that we're going to talk about more in detail later are constructs so this is basically a logical grouping that's that gets introduced with cdk that allows you to</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=561" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">9:21</a> group your resources in one additional layer the other part is the cdk construct library and this is quite important to know about so this is basically developed by AWS predefined constructs predefined defaults that you can use so library that you import to actually build your application the last one that's what you see that's what you interact with is the cdk CLI so the tool to use to actually build your application from scratch up how do you use the cdk CLI so we start with a cdk in it it generates your skeleton your basic uh building blocks your files to get started and there you write your source code you write your constructs you define your resources typescript python whatever you decided in the beginning and then since in this case we're using typescript you can run an npm run build to run your tool chain right do you want to run any tests any checks any building process that you want to do can use that similar to what you would use if you would use typescript Python usually after that you synthesize your stack so this is what the CLI actually does it takes your python code your typescript code and translates that to what we call Cloud assembly it basically takes your code translates that to a cloud formation template and also includes any assets that you refer to maybe scripts or something that you need to run your application and then the actual deployment happens and as you can see cdk doesn't actually provision the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=654" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">10:54</a> resources in the cloud so what it does it generates cloud formation templates deploys them to cloudformation but the actual provisioning and State Management this is something that is handled through cloud formation so here you can see cdk is actually happening on the client side so this is something that is locally so there's no cdk cloud service involved but this is all happening through cloud formation in the end additional thing that you get with cdk is basically a paradigm shift especially if you work with multiple environments so usually if you know cloud formation if you work with it if you have multiple environments you have usually one big template with a lot of parameters intrinsic functions that enable you to differentiate between the different environments within your template now that we have an object-oriented language with cdk this can shift more to the left so in your object-oriented language in your cdk code you can use classes methods interfaces whatever you need to structure your code to Define your environment to configure that properly this is what you can Define in your language and this actually generates two tablets in this example and these two then get can can get deployed into the different environments so now I talk quite a bit about constructs already and now let's see um how they work in detail yeah as Jordan mentioned um constructs are these abstractions of cloud resources um and let's try to understand better how this exactly works so this um AWS</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=748" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">12:28</a> cdk includes this construct Library so a set of all those constructs and those constructs are reusable Cloud components so you can say these are the basic building blocks of your of your infrastructure and those building blocks represent AWS resources and they can represent a single resource a group of resources they can also represent an interaction of different AWS resources or even different AWS services and how they work together so in order to better understand like how that exactly works I think it's good to to classify them because we have different types of of constructs and we have three different levels for this the first one is level one construct um I always call them low level constructs um because they only represent a single resource um and they're on the same level as cloud formation and then we have level two constructs um a higher level of abstraction of course um they also represent AWS resources and they even represent a composition of multiple AWS resources but still like all the resources have to belong to the same AWS service and then they are level three constructs and level three constructs um are even higher level of abstraction um I also call them pattern so you could say these are highly opinionated abstractions for a certain use case and they they typically</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=841" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">14:01</a> represent the abstraction of of multiple um services and and many many resources compared to remember level two which is only like multiple resources within one service so level three can be uh across the service boundaries so let's let's look a bit into the details of that I'm going to show you some code because that always helps so we start with level one construct um and as I mentioned it's a direct representation of the cloud from information resources so that means that you get access to every single parameter of the cloud formation resource that gives you on the one hand the full control about all the parameters but and that's the disadvantage it also requires a lot of knowledge about like all the components or all the Parry just because you have to configure all of them so you have to understand what you have to configure um I give you a short example here um in this example we Define an S3 bucket we call this bucket my Dash bucket and from this as soon explained the cdk generates the following cloud formation code and you can see this is a direct representation so everything I have configured and the cdk level 1 construct you will find in the in the cloud formation so one-on-one mapping of the properties how will that change with level two and by the way level two are the constructs you should use you should start with level one is only a four back if you really want to do that because you can import level one cloud formation to level one and then you have that</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=934" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">15:34</a> representation because it's a one-on-one mapping um but you should always start with level two construct and I said level two construct um they can create a more complex structure multiple resources and still belong to the same service um but they have an easier interface within higher level of abstraction of that of that resource um and and remember the the the functionality is always the same as with level one Concepts you don't get additional functionality um but but we often use same default values so that saves you like a lot of the spoilerplate code that you always have to write but in the end you don't you don't really care about those values a lot so I want to give you an example um and you can see it's it's very shorter it's like one line of code um and I Define a VPC virtual private Cloud so that's a network construct um and I call it my VPC and from this one create way more and I haven't shown the code because it would be too much code for that slide but the cdk creates a VPC across two availability zones you get four subnets a good over 65 000 IP addresses um they're evenly distributed across the four subnets um you also get an internet gateway route tables and so on and so on everything you need for fully fully functional VPC and you get all of this with just one line of code that's that's the important part and so it's quick and easy a minimal configuration effort but of course if you want to change something for</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=1026" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">17:06</a> instance if you want to spend this across three availability zones if you want to have more subnets or less subnets whatever you can change all those values if you want but you don't have to because you have same default values so you still have the full control and that is nice but I want to show you something that I really like and think that's the most important part of this talk um on level two constructs you often get additional functionality um and I I show you an example here if you want to assign permission so let's assume we want to give permissions um for our application to access another resource so maybe you want to give read permissions or write permissions also and with the cdk it's usually just a single line of code and the resource gets that access to the desired resource so here's that example um so we have a Lambda function in that example and that Lambda function should read a file from an S3 bucket and then based on the information on that file I will create an entry in a dynamic table so pretty simple application so in cloud formation what would we do you you know we would usually have to create a policy um with two different statements in there one statement would be for the S3 repermissions and one for the dynamically write per submissions and of course in order to to apply best practices here which I would highly recommend and you have to restrict the access um and then the Lambda function may not read like all the S3 buckets but only that particular S3 bucket and um the</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=1120" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">18:40</a> same for the dynamically not all Dynamo movies but only that particular dynamia maybe like with reduced permission set and so on and so on um with cdk I would say that's way easier because look at this um if you if you see like the lines of code that add Orange um there are two two lines that are super important we simply call Grand read and Grant right data you can see that here input bucket Grant read for my Lambda function and the same for for the grand right data and then the Lambda function receives the read and write permissions and they are automatically generated using best practices so you don't have to do anything um just create that and another example also highlighted there um um this this python um you don't have to remember like I want to use python39 like what is the correct string to do that you get enams you can just select from the in arm um the right version you want to do so you don't have to remember that so from from complex becomes super super simple if you want to do that and did you notice something the higher we went with the abstractions um we started to write clean code so code that is understandable code that I would say basically talks to us and um I think if you do that it makes your infrastructure more understandable for everyone not only for the people defining the infrastructure but also for other people who want to understand what kind of infrastructure we have well how can you even simplify that we have a level three constructs</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=1215" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">20:15</a> um level three constructs are even higher abstractions across service boundaries and I got another example um not one line of code but four lines of code basically and with these four lines of code we create a VPC a subnet internet gateway nut Gateway route table and so on we also get an application load balancer security groups task definition listeners Target groups we also get an easy S-Class that was Target service IM roles policies lock groups so you basically get an entire stack to run containers perfectly configured with just four lines of code I think that's that shows how powerful level three construct is and remember the cool thing is um you can write your own constructs so you can write your own level three abstractions um and think of like problems you usually solve in your company and every team has to has to solve that you can just put them in code and everyone can can reuse that or you can use constructs from AWS or from The Wider Community or build your own all right so now that you know the basics of cdk let's go a bit deeper and see how we can actually deploy that and use it in your pipelines so for that let's go back again a bit to the Dark Ages quotation marks um so how was it usually done right you had an infrastructure team you had an application development team you had a development or configuration team devops team and</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=1310" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">21:50</a> um usually all of these three teams had their own tooling their own code their own configure or their own management tools and to run your stack right some inversion control right usually developers have there or should have that but also infrastructure and in configuration management more and more towards that so um and yes you know right SRE and devops teams they try to make that easier try to bring it together but in the end if you have a lot of different tools it's still quite complicated what cdk does and what it allows you to do is to bring all of these together into one single place right so as you have seen you can bring together your application code so for example for your Lambda function your scripts for your ECS your container images but also your configuration and your infrastructure definition all in one place so that you can have a unified team and unified configuration and unified tooling for that so what you often heard and what we use also at Amazon and AWS is two two pizza-sized teams and those teams have a mixed team that work on the same tooling work in one team together on the resources so this is something that this allows you to do you don't have to do it but you can do it with cdk one of the best practices and something that we actually get asked by customers quite a lot when talking about cdk or deployment tactics and techniques is how do I use that with multiple accounts so let's take an example Martin and I we are the developer in a company we want to do something we want to develop something with cdk and each of our developers has their own AWS account</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=1403" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">23:23</a> right so our playground account we can play around test certain things and do our own deployment there once we are happy we put that in a Version Control this triggers a pipeline the pipeline is in a shared services account and this account or this pipeline then actually deploys it to our free production or to a free shared accounts right so Dev is staging in a product count if we now take a look at the git flow example of how such development would work with with Git flow we start with two branches right we just hit our version 1.0 release yay everybody's happy but work's not done right we need to work on the new features we want to build a waiting queue features right now we have our free accounts again all on the same version all in the same state so we start creating a new feature Branch start implementing the first commit the first infrastructure changes application changes pushed it to our feature branch which triggers a change in our Dev account right so we create a new environment in our Dev account with our feature we do a few more changes now we're finally happy right waiting queue feature is done we merged it back to our main branch and do a deployment to our Dev account right so now Dev the two environments are on the same state again we have to do a release at some point obviously so we create a staging account QA takes a look testing takes a look once everything is happy and done we do a few more commits to fix some bugs that we forgot about and we pushed it to our staging account right</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=1496" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">24:56</a> once we do the release we merge to our main account and do the deployment to our product count and merge back to development Branch to get the changes also to our development environment again so we're all in the same state so this is all nice looks quite easy right standard workflow and I think the main benefit that you get is what happens if there's an issue in production so now that we have everything in one place what we can actually do is go from a version 1.1 and roll back to version 1.0 right it's obviously it also depends quite a bit on the application and it has to support it but overall you have everything that you need to know about the application in one place ideally and can roll it back to version 1.0 how do you integrate these environments in cdk so I've seen these questions from customers also quite a lot this is not cloud formation so you're not restricted to what cloudformation for example gives you you have typescript you have python you have a probable programming language and you please use that leverage that you can put in your own properties in your Constructor and use that in your code use it to Define your environments what you can also do yeah here basically the example is to actually pull that from the environment variables variables from your pipeline put it into into the Constructor the last part and this is something that you get from cdk out of the box if you want to go to a different environment to a different account you can just Define that right give it to the stack or to give it to the stack then account and</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=1591" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">26:31</a> the reason which you want to deploy so cdk automatically handles that for you can Define it in your pipeline which account it should actually deploy your stacks all right so with that Martin summarize it yeah so um looking back at your experience was like configuring infrastructures um did you get Json or yaml phobia I got that after a couple of years um doing that and if you want to become that infrastructure wizard um well then stop configuring your infrastructure and start coding it it's the best approach of doing that many good reasons to do that um so you get infrastructure as actual code not only infrastructure as code which is not real code and so you don't have that yaml or Json you get real code you get familiar programming languages so nothing new that you have to learn and of course all those programming languages they come with great IDE and tooling support um even think about like coding assistance also will help you a lot with that and it gives you powerful abstractions so we showed you a few examples imagine 30 lines of code instead of writing 300 lines I think that's a huge benefit um if you look at this and the quality of the code is way better you get clean code and code that is understandable code that that actually talks to you and one more thing as Drew mentioned um you can finally use git Ops um in a unified approach for your entire application or your entire stack so while should you go</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=1684" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">28:04</a> home and start rewriting your entire infrastructure and maybe um but if you're happy with your current configuration and tools like cloud formation and terraform um that's fine they also do a good job and and and we don't want to tell you you have to replace that but if you don't like that the way how those tools work and the process behind it um we wanted to show you this this easier path the infrastructure is actually code paths and I would suggest before rewriting an entire project just start the new project or maybe a POC um with that approach and and get familiar with that yeah um and the cool thing is you're not the only one working with cdk um actually you see the case a huge Community um as mentioned in the beginning um we said that the cdk's source project so we have a public group on GitHub um you can see what features the communities requesting um you can write your own feature requests you can upload features if you want and of course um you can also work on the cdk yourself more than half of the commits are actually coming from the community um but before working on the cdk itself I would recommend working on constructs you can build write your own constructs um level two or even level three construct and then you can share them with others you can share them with the community we have the construct app that is basically I would say GitHub for constructs uh we already have over 1 600 construct libraries in that construct Hub so you can check them out and maybe create your own version of it um and they're um like since that that</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=1777" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">29:37</a> concept of cdk is really successful there are new projects based on the cdk um for instance we got cdk for terraform um you know we explained like cdk is using cloud formation for the provisioning um cdk for terraform um that you don't generate confirmation templates but you you create a terraform configuration um which is then provisioned by terraform so replacing the cloud formation part um or you get cdk for kubernetes um where you get the yaml configuration for kubernetes um based on the concept of cdk so I would say cdk is a very modern approach of building infrastructures on all different levels and that's why we want to encourage you to to start your next project I'm using the cdk um if you want to learn about this approach and we have some workshops online just check them out and test it test it a bit and if you want to learn more contact me or Julian we're here after the talk as well um so what we want to tell you today is stop configuring your infrastructure and start coding it because cdk is a way to code your infrastructure thanks a lot for for being here in our session today um and since we wear you your feedback and please take a minute and and provide us some feedback um if you like the talk um if you like cdk um yeah just scan the QR code and give us some feedback and do we have time for questions no I don't think so we have okay perfect any questions um thanks for the talk um it's good to like see it in practice my question is</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=1871" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">31:11</a> um during the talk you mentioned the fact that we using bar scripts for um scripting infrastructure and problems with that and then then demo the same with like typescript and I guess my question is basically how do you make sure that the script are using to generate infrastructure does not get too complex at the end of the day because with programming you have several construct like so much power to do oh yeah so how do you manage that yeah really good yesterday you have to be a good developer so that that doesn't really help like if if you don't know how to write code you shouldn't do that um but yeah compared to like the The Bash approach um there's something different because um the the actual provisioning like all this handling of the state and so on this is done by cloud formation so you you get fully abstracted from that you just describe that but if you if you write the cloud formation templates it's difficult to do something if you want to have I don't know an array with 10 different things and you want to deploy that 10 times well it was really hard to write this and with programming languages it's way more easier and because you can use for loops and so on like you know can use all those tools so it simplifies the code a lot um even without using those abstractions you have different ways of writing that because in the end you're not using a declarative approach to write the code but behind that it's still using the declarative approach to provision everything and that's a good way of doing that if you use if you provision with a declarative approach but defining</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=1965" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">32:45</a> it it's hard to do that in a declarative approach I think summarizing it with great power comes great responsibility so with cdk you can write great or clean code but you have also the chance to write quite a horrible code so but at least you have the possibility any more questions hi thanks for that great talk um in your opinion of all the languages that are supported by cdk um is there a difference in how mature a particular language ecosystem has become with respect to support for cdk and my question is particularly to understand which language ecosystem to start with if I happen to be on a team which does not use any of these languages which language would be the best choice yeah so uh I mean obviously as you mentioned right if you have a language of those and your team uses it you are right familiar with that if the tooling then use this language um if you look at cdk at how it is built it is built from typescript right so the the in quotation marks native language of cdk is typescript and the other languages so Python and so on they are the arrived so there's the GSI compiler that basically derives the python and</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=2060" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">34:20</a> this sharp version of that so I would say and in the end there's no lack of features between the the programming languages right so they are they are equal and they are automatically generated from that if you want to work closest to the native version then it will be typescript but in the end that's that's in overall it's more of a preference right so what do you want to go with thank you all right anyone else this is more of a personal question actually thanks for this I think I joined a bit late um but if you are like in a new projects right now when you need to start doing stuff like lbs accounts management or any of those like lovely things would you be what would you be using and be honest so so my default is always cdk so I would recommend to do everything in code because it makes it easier and and even if you think like for the first time it's easier to click through the console in the long run it doesn't help you so always try to use in in codified way and my default is cdk of course you have to get used to it a bit um so that's why I would recommend like starting with the next like smaller project to get familiar with that but yeah it's once you're familiar with that it's the easiest way of of of doing things interesting um the other question um so obviously terraform many people face these same issues with like module changes and the provider just change all of a sudden and you didn't pin your</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=2153" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">35:53</a> version and then you're faced with a bunch of issues um how does cdk sort of like manage like API changes and stuff like that um yeah like this is like normal dependency management um and you can pin them all in in your in your like you have a construct Library that's just like an external dependency um in in your version and you can pin them and then you can make sure like you you don't have like any changes um that are automatically introduced nice amazing do you guys have a little repo with examples opposite okay yeah we can oh yeah oh thank you there are some of the resources if you just Google for that so cdkworkshop.com is I would say the go to Resource to get started right there's some labs and some things to get started and try it out but obviously you can also just find it on on GitHub and um take a look there all right you're already waiting to get started right it'll be quick I join a bit late so sorry if it has been discussed already but it seems that um from initially from code um yeah people I prefer start preferring more declarative languages like Jason or yaml over the time and are we experiencing now back uh preference to normal code as opposed to declarative yaml yeah so so at least from from our experience and what we see from our customers obviously</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=2246" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">37:26</a> we are in some words right we are now working a lot with cdk so we see it a lot but also talking to our customers that we work with we see that as heavily asked these kind of things right because this is more closer to developers and they are more more familiar with that if you go to developer and you probably all know this and you say hey here's a big yamla file or it's a big Json file take care of that they'll probably uh say to you uh no thanks right please take that care on your own so and as we mentioned right there there are multiple ways to to approach that and it's in the end it's a preference of the team right so there's both things work and and you have to decide what works better with your circumstance and especially with the teams with your tooling and your experience so to make use of that don't force the change of say now we're doing everything in Python but no one of your team knows python this will probably not give you any benefit in the in the end yeah makes sense thanks uh which one you'll prefer cdk or SDK because whatever cdk can do even SDK can do and SDK can do it's already integrated before cdk was there yeah so so if you're talking about the AWS SDK obviously you can trigger all the the apis to create resources and do all these things but um it's it's a different uh side of the tooling chain right so with cdk you get cloud formation in the end and you get the State Management all these things you could in theory obviously write something with SDK but if you want a real real Define your infrastructure and do a proper State Management</p><p style="margin:0 0 .6em;"><a href="https://youtu.be/Wq7eXx2eeck?t=2339" style="color:inherit;opacity:.6;text-decoration:none;font-variant-numeric:tabular-nums;">38:59</a> infrastructure management then use cdk cloud formation or terraform so tool that is made for managing infrastructure else you would kind of with SDK you can do infrastructure changes but if you work around your State Management then it can be uh can bite you at some point so if you don't want to reinvent the field here yeah but basically um if you look at at this chart what we had in the beginning um you have cdk it translated that to cloud formation and cloud formation of course in the end it's all one API um cloud formation is driving those apis and the SDK is driving these apis directly but you don't have like all these infrastructure deployment mechanism and they are super important especially if you have complex infrastructures and rollbacks Thrift detections all that stuff um you would miss all of that if you only use the SDK we sometimes see that um the basic infrastructure is built with cdk and then you have some time something to to interact um during runtime and that this happens with SDK so that's like they can work together perfectly but I would always recommend to like the real infrastructure like this layer you should always provision um through through like um a real provisioning service like like cloud formation and cdk is just an abstraction of that</p></div></details>
+</div><!--//card-->
+          
+        </div><!--//card-->
+      </div><!--//col-->
+
+      <div class="col-12 col-md-8 col-lg-9 mb-4">
+        <div class="card talk-content">
+          <div class="card-body">
+
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Abstract</h5>
+                <p><p>Infrastructure as Code is a best practice, but we are writing configuration files, not real code. Is there another way? Yes! In this session, we’ll dive into the open-source Cloud Development Kit that lets us define cloud infrastructure in languages like Python and TypeScript.</p></p>
+              </div>
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <p><p>Infrastructure as Code (IaC) is a best practice, but with most infrastructure automation frameworks out there, we are writing configuration files, not real code. Is there another way? Yes! In this session, we’ll dive into the open-source Cloud Development Kit (CDK) that lets us define cloud infrastructure and Kubernetes apps in familiar programming languages like Python, Java, C#, TypeScript, and JavaScript. After this session, you know how CDK works, what infrastructure you can automate with it, and how you could use it in your next project.</p></p>
+              </div>
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Bio</h5>
+                <p><p>Martin Sakowski is a Solutions Architect at Amazon Web Services. He supports German enterprise customers on their journey to the cloud. He has a strong background in building digital platforms and serverless stacks. With this experience he loves to dive deep into architectures and development processes to drive performance, operational efficiency, and increase the speed of innovation.</p></p>
+              </div>
+              
+
+              
+              
+              
+              <div class="desc p-2 p-lg-3">
+                <h5 style="color:var(--brand-ink);font-weight:700;">Video</h5>
+                
+                <div class="" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+                  
+                  <button type="button" aria-label="Play video"
+                    data-src="https://www.youtube-nocookie.com/embed/Wq7eXx2eeck?autoplay=1"
+                    onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;top:0;left:0;width:100%;height:100%;border:0;';this.replaceWith(f);"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 url('https://i.ytimg.com/vi/Wq7eXx2eeck/hqdefault.jpg') center/cover;">
+                    <svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.3 13 .3 24 .3 24s0 11 1.2 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.7 35 67.7 24 67.7 24s0-11-1.2-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+                  </button>
+                </div>
+                <a class="talk-yt-link" href="https://youtu.be/Wq7eXx2eeck" target="_blank" rel="noopener">Watch on YouTube</a>
+              </div>
+              
+
+          </div><!--//card-->
+          <div class="card-footer text-muted">
+          </div>
+        </div><!--//card-->
+      </div><!--//col--> 
+
+    </div><!--//row-->
+  <div class="text-center mt-4 mb-2">
+    <a class="btn btn-secondary btn-lg" href="./">Full lineup</a>
+  </div>
+  </div><!--//container-->
+
+</section><!--//speakers-section-->
+
+
+
+<section id="sponsors-section" class="sponsors-section section">
+  <div class="container">
+    <h3 class="section-heading text-center mb-3">Sponsors &amp; Partners</h3>
+    <div class="section-intro text-center single-col-max mx-auto mb-5">Want to become a sponsor? Get in touch!</div>
+    <div class="row logos justify-content-center">
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://oxfordknight.co.uk/" target="_blank"><img src="../sponsors/oxfordknight.png?v=6230aed1c6" style="--trim:19%" alt="Oxford Knight"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://rootly.com" target="_blank"><img src="../sponsors/rootly.webp?v=a91afa6882" style="--trim:38%" alt="Rootly"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://www.stormforge.io/?utm_medium=website&utm_source=conference-website&utm_campaign=2023-09_sreday" target="_blank"><img src="../sponsors/stormforge.webp?v=0dee792db5" style="--trim:24%" alt="StormForge"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://devitjobs.uk" target="_blank"><img src="../sponsors/devitjobs.webp?v=ba47fa7e9e" style="--trim:23%" alt="DevITjobs"></a></div>
+      
+      <div class="logo-item col-6 col-md-4 col-lg-2"><a href="https://qubit-labs.com/" target="_blank"><img src="../sponsors/qubit.webp?v=bbc777ff2c" style="--trim:30%" alt="Qubit Labs"></a></div>
+      
+    </div><!--//row-->
+    <div class="sponsors-cta text-center pt-5">
+<div class="lead-scope">
+<div class="text-center">
+  <button class="btn-lead" id="lead-toggle" type="button" onclick="leadToggle()" aria-expanded="false" aria-controls="lead-panel">
+    Become A Sponsor
+    <span class="btn-lead-icon" aria-hidden="true">
+      <svg class="btn-lead-chevron" width="17" height="10" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 13,1"/></svg>
+    </span>
+  </button>
+</div>
+<div class="lead-panel" id="lead-panel">
+  <div class="lead-inner">
+    <form id="lead-form" novalidate>
+      <div class="lead-title">Let's talk!</div>
+      <div class="lead-sub">We'll email you and share prospectuses for relevant events.</div>
+      <div class="lead-grid">
+        <label class="lead-field"><span>Name</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+        <label class="lead-field"><span>Company</span><input type="text" name="company" autocomplete="organization" required maxlength="120"></label>
+        <label class="lead-field lead-field-wide"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      </div>
+      <div class="lead-group" data-group="interests">
+        <div class="lead-group-label">We'd like to <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Sponsor"><span>Sponsor</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Host"><span>Host</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="interests" value="Partner"><span>Partner</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="brands">
+        <div class="lead-group-label">Conferences <em>(one or more)</em></div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip lead-chip-sreday"><input type="checkbox" name="brands" value="SREday" checked><span>SREday</span></label>
+          
+          <label class="lead-chip lead-chip-llmday"><input type="checkbox" name="brands" value="LLMday"><span>LLMday</span></label>
+          
+          <label class="lead-chip lead-chip-platformday"><input type="checkbox" name="brands" value="PLATFORMday"><span>PLATFORMday</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="regions">
+        <div class="lead-group-label">Regions <em>(one or more)</em></div><div class="lead-chips">
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="US"><span>US</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="UK" checked><span>UK</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="EU"><span>EU</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="ASIA"><span>ASIA</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="Middle East & Africa"><span>Middle East & Africa</span></label>
+          
+          <label class="lead-chip"><input type="checkbox" name="regions" value="LATAM"><span>LATAM</span></label>
+          
+        </div>
+        <div class="lead-group-hint">Pick at least one</div>
+      </div>
+      <div class="lead-group" data-group="budget">
+        <div class="lead-group-label">Budget</div>
+        <div class="lead-chips">
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="No budget" data-b="0"><span>No budget</span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="1"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="2"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="3"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="4"><span></span></label>
+          
+          <label class="lead-chip"><input type="radio" name="budget" value="" data-b="5"><span></span></label>
+          
+          <script>/* budget labels are written here, for people; they are not in the page text */(function(p){var s=[1,5,10,25];p.querySelectorAll('input[data-b]').forEach(function(i){var n=+i.getAttribute('data-b');if(!n)return;var t=n===1?'Under $'+s[0]+'K':n===5?'$'+s[3]+'K+':'$'+s[n-2]+'K-'+s[n-1]+'K';i.value=t;i.nextElementSibling.textContent=t;});})(document.currentScript.parentNode);</script>
+        </div>
+        <div class="lead-group-hint">Pick one</div>
+      </div>
+      <div class="lead-group lead-consent" data-group="consent">
+        <label class="lead-consent-label"><input type="checkbox" name="consent" value="yes" required><span>I agree to share all the information above with the organizer</span></label>
+        <div class="lead-group-hint">Required</div>
+      </div>
+      
+      <div class="lead-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="lead-actions">
+        <button type="submit" class="btn btn-lead-send btn-lg" id="lead-submit">Send</button>
+        <a href="mailto:mark@sreday.com?subject=We%27d%20like%20to%20sponsor" class="lead-mailto-link" id="lead-mailto">use mailto instead</a>
+        <div class="lead-error" id="lead-error" hidden></div>
+      </div>
+    </form>
+    <div class="lead-done" id="lead-done" hidden></div>
+  </div>
+</div>
+</div>
+<style>
+.lead-scope { --lead-accent: #713660; --lead-accent-hover: #7e3c6b; --lead-accent-rgb: 113,54,96; --lead-pill-text: #098dcf; }
+.btn-lead {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #EC645E; color: #fff; border: none; border-radius: 999px;
+  padding: 13px 34px; font-family: 'Montserrat', sans-serif; font-size: 1.14rem; font-weight: 600;
+  letter-spacing: .01em; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  transition: background .2s, transform .1s, box-shadow .2s;
+}
+.btn-lead:hover  { background: #ea4e47; box-shadow: 0 4px 18px rgba(236,100,94,.35); }
+.btn-lead:active { transform: scale(.97); }
+.btn-lead-icon { display: flex; align-items: center; flex-shrink: 0; }
+.btn-lead-chevron { transition: transform .3s ease; }
+.btn-lead.open .btn-lead-chevron { transform: rotate(180deg); }
+.lead-panel { overflow: hidden; max-height: 0; transition: max-height .585s cubic-bezier(.4,0,.2,1); }
+.lead-inner {
+  background: #fff; color: #111; border: 1px solid #eee; border-radius: 16px; margin: 20px auto 0; padding: 36px 40px;
+  max-width: 700px; text-align: left; box-shadow: 0 4px 20px rgba(0,0,0,.07);
+}
+.lead-title { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+.lead-sub { font-size: .9rem; color: #555; margin-bottom: 22px; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-field { display: block; margin: 0; }
+.lead-field-wide { grid-column: 1 / -1; }
+.lead-field > span { display: block; font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 5px; letter-spacing: .02em; }
+.lead-field input {
+  width: 100%; border: 1px solid #ddd; border-radius: 10px; padding: 11px 14px; font-size: 1rem; color: #111;
+  background: #fff; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.15); }
+.lead-field input.is-invalid { border-color: #EC645E; }
+.lead-group { margin-bottom: 18px; }
+.lead-group-label { font-size: .8rem; font-weight: 600; color: #333; margin-bottom: 8px; letter-spacing: .02em; }
+.lead-group-label em { display: none; font-style: normal; font-weight: 400; color: #888; }
+.lead-group.is-invalid .lead-group-label em { display: inline; }
+.lead-group-hint { display: block; visibility: hidden; font-size: .8rem; line-height: 1.2; min-height: 1.2em; color: #c0392b; margin-top: 6px; }
+.lead-group.is-invalid .lead-group-hint { visibility: visible; }
+.lead-group.is-invalid .lead-chip span { border-color: #EC645E; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { position: relative; margin: 0; cursor: pointer; }
+.lead-chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.lead-chip span {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid #ddd;
+  background: #f0f0f0; color: #555; font-size: .9rem; font-weight: 600; user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-consent-label { display: flex; align-items: flex-start; gap: 10px; margin: 0; cursor: pointer; font-size: .9rem; color: #333; }
+.lead-consent-label input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; border: 2px solid #bbb; border-radius: 4px; background: #fff; cursor: pointer; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-consent-label input:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-group.is-invalid .lead-consent-label { color: #c0392b; }
+/* conference chips wear their own brand colours */
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-sreday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(113,54,96,.3); }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-chip-platformday input:focus-visible + span { box-shadow: 0 0 0 3px rgba(226,151,29,.35); }
+.lead-hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.lead-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 6px; }
+.btn-lead-send { min-width: 140px; background: var(--lead-accent); color: #fff; border: none; }
+.btn-lead-send:hover, .btn-lead-send:focus { background: var(--lead-accent-hover); color: #fff; }
+.btn-lead-send[disabled] { opacity: .65; cursor: default; }
+.lead-mailto-link { font-size: .9rem; color: #888; text-decoration: none; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #555; text-decoration: none; }
+.lead-error { font-size: .9rem; color: #c0392b; }
+.lead-error a { color: var(--lead-accent); font-weight: 600; }
+.lead-done { font-size: 1rem; color: #111; line-height: 1.6; }
+.lead-done strong { font-family: 'Montserrat', sans-serif; }
+@media (max-width: 575.98px) {
+  .lead-inner { padding: 26px 20px; }
+  .lead-grid { grid-template-columns: 1fr; }
+}
+/* ── dark variant for event pages (white page background) ── */
+.lead-inner { background: #1a1a1a; color: #f2f2f2; border: 1px solid #2a2a2a; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.lead-title { color: #fff; }
+.lead-sub { color: #cfcfcf; }
+.lead-field > span, .lead-group-label { color: #e6e6e6; }
+.lead-group-label em { color: #b5b5b5; }
+.lead-field input { background: #e9e9e9; border-color: #e9e9e9; color: #111; }
+.lead-field input:focus { border-color: var(--lead-accent); box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.3); }
+.lead-field input.is-invalid { border-color: #EC645E; box-shadow: 0 0 0 2px rgba(236,100,94,.35); }
+.lead-chip span { background: #3a3a3a; border-color: #4d4d4d; color: #f2f2f2; }
+.lead-chip:hover span { border-color: var(--lead-accent); }
+.lead-chip input:checked + span { background: var(--lead-accent); border-color: var(--lead-accent); color: #fff; }
+.lead-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--lead-accent-rgb),.4); }
+.lead-chip-llmday input:checked + span { background: #26986A; border-color: #26986A; color: #fff; }
+.lead-chip-sreday input:checked + span { background: #713660; border-color: #713660; color: #fff; }
+.lead-chip-platformday input:checked + span { background: #E2971D; border-color: #E2971D; color: #fff; }
+.lead-group.is-invalid .lead-chip span { border-color: #ff8a80; }
+.lead-group-hint, .lead-error { color: #ffb3ad; }
+.lead-error a { color: #f0b95a; }
+.lead-consent-label { color: #f2f2f2; }
+.lead-consent-label input { border-color: #777; background: #e9e9e9; }
+.lead-consent-label input:checked { background: var(--lead-accent) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M2 6.5l2.5 2.5L10 3.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat; border-color: var(--lead-accent); }
+.lead-group.is-invalid .lead-consent-label { color: #ffb3ad; }
+.lead-mailto-link { color: #cfcfcf; }
+.lead-mailto-link:hover, .lead-mailto-link:focus { color: #fff; }
+.lead-done { color: #f2f2f2; }
+/* "No budget" switches the Sponsor chip off (hint on hover) */
+.lead-chips .lead-chip.is-off { cursor: not-allowed; }
+.lead-chips .lead-chip.is-off span { opacity: .4; border-style: dashed; }
+.lead-chips .lead-chip.is-off span, .lead-chips .lead-chip.is-off:hover span { border-color: #999; }
+.lead-chip.is-off::after {
+  content: attr(data-hint); position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 5;
+  background: var(--lead-accent); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+  padding: 5px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.lead-chip.is-off:hover::after { opacity: 1; }
+</style>
+<script>
+var LEAD_FORM_URL = "https://script.google.com/macros/s/AKfycbxq_ZaBpS3C0vp9OIGZz3VboGh83sgfW9D-nTF3s_8HSmdWICh268bXqmTpsgOV8CslDw/exec";
+var LEAD_BRAND    = "sreday";
+var LEAD_MAILTO   = "mailto:mark@sreday.com";
+
+function leadFit() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  if (btn.classList.contains('open')) panel.style.maxHeight = panel.scrollHeight + 'px';
+}
+function leadToggle() {
+  var btn = document.getElementById('lead-toggle'), panel = document.getElementById('lead-panel');
+  var open = btn.classList.toggle('open');
+  panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(function() {
+    var first = panel.querySelector('input[name="name"]');
+    if (first && !first.disabled) first.focus({ preventScroll: true });
+  }, 600);
+}
+window.addEventListener('resize', leadFit);
+// Open (never close) the panel - used when the visitor arrives via the navbar "Sponsor" link or #sponsor
+function leadOpen() {
+  if (!document.getElementById('lead-toggle').classList.contains('open')) leadToggle();
+}
+if (location.hash === '#sponsors') document.addEventListener('DOMContentLoaded', leadOpen);
+window.addEventListener('hashchange', function() { if (location.hash === '#sponsors') leadOpen(); });
+document.querySelectorAll('a[href="#sponsors"]').forEach(function(a) {
+  a.addEventListener('click', function() { setTimeout(leadOpen, 0); });
+});
+
+function leadCollect(form) {
+  var fd = new FormData(form);
+  return {
+    name:      (fd.get('name') || '').trim(),
+    email:     (fd.get('email') || '').trim(),
+    company:   (fd.get('company') || '').trim(),
+    interests: fd.getAll('interests'),
+    brands:    fd.getAll('brands'),
+    regions:   fd.getAll('regions'),
+    budget:    fd.get('budget') || '',
+    consent:   fd.get('consent') === 'yes',
+    website:   fd.get('website') || '',
+    brand:     LEAD_BRAND,
+    page:      location.href
+  };
+}
+function leadInterestPhrase(d) {
+  var map = { Sponsor: 'Sponsoring', Host: 'Hosting', Partner: 'Partnering' };
+  var parts = d.interests.map(function(i) { return map[i] || i; });
+  return parts.length ? parts.join(' and ') : 'Sponsoring';
+}
+function leadMailto(d) {
+  var subject = (d.company || 'Sponsorship inquiry') + (d.brands.length ? ' <> ' + d.brands.join(', ') : '');
+  var body = 'Hi Mark,\n\n' + d.name + ' from ' + d.company + ' would like to learn more about ' + leadInterestPhrase(d) + ':\n\n' +
+             '- Name: ' + d.name + '\n- Email: ' + d.email + '\n- Company: ' + d.company + '\n' +
+             '- Conferences: ' + d.brands.join(', ') + '\n- Regions: ' + d.regions.join(', ') + '\n- Budget: ' + d.budget + '\n\nThanks!';
+  return LEAD_MAILTO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function leadValidate(form, d) {
+  var firstBad = null;
+  ['name', 'email', 'company'].forEach(function(k) {
+    var el = form.elements[k];
+    var bad = !d[k] || (k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d[k]));
+    el.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = el;
+  });
+  ['interests', 'brands', 'regions', 'budget', 'consent'].forEach(function(k) {
+    var group = form.querySelector('.lead-group[data-group="' + k + '"]');
+    var bad = Array.isArray(d[k]) ? d[k].length === 0 : !d[k];
+    group.classList.toggle('is-invalid', bad);
+    if (bad && !firstBad) firstBad = group.querySelector('input');
+  });
+  if (firstBad) firstBad.focus({ preventScroll: true });   // mark + focus, but never scroll the page
+  leadFit();
+  return !firstBad;
+}
+function leadShowError(msg, d) {
+  var err = document.getElementById('lead-error');
+  err.innerHTML = msg + ' <a href="' + leadMailto(d) + '">Email us directly</a> instead.';
+  err.hidden = false;
+  leadFit();
+}
+// "No budget" = no sponsorship: untick + switch off the Sponsor chip, back on for any real budget
+function leadBudgetGate(form) {
+  var b = form.querySelector('input[name="budget"]:checked');
+  var none = !!b && b.value === 'No budget';
+  var sp = form.querySelector('input[name="interests"][value="Sponsor"]');
+  if (!sp) return;
+  if (none) sp.checked = false;
+  sp.disabled = none;
+  var chip = sp.closest('.lead-chip');
+  chip.classList.toggle('is-off', none);
+  if (none) chip.setAttribute('data-hint', 'no budget = no sponsorship'); else chip.removeAttribute('data-hint');
+}
+// Clear a group's "pick at least one" marker as soon as something is picked
+document.getElementById('lead-form').addEventListener('change', function(ev) {
+  var group = ev.target.closest('.lead-group');
+  if (group) group.classList.remove('is-invalid');
+  if (ev.target.classList) ev.target.classList.remove('is-invalid');
+  if (ev.target.name === 'budget') leadBudgetGate(this);
+  leadFit();
+});
+document.getElementById('lead-form').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var form = this, d = leadCollect(form);
+  var err = document.getElementById('lead-error'); err.hidden = true;
+  if (!leadValidate(form, d)) return;
+  if (!LEAD_FORM_URL) { location.href = leadMailto(d); return; }   // endpoint not configured yet
+  var btn = document.getElementById('lead-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
+  fetch(LEAD_FORM_URL, { method: 'POST', body: JSON.stringify(d), signal: ctrl ? ctrl.signal : undefined })
+    .then(function(r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+    .then(function(res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'rejected');
+      var first = d.name.split(/\s+/)[0].replace(/[<>&"]/g, '');
+      var done = document.getElementById('lead-done');
+      done.innerHTML = "<strong>Thanks " + first + "!</strong> Check your inbox and spam, we'll be in touch soon.";
+      form.hidden = true; done.hidden = false;
+      if (typeof gtag === 'function') gtag('event', 'lead_form_submit', { brand: LEAD_BRAND });
+      leadFit();
+    })
+    .catch(function() {
+      btn.disabled = false; btn.textContent = 'Send';
+      leadShowError("Hmm, that didn't go through.", d);
+    })
+    .then(function() { if (timer) clearTimeout(timer); });
+});
+</script></div>
+  </div><!--//container-->
+</section><!--//sponsors-section-->
+
+
+
+
+
+
+<footer class="footer theme-bg-primary py-5">
+    <div class="container text-center">
+
+        <ul class="social-list list-inline mb-4">
+            <li class="list-inline-item me-3"><a target="_blank" href="https://luma.com/sre" style="text-decoration:none;">✦</a></li>
+            <li class="list-inline-item me-3"><a target="_blank" href=""><i class="fab fa-linkedin fa-fw"></i></a></li>
+            <li class="list-inline-item me-3"><a href="mailto:mark@sreday.com"><i class="fas fa-envelope fa-fw"></i></a></li>
+            <li class="list-inline-item me-0"><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@sreday"><i class="fab fa-youtube fa-fw"></i></a></li>
+        </ul>
+        
+        <style>.footer-family { color: rgba(255,255,255,.85); font-size: .85rem; } .footer-family a { color: #fff; font-weight: 700; text-decoration: none; }
+          .footer-family a:hover, .footer-family a:focus { color: #FFEFC7; opacity: 1; text-decoration: none; }
+          @media (max-width:640.98px){.footer{padding-bottom:6.25rem!important}}
+          .footer-company { color: rgba(255,255,255,.85); font-size: .75rem; line-height: 1.55; max-width: 38rem; margin-left: auto; margin-right: auto; text-wrap: balance; } .footer-company > span { display: block; }
+          @media (min-width:641px){.footer-company{max-width:min(38rem,calc(100vw - 13rem))}}</style>
+        
+        <p class="footer-family mb-2">Our other brands: <a href="https://llmday.com/">LLMday</a>, <a href="https://platformday.com/">PLATFORMday</a>, <a href="https://www.conf42.com/">Conf42</a></p>
+        <p class="footer-family mb-4"><a href="/assets/tnc.pdf" target="_blank">Terms &amp; conditions</a> &middot; <a href="/assets/privacy.pdf" target="_blank">Privacy Policy</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+        
+        <p class="footer-company mb-4"><span>SREday is run by SREDAY&nbsp;LIMITED, a company registered in England&nbsp;and&nbsp;Wales, number&nbsp;15179465.</span> <span>Registered&nbsp;office:&nbsp;3rd&nbsp;Floor, <span class="text-nowrap">86-90 Paul Street</span>, London, EC2A&nbsp;4NE.</span></p>
+
+        <!-- <ul class="footer-links list-inline mx-auto mb-4">
+            <li class="list-inline-item"><a href="#">Code of Conduct</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item"><a href="#">Terms</a></li>
+            <li class="list-inline-item">|</li>
+            <li class="list-inline-item me-0"><a href="#">Privacy</a></li>
+        </ul> -->
+        <!--//footer-link-->
+
+        
+
+    </div><!--//container-->
+</footer>
+
+
+<!-- Javascript -->
+<script defer src="/assets/plugins/bootstrap/js/bootstrap.bundle.min.js?v=d722fa9982"></script>
+<script defer src="/assets/plugins/smoothscroll.min.js?v=5d08587d4d"></script>
+<script defer src="/assets/plugins/gumshoe/gumshoe.polyfills.min.js?v=c16ae2d7c9"></script>
+<script defer src="/assets/js/main.js?v=f9ad7965b1"></script>
+<script defer src="/assets/stage/stage.js?v=c7f286fb59"></script><script defer src="/assets/stage/bar.js?v=d00353d97b"></script>
+<script defer src="/assets/js/community.js?v=c6a256170a" data-brand="sreday"></script>
+
+<script>
+/* Speaker shards lean up to 1 degree towards the cursor - desktop mouse only, off for reduced motion */
+(function shardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var SEL = '.spk-glass .card:not(.talk-speaker):not(.talk-content)', MAX = 1;   /* talk pages hold still: easier to read (Marek 2026-10-31) */
+  var active = null, st = null, raf = 0;
+  function frame() {
+    raf = 0;
+    if (!st) return;
+    st.rx += (st.tx - st.rx) * .14; st.ry += (st.ty - st.ry) * .14;
+    st.card.style.transform = 'perspective(900px) rotateX(' + st.rx.toFixed(3) + 'deg) rotateY(' + st.ry.toFixed(3) + 'deg)';
+    if (Math.abs(st.tx - st.rx) + Math.abs(st.ty - st.ry) > .005) raf = requestAnimationFrame(frame);
+    else if (!st.on) { st.card.style.transform = ''; st = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function release() { if (st) { st.on = false; st.tx = st.ty = 0; kick(); } active = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var card = e.target.closest ? e.target.closest(SEL) : null;
+    if (card !== active) {
+      release();
+      active = card;
+      if (card) st = { card: card, rx: 0, ry: 0, tx: 0, ty: 0, on: true };
+    }
+    if (!st || !active) return;
+    var r = active.getBoundingClientRect();
+    var m = Math.min(3, MAX * Math.max(1, 600 / r.width));   /* narrow cards lean further, so every card reads like a 1 degree event card */
+    st.tx = -((e.clientY - r.top) / r.height - .5) * m * 2;
+    st.ty = ((e.clientX - r.left) / r.width - .5) * m * 2;
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', release);
+})();
+</script>
+
+<script>/* rewrite_assets.py: reload when a newer copy of this page is out */(function(){var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch)return;var mine=m.getAttribute('content'),busy=0,bar=null,seg=location.pathname.split('/')[1]||'',base=/^20\d\d-/.test(seg)?'/'+seg+'/':'/',key='';try{key=decodeURIComponent(location.pathname.slice(base.length))}catch(e){return}function live(j){var p=j&&j.pages;if(!p)return null;return p[key]||p[key+'index.html']||p[key+'.html']||p[key+'/index.html']||null}function engaged(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;var f=document.querySelectorAll('input,textarea');for(var i=0;i<f.length;i++){var e=f[i];if(/^(checkbox|radio)$/.test(e.type)?e.checked!==e.defaultChecked:(e.type!=='hidden'&&e.value!==e.defaultValue))return true}return !!document.querySelector('.modal.show')}function offer(){if(bar||!document.body)return;bar=document.createElement('div');bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2000;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);background:#111;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;font:600 14px/1.3 Montserrat,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)';var t=document.createElement('span');t.textContent='This page was just updated (schedule, speakers or sponsors)';bar.appendChild(t);var b=document.createElement('button');b.type='button';b.textContent='Refresh';b.style.cssText='border:0;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer;background:#fff;color:#111';b.onclick=function(){location.reload()};bar.appendChild(b);document.body.appendChild(bar)}function check(auto){if(busy||document.visibilityState==='hidden')return;busy=1;fetch(base+'build.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;var now=live(j);if(!now||now===mine)return;var again=false,k='fresh-reload:'+location.pathname;try{again=sessionStorage.getItem(k)===now;sessionStorage.setItem(k,now)}catch(e){}if(auto&&!again&&!engaged())location.reload();else offer()})['catch'](function(){busy=0})}check(true);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true)});addEventListener('pageshow',function(e){if(e.persisted)check(true)});setInterval(function(){check(false)},300000)})()</script>
+</body>
+</html>
