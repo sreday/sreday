@@ -141,6 +141,9 @@ The home page `#sponsor` section has an "Email us" expandable form under the Cal
   reads `lead_form_url` from `home/metadata.yml`. That partial is a deliberate COPY of the home-page block in
   `home/_templates/index.html` (label, pill colour, card border and navbar hash differ) - when changing fields
   or copy, edit both, then propagate the partial to all event folders.
+- "Schedule a call" (`_meeting.html`, 2026-12-27: every sponsor form - front page, /sponsor/, /host/, event and talk pages, Conf42) books
+  the call on scan.sreday.com (badger repo, `snoop/book.go`). Same file everywhere; the master is sreday's
+  `home/_templates/_meeting.html`: edit it there and copy it to every `_templates/` that has one.
 - Brand colours come from the single `.lead-scope { --lead-accent ... }` line at the top of each form block;
   the rest of the block/partial is byte-identical to llmday's. Sync from llmday when the form changes.
 

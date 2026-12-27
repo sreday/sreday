@@ -45,7 +45,7 @@
 .meet-day.free:hover { background: rgba(var(--lead-accent-rgb),.18); }
 .meet-day.on, .meet-day.on:hover { background: var(--lead-accent); color: #fff; }
 .meet-day.today::after { content: ""; position: absolute; left: 50%; bottom: 7px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; }
-.meet-zone { margin: 20px 0 0; font-size: .92rem; }
+.meet-zone { display: block; margin: 20px 0 0; font-size: .92rem; }
 .meet-zone b { display: block; font-weight: 700; margin-bottom: 4px; }
 .meet-zone span { display: flex; align-items: center; gap: 8px; }
 .meet-zone svg { flex-shrink: 0; }
@@ -141,7 +141,8 @@
   function label() {
     $('meet-label').textContent = pick ? fmt(pick, { weekday: 'short' }) + ', ' + fmt(pick, { month: 'long', day: 'numeric' }) + ', ' + clock(pick) : none ? "We'll find a time to meet by email" : 'Schedule a call';
     $('meet').classList.toggle('set', !!pick || none);
-    var b = $('lead-submit'); if (b && !b.disabled) b.textContent = pick ? 'Send and book' : 'Send';
+    var b = document.querySelector('#lead-submit, #spn-submit');   // the second one is the /sponsor/ page's
+    if (b && !b.disabled) { b.dataset.send = b.dataset.send || b.textContent; b.textContent = pick ? 'Send and book' : b.dataset.send; }
   }
   function isOpen() { return $('meet').classList.contains('open'); }
   function open(on) {
@@ -197,6 +198,10 @@
     var when = full(m.start * 60000) + ' at ' + clock(m.start * 60000);
     return m.booked ? 'See you on ' + when + '. The invite is on its way to your inbox.' : "We'll confirm " + when + ' by email.';
   };
-  read().then(function () { if (!slots[30].length && !slots[15].length) return off(); $('meet').hidden = false; label(); fit(); }).catch(off);
+  function start() { read().catch(read).then(   /* one slow answer is not the end of it */ function () { if (!slots[30].length && !slots[15].length) return off(); $('meet').hidden = false; label(); fit(); }).catch(off); }
+  // a form behind a button (event and talk pages, /host/): the times are fetched when the visitor comes near it, not on every page view
+  var tog = $('lead-toggle');
+  if (!tog || !('IntersectionObserver' in window)) start();
+  else new IntersectionObserver(function (es, o) { if (es.some(function (e) { return e.isIntersecting; })) { o.disconnect(); start(); } }, { rootMargin: '800px' }).observe(tog);
 })();
 </script>
