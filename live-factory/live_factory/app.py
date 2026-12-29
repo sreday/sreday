@@ -101,7 +101,7 @@ def spawn(args, event_id):
     log = open(os.path.join(event_dir(event_id), "run.log"), "a", encoding="utf-8")
     log.write("\n==== %s  %s\n" % (datetime.datetime.now().isoformat(timespec="seconds"), " ".join(args)))
     log.flush()
-    extra = {"creationflags": 0x00000008 | 0x00000200} if os.name == "nt" else {"start_new_session": True}
+    extra = {"creationflags": media.HIDDEN} if os.name == "nt" else {"start_new_session": True}
     subprocess.Popen([PY, "-m", "live_factory"] + args, cwd=HERE, stdout=log, stderr=subprocess.STDOUT,
                      env={**os.environ, "PYTHONUTF8": "1"}, **extra)
 

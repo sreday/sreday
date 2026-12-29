@@ -630,6 +630,12 @@ def sampled_hash(path, size=8 << 20):
     return h.hexdigest()
 
 
+# Windows: how a background program is started, with a console of its own that is never shown (CREATE_NO_WINDOW) and
+# in its own process group. Not DETACHED_PROCESS: with no console at all, the env's python.exe opens a visible one for
+# the real Python it starts, and so does every ffmpeg after it (Marek 2026-12-29: black windows on the PC).
+HIDDEN = 0x08000000 | 0x00000200
+
+
 def notify(title, message):
     """A desktop notification (Mac: Notification Centre, Windows: a tray balloon) - for things a background job
     must tell Marek now, like running out of disk space. Never fails."""
@@ -642,7 +648,7 @@ def notify(title, message):
                   "$n.Icon = [System.Drawing.SystemIcons]::Warning; $n.Visible = $true; "
                   "$n.ShowBalloonTip(30000, '%s', '%s', 'Warning'); Start-Sleep 30; $n.Dispose()"
                   % (title.replace("'", "''"), message.replace("'", "''")))
-            subprocess.Popen(["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command", ps])
+            subprocess.Popen(["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command", ps], creationflags=HIDDEN)
     except Exception:
         pass
 

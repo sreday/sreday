@@ -104,7 +104,7 @@ import socket
 import stat
 import sys
 
-from . import events, machine, pipeline, saturation, segment
+from . import events, machine, media, pipeline, saturation, segment
 
 
 def print_doctor(check_descript=True):
@@ -215,7 +215,7 @@ def resume(run, stamp, what="ship"):
     with open(log, "a", encoding="utf-8") as f:
         f.write("\n== %s %s resumed by catchup\n" % (stamp, what))
         f.flush()
-        kw = {"creationflags": 0x00000008 | 0x00000200} if os.name == "nt" else {"start_new_session": True}
+        kw = {"creationflags": media.HIDDEN} if os.name == "nt" else {"start_new_session": True}
         p = subprocess.Popen(cmd, cwd=here, env=env, stdout=f, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, **kw)
     return p.pid, log
 
@@ -239,7 +239,7 @@ def app_back(events, stamp):
         return
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     log = os.path.join(here, "local", "app.log")
-    kw = {"creationflags": 0x00000008 | 0x00000200} if os.name == "nt" else {"start_new_session": True}
+    kw = {"creationflags": media.HIDDEN} if os.name == "nt" else {"start_new_session": True}
     with open(log, "a", encoding="utf-8") as f:
         p = subprocess.Popen([sys.executable, "-m", "live_factory", "serve", left[0], "--no-browser"], cwd=here,
                              env=dict(os.environ, PYTHONUTF8="1"), stdout=f, stderr=subprocess.STDOUT,
